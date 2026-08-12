@@ -10,8 +10,9 @@
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:Georgia,"Times New Roman",serif; -webkit-font-smoothing:antialiased; }
     .page { max-width:760px; min-height:100vh; margin:0 auto; padding:42px 7vw 34px; display:flex; flex-direction:column; }
-    header { display:flex; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.78rem; letter-spacing:.08em; }
-    header strong { color:var(--ink); font-weight:400; }
+    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.78rem; letter-spacing:.08em; }
+    header strong { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:400; }
+    .logo { width:30px; height:30px; display:block; }
     main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:12vh 0; }
     h1 { margin:0 0 34px; max-width:560px; font-size:clamp(2.8rem,7vw,5.2rem); font-weight:400; line-height:1.05; letter-spacing:-.025em; }
     .intro { max-width:430px; }
@@ -24,7 +25,7 @@
 </head>
 <body>
   <div class="page">
-    <header><strong>Econ 101</strong><span>Economics</span></header>
+    <header><strong><img class="logo" src="logo.svg" alt="">Econ 101</strong><span>Economics</span></header>
     <main>
       <section>
         <h1>How the world<br>gets allocated.</h1>
