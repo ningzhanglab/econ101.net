@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,38 +6,226 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Econ 101 — a quiet introduction to economics.">
   <title>Econ 101</title>
+
   <style>
-    :root { --ink:#252525; --muted:#777; --line:#dedede; --paper:#fbfbfa; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:Georgia,"Times New Roman",serif; -webkit-font-smoothing:antialiased; }
-    .page { max-width:760px; min-height:100vh; margin:0 auto; padding:42px 7vw 34px; display:flex; flex-direction:column; }
-    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.78rem; letter-spacing:.08em; }
-    header strong { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:400; }
-    .logo { width:30px; height:30px; display:block; }
-    main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:12vh 0; }
-    h1 { margin:0 0 34px; max-width:560px; font-size:clamp(2.8rem,7vw,5.2rem); font-weight:400; line-height:1.05; letter-spacing:-.025em; }
-    .intro { max-width:430px; }
-    .intro p { margin:0; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.75; }
-    .rule { width:34px; height:1px; margin:28px 0; background:#999; }
-    .note { color:var(--muted); font-size:.9rem !important; line-height:1.8 !important; }
-    footer { display:flex; justify-content:space-between; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.76rem; letter-spacing:.04em; }
-    @media (max-width:680px) { .page{padding:28px 24px 26px;} header{font-size:.7rem;} main{padding:16vh 0;} h1{font-size:clamp(2.8rem,14vw,4.4rem); margin-bottom:28px;} }
+    :root {
+      --ink:#252525;
+      --muted:#777;
+      --line:#dedede;
+      --paper:#fbfbfa;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ink);
+      background:var(--paper);
+      font-family:Georgia,"Times New Roman",serif;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .page {
+      max-width:760px;
+      min-height:100vh;
+      margin:0 auto;
+      padding:42px 7vw 34px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding-bottom:18px;
+      border-bottom:1px solid var(--line);
+      color:var(--muted);
+      font-size:.78rem;
+      letter-spacing:.08em;
+    }
+
+    header strong {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--ink);
+      font-weight:400;
+    }
+
+    .logo {
+      width:30px;
+      height:30px;
+      display:block;
+    }
+
+    main {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:12vh 0;
+    }
+
+    .hero {
+      max-width:620px;
+    }
+
+    h1 {
+      margin:0;
+      max-width:560px;
+      font-size:clamp(2.8rem,7vw,5.2rem);
+      font-weight:400;
+      line-height:1.04;
+      letter-spacing:-.025em;
+    }
+
+    .headline-top {
+      display:block;
+      margin-bottom:10px;
+      font-size:.82em;
+      line-height:1.08;
+    }
+
+    .status {
+      margin:22px 0 34px;
+      color:var(--muted);
+      font-size:.92rem;
+      font-weight:400;
+      line-height:1.5;
+      letter-spacing:.015em;
+    }
+
+    .headline-bottom {
+      display:block;
+    }
+
+    .intro {
+      max-width:430px;
+      margin-top:38px;
+    }
+
+    .intro p {
+      margin:0;
+      font-size:clamp(1.05rem,2vw,1.3rem);
+      line-height:1.75;
+    }
+
+    .rule {
+      width:34px;
+      height:1px;
+      margin:28px 0;
+      background:#999;
+    }
+
+    .note {
+      color:var(--muted);
+      font-size:.9rem !important;
+      line-height:1.8 !important;
+    }
+
+    footer {
+      display:flex;
+      justify-content:space-between;
+      padding-top:16px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:.76rem;
+      letter-spacing:.04em;
+    }
+
+    @media (max-width:680px) {
+      .page {
+        padding:28px 24px 26px;
+      }
+
+      header {
+        font-size:.7rem;
+      }
+
+      main {
+        padding:16vh 0;
+      }
+
+      h1 {
+        font-size:clamp(2.8rem,14vw,4.4rem);
+      }
+
+      .headline-top {
+        font-size:.82em;
+      }
+
+      .status {
+        margin:18px 0 28px;
+      }
+
+      .intro {
+        margin-top:32px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="page">
-    <header><strong><img class="logo" src="logo.svg" alt="">Econ 101</strong><span>Economics</span></header>
+
+    <header>
+      <strong>
+        <img class="logo" src="logo.svg" alt="">
+        Econ 101
+      </strong>
+      <span>Economics</span>
+    </header>
+
     <main>
-      <section>
-        <h1>How the world<br>gets allocated.</h1>
+
+      <section class="hero">
+
+        <h1>
+          <span class="headline-top">
+            AI changed<br>
+            economics.
+          </span>
+        </h1>
+
+        <p class="status">Under construction.</p>
+
+        <h1>
+          <span class="headline-bottom">
+            How the world<br>
+            gets allocated.
+          </span>
+        </h1>
+
       </section>
+
       <section class="intro">
-        <p>Economics is the study of choices: how people, institutions, and societies use limited resources to create a more possible future.</p>
+
+        <p>
+          Economics is the study of choices: how people, institutions,
+          and societies use limited resources to shape what becomes possible.
+        </p>
+
         <div class="rule"></div>
-        <p class="note">A small, quiet starting point for understanding incentives, markets, and the everyday systems around us.</p>
+
+        <p class="note">
+          A small, quiet starting point for understanding incentives,
+          markets, and the everyday systems around us.
+        </p>
+
       </section>
+
     </main>
-    <footer><span>Supply · Demand · Choice</span><span>econ101.net</span></footer>
+
+    <footer>
+      <span>Supply · Demand · Choice</span>
+      <span>econ101.net</span>
+    </footer>
+
   </div>
 </body>
 </html>
+```
