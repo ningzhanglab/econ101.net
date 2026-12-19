@@ -34,3 +34,52 @@ jobs:
         with:
           name: econ101
           path: dist/
+
+  publish:
+    needs: preview
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: econ101
+          path: output
+      - name: Publish the tested site to the Pages branch
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$GITHUB_WORKSPACE/output"
+          for page in index.html {start,ai,github,markdown,latex,python,search}/index.html pagefind/pagefind-entry.json; do
+            test -s "$site/$page"
+          done
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this release."
+            exit 0
+          fi
+
+          # Build a new tree solely from the artifact. Never push the source tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pages.index"
+          git read-tree --empty
+          (cd "$site" && git --git-dir="$GITHUB_WORKSPACE/source/.git" --work-tree="$site" add --force --all .)
+          tree=$(git write-tree)
+          parent=()
+          if [[ -n "$(git ls-remote --heads origin refs/heads/deploy)" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/deploy
+            previous=$(git rev-parse FETCH_HEAD)
+            parent=(-p "$previous")
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          release=$(git commit-tree "$tree" "${parent[@]}" -m "Build Econ101 from $GITHUB_SHA")
+          git push origin "$release:refs/heads/deploy"
