@@ -1,0 +1,560 @@
+---
+import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "@fontsource-variable/jetbrains-mono";
+import "../style.css";
+import Figure from "../Figure.astro";
+import { guides, steps, tasks, terms, files } from "../data.js";
+import sources from "../../courses.json";
+export function getStaticPaths() {
+  return Object.entries({
+    home: "Research tools for the AI era",
+    start: "One question, seven steps",
+    guides: "Explore the guides",
+    workflows: "Research workflows",
+    reference: "Quick reference",
+    glossary: "Glossary",
+    about: "About Econ101",
+    search: "Search the textbook",
+    ai: "Your first conversation with AI",
+    read: "Read a line of Python",
+  }).map(([page, title]) => ({
+    params: { page: page === "home" ? undefined : page },
+    props: { title },
+  }));
+}
+const { title } = Astro.props;
+const page = Astro.params.page;
+const home = !page;
+const nav = [
+  ["start", "Start here"],
+  ["guides", "Guides"],
+  ["workflows", "Workflows"],
+  ["reference", "Reference"],
+];
+const samples = [
+  ["figure", "Figure", "", "", "/python/lessons/03-viz/04-saving-figures.html"],
+  [
+    "note",
+    "README.md",
+    "# Income and health\n\nCompare countries in 2007.\n- One observation per country\n- Describe the pattern",
+    "The # creates a heading. Each dash starts a list item.",
+    "/markdown/start-here/practice/",
+  ],
+  [
+    "data",
+    "data.csv",
+    "country,year,life_exp\nAfghanistan,2007,43.828",
+    "Three columns from the Gapminder file. The last value gives life expectancy at birth in years.",
+    "/python/data/gapminder.csv",
+  ],
+  [
+    "code",
+    "analysis.py",
+    'df = data[data["year"] == 2007]',
+    "The year follows ==. Switch the year in Figure and compare this line.",
+    "/read/",
+  ],
+  [
+    "paper",
+    "paper.tex",
+    "\\includegraphics[width=\\linewidth]\n  {income-life-2007.pdf}",
+    "This line places the exported graph in your paper. The filename must match exactly.",
+    "/latex/insert-a-figure/",
+  ],
+];
+const links = [
+  "Make a figure",
+  "Preview Markdown",
+  "Open the full CSV",
+  "Read this code",
+  "Insert a figure",
+];
+const topics =
+  page === "ai"
+    ? ["Meet the tool", "Try a prompt", "Check the answer", "Go deeper"]
+    : ["The question", "Read the code", "Check the result", "Go deeper"];
+const prompt =
+  page === "ai"
+    ? "I want to compare income and life expectancy across countries. I have not shared any data. Suggest one chart, explain what a dot represents and tell me what you still need."
+    : 'Explain this line to a social scientist. What can I safely change? How can I verify the year?\n df = data[data["year"] == 2007]';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} | Econ101</title>
+    <meta
+      name="description"
+      content={
+        title +
+        ". A practical guide for social science researchers. No programming experience required."
+      }
+    />
+    <link rel="icon" href="/logo.svg" />
+    {page === "search" && (
+      <>
+        <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+        <script is:inline defer src="/pagefind/pagefind-ui.js"></script>
+      </>
+    )}
+    <script is:inline defer src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <header data-pagefind-ignore>
+      <div class="wrap row">
+        <a class="brand" href="/">
+          <img src="/logo.svg" width="39" height="39" alt="" />
+          Econ101
+        </a>
+        <nav>
+          {nav.map(([id, name]) => (
+            <a
+              aria-current={page === id ? "page" : undefined}
+              href={"/" + id + "/"}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <a class="search" href="/search/">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="m13 13 5 5" />
+          </svg>
+          Search
+        </a>
+      </div>
+    </header>
+    <main class="wrap" id="content">
+      {home ? (
+        <section class="hero">
+          <div>
+            <div class="label">A field guide for social scientists</div>
+            <h1>
+              Research tools
+              <br />
+              for the <em>AI era.</em>
+            </h1>
+            <p class="lead">
+              Learn to work with AI, understand code and write a paper by
+              following one research project.
+            </p>
+            <div class="actions">
+              <a class="primary" href="/start/">
+                Start learning <span>→</span>
+              </a>
+              <a href="/guides/">Explore all guides</a>
+            </div>
+            <small>No programming experience required.</small>
+            <a hidden id="resume"></a>
+          </div>
+          <div class="folder">
+            <div class="label">Inside a research project</div>
+            <div class="tabs">
+              {samples.map(([id, name], i) => (
+                <button
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  data-file={id}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            {samples.map(([id, , code, hint, url], i) => (
+              <div data-panel={id} hidden={i !== 0}>
+                {i === 0 ? (
+                  <Figure />
+                ) : (
+                  <>
+                    <pre>{id==='code'?<>df = data[data["year"] == <span data-current>2007</span>]</>:code}</pre>
+                    <p>{hint}</p>
+                  </>
+                )}
+                <div class="actions">
+                  <a href={url}>{links[i]} →</a>
+                  {id === "code" && (
+                    <a href="/read/#part2">Explain with AI →</a>
+                  )}
+                </div>
+              </div>
+            ))}
+            <noscript>
+              <a href="/reference/">Explore the file types →</a>
+            </noscript>
+          </div>
+        </section>
+      ) : (
+        <div class="intro">
+          <div class="label">
+            {page === "read"
+              ? "Python · Guided example"
+              : page === "ai"
+                ? "AI for research · Getting started"
+                : "Econ101 / " + page}
+          </div>
+          <h1>{title}</h1>
+        </div>
+      )}
+      {(home || page === "start") && (
+        <section>
+          <div class="label">The guided project</div>
+          <h2>Do people live longer in richer countries?</h2>
+          <p class="lead">
+            Follow one question from the first AI prompt to the final figure.
+            Read along without installing software or creating an account.
+          </p>
+          {home ? (
+            <div class="path">
+              {steps.map(([tool, name], i) => (
+                <a href={"/start/#step-" + (i + 1)}>
+                  <b>0{i + 1}</b>
+                  <strong>{name}</strong>
+                  <small>{tool}</small>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <>
+              <a class="primary" href="/ai/">
+                Start with AI →
+              </a>
+              {steps.map(([tool, name, body, url, cta], i) => (
+                <article class="step" id={"step-" + (i + 1)}>
+                  <div class="label">
+                    0{i + 1} / {tool}
+                  </div>
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{body}</p>
+                    <a href={url}>{cta} →</a>
+                  </div>
+                </article>
+              ))}
+            </>
+          )}
+        </section>
+      )}
+      {(home || page === "guides") && (
+        <section>
+          {home && <h2>Explore the guides</h2>}
+          <div class="cards">
+            {guides.map(([id, name, desc, deep, icon, color], i) => (
+              <article style={"--accent:" + color}>
+                <div class="row">
+                  <b class="icon">{icon}</b>
+                  <small>0{i + 1}</small>
+                </div>
+                <h3>{name}</h3>
+                <p>{desc}</p>
+                <div class="actions">
+                  <a href={"/" + id + "/"}>Getting started →</a>
+                  <a href={deep}>Go deeper</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {(home || page === "workflows") && (
+        <section>
+          <h2>What would you like to do?</h2>
+          {tasks.map(([name, body, a, b, question], i) =>
+            home ? (
+              <a class="line" href={"/workflows/#task-" + (i + 1)}>
+                {name}
+                <span>↗</span>
+              </a>
+            ) : (
+              <article class="step" id={"task-" + (i + 1)}>
+                <div class="label">Task 0{i + 1}</div>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{body}</p>
+                  <div class="actions">
+                    <a href={a}>First step →</a>
+                    <a href={b}>Next step →</a>
+                  </div>
+                  <details>
+                    <summary>Ask AI</summary>
+                    <p>{question}</p>
+                    <button data-copy>Copy prompt</button>
+                  </details>
+                </div>
+              </article>
+            ),
+          )}
+        </section>
+      )}
+      {(home || page === "reference") && (
+        <section>
+          {home && <h2>Quick reference</h2>}
+          <div class="grid">
+            {[
+              ["Markdown syntax", "/markdown/cheat-sheets/advanced/"],
+              ["Python reference", "/python/reference/"],
+              ["LaTeX commands", "/latex/cheatsheet/"],
+              ["GitHub help", "/github/help.html"],
+              ["AI prompt library", "/workflows/"],
+              ["Common errors", "/python/reference/errors.html"],
+              ["Glossary", "/glossary/"],
+              ["Find a file type", "/reference/#files"],
+            ].map(([name, url]) => (
+              <a href={url}>{name} ↗</a>
+            ))}
+          </div>
+          {page && (
+            <>
+              <h2 id="files">Someone sent me a file</h2>
+              {files.map(([ext, label, url]) => (
+                <a class="line" href={url}>
+                  <code>{ext}</code>
+                  {label} →
+                </a>
+              ))}
+              <details>
+                <summary>.yml · Configuration file</summary>
+                <p>
+                  Open it in a text editor. A line such as{" "}
+                  <code>title: My paper</code> sets a named option. Indentation
+                  groups related settings. Keep the spacing when editing.
+                </p>
+              </details>
+            </>
+          )}
+        </section>
+      )}
+      {page === "glossary" && (
+        <section>
+          {Object.entries(terms)
+            .sort()
+            .map(([term, meaning]) => (
+              <div class="step">
+                <strong>{term}</strong>
+                <div>{meaning}</div>
+              </div>
+            ))}
+        </section>
+      )}
+      {page === "search" && (
+        <section>
+          <div id="search"></div>
+          <noscript>
+            Search requires JavaScript. <a href="/guides/">Browse guides</a>
+          </noscript>
+        </section>
+      )}
+      {(page === "ai" || page === "read") && (
+        <div class="lesson">
+          <aside data-pagefind-ignore>
+            <a href="/start/">← Guided project</a>
+            {guides.map(([id, name]) => (
+              <a href={"/" + id + "/"}>{name}</a>
+            ))}
+            <a href="/glossary/">Glossary</a>
+          </aside>
+          <article>
+            <h2 id="part1">{topics[0]}</h2>
+            {page === "ai" ? (
+              <>
+                <p>
+                  An AI assistant is a tool you can talk to in ordinary
+                  language. You type a request, called a{" "}
+                  <a href="/glossary/">prompt</a>. A model generates a reply. It
+                  can explain an idea or propose a plan, and it can confidently
+                  make mistakes.
+                </p>
+                <p>
+                  Read the example below, or paste the question into a new chat
+                  in an approved AI tool. Leave out participant records,
+                  unpublished material and confidential files.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Each row of the table describes a country in one year. Suppose
+                  you only want observations from 2007. The table is already
+                  loaded under the name <code>data</code>.
+                </p>
+                <Figure />
+              </>
+            )}
+            <h2 id="part2">{topics[1]}</h2>
+            {page === "read" && (
+              <>
+                <pre>df = data[data["year"] == <span data-current>2007</span>]</pre>
+                <p>
+                  Read from the inside out. <code>data["year"]</code> selects
+                  the year column. <code>==</code> asks whether each value
+                  matches. The outer brackets keep matching rows. A single{" "}
+                  <code>=</code> names the result <code>df</code>.
+                </p>
+                <p>
+                  Switch years above. This demonstration updates the plot and
+                  example text in your browser.
+                </p>
+              </>
+            )}
+            <div class="box">
+              <div class="label">Ask AI</div>
+              <p>{prompt}</p>
+              <button data-copy>Copy prompt</button>
+            </div>
+            {page === "ai" && (
+              <>
+                <h3>Example reply</h3>
+                <blockquote>
+                  Try a scatterplot. Each dot could represent one country in a
+                  single year. Put GDP per person on the horizontal axis and
+                  life expectancy on the vertical axis. Which year, data source
+                  and units should we use?
+                </blockquote>
+                <p>
+                  No data have been shared yet. The assistant can suggest a
+                  design. It has no evidence for an actual result.
+                </p>
+              </>
+            )}
+            <h2 id="part3">{topics[2]}</h2>
+            {page === "ai" ? (
+              <>
+                <p>
+                  Now look at the public Gapminder sample. Choose 2007. Check
+                  the axes and look at how widely the dots vary at similar
+                  incomes.
+                </p>
+                <Figure />
+                <p>
+                  Higher-income countries generally have higher life expectancy
+                  in this sample. A claim that higher income <em>caused</em> the
+                  difference would go beyond this chart.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Both years contain 142 countries. To catch a wrong year,
+                  inspect the values as well as the count.
+                </p>
+                <pre>df["year"].unique()<br/>df["country"].nunique()</pre>
+                <p>
+                  The first result should contain only{" "}
+                  <span data-current>2007</span>. The second should be 142.
+                  Compare them with your research brief.
+                </p>
+                <a href="/python/lessons/02-data/02-selecting.html">
+                  Open the full lesson →
+                </a>
+              </>
+            )}
+            <details>
+              <summary>I'm stuck</summary>
+              <p>
+                {page === "ai"
+                  ? "Different replies are normal. Try asking for only the two axis labels and a list of missing information. Compare them to the chart."
+                  : "If Python says data is undefined, load the table first. Check that the year column is numeric and spelled in lowercase."}
+              </p>
+              <a
+                href={
+                  page === "ai"
+                    ? "/glossary/"
+                    : "/python/lessons/02-data/01-loading-data.html"
+                }
+              >
+                Review the basics →
+              </a>
+            </details>
+            <h2 id="review">Go deeper</h2>
+            {page === "ai" ? (
+              <>
+                <p>
+                  Keep a copy of the original. Ask for one edit at a time.
+                  Compare the revised text with the evidence, especially
+                  numbers, citations and causal claims. Open the original
+                  sources yourself before relying on them.
+                </p>
+                <a href="/github/#step-14">
+                  Watch a researcher catch an AI mistake →
+                </a>
+              </>
+            ) : (
+              <a href="/python/reference/pandas.html">
+                Explore pandas syntax →
+              </a>
+            )}
+            <p>
+              <a
+                class="primary"
+                href={page === "ai" ? "/start/#step-2" : "/start/#step-5"}
+              >
+                Next · {page === "ai" ? "Write a brief" : "Make a figure"} →
+              </a>
+            </p>
+          </article>
+          <aside data-pagefind-ignore>
+            <b>On this page</b>
+            {topics.map((name, i) => (
+              <a href={i === 3 ? "#review" : "#part" + (i + 1)}>{name}</a>
+            ))}
+          </aside>
+        </div>
+      )}
+      {page === "about" && (
+        <section>
+          <h2>Research tools for social scientists</h2>
+          <p>
+            Read the examples at your own pace. Your last lesson is stored in
+            this browser when local storage is available. No account is needed.
+            AI examples here are prewritten.
+          </p>
+          <h3 id="data">Data and credit</h3>
+          <p>
+            Historical Gapminder teaching extract via Jennifer Bryan (CC0). Each
+            country has equal weight. This sample covers 142 countries and does
+            not describe individuals or current conditions.{" "}
+            <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">
+              Source and limitations
+            </a>
+          </p>
+          <h3>Course sources</h3>
+          <p>
+            Each course retains its own terms. Open a source to review the
+            version used here or report an issue. The AI introduction was
+            written for Econ101.
+          </p>
+          {Object.values(sources).map(({ repo, sha }) => (
+            <a
+              class="line"
+              href={"https://github.com/ningzhanglab/" + repo + "/tree/" + sha}
+            >
+              {repo}
+              <code>{sha.slice(0, 7)}</code>
+            </a>
+          ))}
+        </section>
+      )}
+    </main>
+    <footer data-pagefind-ignore class="wrap row">
+      <a class="brand" href="/">
+        Econ101
+      </a>
+      <a href="/about/">About &amp; sources</a>
+      <a href="https://github.com/ningzhanglab">GitHub ↗</a>
+    </footer>
+  </body>
+</html>
