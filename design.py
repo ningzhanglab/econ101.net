@@ -87,6 +87,18 @@ def navigation(active, current=None):
 def opening(html, name):
     # Lift the worked example out of each generator's original introduction.
     # Fail the build on upstream markup changes instead of dropping a lesson.
+    # The guide already contains a complete two-version example. Keep its
+    # fieldset and its controls together instead of extracting HTML fragments.
+    if name == "github" and '<section class="versions"' in html:
+        for old, new in [
+            ('class="opening"', 'class="opening ec-opening"'),
+            ('class="sample"', 'class="sample ec-sheet"'),
+            ('class="button" id="startBtn"', 'class="button ec-start" id="startBtn"'),
+        ]:
+            if old not in html:
+                raise ValueError(f"Missing GitHub introduction element {old}")
+            html = html.replace(old, new, 1)
+        return html, ""
     start, stop, demo = {
         "ai": (
             '<section class="hero">',

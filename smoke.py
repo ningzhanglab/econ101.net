@@ -100,6 +100,9 @@ with sync_playwright() as pw:
         page.locator("#source").fill("# Reading a paper")
         assert page.locator("#source").input_value() == "# Reading a paper"
         page.goto(base + "github/")
+        page.locator('label[for="sam"]').click()
+        assert page.locator(".draft.shared").is_visible()
+        assert not page.locator(".draft.local").is_visible()
         page.locator(".ec-start").click()
         page.wait_for_url("**/#step-1")
         page.locator('[data-done="1"]').first.click()
