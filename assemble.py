@@ -59,6 +59,21 @@ for name in courses:
         (root / "sitemap.xml.gz").write_bytes(gzip.compress(sitemap.read_bytes()))
 
 import subprocess
+from lesson.build import catalogue, bundle
+
+# Install the shell only on reading pages, never inside student downloads.
+books = {key: catalogue(key, out / key) for key in courses}
+books["hub"] = catalogue("hub", out)
+(out / "textbook.js").write_text(bundle("hub", books))
+for page in out.rglob("*.html"):
+    if "downloads" in page.parts and "python" in page.parts:
+        continue
+    if page.name == "404.html":
+        continue
+    doc = page.read_text().replace(
+        "</head>", '<script defer data-textbook src="/textbook.js"></script></head>', 1
+    )
+    page.write_text(doc)
 
 subprocess.run(["node_modules/.bin/pagefind", "--site", "dist"], check=True)
 

@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Lesson title] · Econ 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Math: KaTeX renders $...$ and $$...$$. Remove these three lines if a page has no math. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+/* =====================================================================
+   Econ 101 lesson template
+   ---------------------------------------------------------------------
+   LAYOUT
+     .content           the text column (--measure wide)
+     .row               one paragraph group + its margin items.
+                        Put <div class="margin"> FIRST inside the row: it floats into
+                        the right column, aligned with the top of the row, and a tall
+                        one simply overflows downward without pushing the text.
+     .span              full width of text + margin (header, wide figure, pinned rows)
+     .split             text-width block + margin-width block side by side
+     .pin-row           a row whose margin item (.m-pin) stays pinned while it scrolls
+     figure.wide        figure across text + margin
+
+   MARGIN COMPONENTS
+     .note              numbered aside          .note.term     key term
+     .m-branch          side path (can nest .m-deeper)
+     .m-views           two views, tabs         .m-pin         pinned formula
+     .m-slider          slider driving [data-out] numbers + small chart
+     .m-question        think-first question    .m-myth        common misconception
+     .m-figure          small figure            .m-number      one key figure
+     .m-link            see also / practice     .m-connect     builds on / used again in
+     .recap             one-line section recap (in the text column, end of section)
+
+   IN THE TEXT
+     [data-link="x"]    hover a phrase and its margin item together (same x)
+     .gloss             term with a hover card: <span class="gloss" tabindex="0" data-def="…">
+
+   WIDTHS
+     ≥ 1300px  outline | text | margin
+     1100–1299 outline collapses to a rail (button opens it as a drawer)
+     < 1100    margin items drop below their paragraph
+     < 860     phone: outline button floats at bottom right
+   ===================================================================== */
+  :root {
+    --accent: #1F5C99;
+    --accent-soft: #EEF3F8;
+    --panel: #F4F5F6;
+    --bg: #FBFBFA;
+    --ink: #14171A;
+    --text: #24292F;
+    --muted: #4B535C;
+    --faint: #5B6169;
+    --line: #E3E5E8;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --measure: 660px;   /* text column */
+    --note: 250px;      /* margin column */
+    --gap: 48px;        /* between text and margin */
+    --outline: 230px;   /* left outline */
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- Top bar ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .topbar { border-bottom: 1px solid var(--line); font-family: var(--sans); }
+  .topbar .in { max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 28px; }
+  .brand { font-weight: 600; font-size: 17px; color: var(--ink); letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .topnav { display: flex; gap: 22px; font-size: 14px; }
+  .topnav a { color: var(--muted); }
+  .topnav a[aria-current] { color: var(--ink); font-weight: 500; }
+  .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .search { width: 200px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font: 14px var(--sans); background: transparent; }
+  .tbtn { height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: 13.5px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .tbtn:hover { color: var(--ink); border-color: var(--faint); }
+  .tbtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .tbtn svg { width: 15px; height: 15px; }
+
+  /* ---------- Page grid ---------- */
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px 96px; display: grid; grid-template-columns: var(--outline) minmax(0, 1fr); gap: 40px; }
+  main { min-width: 0; }
+  .content { max-width: var(--measure); margin-right: calc(var(--note) + var(--gap)); }
+  .span { margin-right: calc(-1 * (var(--note) + var(--gap))); clear: both; }
+  .split { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--note); gap: 0 var(--gap); align-items: start; }
+
+  /* ---------- Left outline ---------- */
+  .rail { display: none; }
+  .outline { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 32px 0 40px; font-family: var(--sans); }
+  .outline-head { display: none; }
+  .outline summary { list-style: none; cursor: pointer; }
+  .outline summary::-webkit-details-marker { display: none; }
+  .prog { font-size: 12px; color: var(--faint); margin-bottom: 16px; }
+  .prog .bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; overflow: hidden; }
+  .prog .bar i { display: block; height: 100%; background: var(--accent); }
+  .unit { margin-bottom: 6px; }
+  .unit > summary { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .unit > summary .n { font: 500 11px var(--mono); color: var(--faint); min-width: 20px; }
+  .unit > summary::after { content: '+'; margin-left: auto; color: var(--faint); font-weight: 400; }
+  .unit[open] > summary::after { content: '–'; }
+  .lessons { list-style: none; margin: 2px 0 10px 9px; padding: 0; border-left: 1px solid var(--line); }
+  .lessons a { display: flex; gap: 8px; align-items: baseline; margin-left: -1px; padding: 5px 0 5px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); border-left: 2px solid transparent; }
+  .lessons a:hover { color: var(--ink); text-decoration: none; }
+  .lessons > li > a.done::before { content: '✓'; color: var(--faint); font-size: 11px; }
+  .lessons a[aria-current="page"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+  .onpage { list-style: none; margin: 4px 0 6px; padding: 0 0 0 14px; }
+  .onpage a { display: block; padding: 3px 0 3px 12px; font-size: 13px; color: var(--faint); border-left: 1px solid var(--line); }
+  .onpage a.active { color: var(--accent); border-left-color: var(--accent); }
+  .outline-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; }
+  .outline-btn:hover { color: var(--ink); border-color: var(--faint); }
+  .outline-btn svg { width: 18px; height: 18px; }
+  .backdrop { display: none; }
+
+  /* ---------- Lesson header (spans text + margin) ---------- */
+  .crumbs { font: 13px var(--sans); color: var(--faint); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .crumbs a { color: var(--faint); }
+  .kicker { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-top: 32px; }
+  h1 { margin: 10px 0 0; font-size: 52px; line-height: 1.1; font-weight: 700; color: var(--ink); letter-spacing: -.02em; text-wrap: balance; max-width: 880px; }
+  .lede { margin: 18px 0 0; font-size: 22px; line-height: 1.5; font-style: italic; color: var(--muted); max-width: 760px; }
+  .facts { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 13.5px var(--sans); color: var(--faint); }
+  .facts b { color: var(--ink); font-weight: 500; }
+  .head-split { margin-top: 32px; }
+  .head-split .box { margin: 0; }
+
+  /* ---------- Text ---------- */
+  h2 { clear: both; font-size: 30px; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); margin: 52px 0 16px; scroll-margin-top: 24px; }
+  h2 .num { font: 500 14px var(--mono); color: var(--faint); display: block; margin-bottom: 6px; letter-spacing: .04em; }
+  p { margin: 0 0 20px; font-size: 19px; line-height: 1.65; }
+  sup.ref { font: 500 11px var(--sans); color: var(--accent); margin-left: 1px; }
+  dfn { font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-link] { transition: background-color .15s, box-shadow .15s; border-radius: 3px; }
+  .anchor { border-bottom: 1px dotted var(--faint); }
+  .anchor.hl { background: var(--accent-soft); border-bottom-color: var(--accent); }
+  .margin .hl { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
+  .gloss { border-bottom: 1px dashed var(--accent); cursor: help; position: relative; outline: none; }
+  .gloss::after { content: attr(data-def); position: absolute; left: 0; bottom: calc(100% + 8px); width: 260px; padding: 10px 12px; background: var(--ink); color: #F1F2F3; font: 13px/1.5 var(--sans); border-radius: 8px; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s; z-index: 5; pointer-events: none; }
+  .gloss:hover::after, .gloss:focus::after { opacity: 1; visibility: visible; transform: none; }
+  .recap { clear: both; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font: italic 17px/1.55 var(--serif); color: var(--ink); }
+  .recap b { display: block; font: 600 11px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
+  /* ---------- Margin: floats into the right column ---------- */
+  .margin { float: right; clear: right; width: var(--note); margin-right: calc(-1 * (var(--note) + var(--gap))); padding-top: 4px; }
+  .note, .m { font: 13.5px/1.6 var(--sans); color: var(--muted); margin-bottom: 18px; }
+  .note { border-top: 1px solid var(--line); padding-top: 10px; }
+  .note .mk { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font: 500 11px var(--sans); margin-right: 6px; }
+  .m-lbl, .note .lbl { display: block; font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .m summary { list-style: none; cursor: pointer; }
+  .m summary::-webkit-details-marker { display: none; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .m .act { display: inline-block; margin-top: 6px; color: var(--accent); font-size: 12.5px; }
+
+  .m-branch { position: relative; }
+  .m-branch::before { content: ''; position: absolute; left: calc(-1 * var(--gap)); top: 21px; width: calc(var(--gap) - 1px); border-top: 1px dashed var(--accent); }
+  .m-branch::after { content: ''; position: absolute; left: calc(-1 * var(--gap) - 4px); top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .m-branch .t { display: block; font-weight: 600; color: var(--ink); }
+  .m-branch > summary .act::after, .m-deeper > summary .act::after { content: 'Open ↓'; }
+  .m-branch[open] > summary .act::after, .m-deeper[open] > summary .act::after { content: 'Close ↑'; }
+  .m-branch .body { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .m-deeper { margin-top: 10px; padding-left: 12px; border-left: 1px dashed var(--accent); }
+  .m-deeper .body { border-top: 0; padding-top: 0; margin-top: 6px; }
+  .level { font: 500 10.5px var(--mono); color: var(--faint); margin-left: 6px; letter-spacing: 0; text-transform: none; }
+  .m-deeper .level { display: block; margin: 0 0 2px; }
+
+  .pin-row { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--note); gap: 0 var(--gap); }
+  .pin-row > .side { align-self: stretch; }
+  .m-pin { position: sticky; top: 24px; }
+  .m-pin .eq { font-size: 16px; color: var(--ink); text-align: center; padding: 6px 0; overflow-x: auto; }
+  .m-pin dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12.5px; }
+  .m-pin dt { font-family: var(--mono); color: var(--ink); }
+  .m-pin dd { margin: 0; }
+
+  .m-slider label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); font-weight: 500; }
+  .m-slider output { font: 500 13px var(--mono); color: var(--accent); }
+  .m-slider input[type=range] { width: 100%; accent-color: var(--accent); margin: 8px 0 6px; }
+  .m-slider svg { width: 100%; max-width: 300px; height: auto; display: block; margin: 4px auto 0; }
+  .m-slider .read { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12.5px; margin-top: 6px; }
+  .m-slider .read b { font: 500 12.5px var(--mono); color: var(--ink); text-align: right; }
+  .m-slider .demo { display: block; margin-top: 8px; font-size: 11.5px; color: var(--faint); }
+  .live { font-family: var(--mono); font-size: .9em; color: var(--accent); background: var(--accent-soft); padding: 0 4px; border-radius: 4px; }
+
+  .m-views .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .m-views [role=tab] { flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .m-views [role=tab][aria-selected=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  .m-question, .m-number { border-top: 1px solid var(--line); padding-top: 10px; }
+  .m-question p { font: 500 14.5px/1.55 var(--sans); color: var(--ink); margin: 0 0 4px; }
+  .m-myth .claim { color: var(--ink); font-weight: 500; }
+  .m-myth .body { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .m-figure { margin: 0 0 18px; }
+  .m-figure .slot { aspect-ratio: 4 / 3; border: 1px dashed #C4C8CD; border-radius: 8px; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 12.5px; color: var(--faint); }
+  .m-figure figcaption { margin-top: 8px; font-size: 12.5px; }
+  .m-number .big { display: block; font: 700 34px/1.1 var(--serif); color: var(--ink); margin: 2px 0 6px; }
+  .m-number .src { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); }
+  .m-link { display: block; color: var(--ink); }
+  .m-link:hover { border-color: var(--accent); text-decoration: none; }
+  .m-link small, .m-connect small { display: block; font-size: 11.5px; color: var(--faint); }
+  .m-link b::after { content: ' →'; color: var(--accent); }
+  .m-link b, .m-connect b { font-weight: 500; }
+  .m-connect { margin: 0; }
+  .m-connect a { display: block; padding: 6px 0; color: var(--ink); }
+  .m-connect a + a { border-top: 1px solid var(--line); }
+  .m-connect a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Text-column blocks ---------- */
+  .box { border-radius: 10px; padding: 20px 24px; margin: 8px 0 24px; font-family: var(--sans); background: var(--panel); }
+  .box > .lbl { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .box p, .box li { font: 15.5px/1.65 var(--sans); }
+  .box p:last-child { margin-bottom: 0; }
+  .outlined { background: transparent; border: 1px solid var(--line); }
+  .box ol, .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin: 4px 0; }
+  .definition { background: transparent; border-radius: 0; border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; }
+  .definition .term-name { font: 700 20px var(--serif); color: var(--ink); margin-bottom: 6px; }
+  .steps { counter-reset: s; list-style: none; padding: 0 !important; }
+  .steps li { counter-increment: s; position: relative; padding-left: 38px; margin: 12px 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); font: 500 12px/22px var(--sans); text-align: center; }
+  .answer { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); }
+  .equation { margin: 8px 0 24px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; font-size: 20px; }
+  .equation .eqn { flex: 1; text-align: center; min-width: 0; overflow-x: auto; }
+  .equation .tag { font: 13px var(--sans); color: var(--faint); }
+  figure.wide { margin-top: 8px; margin-bottom: 28px; margin-left: 0; }
+  .chart-slot { aspect-ratio: 21 / 9; border: 1px dashed #C4C8CD; border-radius: 10px; display: grid; place-items: center; font: 14px var(--sans); color: var(--faint); }
+  .wide figcaption { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--note); gap: 0 var(--gap); }
+  figcaption { font: 13.5px/1.6 var(--sans); color: var(--muted); margin-top: 10px; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  .check fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  .check legend { font: 500 16px/1.6 var(--sans); color: var(--ink); margin-bottom: 10px; padding: 0; }
+  .check label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; margin: 6px 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .check label:hover { border-color: var(--accent); }
+  .check details summary { cursor: pointer; font: 600 14px var(--sans); color: var(--accent); }
+  .check details p { margin-top: 10px; }
+
+  .pager { clear: both; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-family: var(--sans); }
+  .pager a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
+  .pager a:hover { border-color: var(--accent); text-decoration: none; }
+  .pager small { display: block; font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+  .pager .next { text-align: right; }
+
+  /* ---------- Focus mode: text only ---------- */
+  .focus .wrap { grid-template-columns: minmax(0, 1fr); }
+  .focus .outline, .focus .rail, .focus .margin, .focus .side, .focus .split > :last-child, .focus .topnav, .focus .search, .focus .outline-btn { display: none !important; }
+  .focus .content { margin: 0 auto; }
+  .focus .span { margin-right: 0; }
+  .focus .split, .focus .pin-row, .focus .wide figcaption { grid-template-columns: minmax(0, 1fr); }
+
+  /* ---------- Drawer (used below 1300px) ---------- */
+  @media (max-width: 1299px) {
+    .wrap { grid-template-columns: 44px minmax(0, 1fr); gap: 32px; }
+    .rail { display: block; }
+    .rail .outline-btn { display: inline-flex; position: sticky; top: 24px; margin-top: 36px; }
+    .outline { position: fixed; z-index: 40; left: 0; top: 0; height: 100vh; height: 100dvh; width: 300px; max-height: none; padding: 20px 24px 40px; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 0 10px 40px rgba(20,23,26,.12); transform: translateX(-105%); transition: transform .25s ease; visibility: hidden; }
+    .outline.open { transform: none; visibility: visible; }
+    .outline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-weight: 600; font-size: 14px; color: var(--ink); }
+    .outline-head .outline-btn { display: inline-flex; width: 36px; height: 36px; }
+    .backdrop.show { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(20,23,26,.25); }
+  }
+  /* Margin items drop below their paragraph */
+  @media (max-width: 1099px) {
+    .content { margin-right: 0; }
+    .span { margin-right: 0; }
+    .row { display: flex; flex-direction: column; }
+    .row > .margin { order: 2; float: none; width: auto; margin: 0 0 8px; }
+    .split, .pin-row, .wide figcaption { grid-template-columns: minmax(0, 1fr); }
+    .split > :last-child { margin-top: 16px; }
+    .m-branch::before, .m-branch::after { display: none; }
+    .m-pin { position: static; }
+    .gloss::after { width: 220px; }
+    .chart-slot { aspect-ratio: 16 / 10; }
+  }
+  /* Phone */
+  @media (max-width: 859px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .topnav, .search { display: none; }
+    .tbtn .tl { display: none; }
+    .rail .outline-btn { position: fixed; top: auto; bottom: 20px; right: 20px; margin: 0; z-index: 20; width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 4px 16px rgba(20,23,26,.15); color: var(--ink); }
+    .outline { width: min(320px, 86vw); }
+    h1 { font-size: 36px; }
+    .lede { font-size: 19px; }
+    .pager { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Print: clean handout ---------- */
+  @media print {
+    @page { margin: 18mm 16mm; }
+    body { background: #fff; }
+    .progress, .topbar, .outline, .rail, .backdrop, .crumbs, .pager, .m-slider input, .tabs, .m .act { display: none !important; }
+    .wrap { display: block; padding: 0; max-width: none; }
+    .content { max-width: none; margin: 0; }
+    .span { margin: 0; }
+    .row { display: flex; flex-direction: column; }
+    .row > .margin, .side { order: 2; float: none; width: auto; margin: -6pt 0 14pt; padding: 6pt 0 0 12pt; border-left: 1.5pt solid #C4C8CD; }
+    .split, .pin-row, .wide figcaption { display: block; }
+    .note, .m { font-size: 9pt; margin-bottom: 6pt; border: 0 !important; padding: 0 !important; }
+    .m-branch::before, .m-branch::after, .gloss::after { display: none; }
+    .m-pin { position: static; }
+    .m-views [role=tabpanel] { display: block !important; }
+    .m-views [role=tabpanel]::before { content: attr(data-name) ': '; font-weight: 600; color: var(--ink); }
+    p { font-size: 11pt; line-height: 1.55; orphans: 3; widows: 3; }
+    h1 { font-size: 24pt; } h2 { font-size: 16pt; margin-top: 18pt; break-after: avoid; }
+    .box, figure, .equation { break-inside: avoid; }
+    .chart-slot { aspect-ratio: 16 / 7; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/">econ<span>101</span></a>
+    <nav class="topnav" aria-label="Site">
+      <a href="/lessons" aria-current="page">Lessons</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/practice">Practice</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tools">
+      <label class="sr-only" for="q">Search</label>
+      <input class="search" id="q" type="search" placeholder="Search lessons and terms">
+      <button class="tbtn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode: text only">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/></svg><span class="tl">Focus</span>
+      </button>
+      <button class="tbtn" id="printBtn" type="button" title="Print or save as PDF">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z"/></svg><span class="tl">Print</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Rail: shown below 1300px; holds the button that opens the outline -->
+  <div class="rail">
+    <button class="outline-btn" type="button" data-open-outline aria-controls="outline" aria-expanded="false" aria-label="Open course outline">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ Left: course outline (a drawer below 1300px) ============ -->
+  <aside class="outline" id="outline" aria-label="Course outline">
+    <div class="outline-head">Course outline
+      <button class="outline-btn" type="button" data-close-outline aria-label="Close course outline">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div class="prog">[3] of [24] lessons complete
+      <div class="bar"><i style="width:12.5%"></i></div>
+    </div>
+
+    <details class="unit">
+      <summary><span class="n">01</span>[Unit 1 title]</summary>
+      <ul class="lessons">
+        <li><a class="done" href="#">[Lesson 1.1]</a></li>
+        <li><a class="done" href="#">[Lesson 1.2]</a></li>
+        <li><a class="done" href="#">[Lesson 1.3]</a></li>
+      </ul>
+    </details>
+
+    <details class="unit" open>
+      <summary><span class="n">02</span>[Unit 2 title]</summary>
+      <ul class="lessons">
+        <li><a href="#">[Lesson 2.1]</a></li>
+        <li>
+          <a href="#" aria-current="page">[Lesson 2.2 — this page]</a>
+          <ul class="onpage" aria-label="On this page">
+            <li><a href="#s1">1. [Section]</a></li>
+            <li><a href="#s2">2. [Section]</a></li>
+            <li><a href="#s3">3. [Section]</a></li>
+            <li><a href="#s4">4. Check your understanding</a></li>
+            <li><a href="#s5">Key takeaways</a></li>
+          </ul>
+        </li>
+        <li><a href="#">[Lesson 2.3]</a></li>
+        <li><a href="#">[Lesson 2.4]</a></li>
+      </ul>
+    </details>
+
+    <details class="unit">
+      <summary><span class="n">03</span>[Unit 3 title]</summary>
+      <ul class="lessons">
+        <li><a href="#">[Lesson 3.1]</a></li>
+        <li><a href="#">[Lesson 3.2]</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="backdrop" data-close-outline></div>
+
+  <!-- ============ Lesson ============ -->
+  <main>
+   <div class="content">
+
+    <!-- Header spans text + margin -->
+    <header class="span">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/lessons">Lessons</a><span aria-hidden="true">/</span>
+        <a href="#">Unit 2 · [Unit title]</a><span aria-hidden="true">/</span>
+        <span>Lesson 2.2</span>
+      </nav>
+      <div class="kicker">Unit 2 · Lesson 2.2</div>
+      <h1>[Lesson title]</h1>
+      <p class="lede">[One or two sentences on the question this lesson answers and why it matters.]</p>
+      <div class="facts">
+        <span><b>[15]</b> min read</span>
+        <span>Level: <b>[Introductory]</b></span>
+        <span>Updated <b>[date]</b></span>
+      </div>
+
+      <div class="split head-split">
+        <div class="box outlined">
+          <div class="lbl">By the end of this lesson you can</div>
+          <ol>
+            <li>[Objective — start with a verb: explain, calculate, compare…]</li>
+            <li>[Objective]</li>
+            <li>[Objective]</li>
+          </ol>
+        </div>
+        <nav class="m m-connect card" aria-label="Related lessons">
+          <span class="m-lbl">Connections</span>
+          <a href="#"><small>Builds on ←</small><b>[Lesson 1.3 title]</b></a>
+          <a href="#"><small>Used again in →</small><b>[Lesson 5.2 title]</b></a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Section 1 ===== -->
+    <h2 id="s1"><span class="num">01</span>[Section title: the idea]</h2>
+    <div class="row">
+      <div class="margin">
+        <aside class="note term" data-link="t1"><span class="lbl">Key term</span><b>[Key term]</b> — [one-line definition next to its first use].</aside>
+      </div>
+      <div>
+        <p>[Introduce the idea from an everyday situation. Define the core term with &lt;dfn&gt; the first time: <dfn data-link="t1">[key term]</dfn>.]</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="margin">
+        <aside class="note" data-link="n1"><span class="mk">1</span>[Aside: history, an example, or a pointer to a later lesson.]</aside>
+        <details class="m m-myth card">
+          <summary><span class="m-lbl">Common misconception</span><span class="claim"><s>[What many students believe.]</s></span><br><span class="act">Why not?</span></summary>
+          <div class="body">[What is actually true, and the one-sentence reason.]</div>
+        </details>
+      </div>
+      <div>
+        <p>[Second paragraph. Mark the phrase a note explains as an anchor: <span class="anchor" data-link="n1">[this phrase]</span> is linked to note 1 — hover either one.]<sup class="ref">1</sup></p>
+        <p>[Terms defined in earlier lessons show a hover card instead of a margin note, e.g. <span class="gloss" tabindex="0" data-def="[Earlier term]: one-line definition from the glossary.">[earlier term]</span>.]</p>
+      </div>
+    </div>
+    <div class="box definition">
+      <div class="lbl">Definition</div>
+      <div class="term-name">[Term]</div>
+      <p>[Precise, textbook-style definition of the term the lesson is built on.]</p>
+    </div>
+    <p class="recap"><b>In one line</b>[The whole section in one sentence.]</p>
+
+    <!-- ===== Section 2: the formula stays pinned on the right ===== -->
+    <h2 id="s2"><span class="num">02</span>[Section title: the model]</h2>
+    <div class="row">
+      <div class="margin">
+        <aside class="m m-question"><span class="m-lbl">Think first</span>
+          <p>[A question to answer before reading on.]</p>
+          <details><summary><span class="act">Reveal</span></summary><div style="margin-top:6px">[Short answer.]</div></details>
+        </aside>
+      </div>
+      <div>
+        <p>[Explain the model in words before the formula.]<sup class="ref">2</sup></p>
+      </div>
+    </div>
+
+    <div class="span pin-row">
+      <div>
+        <div class="equation" role="group" aria-label="Equation 2.1">
+          <div class="eqn">$$ \text{[result]} = \frac{\text{[numerator]}}{\text{[denominator]}} $$</div>
+          <div class="tag">(2.1)</div>
+        </div>
+        <p>[Walk through each part of the formula. While these paragraphs scroll, the formula stays pinned in the margin so readers never scroll back.]</p>
+        <p>[Second paragraph about the formula.]</p>
+        <p>[Third paragraph: a special case, or what happens at the extremes.]</p>
+      </div>
+      <div class="side">
+        <aside class="note"><span class="mk">2</span>[Note on notation or assumptions.]</aside>
+        <div class="m m-pin card">
+          <span class="m-lbl">Equation (2.1)</span>
+          <div class="eq">$\text{[result]} = \dfrac{\text{[num.]}}{\text{[den.]}}$</div>
+          <dl>
+            <dt>[x]</dt><dd>[what x means]</dd>
+            <dt>[y]</dt><dd>[what y means]</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wide figure: spans text + margin; caption sits under the text column, notes under the margin -->
+    <figure class="span wide">
+      <div class="chart-slot" role="img" aria-label="Chart placeholder">[Wide chart: e.g. a supply and demand diagram — SVG or image]</div>
+      <figcaption>
+        <span><b>Figure 2.1</b> [What the reader should notice.]</span>
+        <span>[How to read the axes, or what shifts the curve.]</span>
+      </figcaption>
+    </figure>
+
+    <div class="row">
+      <div class="margin">
+        <figure class="m m-figure">
+          <div class="slot" role="img" aria-label="Small chart placeholder">[Small chart: a zoom-in, or the same model with other numbers]</div>
+          <figcaption><b>Figure 2.2</b> [Caption.]</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p>[Interpret the chart, linking it back to equation (2.1).]</p>
+        <p>[Close the section with the intuition students should keep.]</p>
+      </div>
+    </div>
+    <p class="recap"><b>In one line</b>[The whole section in one sentence.]</p>
+
+    <!-- ===== Section 3: slider, side path, two views ===== -->
+    <h2 id="s3"><span class="num">03</span>[Section title: worked example]</h2>
+    <div class="row">
+      <div class="margin">
+        <div class="m m-slider card">
+          <span class="m-lbl">Try it</span>
+          <label for="pSlider">Price <output id="pOut" for="pSlider">$20</output></label>
+          <input id="pSlider" type="range" min="0" max="50" step="1" value="20">
+          <svg viewBox="0 0 220 160" role="img" aria-label="Demand curve with the current price and quantity marked">
+            <line x1="30" y1="130" x2="210" y2="130" stroke="#C4C8CD"/>
+            <line x1="30" y1="10" x2="30" y2="130" stroke="#C4C8CD"/>
+            <text x="210" y="146" text-anchor="end" font-size="10" fill="#5B6169" font-family="Inter, sans-serif">Q</text>
+            <text x="22" y="16" text-anchor="end" font-size="10" fill="#5B6169" font-family="Inter, sans-serif">P</text>
+            <line x1="30" y1="10" x2="200" y2="130" stroke="#1F5C99" stroke-width="2"/>
+            <line id="gx" x1="30" y1="82" x2="132" y2="82" stroke="#1F5C99" stroke-dasharray="3 3" opacity=".5"/>
+            <line id="gy" x1="132" y1="82" x2="132" y2="130" stroke="#1F5C99" stroke-dasharray="3 3" opacity=".5"/>
+            <circle id="dot" cx="132" cy="82" r="5" fill="#1F5C99"/>
+          </svg>
+          <div class="read"><span>Quantity</span><b data-out="q">60</b><span>Spending (P × Q)</span><b data-out="r">$1,200</b></div>
+          <span class="demo">Demo model: Q = 100 − 2P. Replace with the lesson’s own.</span>
+        </div>
+      </div>
+      <div>
+        <p>[Set up a concrete scenario.] Try the slider: at a price of <span class="live" data-out="p">$20</span>, quantity demanded is <span class="live" data-out="q">60</span> and total spending is <span class="live" data-out="r">$1,200</span>.</p>
+        <p>[Ask readers to notice what happens to the numbers as they move the slider.]</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">
+        <aside class="note"><span class="mk">3</span>[Common mistake students make at step 2.]</aside>
+      </div>
+      <div class="box">
+        <div class="lbl">Worked example</div>
+        <p><b>[Question in one sentence.]</b></p>
+        <ol class="steps">
+          <li>[Step 1 — what we know.]</li>
+          <li>[Step 2 — apply equation (2.1).]<sup class="ref">3</sup></li>
+          <li>[Step 3 — interpret the number.]</li>
+        </ol>
+        <div class="answer">Answer: [result and what it means]</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">
+        <details class="m m-branch card">
+          <summary><span class="m-lbl">Side path <span class="level">level 1</span></span><span class="t">[Where does equation (2.1) come from?]</span><span class="act"></span></summary>
+          <div class="body">
+            [A short derivation or extension that curious students can follow without losing the main thread.]
+            <details class="m-deeper">
+              <summary><span class="level">level 2</span><span class="t">[Go deeper: the general case]</span><span class="act"></span></summary>
+              <div class="body">[The more advanced version, e.g. with calculus.]</div>
+            </details>
+          </div>
+        </details>
+        <div class="m m-views card">
+          <span class="m-lbl">Two views</span>
+          <div class="tabs" role="tablist" aria-label="Two views">
+            <button role="tab" id="tabA" aria-selected="true" aria-controls="viewA" type="button">[View A]</button>
+            <button role="tab" id="tabB" aria-selected="false" aria-controls="viewB" tabindex="-1" type="button">[View B]</button>
+          </div>
+          <div role="tabpanel" id="viewA" aria-labelledby="tabA" data-name="[View A]">[How one school of thought explains this.]</div>
+          <div role="tabpanel" id="viewB" aria-labelledby="tabB" data-name="[View B]" hidden>[How the other explains it, and the evidence each side points to.]</div>
+        </div>
+      </div>
+      <div>
+        <p>[Continue the main line of the lesson. The side path on the right is optional reading, and it can go two levels deep.]</p>
+        <p>[Where economists disagree, show both views in the margin rather than taking a side in the text.]</p>
+        <p>[Wrap up the example and connect it back to the lesson’s question.]</p>
+      </div>
+    </div>
+    <p class="recap"><b>In one line</b>[The whole section in one sentence.]</p>
+
+    <!-- ===== Section 4 ===== -->
+    <h2 id="s4"><span class="num">04</span>Check your understanding</h2>
+    <div class="row">
+      <div class="margin">
+        <a class="m m-link card" href="/practice"><small>More practice</small><b>[Problem set 2]</b></a>
+      </div>
+      <div class="box check">
+        <div class="lbl">Quick check</div>
+        <fieldset>
+          <legend>[Question 1]</legend>
+          <label><input type="radio" name="q1"> [Option A]</label>
+          <label><input type="radio" name="q1"> [Option B]</label>
+          <label><input type="radio" name="q1"> [Option C]</label>
+        </fieldset>
+        <details>
+          <summary>Show answer</summary>
+          <p>[Correct option, and one sentence on why the others are wrong.]</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- ===== Takeaways ===== -->
+    <h2 id="s5">Key takeaways</h2>
+    <div class="box outlined">
+      <div class="lbl">Remember</div>
+      <ul>
+        <li>[Takeaway 1 — matches objective 1]</li>
+        <li>[Takeaway 2 — matches objective 2]</li>
+        <li>[Takeaway 3 — matches objective 3]</li>
+      </ul>
+    </div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="#"><small>← Previous</small>[Lesson 2.1 title]</a>
+      <a class="next" href="#"><small>Next →</small>[Lesson 2.3 title]</a>
+    </nav>
+   </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Reading progress + "on this page" highlight */
+  var bar = $('.progress');
+  var links = $$('.onpage a');
+  var heads = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    var y = scrollY + 140, cur = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top + scrollY <= y) cur = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = heads.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Outline drawer (below 1300px) */
+  var outline = $('#outline'), backdrop = $('.backdrop'), opener = $('[data-open-outline]');
+  function setOutline(open) {
+    outline.classList.toggle('open', open);
+    backdrop.classList.toggle('show', open);
+    opener.setAttribute('aria-expanded', open);
+    if (open) { var c = $('[data-close-outline]', outline); if (c) c.focus(); } else { opener.focus(); }
+  }
+  opener.addEventListener('click', function () { setOutline(true); });
+  $$('[data-close-outline]').forEach(function (b) { b.addEventListener('click', function () { setOutline(false); }); });
+  outline.addEventListener('keydown', function (e) { if (e.key === 'Escape' && outline.classList.contains('open')) setOutline(false); });
+  $$('.onpage a', outline).forEach(function (a) { a.addEventListener('click', function () { if (outline.classList.contains('open')) setOutline(false); }); });
+
+  /* Hover linking */
+  $$('[data-link]').forEach(function (el) {
+    var key = el.getAttribute('data-link');
+    var group = function () { return $$('[data-link="' + key + '"]'); };
+    el.addEventListener('mouseenter', function () { group().forEach(function (g) { g.classList.add('hl'); }); });
+    el.addEventListener('mouseleave', function () { group().forEach(function (g) { g.classList.remove('hl'); }); });
+  });
+
+  /* Slider: demo model Q = 100 - 2P */
+  var s = $('#pSlider');
+  if (s) {
+    var fmt = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var update = function () {
+      var p = +s.value, q = 100 - 2 * p, r = p * q;
+      $('#pOut').textContent = fmt(p);
+      $$('[data-out="p"]').forEach(function (e) { e.textContent = fmt(p); });
+      $$('[data-out="q"]').forEach(function (e) { e.textContent = q; });
+      $$('[data-out="r"]').forEach(function (e) { e.textContent = fmt(r); });
+      var x = 30 + q / 100 * 170, y = 130 - p / 50 * 120;
+      $('#dot').setAttribute('cx', x); $('#dot').setAttribute('cy', y);
+      $('#gx').setAttribute('y1', y); $('#gx').setAttribute('y2', y); $('#gx').setAttribute('x2', x);
+      $('#gy').setAttribute('x1', x); $('#gy').setAttribute('x2', x); $('#gy').setAttribute('y1', y);
+    };
+    s.addEventListener('input', update); update();
+  }
+
+  /* Two views: tabs */
+  $$('.m-views').forEach(function (box) {
+    var tabs = $$('[role=tab]', box);
+    function select(i) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; select(j); tabs[j].focus(); }
+      });
+    });
+  });
+
+  /* Focus mode */
+  var fb = $('#focusBtn');
+  fb.addEventListener('click', function () { fb.setAttribute('aria-pressed', document.documentElement.classList.toggle('focus')); });
+
+  /* Print: open every collapsible for the handout */
+  var opened = [];
+  addEventListener('beforeprint', function () { opened = $$('details:not([open])'); opened.forEach(function (d) { d.open = true; }); });
+  addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+  $('#printBtn').addEventListener('click', function () { print(); });
+})();
+</script>
+</body>
+</html>
