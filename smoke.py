@@ -34,6 +34,9 @@ with sync_playwright() as pw:
             "",
             "start",
             "ai",
+            "ai/02_RA_Workflows",
+            "ai/03_Templates",
+            "conversation",
             "read",
             "guides",
             "reference",
@@ -56,9 +59,16 @@ with sync_playwright() as pw:
                 for file in ["note", "code", "data", "paper", "figure"]:
                     page.locator("[data-file=" + file + "]").click()
                     assert page.locator("[data-panel=" + file + "]").is_visible()
-            if name in ("", "read", "ai"):
+            if name in ("", "read", "conversation"):
                 page.locator(".chart select").select_option("2002")
                 assert page.locator('g[data-year="2002"] circle:visible').count() == 142
+            if name == "ai":
+                assert "AI as Your Research Assistant" in page.title()
+                assert page.locator(".econ-nav").is_visible()
+            if name == "conversation":
+                assert page.locator(
+                    'a[href="/ai/00_Start_Here/First_Conversation.html"]'
+                ).count()
             if name == "search":
                 page.locator("input[type=text],input[type=search]").first.fill("income")
                 page.wait_for_selector(".pagefind-ui__result")

@@ -3,7 +3,7 @@ export const guides = [
     "ai",
     "AI for research",
     "Ask a clear question and check the answer.",
-    "/ai/#review",
+    "/ai/02_RA_Workflows/",
     "✳",
     "#21645a",
   ],
@@ -45,7 +45,7 @@ export const steps = [
     "AI",
     "Ask a question",
     "Before sharing any data, ask for a plan. “How could I describe the relationship between income and life expectancy across countries?” A good first answer suggests a scatterplot and asks which year to use.",
-    "/ai/",
+    "/conversation/",
     "Read the conversation",
   ],
   [

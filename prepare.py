@@ -11,7 +11,7 @@ def run(*args, cwd=None):
 
 for key, item in json.loads(Path("courses.json").read_text()).items():
     repo, sha = item["repo"], item["sha"]
-    if key not in ("markdown", "latex", "python", "github") or not re.fullmatch(
+    if key not in ("ai", "markdown", "latex", "python", "github") or not re.fullmatch(
         "[0-9a-f]{40}", sha
     ):
         raise ValueError(key)
@@ -30,6 +30,9 @@ for key, item in json.loads(Path("courses.json").read_text()).items():
         cwd=source,
     )
     run("git", "checkout", "--detach", sha, cwd=source)
+    if key == "ai":
+        copytree(source / "site", dest)
+        continue
     if key == "github":
         copytree(source / "assets", dest / "assets")
         for name in [

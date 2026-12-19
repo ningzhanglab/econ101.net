@@ -1,4 +1,8 @@
 {
+  "ai": {
+    "repo": "For-Beginner-AI-as-RA-setup",
+    "sha": "00bfdf5d56e5f0c5bcbc433b0e85049bcfd199db"
+  },
   "markdown": {
     "repo": "Markdown-for-Beginners",
     "sha": "648e904803e17b238bef151c8013f33064e4ff58"

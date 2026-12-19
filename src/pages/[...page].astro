@@ -17,7 +17,7 @@ export function getStaticPaths() {
     glossary: "Glossary",
     about: "About Econ101",
     search: "Search the textbook",
-    ai: "Your first conversation with AI",
+    conversation: "Your first conversation with AI",
     read: "Read a line of Python",
   }).map(([page, title]) => ({
     params: { page: page === "home" ? undefined : page },
@@ -72,11 +72,11 @@ const links = [
   "Insert a figure",
 ];
 const topics =
-  page === "ai"
+  page === "conversation"
     ? ["Meet the tool", "Try a prompt", "Check the answer", "Go deeper"]
     : ["The question", "Read the code", "Check the result", "Go deeper"];
 const prompt =
-  page === "ai"
+  page === "conversation"
     ? "I want to compare income and life expectancy across countries. I have not shared any data. Suggest one chart, explain what a dot represents and tell me what you still need."
     : 'Explain this line to a social scientist. What can I safely change? How can I verify the year?\n df = data[data["year"] == 2007]';
 ---
@@ -203,7 +203,7 @@ const prompt =
           <div class="label">
             {page === "read"
               ? "Python · Guided example"
-              : page === "ai"
+              : page === "conversation"
                 ? "AI for research · Getting started"
                 : "Econ101 / " + page}
           </div>
@@ -230,7 +230,7 @@ const prompt =
             </div>
           ) : (
             <>
-              <a class="primary" href="/ai/">
+              <a class="primary" href="/conversation/">
                 Start with AI →
               </a>
               {steps.map(([tool, name, body, url, cta], i) => (
@@ -358,7 +358,7 @@ const prompt =
           </noscript>
         </section>
       )}
-      {(page === "ai" || page === "read") && (
+      {(page === "conversation" || page === "read") && (
         <div class="lesson">
           <aside data-pagefind-ignore>
             <a href="/start/">← Guided project</a>
@@ -369,7 +369,7 @@ const prompt =
           </aside>
           <article>
             <h2 id="part1">{topics[0]}</h2>
-            {page === "ai" ? (
+            {page === "conversation" ? (
               <>
                 <p>
                   An AI assistant is a tool you can talk to in ordinary
@@ -415,7 +415,7 @@ const prompt =
               <p>{prompt}</p>
               <button data-copy>Copy prompt</button>
             </div>
-            {page === "ai" && (
+            {page === "conversation" && (
               <>
                 <h3>Example reply</h3>
                 <blockquote>
@@ -431,7 +431,7 @@ const prompt =
               </>
             )}
             <h2 id="part3">{topics[2]}</h2>
-            {page === "ai" ? (
+            {page === "conversation" ? (
               <>
                 <p>
                   Now look at the public Gapminder sample. Choose 2007. Check
@@ -465,13 +465,13 @@ const prompt =
             <details>
               <summary>I'm stuck</summary>
               <p>
-                {page === "ai"
+                {page === "conversation"
                   ? "Different replies are normal. Try asking for only the two axis labels and a list of missing information. Compare them to the chart."
                   : "If Python says data is undefined, load the table first. Check that the year column is numeric and spelled in lowercase."}
               </p>
               <a
                 href={
-                  page === "ai"
+                  page === "conversation"
                     ? "/glossary/"
                     : "/python/lessons/02-data/01-loading-data.html"
                 }
@@ -480,7 +480,15 @@ const prompt =
               </a>
             </details>
             <h2 id="review">Go deeper</h2>
-            {page === "ai" ? (
+            {page === "conversation" && (
+              <p>
+                <a href="/ai/">Full AI guide →</a> ·{" "}
+                <a href="/ai/00_Start_Here/First_Conversation.html">
+                  First conversation walkthrough →
+                </a>
+              </p>
+            )}
+            {page === "conversation" ? (
               <>
                 <p>
                   Keep a copy of the original. Ask for one edit at a time.
@@ -500,9 +508,12 @@ const prompt =
             <p>
               <a
                 class="primary"
-                href={page === "ai" ? "/start/#step-2" : "/start/#step-5"}
+                href={
+                  page === "conversation" ? "/start/#step-2" : "/start/#step-5"
+                }
               >
-                Next · {page === "ai" ? "Write a brief" : "Make a figure"} →
+                Next ·{" "}
+                {page === "conversation" ? "Write a brief" : "Make a figure"} →
               </a>
             </p>
           </article>
@@ -534,8 +545,8 @@ const prompt =
           <h3>Course sources</h3>
           <p>
             Each course retains its own terms. Open a source to review the
-            version used here or report an issue. The AI introduction was
-            written for Econ101.
+            version used here or report an issue. The guided conversation is an
+            Econ101 example. The full AI guide comes from the RA repository.
           </p>
           {Object.values(sources).map(({ repo, sha }) => (
             <a

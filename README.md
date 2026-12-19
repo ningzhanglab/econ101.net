@@ -1,6 +1,6 @@
 # Econ101
 
-Static textbook for social scientists. The main site owns the example, guided path, search and navigation. Edit full lessons in the course repositories. Only the four public commits in courses.json are fetched. The AI primer is original site content. Do not import private course materials or secrets.
+Static textbook for social scientists. The main site owns the example, guided path, search and navigation. Edit full lessons in the course repositories. Only the five public commits in courses.json are fetched. The full AI guide lives at /ai/ and the interactive project primer at /conversation/. Do not import private course materials or secrets.
 
 ## Build from a clean checkout
 
@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-Preparation stages a fresh .courses directory. It executes the pinned public Python notebooks, builds each MkDocs textbook in its own environment, and stages the GitHub simulator. Reuse the staging directory for layout edits. Start from a clean checkout after changing pins.
+Preparation stages a fresh .courses directory. It executes the pinned public Python notebooks, builds each MkDocs textbook in its own environment, and stages the AI site and GitHub simulator. Reuse the staging directory for layout edits. Start from a clean checkout after changing pins.
 
 ## Update a course
 
@@ -27,4 +27,4 @@ Use src/style.css for colors, type, spacing, cards and breakpoints. Use src/Figu
 
 ## Release boundary
 
-CI produces a static econ101 artifact only. Publish the **contents of dist/** at the domain root after preview approval. Never serve the source checkout or .sources. Preserve the old deployment until a replacement passes checks. Use the previous successful artifact to roll back. No DNS, hosting account, repository visibility or automatic production settings are changed by this project.
+CI produces a static econ101 artifact only. Publish the **contents of dist/** at the domain root after preview approval. The root index.html provides direct course links for legacy hosting until the build output is connected. Never publish .sources. Preserve the old deployment until a replacement passes checks. Use the previous successful artifact to roll back. No DNS, hosting account, repository visibility or automatic production settings are changed by this project.

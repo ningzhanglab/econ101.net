@@ -28,14 +28,14 @@ try {
   if (
     a &&
     last &&
-    /^\/(ai|github|markdown|python|latex|start|read)\//.test(last.path)
+    /^\/(conversation|ai|github|markdown|python|latex|start|read)\//.test(last.path)
   ) {
     a.href = last.path;
     a.textContent = "Continue reading · " + last.title;
     a.hidden = false;
   }
   if (
-    /^\/(ai|github|markdown|python|latex|start|read)\//.test(location.pathname)
+    /^\/(conversation|ai|github|markdown|python|latex|start|read)\//.test(location.pathname)
   ) {
     const save = () =>
       localStorage.setItem(
