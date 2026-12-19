@@ -62,6 +62,16 @@ with sync_playwright() as pw:
             if name in ("", "read", "conversation"):
                 page.locator(".chart select").select_option("2002")
                 assert page.locator('g[data-year="2002"] circle:visible').count() == 142
+            assert page.locator(".econ-nav .ec-tools a").count() == 5
+            if name in ("ai", "github", "markdown", "python", "latex"):
+                assert page.locator(".ec-opening .ec-start").is_visible()
+                assert (
+                    page.locator(".ec-tools [aria-current]").evaluate(
+                        "a=>new URL(a.href).pathname"
+                    )
+                    == f"/{name}/"
+                )
+                assert page.locator(".ec-sheet").is_visible()
             if name == "ai":
                 assert "AI as Your Research Assistant" in page.title()
                 assert page.locator(".econ-nav").is_visible()
@@ -73,7 +83,22 @@ with sync_playwright() as pw:
                 page.locator("input[type=text],input[type=search]").first.fill("income")
                 page.wait_for_selector(".pagefind-ui__result")
         page.goto(base)
-        assert page.locator("#resume").get_attribute("href") == "/markdown/"
+        assert (
+            page.locator("#resume").evaluate("a=>new URL(a.href).pathname")
+            == "/markdown/"
+        )
+        page.goto(base + "markdown/")
+        page.locator(".ec-start").click()
+        page.locator("#source").fill("# Reading a paper")
+        assert page.locator("#source").input_value() == "# Reading a paper"
+        page.goto(base + "github/")
+        page.locator(".ec-start").click()
+        page.wait_for_url("**/#step-1")
+        page.locator('[data-done="1"]').first.click()
+        assert (
+            page.locator('[data-done="1"]').first.get_attribute("aria-pressed")
+            == "true"
+        )
         page.close()
     browser.close()
 assert not errors, errors

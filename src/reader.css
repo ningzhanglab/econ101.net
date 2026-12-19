@@ -1,0 +1,494 @@
+/* One shared header and a worked example on every course. Pixel sizes isolate
+   these elements from each book's different root font size. */
+:root {
+  --ec-ink: #202c29;
+  --ec-link: #195e54;
+  --ec-hair: #dce3df;
+  --ec-dim: #566862;
+  --ec-paper: #fbfcfa;
+  --ec-type: EconText, system-ui, sans-serif;
+  --ec-title: EconTitle, Georgia, serif;
+}
+.econ-nav,
+.ec-cover {
+  background: var(--ec-paper);
+  color: var(--ec-ink);
+  font: 17px/1.5 var(--ec-type);
+  text-align: left;
+  border-bottom: 1px solid var(--ec-hair);
+  width: 100%;
+  color-scheme: light;
+}
+:is(.econ-nav, .ec-cover) * {
+  box-sizing: border-box;
+}
+.ec-row,
+.ec-tools,
+.ec-opening {
+  width: min(90%, 1120px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+.ec-row {
+  justify-content: space-between;
+  min-height: 70px;
+}
+.ec-main,
+.ec-tools,
+.ec-actions {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.ec-tools {
+  border-top: 1px solid var(--ec-hair);
+  gap: 32px;
+}
+.econ-nav a,
+.econ-nav a:visited {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ec-ink);
+  font: 550 16px/1.4 var(--ec-type);
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.econ-nav a.ec-logo {
+  font: 600 28px var(--ec-title);
+  letter-spacing: -1.3px;
+}
+.econ-nav a.ec-logo img {
+  display: block;
+  width: 33px;
+  height: 33px;
+  margin: 0;
+}
+.econ-nav .ec-tools a {
+  font-size: 16px;
+  color: var(--ec-dim);
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+.econ-nav .ec-tools a[aria-current],
+.econ-nav .ec-tools a:hover {
+  color: var(--ec-link);
+  border-color: currentColor;
+}
+.econ-nav a:hover,
+.ec-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ec-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  padding: 64px 0;
+}
+.ec-cover .ec-label {
+  font: 650 13px/1.45 var(--ec-type);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--ec-link);
+  margin: 0 0 18px;
+}
+.ec-cover .ec-opening h1 {
+  font: 500 clamp(48px, 5.3vw, 73px)/1.07 var(--ec-title);
+  color: var(--ec-ink);
+  letter-spacing: -0.05em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ec-cover .ec-deck {
+  font: 400 22px/1.45 var(--ec-type);
+  color: #40524d;
+  margin: 19px 0 28px;
+  max-width: 465px;
+}
+.ec-cover .ec-actions {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+.ec-cover a {
+  color: var(--ec-link);
+  text-underline-offset: 4px;
+}
+.ec-cover .ec-actions a {
+  font: 600 17px/1.45 var(--ec-type);
+  text-decoration: none;
+}
+.ec-cover .ec-actions a:hover {
+  text-decoration: underline;
+}
+.ec-cover .ec-actions .ec-start {
+  background: var(--ec-link);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  box-shadow: none;
+}
+.ec-cover .ec-note {
+  font: 400 15px/1.45 var(--ec-type);
+  color: var(--ec-dim);
+  margin-top: 16px;
+}
+.ec-cover .ec-sheet {
+  padding: 28px 30px;
+  background: white;
+  border: 1px solid var(--ec-hair);
+  border-radius: 10px;
+  font: 400 18px/1.5 var(--ec-type);
+  overflow-wrap: anywhere;
+}
+.ec-sheet > .ec-label {
+  border-bottom: 1px solid var(--ec-hair);
+  padding-bottom: 15px;
+}
+.ec-sheet p {
+  font: inherit;
+  color: inherit;
+  margin: 14px 0;
+}
+.ec-sheet p:last-child {
+  margin-bottom: 0;
+}
+.ec-sheet strong,
+.ec-sheet b {
+  color: var(--ec-link);
+  font-weight: 650;
+}
+.ec-sheet img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 235px;
+  height: auto;
+}
+.ec-sheet pre,
+.ec-sheet code {
+  white-space: pre-wrap;
+  font:
+    14px/1.6 EconCode,
+    monospace;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: var(--ec-ink);
+  overflow-wrap: anywhere;
+}
+.ec-sheet pre.code {
+  margin: 15px 0;
+  padding: 12px;
+  background: #f5f7f5;
+}
+.ec-sheet .ln {
+  display: block;
+}
+.ec-sheet .ln.add {
+  background: #d9f6e4;
+}
+.ec-sheet .sheet {
+  display: inline-block;
+  vertical-align: top;
+  width: 49%;
+  padding-right: 10px;
+  font-size: 15px;
+}
+.ec-sheet .sheet .eyebrow {
+  display: block;
+  color: var(--ec-link);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ec-sheet .sheet p {
+  margin: 6px 0;
+}
+.ec-sheet .sheet .note-title {
+  font: bold 20px var(--ec-title);
+}
+.ec-sheet .note-label {
+  font-weight: 650;
+}
+.ec-sheet .sheet ul {
+  margin: 5px 0;
+  padding-left: 15px;
+}
+.ec-sheet .sheet code {
+  font-size: 13px;
+}
+[data-course="python"] .ec-sheet p:last-child {
+  font-size: 14px;
+  color: var(--ec-dim);
+}
+/* Let course readers keep their own controls and theme switching. */
+body[data-course] {
+  font-family: var(--ec-type);
+  --md-text-font: EconText;
+  --md-code-font: EconCode;
+  --sans: var(--ec-type);
+  --mono: EconCode, monospace;
+}
+body[data-course] main :is(h1, h2, h3) {
+  font-family: var(--ec-title);
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+body[data-course] main h1 {
+  font-size: clamp(35px, 3.5vw, 48px);
+}
+body[data-course] main h2 {
+  font-size: clamp(27px, 2.55vw, 34px);
+}
+body[data-course] main h3 {
+  font-size: clamp(21px, 2vw, 25px);
+}
+body[data-course] main pre,
+body[data-course] main code {
+  font-family: EconCode, monospace;
+}
+body[data-course] :is(.md-header, .md-tabs, .navbar, .bar, .top) {
+  box-shadow: none;
+  border-bottom: 1px solid var(--ec-hair);
+  font-family: var(--ec-type);
+}
+body[data-course]:is([data-md-color-scheme="default"], .quarto-light),
+body[data-course]:is([data-md-color-scheme="default"], .quarto-light)
+  :is(.md-header, .md-tabs, .navbar) {
+  --md-primary-fg-color: #fff;
+  --md-primary-bg-color: var(--ec-ink);
+  --md-primary-bg-color--light: var(--ec-ink);
+  --md-typeset-a-color: var(--ec-link);
+  --md-accent-fg-color: var(--ec-link);
+  --md-default-bg-color: var(--ec-paper);
+  --md-default-fg-color: var(--ec-ink);
+  --md-default-fg-color--light: var(--ec-dim);
+  color: var(--ec-ink);
+  background: var(--ec-paper);
+}
+body[data-course][data-md-color-scheme="default"] .md-search__form {
+  background: #eef2ef;
+  color: var(--ec-ink);
+}
+body[data-course] .md-header__source,
+body[data-course] .md-header__button.logo {
+  display: none;
+}
+body[data-course] .md-tabs__link {
+  opacity: 1;
+}
+body[data-course] .md-tabs__link,
+body[data-course] .md-header__title {
+  font-size: 16px;
+}
+body[data-course] .md-typeset {
+  font-size: 18px;
+  line-height: 1.68;
+}
+body[data-course]
+  main
+  :is(a.md-button--primary, a.primary, a.btn-primary, a.button:not(.continue)) {
+  background: #195e54;
+  color: white;
+  border-radius: 6px;
+  border: 0;
+  padding: 11px 18px;
+  font: 600 17px/1.5 var(--ec-type);
+}
+body[data-opening].nav-fixed {
+  padding-top: 0 !important;
+}
+body[data-opening] #quarto-header {
+  position: relative;
+  transform: none !important;
+}
+body[data-opening] .md-main__inner {
+  margin-top: 0;
+}
+body[data-opening] .md-content__inner,
+body[data-opening] .md-content__inner::before {
+  padding-top: 0;
+  margin-top: 0;
+}
+body[data-opening] :is(.md-tabs, .md-header, .top, #quarto-header) {
+  display: none;
+}
+body[data-opening] .bar {
+  height: auto;
+  min-height: 46px;
+}
+body[data-opening] .bar .brand {
+  font-size: 16px;
+}
+body[data-opening] .bar .brand svg {
+  display: none;
+}
+body[data-opening] main h2 {
+  margin-top: 28px;
+}
+body:not([data-course]) {
+  --paper: var(--ec-paper);
+  --teal: var(--ec-link);
+}
+body:not([data-course]) .wrap {
+  width: min(90%, 1120px);
+}
+body:not([data-course]) .folder {
+  box-shadow: none;
+  border-radius: 10px;
+}
+body:not([data-course]) .cards article {
+  --accent: var(--ec-link) !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--ec-hair);
+  padding-left: 0;
+}
+body:not([data-course]) .cards article .icon {
+  background: none;
+  padding: 0;
+}
+@media (max-width: 960px) {
+  .ec-opening {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 42px 0;
+    max-width: 660px;
+  }
+  .ec-cover .ec-deck {
+    max-width: none;
+  }
+  .ec-main {
+    gap: 15px;
+  }
+}
+@media (max-width: 730px) {
+  .ec-row {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 12px;
+  }
+  .ec-main {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .econ-nav .ec-main a,
+  .econ-nav .ec-tools a {
+    font-size: 15px;
+  }
+  .ec-tools {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .ec-cover .ec-sheet {
+    padding: 18px;
+    font-size: 16px;
+  }
+  .ec-cover .ec-deck {
+    font-size: 19px;
+  }
+  .ec-cover .ec-actions {
+    gap: 12px 16px;
+  }
+  .ec-cover .ec-actions a {
+    font-size: 16px;
+  }
+  .ec-cover .ec-actions .ec-start {
+    padding: 10px 15px;
+  }
+  .ec-cover .ec-opening h1 {
+    font-size: clamp(40px, 10vw, 54px);
+  }
+  .ec-opening {
+    padding: 34px 0;
+  }
+}
+@media (max-width: 500px) {
+  .ec-cover .ec-sheet .sheet {
+    width: 100%;
+    display: block;
+    margin: 16px 0;
+  }
+}
+@media print {
+  .econ-nav,
+  .ec-actions {
+    display: none !important;
+  }
+}
+@media (min-width: 961px) {
+  .ec-opening {
+    min-height: 530px;
+    padding: 48px 0;
+  }
+  .ec-cover .ec-opening > div:first-child {
+    min-height: 317px;
+  }
+  .ec-sheet .sheet {
+    border: none !important;
+    padding: 0 14px 0 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+  .ec-sheet .sheet + .sheet {
+    border-left: 1px solid var(--ec-hair) !important;
+    border-radius: 0;
+    padding: 0 0 0 17px !important;
+  }
+}
+.ec-cover .ec-sheet .sheet {
+  color: var(--ec-ink);
+  background: white;
+}
+.ec-cover .ec-sheet .sheet .eyebrow,
+.ec-cover .ec-sheet .sheet .note-title {
+  color: var(--ec-ink);
+}
+.ec-cover .ec-actions [hidden] {
+  display: none !important;
+}
+.ec-cover a:focus-visible,
+.econ-nav a:focus-visible {
+  outline: 2px solid var(--ec-link);
+  outline-offset: 4px;
+}
+body[data-course] .md-header__button.md-logo {
+  display: none;
+}
+body[data-course] .md-typeset h1 {
+  color: inherit;
+}
+body[data-course] .md-typeset :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+body[data-course] .md-typeset :is(code, pre) {
+  font-size: 15px;
+}
+body[data-course] .md-typeset .headerlink {
+  font-size: 0.6em;
+}
+body[data-course] .step-head h3 {
+  font: 550 28px/1.2 var(--ec-title);
+}
+@media (max-width: 730px) {
+  .ec-cover .ec-sheet .sheet {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .ec-cover .ec-sheet .sheet + .sheet {
+    border-top: 1px solid var(--ec-hair);
+    border-radius: 0;
+    padding-top: 16px;
+  }
+}

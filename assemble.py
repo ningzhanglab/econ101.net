@@ -8,14 +8,21 @@ import json, re, shutil
 out = Path("dist")
 shutil.copy("logo.svg", out)
 courses = json.loads(Path("courses.json").read_text())
-bar = """<div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
-<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
-<a href="/reference/">Reference</a><a href="/search/">Search</a></div>"""
-head = """<script defer src="/site.js"></script>
-<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
-.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
-.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
-.econ-nav a:hover{text-decoration:underline}</style>"""
+from design import font_css, navigation, integrate
+
+(out / "reader.css").write_text(font_css(out) + Path("src/reader.css").read_text())
+for page in out.rglob("*.html"):
+    html = page.read_text().replace(
+        "</head>", '<link rel="stylesheet" href="/reader.css"></head>'
+    )
+    html = re.sub(
+        r"<header data-pagefind-ignore>.*?</header>",
+        lambda _: navigation(None, page.parent.name),
+        html,
+        count=1,
+        flags=re.S,
+    )
+    page.write_text(html)
 for name in courses:
     root = out / name
     src = Path(".courses") / name
@@ -39,13 +46,7 @@ for name in courses:
             origin = "https://ningzhanglab.github.io/" + item["repo"] + "/"
             html = html.replace('href="' + origin, 'href="/' + slug + "/")
         html = re.sub(r'<link[^>]*rel="canonical"[^>]*>', "", html)
-        html = html.replace("</head>", head + "</head>", 1)
-        where = (
-            r'<header id="quarto-header"[^>]*>'
-            if 'id="quarto-header"' in html
-            else r"<body\b[^>]*>"
-        )
-        html = re.sub(where, lambda m: m[0] + bar, html, count=1)
+        html = integrate(html, name, f == root / "index.html")
         f.write_text(html)
     sitemap = root / "sitemap.xml"
     if sitemap.exists():
