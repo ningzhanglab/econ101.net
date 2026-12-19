@@ -795,7 +795,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="a-complete-python-sequence" class="level2">
 <h2 class="anchored" data-anchor-id="a-complete-python-sequence">A complete Python sequence</h2>
 <p>Load the historical country data and inspect its schema. pandas usually uses brackets for named fields rather than R’s dollar-field notation.</p>
-<div id="94ae4432" class="cell" data-execution_count="1">
+<div id="f6b5844a" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -811,7 +811,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>A DataFrame has both named columns and a row index. The index may be labels rather than observation numbers. For the first row by position use <code>.iloc[0]</code>; Python positions begin at zero.</p>
 <p>Create an explicit 2007 copy and log the positive income field. Count the retained sample rather than relying on the formula to silently remove observations.</p>
-<div id="a4a87568" class="cell" data-execution_count="2">
+<div id="1fc7719c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>selected <span class="op">=</span> d.loc[d[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2007</span>, [<span class="st">"country"</span>, <span class="st">"region"</span>, <span class="st">"life_exp"</span>, <span class="st">"gdp_pc"</span>]].dropna().copy()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> selected[<span class="st">"gdp_pc"</span>].gt(<span class="dv">0</span>).<span class="bu">all</span>()</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>selected[<span class="st">"log_gdp_pc"</span>] <span class="op">=</span> np.log(selected[<span class="st">"gdp_pc"</span>])</span>
@@ -829,7 +829,7 @@ Oceania       2  80.72</code></pre>
 </div>
 <p>All 142 countries remain. Each regional mean uses the number in its own count column. R formula aggregation and pandas grouping can treat missing fields and grouping values differently in other data; define the intended denominator explicitly rather than assuming these commands always select identical rows.</p>
 <p>Join a known unique lookup with a stated left-join contract. Do not rely on output row order as the meaning of an observation.</p>
-<div id="6d05d6b1" class="cell" data-execution_count="3">
+<div id="ea76f1da" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> d[[<span class="st">"country"</span>, <span class="st">"region"</span>]].drop_duplicates()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>joined <span class="op">=</span> selected.drop(columns<span class="op">=</span><span class="st">"region"</span>).merge(lookup, on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>, indicator<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(joined[<span class="st">"_merge"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -843,7 +843,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>The selected table and lookup each have one row per country. <code>one_to_one</code> would be inappropriate for a repeated country panel; that join would use <code>many_to_one</code>. Check keys and matches after each sample restriction.</p>
 <p>Fit simple and region-adjusted OLS, choosing HC1 t-based approximate inference explicitly.</p>
-<div id="b4722eaf" class="cell" data-execution_count="4">
+<div id="9b9fd0ce" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>simple <span class="op">=</span> smf.ols(<span class="st">"life_exp ~ log_gdp_pc"</span>, selected, missing<span class="op">=</span><span class="st">"raise"</span>).fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>adjusted <span class="op">=</span> smf.ols(<span class="st">"life_exp ~ log_gdp_pc + C(region)"</span>, selected, missing<span class="op">=</span><span class="st">"raise"</span>).fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"simple"</span>: simple.params, <span class="st">"region_adjusted"</span>: adjusted.params}).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

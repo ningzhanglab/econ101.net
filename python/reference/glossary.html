@@ -828,7 +828,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 <p>Here is a small executable example using made-up Northland measurements. A function receives two arguments and returns a growth rate.</p>
-<div id="fb42a0a1" class="cell" data-execution_count="1">
+<div id="a0886691" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> growth_rate(start, end):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> start <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"The starting level must be positive."</span>)</span>
@@ -959,7 +959,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 <p>A tiny table illustrates a key and a group count. These are made-up numbers, not a real national survey.</p>
-<div id="e55c14ef" class="cell" data-execution_count="2">
+<div id="3736abb3" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>practice <span class="op">=</span> pd.DataFrame({<span class="st">"economy"</span>: [<span class="st">"Northland"</span>, <span class="st">"Eastria"</span>], <span class="st">"year"</span>: [<span class="dv">2019</span>, <span class="dv">2019</span>], <span class="st">"life_exp"</span>: [<span class="fl">70.0</span>, <span class="fl">75.0</span>]})</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Duplicate economy-year keys:"</span>, practice.duplicated([<span class="st">"economy"</span>, <span class="st">"year"</span>]).<span class="bu">sum</span>())</span>
