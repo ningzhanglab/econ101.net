@@ -1,231 +1,142 @@
-```html
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Econ 101 — a quiet introduction to economics.">
-  <title>Econ 101</title>
-
-  <style>
-    :root {
-      --ink:#252525;
-      --muted:#777;
-      --line:#dedede;
-      --paper:#fbfbfa;
-    }
-
-    * {
-      box-sizing:border-box;
-    }
-
-    body {
-      margin:0;
-      min-height:100vh;
-      color:var(--ink);
-      background:var(--paper);
-      font-family:Georgia,"Times New Roman",serif;
-      -webkit-font-smoothing:antialiased;
-    }
-
-    .page {
-      max-width:760px;
-      min-height:100vh;
-      margin:0 auto;
-      padding:42px 7vw 34px;
-      display:flex;
-      flex-direction:column;
-    }
-
-    header {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-bottom:18px;
-      border-bottom:1px solid var(--line);
-      color:var(--muted);
-      font-size:.78rem;
-      letter-spacing:.08em;
-    }
-
-    header strong {
-      display:flex;
-      align-items:center;
-      gap:10px;
-      color:var(--ink);
-      font-weight:400;
-    }
-
-    .logo {
-      width:30px;
-      height:30px;
-      display:block;
-    }
-
-    main {
-      flex:1;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      padding:12vh 0;
-    }
-
-    .hero {
-      max-width:620px;
-    }
-
-    h1 {
-      margin:0;
-      max-width:560px;
-      font-size:clamp(2.8rem,7vw,5.2rem);
-      font-weight:400;
-      line-height:1.04;
-      letter-spacing:-.025em;
-    }
-
-    .headline-top {
-      display:block;
-      margin-bottom:10px;
-      font-size:.82em;
-      line-height:1.08;
-    }
-
-    .status {
-      margin:22px 0 34px;
-      color:var(--muted);
-      font-size:.92rem;
-      font-weight:400;
-      line-height:1.5;
-      letter-spacing:.015em;
-    }
-
-    .headline-bottom {
-      display:block;
-    }
-
-    .intro {
-      max-width:430px;
-      margin-top:38px;
-    }
-
-    .intro p {
-      margin:0;
-      font-size:clamp(1.05rem,2vw,1.3rem);
-      line-height:1.75;
-    }
-
-    .rule {
-      width:34px;
-      height:1px;
-      margin:28px 0;
-      background:#999;
-    }
-
-    .note {
-      color:var(--muted);
-      font-size:.9rem !important;
-      line-height:1.8 !important;
-    }
-
-    footer {
-      display:flex;
-      justify-content:space-between;
-      padding-top:16px;
-      border-top:1px solid var(--line);
-      color:var(--muted);
-      font-size:.76rem;
-      letter-spacing:.04em;
-    }
-
-    @media (max-width:680px) {
-      .page {
-        padding:28px 24px 26px;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Research tools for the AI era | Econ101</title>
+    <meta
+      name="description"
+      content="Five guides to research tools for social scientists. No programming experience required."
+    />
+    <link rel="icon" href="/logo.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
       }
-
+      body {
+        background: #fafaf7;
+        color: #202826;
+        font: 18px/1.5 system-ui;
+        margin: 0 auto;
+        padding: 28px 5% 60px;
+        max-width: 1150px;
+      }
       header {
-        font-size:.7rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: bold 27px Georgia;
+        letter-spacing: -1px;
+        border-bottom: 1px solid #d9dfd8;
+        padding-bottom: 24px;
       }
-
       main {
-        padding:16vh 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7%;
+        margin: 9vh auto;
+        align-items: center;
       }
-
       h1 {
-        font-size:clamp(2.8rem,14vw,4.4rem);
+        font: 500 clamp(42px, 5.6vw, 76px)/1.03 Georgia;
+        letter-spacing: -0.055em;
+        margin: 20px 0;
       }
-
-      .headline-top {
-        font-size:.82em;
+      em,
+      small,
+      a {
+        color: #21645a;
       }
-
-      .status {
-        margin:18px 0 28px;
+      small {
+        font: bold 12px system-ui;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
-
-      .intro {
-        margin-top:32px;
+      a {
+        display: flex;
+        gap: 18px;
+        padding: 18px 8px;
+        text-decoration: none;
+        border-bottom: 1px solid #d9dfd8;
       }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="page">
-
+      a:hover {
+        background: #edf4ef;
+      }
+      b {
+        font: 600 21px Georgia;
+      }
+      span {
+        display: block;
+        color: #53655f;
+        font-size: 15px;
+        margin-top: 4px;
+      }
+      a:after {
+        content: "↗";
+        margin-left: auto;
+      }
+      p {
+        color: #53655f;
+      }
+      @media (max-width: 820px) {
+        main {
+          display: block;
+          margin: 45px 0;
+        }
+        nav {
+          margin-top: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header>
-      <strong>
-        <img class="logo" src="logo.svg" alt="">
-        Econ 101
-      </strong>
-      <span>Economics</span>
+      <img src="/logo.svg" width="40" height="40" alt="" />Econ101
     </header>
-
     <main>
-
-      <section class="hero">
-
-        <h1>
-          <span class="headline-top">
-            AI changed<br>
-            economics.
-          </span>
-        </h1>
-
-        <p class="status">Under construction.</p>
-
-        <h1>
-          <span class="headline-bottom">
-            How the world<br>
-            gets allocated.
-          </span>
-        </h1>
-
-      </section>
-
-      <section class="intro">
-
+      <div>
+        <small>A field guide for social scientists</small>
+        <h1>Research tools<br />for the <em>AI era.</em></h1>
         <p>
-          Economics is the study of choices: how people, institutions,
-          and societies use limited resources to shape what becomes possible.
+          Learn to work with AI, understand code and write a paper. Start with
+          the first conversation or choose a guide.
         </p>
-
-        <div class="rule"></div>
-
-        <p class="note">
-          A small, quiet starting point for understanding incentives,
-          markets, and the everyday systems around us.
-        </p>
-
-      </section>
-
+        <span>No programming experience required.</span>
+      </div>
+      <nav aria-label="Research guides">
+        <a
+          href="https://github.com/ningzhanglab/For-Beginner-AI-as-RA-setup#readme"
+          >01
+          <div>
+            <b>AI for research</b
+            ><span>Ask a question and check the answer.</span>
+          </div></a
+        >
+        <a href="https://ningzhanglab.github.io/Github-for-Beginners/"
+          >02
+          <div>
+            <b>GitHub</b><span>Save a version and review your edits.</span>
+          </div></a
+        >
+        <a href="https://ningzhanglab.github.io/Markdown-for-Beginners/"
+          >03
+          <div>
+            <b>Markdown</b><span>Organize your research notes.</span>
+          </div></a
+        >
+        <a href="https://ningzhanglab.github.io/Python-for-Beginners/"
+          >04
+          <div>
+            <b>Python</b><span>Read an analysis and make a figure.</span>
+          </div></a
+        >
+        <a href="https://ningzhanglab.github.io/LaTeX-for-Beginners/"
+          >05
+          <div>
+            <b>LaTeX</b><span>Bring your results into a paper.</span>
+          </div></a
+        >
+      </nav>
     </main>
-
-    <footer>
-      <span>Supply · Demand · Choice</span>
-      <span>econ101.net</span>
-    </footer>
-
-  </div>
-</body>
+  </body>
 </html>
-```

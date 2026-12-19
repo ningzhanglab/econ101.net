@@ -1,0 +1,16 @@
+{
+  "name": "econ101",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && python3 assemble.py",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "astro": "5.18.2",
+    "pagefind": "1.6.0"
+  }
+}
