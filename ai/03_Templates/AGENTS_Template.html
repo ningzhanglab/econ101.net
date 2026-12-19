@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md (template) | AI as Your Research Assistant</title>
+<meta name="description" content="These instructions guide behavior. Set access separately, use an approved practice folder and review each edit.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+<script defer src="/site.js"></script>
+<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
+.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
+.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
+.econ-nav a:hover{text-decoration:underline}</style></head>
+<body class="doc guide"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
+<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
+<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>AI as Your Research Assistant</span></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="../00_Start_Here/index.html">Getting Started</a>
+      <a href="../02_RA_Workflows/index.html">Go Deeper</a>
+      <a href="../03_Templates/index.html">Resources</a>
+
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <details class="menu">
+      <summary>All pages</summary>
+      <nav class="sidebar-nav" aria-label="All pages">
+<ul><li><a href="../index.html">Home</a></li></ul>
+<p class="nav-section">Getting Started</p>
+<ul><li><a href="../00_Start_Here/index.html">Six short steps</a></li><li><a href="../00_Start_Here/First_Conversation.html">Your first conversation</a></li><li><a href="../00_Start_Here/What_An_AI_RA_Can_Do.html">What an AI RA can and can't do</a></li><li><a href="../00_Start_Here/Ground_Rules.html">Ground rules</a></li><li><a href="../00_Start_Here/Check_One_Answer.html">Check one answer</a></li><li><a href="../00_Start_Here/First_Task_In_15_Minutes.html">Your first task in 15 minutes</a></li><li><a href="../00_Start_Here/Troubleshooting.html">Troubleshooting</a></li><li><a href="../00_Start_Here/Glossary.html">Glossary</a></li></ul>
+<p class="nav-section">Setup guides</p>
+<ul><li><a href="../01_Setup_Guides/index.html">Setup guides</a></li><li><a href="../01_Setup_Guides/Choose_Your_Tools.html">Choose your tools</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Chat_Project.html">Set up a chat project</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set up a coding agent (optional)</a></li><li><a href="../01_Setup_Guides/Privacy_And_Data.html">Privacy and data</a></li></ul>
+<p class="nav-section">Go Deeper</p>
+<ul><li><a href="../02_RA_Workflows/index.html">Five chapters</a></li><li><a href="../02_RA_Workflows/01_Literature_Review.html">Literature review</a></li><li><a href="../02_RA_Workflows/02_Data_Cleaning.html">Data cleaning</a></li><li><a href="../02_RA_Workflows/03_Replication.html">Replication (uses code)</a></li><li><a href="../02_RA_Workflows/04_Coding_Stata_R_Python.html">Coding in Stata, R and Python</a></li><li><a href="../02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li></ul>
+<p class="nav-section">Resources</p>
+<ul><li><a href="index.html">Help and templates</a></li><li><a href="RA_Project_Instructions.html">RA project instructions</a></li><li><a href="AGENTS_Template.html" aria-current="page">AGENTS.md template (optional)</a></li><li><a href="Task_Brief.html">Task brief</a></li><li><a href="Prompt_Library.html">Prompt library</a></li><li><a href="Verification_Checklist.html">Verification checklist</a></li><li><a href="AI_Use_Log.html">AI use log</a></li></ul>
+<p class="nav-section">Step-by-step walkthroughs</p>
+<ul><li><a href="../walkthroughs/index.html">Open the walkthroughs</a></li></ul>
+</nav>
+    </details>
+  </aside>
+  <main id="main">
+    <article>
+      <div class="crumb"><a href="../index.html">Course home</a> / <a href="index.html">Resources</a></div>
+      <header class="page-head">
+        <p class="kicker"></p>
+        <h1>AGENTS.md (template)</h1>
+        <p class="lede empty"></p>
+      </header>
+      
+      <div class="content">
+<p>These instructions guide behavior. Set access separately, use an approved practice folder and <a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html#where-did-the-edit-go">review each edit</a>.</p>
+<blockquote>
+<p><strong>Optional page.</strong> You only need this if you use a <a class="term" href="../00_Start_Here/Glossary.html#coding-agent" data-tip="An agent that works in a code folder or repository. Examples: Claude Code, OpenAI Codex, GitHub Copilot&#x27;s coding agent, Cursor">coding agent</a>. If you use a chat app, use the <a href="RA_Project_Instructions.html">RA project instructions</a> template instead.</p>
+</blockquote>
+<p>Save the part below the line as <code>AGENTS.md</code> at the top of your research project folder. Coding agents such as OpenAI Codex, GitHub Copilot's coding agent, Cursor and recent versions of Claude Code read it before they work. If you also keep a <code>CLAUDE.md</code>, add the line <code>@AGENTS.md</code> to it so Claude Code reads these rules too. See <a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set up a coding agent</a>.</p>
+<p>Replace each <code>[bracket]</code> and delete what doesn't apply.</p>
+<hr />
+<div class="code markdown"><div class="code-bar"><span>Markdown</span><button type="button" class="copy" hidden>Copy</button></div><pre><code># Instructions for AI agents
+
+## Project
+[One-sentence research question.] Data: [sources, years, unit]. Main
+language: [R / Stata / Python]. Paper: paper/main.tex.
+
+## Folder layout
+- data/raw/      original downloads. READ-ONLY.
+- data/clean/    produced by code only
+- code/          numbered scripts, run in order: 01_clean, 02_analysis, 03_figures
+- output/        tables and figures, produced by code only
+- paper/         LaTeX source and references.bib
+
+## How to run
+- [e.g. Rscript code/01_clean.R, then code/02_analysis.R]
+- [Package setup, e.g. renv::restore()]
+
+## Rules
+- Never edit, move or delete anything in data/raw/.
+- Never commit data files, passwords, API keys or tokens.
+- Work on a new branch named agent/&lt;task&gt;. Do not merge, push to main,
+  force push or rewrite history.
+- Change only the files the task needs. Ask before reorganizing folders.
+- Do not change a regression specification, sample restriction or variable
+  definition unless the task says to.
+- Never type a result into the paper by hand; generate tables and figures
+  with code.
+- After any change to data code, report row counts before and after each step.
+- Never invent references. Citations come from paper/references.bib only.
+
+## Done means
+- The changed scripts run from a fresh session without errors.
+- You list: files changed, what changed and why, checks you ran and their
+  results, and anything left unresolved.
+</code></pre></div>
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="RA_Project_Instructions.html"><span>Previous</span>RA project instructions</a><a class="next" href="Task_Brief.html"><span>Next</span>Task brief</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="foot">
+  <p>AI as Your Research Assistant: a hands-on guide for economics and social science PhD students. Selected documentation checked 18 December 2026. <a href="../walkthroughs/sources.html">Sources and dates</a> · <a href="../00_Start_Here/Troubleshooting.html">Get help</a></p>
+  <p>Mia and her project are made up for teaching. Nothing here is legal advice; your data agreement, IRB, course and journal rules come first.</p>
+  <p>Copyright © 2026 Ning Zhang. MIT License.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+year,n_countries,term,estimate_years_per_log_unit,HC1_standard_error,ci95_lower,ci95_upper,covariance
+2007,142,log_gdp_pc,7.2028015710,0.3339773289,6.5425104507,7.8630926913,HC1; t-based approximate intervals

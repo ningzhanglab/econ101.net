@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4.4 Robust and clustered standard errors – Reading Python for Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/04-regression/05-fixed-effects.html" rel="next">
+<link href="../../lessons/04-regression/03-multiple-regression.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../styles-3b041e5f41be.css">
+<script defer src="/site.js"></script>
+<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
+.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
+.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
+.econ-nav a:hover{text-decoration:underline}</style></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
+<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
+<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Reading Python for Research</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#read"> 
+<span class="menu-text">Getting Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../lessons/index.html" aria-current="page"> 
+<span class="menu-text">Go Deeper</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../reference/index.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/04-regression/01-descriptive-statistics.html">Part 4 · Statistics and regression</a></li><li class="breadcrumb-item"><a href="../../lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered standard errors</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Go Deeper</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 0 · Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/01-what-python-is-for.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.1 What Python is for in social science</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/02-first-notebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.2 Your first notebook, in the browser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/03-how-to-learn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.3 How to use this course and get unstuck</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 1 · Python basics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/01-values-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Values and variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/02-lists-dictionaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Lists and dictionaries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/03-decisions-repetition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Making decisions and repeating things</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/04-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Functions: using them and writing your own</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/05-reading-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Reading error messages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/06-importing-libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Importing libraries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 2 · Working with data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/01-loading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Loading data and looking at it</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/02-selecting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Selecting rows and columns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/03-transforming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Creating and transforming variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/04-missing-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Missing values and data types</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/05-group-summaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Group summaries: the pivot table lesson</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/06-combining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Combining datasets safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/07-reshaping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.7 Wide and long data; panel structure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/08-dates-time-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.8 Dates and time series basics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 3 · Visualization</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/01-first-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 First plots from a DataFrame</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/02-readable-charts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Making a chart readable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/03-groups-small-multiples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Comparing groups and small multiples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/04-saving-figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Saving figures for a paper or slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part 4 · Statistics and regression</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/01-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Descriptive statistics and a Table 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/02-correlation-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Correlation and simple OLS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/03-multiple-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Multiple regression, categories and interactions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/04-robust-clustered.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4.4 Robust and clustered standard errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/05-fixed-effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 Fixed effects and panel models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/06-regression-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Regression tables you can share</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part 5 · Reproducible workflow</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/01-local-installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Optional local Python installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/02-folders-paths-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Folders, paths, notebooks and scripts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/03-public-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Getting public data by code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/04-checking-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Checking AI coding assistance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part 6 · Guided projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guided projects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">6.1 Fertility and income</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/01-fertility-income/01-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Fertility and income in 2019 · Starter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/01-fertility-income/02-solution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Fertility and income in 2019 · Complete solution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">6.2 Internet use and urbanization</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/02-internet-urban/01-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Internet use and urbanization in 2019 · Starter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/02-internet-urban/02-solution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Internet use and urbanization in 2019 · Complete solution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/stata-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stata → Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/r-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R → Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">pandas quick reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common errors and fixes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#you-will-learn" id="toc-you-will-learn" class="nav-link active" data-scroll-target="#you-will-learn">You will learn</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example">Worked example</a>
+  <ul class="collapse">
+  <li><a href="#prepare-the-analysis-libraries" id="toc-prepare-the-analysis-libraries" class="nav-link" data-scroll-target="#prepare-the-analysis-libraries">Prepare the analysis libraries</a></li>
+  <li><a href="#see-coefficients-and-uncertainty-as-separate-outputs" id="toc-see-coefficients-and-uncertainty-as-separate-outputs" class="nav-link" data-scroll-target="#see-coefficients-and-uncertainty-as-separate-outputs">See coefficients and uncertainty as separate outputs</a></li>
+  <li><a href="#prepare-the-real-country-panel" id="toc-prepare-the-real-country-panel" class="nav-link" data-scroll-target="#prepare-the-real-country-panel">Prepare the real country panel</a></li>
+  <li><a href="#preserve-the-country-grouping-vector" id="toc-preserve-the-country-grouping-vector" class="nav-link" data-scroll-target="#preserve-the-country-grouping-vector">Preserve the country grouping vector</a></li>
+  <li><a href="#hold-the-formula-fixed-while-comparing-uncertainty" id="toc-hold-the-formula-fixed-while-comparing-uncertainty" class="nav-link" data-scroll-target="#hold-the-formula-fixed-while-comparing-uncertainty">Hold the formula fixed while comparing uncertainty</a></li>
+  <li><a href="#read-the-chosen-interval-and-cluster-count" id="toc-read-the-chosen-interval-and-cluster-count" class="nav-link" data-scroll-target="#read-the-chosen-interval-and-cluster-count">Read the chosen interval and cluster count</a></li>
+  </ul></li>
+  <li><a href="#try-it" id="toc-try-it" class="nav-link" data-scroll-target="#try-it">Try it</a>
+  <ul class="collapse">
+  <li><a href="#show-a-cross-section-uncertainty-setting" id="toc-show-a-cross-section-uncertainty-setting" class="nav-link" data-scroll-target="#show-a-cross-section-uncertainty-setting">1. Show a cross-section uncertainty setting</a></li>
+  <li><a href="#verify-the-common-sample" id="toc-verify-the-common-sample" class="nav-link" data-scroll-target="#verify-the-common-sample">2. Verify the common sample</a></li>
+  <li><a href="#count-clusters-after-a-restriction" id="toc-count-clusters-after-a-restriction" class="nav-link" data-scroll-target="#count-clusters-after-a-restriction">3. Count clusters after a restriction</a></li>
+  </ul></li>
+  <li><a href="#when-it-goes-wrong" id="toc-when-it-goes-wrong" class="nav-link" data-scroll-target="#when-it-goes-wrong">When it goes wrong</a>
+  <ul class="collapse">
+  <li><a href="#the-covariance-label-is-not-supported" id="toc-the-covariance-label-is-not-supported" class="nav-link" data-scroll-target="#the-covariance-label-is-not-supported">The covariance label is not supported</a></li>
+  <li><a href="#cluster-labels-have-the-wrong-length" id="toc-cluster-labels-have-the-wrong-length" class="nav-link" data-scroll-target="#cluster-labels-have-the-wrong-length">Cluster labels have the wrong length</a></li>
+  </ul></li>
+  <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/04-regression/01-descriptive-statistics.html">Part 4 · Statistics and regression</a></li><li class="breadcrumb-item"><a href="../../lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered standard errors</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">4.4 Robust and clustered standard errors</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="lesson-tools">
+<p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/04-robust-clustered.ipynb" class="btn btn-primary">Open in Colab</a> <a href="/python/downloads/04-regression/04-robust-clustered.ipynb" class="btn btn-outline-secondary">Download notebook</a></p>
+</div>
+<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
+<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/03-multiple-regression.html">4.3 Multiple regression, categories and interactions</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<section id="you-will-learn" class="level2">
+<h2 class="anchored" data-anchor-id="you-will-learn">You will learn</h2>
+<ul>
+<li>Separate coefficient estimation from the uncertainty calculation.</li>
+<li>Choose HC1 or country-clustered standard errors for a stated dependence assumption.</li>
+<li>Check the analysis sample, group alignment and number of clusters.</li>
+</ul>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>A regression’s <strong>standard errors</strong> quantify coefficient uncertainty under assumptions about errors. <strong>Heteroskedasticity</strong> means the error variance can differ across observations. <strong>Clustering</strong> allows errors within a chosen group to be related, while relying on assumptions about independence across groups and enough groups for the approximation. These are uncertainty choices, not repairs for an omitted cause, a wrong functional form or biased data. We start with made-up numbers, then use the repeated country panel.</p>
+</section>
+<section id="worked-example" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example">Worked example</h2>
+<section id="prepare-the-analysis-libraries" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-analysis-libraries">Prepare the analysis libraries</h3>
+<p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
+<div id="cell-004" class="cell" data-tags="[&quot;course-package-setup&quot;]" data-execution_count="1">
+<details class="code-fold">
+<summary>Prepared analysis-library setup (run first)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generated from requirements.txt; installs only in this Python runtime.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib.metadata</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>requested <span class="op">=</span> [<span class="st">'statsmodels==0.15.0'</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>needs_install <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> requirement <span class="kw">in</span> requested:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    name, version <span class="op">=</span> requirement.split(<span class="st">"=="</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        needs_install <span class="op">=</span> needs_install <span class="kw">or</span> importlib.metadata.version(name) <span class="op">!=</span> version</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> importlib.metadata.PackageNotFoundError:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        needs_install <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> needs_install:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    loaded <span class="op">=</span> <span class="bu">any</span>(name <span class="kw">in</span> sys.modules <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"scipy"</span>, <span class="st">"statsmodels"</span>, <span class="st">"linearmodels"</span>])</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    constraints <span class="op">=</span> Path(<span class="st">"scratch/course-analysis-constraints.txt"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    constraints.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    constraints.write_text(<span class="st">'# Python 3.12; tested on macOS. CI also installs this file on Ubuntu.</span><span class="ch">\n</span><span class="st"># Direct dependencies and their resolved transitive dependencies are pinned.</span><span class="ch">\n</span><span class="st"># Add a library only when an available lesson or a course check needs it.</span><span class="ch">\n</span><span class="st">appnope==1.0.0; sys_platform == "darwin"</span><span class="ch">\n</span><span class="st">asttokens==3.0.2</span><span class="ch">\n</span><span class="st">attrs==26.1.0</span><span class="ch">\n</span><span class="st">comm==0.2.3</span><span class="ch">\n</span><span class="st">contourpy==1.4.0</span><span class="ch">\n</span><span class="st">cycler==0.12.1</span><span class="ch">\n</span><span class="st">debugpy==1.8.22</span><span class="ch">\n</span><span class="st">et_xmlfile==2.0.0</span><span class="ch">\n</span><span class="st">executing==2.3.0</span><span class="ch">\n</span><span class="st">fastjsonschema==2.22.3</span><span class="ch">\n</span><span class="st">fonttools==4.68.0</span><span class="ch">\n</span><span class="st">ipykernel==7.4.0</span><span class="ch">\n</span><span class="st">ipython==9.18.1</span><span class="ch">\n</span><span class="st">ipython_pygments_lexers==1.1.1</span><span class="ch">\n</span><span class="st">jedi==0.20.1</span><span class="ch">\n</span><span class="st">jsonschema==4.26.0</span><span class="ch">\n</span><span class="st">jsonschema-specifications==2025.9.1</span><span class="ch">\n</span><span class="st">jupyter_client==8.10.0</span><span class="ch">\n</span><span class="st">jupyter_core==5.9.1</span><span class="ch">\n</span><span class="st">kiwisolver==1.5.1</span><span class="ch">\n</span><span class="st">matplotlib==3.11.2</span><span class="ch">\n</span><span class="st">matplotlib-inline==0.2.2</span><span class="ch">\n</span><span class="st">nbclient==0.11.0</span><span class="ch">\n</span><span class="st">nbformat==5.11.1</span><span class="ch">\n</span><span class="st">nest-asyncio2==1.7.4</span><span class="ch">\n</span><span class="st">numpy==2.5.4</span><span class="ch">\n</span><span class="st">openpyxl==3.1.5</span><span class="ch">\n</span><span class="st">packaging==26.3</span><span class="ch">\n</span><span class="st">pandas==3.1.1</span><span class="ch">\n</span><span class="st">parso==0.8.7</span><span class="ch">\n</span><span class="st">pexpect==4.9.0; sys_platform != "win32"</span><span class="ch">\n</span><span class="st">pillow==13.0.0</span><span class="ch">\n</span><span class="st">platformdirs==4.14.5</span><span class="ch">\n</span><span class="st">prompt_toolkit==3.0.53</span><span class="ch">\n</span><span class="st">psutil==7.2.2</span><span class="ch">\n</span><span class="st">ptyprocess==0.7.0; sys_platform != "win32"</span><span class="ch">\n</span><span class="st">pure_eval==0.2.4</span><span class="ch">\n</span><span class="st">Pygments==2.21.0</span><span class="ch">\n</span><span class="st">pyparsing==3.3.3</span><span class="ch">\n</span><span class="st">python-dateutil==4.0.0</span><span class="ch">\n</span><span class="st">PyYAML==6.0.3</span><span class="ch">\n</span><span class="st">pyzmq==27.3.0</span><span class="ch">\n</span><span class="st">referencing==0.37.0</span><span class="ch">\n</span><span class="st">rpds-py==2026.9.1</span><span class="ch">\n</span><span class="st">stack-data==0.6.3</span><span class="ch">\n</span><span class="st">tornado==6.6.1</span><span class="ch">\n</span><span class="st">traitlets==5.16.1</span><span class="ch">\n</span><span class="st">typing_extensions==4.16.0</span><span class="ch">\n</span><span class="st">tzdata==2026.6</span><span class="ch">\n</span><span class="st">wcwidth==0.9.4</span><span class="ch">\n\n</span><span class="st"># Statistics and fixed-effects models, with their newly required dependencies.</span><span class="ch">\n</span><span class="st">formulaic==1.2.2</span><span class="ch">\n</span><span class="st">interface_meta==2.0.1</span><span class="ch">\n</span><span class="st">linearmodels==7.1</span><span class="ch">\n</span><span class="st">mypy_extensions==1.2.0</span><span class="ch">\n</span><span class="st">narwhals==2.28.0</span><span class="ch">\n</span><span class="st">patsy==1.0.3</span><span class="ch">\n</span><span class="st">pyhdfe==0.2.1</span><span class="ch">\n</span><span class="st">scipy==1.18.1</span><span class="ch">\n</span><span class="st">statsmodels==0.15.0</span><span class="ch">\n</span><span class="st">wrapt==2.5.2</span><span class="ch">\n</span><span class="st">'</span>, encoding<span class="op">=</span><span class="st">'utf-8'</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    subprocess.run([sys.executable, <span class="st">"-m"</span>, <span class="st">"pip"</span>, <span class="st">"install"</span>, <span class="st">"--quiet"</span>, <span class="st">"--constraint"</span>, <span class="bu">str</span>(constraints), <span class="op">*</span>requested], check<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> loaded:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"Packages installed. Restart the notebook session, then run all cells from the top so updated libraries are used together."</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Analysis libraries ready:"</span>, <span class="st">", "</span>.join(requested))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis libraries ready: statsmodels==0.15.0</code></pre>
+</div>
+</div>
+<p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
+</section>
+<section id="see-coefficients-and-uncertainty-as-separate-outputs" class="level3">
+<h3 class="anchored" data-anchor-id="see-coefficients-and-uncertainty-as-separate-outputs">See coefficients and uncertainty as separate outputs</h3>
+<p>Fit the same invented measurements twice, once with conventional uncertainty and once with HC1. Both use OLS for the coefficient estimates. The tiny made-up table is for commands only; it does not justify real-world inference.</p>
+<div id="cell-007" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country"</span>: [<span class="st">"Northland"</span>, <span class="st">"Northland"</span>, <span class="st">"Eastria"</span>, <span class="st">"Eastria"</span>, <span class="st">"Southport"</span>, <span class="st">"Southport"</span>],</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"year"</span>: [<span class="dv">2000</span>, <span class="dv">2020</span>, <span class="dv">2000</span>, <span class="dv">2020</span>, <span class="dv">2000</span>, <span class="dv">2020</span>],</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gdp_pc"</span>: [<span class="dv">8000</span>, <span class="dv">15000</span>, <span class="dv">21000</span>, <span class="dv">30000</span>, <span class="dv">2500</span>, <span class="dv">4200</span>],</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"life_exp"</span>: [<span class="fl">68.0</span>, <span class="fl">73.5</span>, <span class="fl">76.0</span>, <span class="fl">80.1</span>, <span class="fl">58.2</span>, <span class="fl">64.0</span>],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>small[<span class="st">"log_gdp_pc"</span>] <span class="op">=</span> np.log(small[<span class="st">"gdp_pc"</span>])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>toy_specification <span class="op">=</span> smf.ols(<span class="st">"life_exp ~ log_gdp_pc"</span>, data<span class="op">=</span>small)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>toy_conventional <span class="op">=</span> toy_specification.fit()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>toy_hc1 <span class="op">=</span> toy_specification.fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"coefficient"</span>: toy_hc1.params, <span class="st">"conventional_se"</span>: toy_conventional.bse, <span class="st">"HC1_se"</span>: toy_hc1.bse}).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            coefficient  conventional_se  HC1_se
+Intercept        -7.111            3.036   3.207
+log_gdp_pc        8.404            0.330   0.339</code></pre>
+</div>
+</div>
+<p>Changing to HC1 leaves the fitted coefficients unchanged but can change their standard errors. HC1 includes a degrees-of-freedom scale correction, where degrees of freedom account for the parameters estimated from the sample. Robust standard errors can be larger <strong>or smaller</strong> than conventional ones.</p>
+</section>
+<section id="prepare-the-real-country-panel" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-real-country-panel">Prepare the real country panel</h3>
+<p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
+<div id="cell-010" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> urlopen</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>data_file <span class="op">=</span> Path(<span class="st">"data/gapminder.csv"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> data_file.exists():</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    source <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> urlopen(source, timeout<span class="op">=</span><span class="dv">30</span>) <span class="im">as</span> response:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        raw <span class="op">=</span> response.read()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    expected <span class="op">=</span> <span class="st">"f74275b4a2f4a7c8e3a09a752f9d6e43d1759d78d5cbfdebaaa3e1a6efc68f78"</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hashlib.sha256(raw).hexdigest() <span class="op">!=</span> expected:</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"The data download changed. Please report this to the course maintainer."</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    downloaded <span class="op">=</span> pd.read_csv(io.BytesIO(raw), sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, dtype<span class="op">=</span><span class="bu">str</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    downloaded <span class="op">=</span> downloaded.rename(columns<span class="op">=</span>{<span class="st">"continent"</span>: <span class="st">"region"</span>, <span class="st">"lifeExp"</span>: <span class="st">"life_exp"</span>, <span class="st">"pop"</span>: <span class="st">"population"</span>, <span class="st">"gdpPercap"</span>: <span class="st">"gdp_pc"</span>})</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    data_file.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    downloaded.to_csv(data_file, index<span class="op">=</span><span class="va">False</span>, lineterminator<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Course data ready: data/gapminder.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Course data ready: data/gapminder.csv</code></pre>
+</div>
+</div>
+<p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
+</section>
+<section id="preserve-the-country-grouping-vector" class="level3">
+<h3 class="anchored" data-anchor-id="preserve-the-country-grouping-vector">Preserve the country grouping vector</h3>
+<p>The full panel repeats 142 countries over 12 observed years. Prepare complete cases first, then obtain the cluster labels from exactly that prepared DataFrame. Country clustering addresses possible within-country dependence across time; it does not treat all 1704 country-years as independent units for uncertainty.</p>
+<div id="cell-013" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> pd.read_csv(data_file)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> countries[[<span class="st">"country"</span>, <span class="st">"year"</span>, <span class="st">"life_exp"</span>, <span class="st">"gdp_pc"</span>]].dropna().copy()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sample[<span class="st">"log_gdp_pc"</span>] <span class="op">=</span> np.log(sample[<span class="st">"gdp_pc"</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Country-years:"</span>, <span class="bu">len</span>(sample))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Countries:"</span>, sample[<span class="st">"country"</span>].nunique())</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sample.groupby(<span class="st">"country"</span>)[<span class="st">"year"</span>].size().value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Country-years: 1704
+Countries: 142
+year
+12    142
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>The counts are 1704 country-years, 142 countries and 12 observations in each country. Constructing group labels before dropping observations can misalign them with the rows used by a model. With a different dataset, report both sample size and cluster count after all sample restrictions.</p>
+</section>
+<section id="hold-the-formula-fixed-while-comparing-uncertainty" class="level3">
+<h3 class="anchored" data-anchor-id="hold-the-formula-fixed-while-comparing-uncertainty">Hold the formula fixed while comparing uncertainty</h3>
+<p>Fit a pooled model with year categories to account for shared fitted year-level differences. This is not yet a country fixed-effects model. For country clustering, provide <code>groups</code>, request a finite-sample scale correction, and retain the group-based degrees-of-freedom correction. Explicit use_t=True requests t-based approximate intervals.</p>
+<div id="cell-016" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>specification <span class="op">=</span> smf.ols(<span class="st">"life_exp ~ log_gdp_pc + C(year)"</span>, data<span class="op">=</span>sample, missing<span class="op">=</span><span class="st">"raise"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>conventional <span class="op">=</span> specification.fit()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>hc1 <span class="op">=</span> specification.fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>clustered <span class="op">=</span> specification.fit(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>, use_t<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: sample[<span class="st">"country"</span>], <span class="st">"use_correction"</span>: <span class="va">True</span>, <span class="st">"df_correction"</span>: <span class="va">True</span>},</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"coefficient"</span>: clustered.params,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"conventional_se"</span>: conventional.bse,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HC1_se"</span>: hc1.bse,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country_clustered_se"</span>: clustered.bse,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>comparison.loc[[<span class="st">"log_gdp_pc"</span>]].<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Row label</th>
+<th data-quarto-table-cell-role="th">coefficient</th>
+<th data-quarto-table-cell-role="th">conventional_se</th>
+<th data-quarto-table-cell-role="th">HC1_se</th>
+<th data-quarto-table-cell-role="th">country_clustered_se</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">log_gdp_pc</th>
+<td>7.7679</td>
+<td>0.1381</td>
+<td>0.1425</td>
+<td>0.3772</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The income coefficient agrees across all three fits. The three uncertainty columns use different dependence assumptions. HC1 alone does not allow serial dependence within a country. Clustering by the five broad regions would have very few clusters and is not a substitute for the country dependence structure. Never choose a covariance setting just because it gives a smaller p-value.</p>
+</section>
+<section id="read-the-chosen-interval-and-cluster-count" class="level3">
+<h3 class="anchored" data-anchor-id="read-the-chosen-interval-and-cluster-count">Read the chosen interval and cluster count</h3>
+<p>Inspect the t-based country-clustered interval. statsmodels stores the group-corrected inference degrees of freedom separately from the ordinary residual degrees of freedom. Here 142 country clusters give 141 inference degrees of freedom.</p>
+<div id="cell-019" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Covariance type:"</span>, clustered.cov_type)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Inference degrees of freedom:"</span>, clustered.df_resid_inference)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clustered.conf_int().loc[[<span class="st">"log_gdp_pc"</span>]].<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Same point estimates:"</span>, np.allclose(conventional.params, clustered.params))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Covariance type: cluster
+Inference degrees of freedom: 141
+                 0       1
+log_gdp_pc  7.0223  8.5136
+Same point estimates: True</code></pre>
+</div>
+</div>
+<p>Country clustering permits dependence within a country but does not automatically handle arbitrary dependence between countries. Common year controls address shared fitted levels, not every cross-country correlated error. Few or highly unbalanced clusters can make standard approximations unreliable. The historical extract’s sampling and measurement limitations remain regardless of how standard errors are computed.</p>
+</section>
+</section>
+<section id="try-it" class="level2">
+<h2 class="anchored" data-anchor-id="try-it">Try it</h2>
+<p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
+<section id="show-a-cross-section-uncertainty-setting" class="level3">
+<h3 class="anchored" data-anchor-id="show-a-cross-section-uncertainty-setting">1. Show a cross-section uncertainty setting</h3>
+<p>Fit the same simple 2007 model with HC1 and use_t=True. Report N and the income standard error. Why is country clustering not adding repeated-time information in that single-year sample?</p>
+<details>
+<summary>
+Solution 1
+</summary>
+<p>Run this complete solution after the worked example.</p>
+<div id="cell-023" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cross_section <span class="op">=</span> sample.loc[sample[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2007</span>].copy()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>cross_model <span class="op">=</span> smf.ols(<span class="st">"life_exp ~ log_gdp_pc"</span>, data<span class="op">=</span>cross_section, missing<span class="op">=</span><span class="st">"raise"</span>).fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>, use_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(cross_model.nobs))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cross_model.bse[<span class="st">"log_gdp_pc"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>142
+0.3339773288705836</code></pre>
+</div>
+</div>
+<p>There are 142 observations, one per country, with HC1 standard error about 0.334 for the log-income slope. Every country appears once, so clustering by country cannot use within-country repeated observations there; its relationship to robust covariance also depends on correction conventions.</p>
+</details>
+</section>
+<section id="verify-the-common-sample" class="level3">
+<h3 class="anchored" data-anchor-id="verify-the-common-sample">2. Verify the common sample</h3>
+<p>Print the number of observations and income coefficient for all three full-panel fits. Do not compare uncertainty as if sample changes were harmless.</p>
+<details>
+<summary>
+Solution 2
+</summary>
+<p>Run this complete solution after the worked example.</p>
+<div id="cell-026" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, result <span class="kw">in</span> [(<span class="st">"Conventional"</span>, conventional), (<span class="st">"HC1"</span>, hc1), (<span class="st">"Country clustered"</span>, clustered)]:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(label, <span class="bu">int</span>(result.nobs), <span class="bu">round</span>(result.params[<span class="st">"log_gdp_pc"</span>], <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Conventional 1704 7.767908
+HC1 1704 7.767908
+Country clustered 1704 7.767908</code></pre>
+</div>
+</div>
+<p>All three use 1704 rows and the same income coefficient. A coefficient difference would mean something beyond this covariance change had changed, such as sample or specification.</p>
+</details>
+</section>
+<section id="count-clusters-after-a-restriction" class="level3">
+<h3 class="anchored" data-anchor-id="count-clusters-after-a-restriction">3. Count clusters after a restriction</h3>
+<p>Restrict the panel to years 1982 onward. Recompute the number of country-years and countries from that restricted sample.</p>
+<details>
+<summary>
+Solution 3
+</summary>
+<p>Run this complete solution after the worked example.</p>
+<div id="cell-029" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>recent_panel <span class="op">=</span> sample.loc[sample[<span class="st">"year"</span>] <span class="op">&gt;=</span> <span class="dv">1982</span>].copy()</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(recent_panel))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(recent_panel[<span class="st">"country"</span>].nunique())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>852
+142</code></pre>
+</div>
+</div>
+<p>The restriction leaves 852 country-years and 142 countries. A shorter time window does not necessarily mean fewer clusters; check the actual data rather than deriving a cluster count from row count alone.</p>
+</details>
+</section>
+</section>
+<section id="when-it-goes-wrong" class="level2">
+<h2 class="anchored" data-anchor-id="when-it-goes-wrong">When it goes wrong</h2>
+<p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
+<section id="the-covariance-label-is-not-supported" class="level3">
+<h3 class="anchored" data-anchor-id="the-covariance-label-is-not-supported">The covariance label is not supported</h3>
+<p>A generic word may not be an accepted API option.</p>
+<div id="cell-033" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    specification.fit(cov_type<span class="op">=</span><span class="st">"robust_typo"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> error:</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ValueError: cov_type not recognized. See docstring for available options and spelling</code></pre>
+</div>
+</div>
+<p>Use a documented choice such as HC1 or cluster and state its assumptions. The word “robust” does not identify one universal method.</p>
+</section>
+<section id="cluster-labels-have-the-wrong-length" class="level3">
+<h3 class="anchored" data-anchor-id="cluster-labels-have-the-wrong-length">Cluster labels have the wrong length</h3>
+<p>Drop one group label without dropping the corresponding model row, deliberately creating a mismatch.</p>
+<div id="cell-036" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    specification.fit(cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: sample[<span class="st">"country"</span>].iloc[:<span class="op">-</span><span class="dv">1</span>]})</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> error:</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ValueError: The weights and list don't have the same length.</code></pre>
+</div>
+</div>
+<p>Build group labels from the final analysis sample in the same order. Matching lengths alone are not enough if you separately reorder one vector; preserve the shared row selection.</p>
+</section>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
+<ul>
+<li>The covariance choice changes uncertainty, not OLS point estimates on a fixed model/sample.</li>
+<li>HC1 addresses unequal error variances, while clustering can allow within-group dependence.</li>
+<li>Check final sample alignment, cluster count and correction conventions.</li>
+<li>Neither covariance choice establishes causation or fixes arbitrary cross-cluster dependence.</li>
+</ul>
+<p><strong>Next:</strong> <a href="../../lessons/04-regression/05-fixed-effects.html">4.5 Fixed effects and panel models</a>.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+window.addEventListener('load', () => {
+  const viewer = window.lightboxQuarto;
+  if (!viewer) return;
+  let openingLink = null;
+
+  // Remember the figure's link so Escape returns the reader to their place.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a.lightbox');
+    if (link) openingLink = link;
+  }, true);
+
+  viewer.on('open', () => {
+    const dialog = document.querySelector('.glightbox-container');
+    if (!dialog) return;
+    dialog.setAttribute('aria-label', 'Enlarged course figure');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.querySelector('button.gclose')?.focus();
+  });
+
+  viewer.on('slide_after_load', ({slideNode, trigger}) => {
+    const sourceAlt = trigger?.querySelector('img')?.alt;
+    const image = slideNode.querySelector('.gslide-image img');
+    if (image && sourceAlt) image.alt = sourceAlt;
+    const caption = slideNode.querySelector('.gslide-description');
+    if (caption) {
+      caption.tabIndex = 0;
+      caption.setAttribute('role', 'region');
+      caption.setAttribute('aria-label', 'Figure caption');
+    }
+  });
+
+  viewer.on('close', () => {
+    openingLink?.focus({preventScroll: true});
+    openingLink = null;
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ningzhanglab\.github\.io\/Python-for-Beginners\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/04-regression/03-multiple-regression.html" class="pagination-link" aria-label="4.3 Multiple regression, categories and interactions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4.3 Multiple regression, categories and interactions</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../lessons/04-regression/05-fixed-effects.html" class="pagination-link" aria-label="4.5 Fixed effects and panel models">
+        <span class="nav-page-text">4.5 Fixed effects and panel models</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Ning Zhang · Economics &amp; social sciences</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Course in development · License undecided</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

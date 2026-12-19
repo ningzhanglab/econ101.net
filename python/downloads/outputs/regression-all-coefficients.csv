@@ -1,0 +1,7 @@
+term,estimate,HC1_standard_error
+Intercept,20.137558,4.524507
+"C(region, Treatment(reference=""Africa""))[T.Americas]",11.694203,1.986997
+"C(region, Treatment(reference=""Africa""))[T.Asia]",10.114425,2.062441
+"C(region, Treatment(reference=""Africa""))[T.Europe]",11.268222,2.491585
+"C(region, Treatment(reference=""Africa""))[T.Oceania]",12.929311,2.651222
+log_gdp_pc,4.630775,0.662675

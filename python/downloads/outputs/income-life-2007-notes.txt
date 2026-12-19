@@ -1,0 +1,2 @@
+Caption: 142 countries in 2007, one equally weighted country observation per point. GDP per person is in the historical extract's inflation-adjusted US dollars on a log axis; life expectancy at birth is in years. Source: Gapminder via Jennifer Bryan, CC0. This association does not establish a causal income effect.
+Alt text: A country scatter shows life expectancy generally rising with income per person, with substantial variation at similar incomes. The log income axis uses equal spacing for equal ratios.

@@ -1,0 +1,40 @@
+[
+ {
+  "label": "Reading note",
+  "text": "# Reading note\n\n## Question\nDo people live longer in richer countries?\n\n## Evidence to find\n- A chart for 2007\n- [ ] Check the source and the unit of observation\n"
+ },
+ {
+  "label": "Template: Minimal note",
+  "text": "# My Note\n\nWrite a short introduction here.\n\n## Main point\n\nThis is the main idea I want to remember.\n\n## Tasks\n\n- [ ] Read the paper\n- [ ] Check the data\n- [ ] Write a summary\n\n## Useful file\n\nOpen `analysis.R` next.\n"
+ },
+ {
+  "label": "Template: Research notes",
+  "text": "# Research Notes\n\n**Project:** Project name  \n**Date:** YYYY-MM-DD\n\n## Question\n\nWhat is the main research question?\n\n## What I did today\n\n- Cleaned the data\n- Checked variable definitions\n- Re-ran the main analysis\n\n## Main finding\n\n**Finding:** Write one clear sentence here.\n\n## Things to check\n\n- [ ] Verify the sample size\n- [ ] Check Table 2\n- [ ] Reproduce the main figure\n\n## Code / files\n\nMain script: `analysis.R`\n\n```r\n# Example code block\nmodel <- lm(y ~ x, data = df)\nsummary(model)\n```\n\n## Next step\n\nWrite the next action here.\n"
+ },
+ {
+  "label": "Template: Project README",
+  "text": "# Project Title\n\nA short description of the project.\n\n## Folder structure\n\n```text\nproject/\n|-- data/\n|-- code/\n|-- figures/\n|-- tables/\n`-- README.md\n```\n\n## How to run the project\n\n1. Put the raw data in `data/`.\n2. Run `code/01_clean.R`.\n3. Run `code/02_analysis.R`.\n4. Check the outputs in `figures/` and `tables/`.\n\n## Main files\n\n- `code/01_clean.R` - cleans the raw data\n- `code/02_analysis.R` - runs the main analysis\n- `figures/` - generated figures\n- `tables/` - generated tables\n\n## Notes\n\nAdd any important assumptions, software versions, or data-access notes here.\n"
+ },
+ {
+  "label": "Template: Class notes",
+  "text": "# Class Notes\n\n**Course:** Course name  \n**Date:** YYYY-MM-DD  \n**Topic:** Today's topic\n\n## Key ideas\n\n- Idea one\n- Idea two\n- Idea three\n\n## Important terms\n\n| Term | Meaning |\n|---|---|\n| Example term | A short definition in my own words |\n\n## Questions to ask\n\n- [ ] Ask about the homework\n- [ ] Look up one idea I did not understand\n\n## Summary\n\nWrite two or three sentences in your own words.\n\n## Homework\n\n- [ ] First task (due YYYY-MM-DD)\n- [ ] Second task (due YYYY-MM-DD)\n"
+ },
+ {
+  "label": "Template: Weekly plan",
+  "text": "# Weekly Plan\n\n**Week of:** YYYY-MM-DD\n\n## Top three goals\n\n1. First goal\n2. Second goal\n3. Third goal\n\n## Monday\n\n- [ ] Task\n\n## Tuesday\n\n- [ ] Task\n\n## Wednesday\n\n- [ ] Task\n\n## Thursday\n\n- [ ] Task\n\n## Friday\n\n- [ ] Task\n\n## Weekend\n\n- [ ] Something just for fun\n\n## Notes\n\nWrite anything worth remembering from this week.\n"
+ },
+ {
+  "label": "Template: Meeting notes",
+  "text": "# Meeting Notes\n\n**Date:** YYYY-MM-DD  \n**People:** Names of everyone who attended\n\n## Agenda\n\n1. First topic\n2. Second topic\n\n## Decisions\n\n- What we decided\n\n## Action items\n\n- [ ] Name: task (due YYYY-MM-DD)\n- [ ] Name: task (due YYYY-MM-DD)\n\n## Next meeting\n\nDate and time.\n"
+ },
+ {
+  "label": "AI instructions · instructions.md",
+  "id": "brief",
+  "text": "# Chart request\n\n## Question\nDo people live longer in richer countries?\n\n## Evidence to find\n- A scatter plot for 2007 with one point per country\n\n## Limits\n- Only the question is available. Do not invent results or infer causation.\n"
+ },
+ {
+  "label": "Project overview · README.md",
+  "id": "readme",
+  "text": "# Seminar project\n\nRead `notes.md` for the question.\n\n## Before sharing\n- [ ] Check the chart year and source.\n"
+ }
+]

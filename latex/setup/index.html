@@ -1,0 +1,2693 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A beginner-friendly LaTeX handbook, cheat sheet, and template collection for students, researchers, and academic writers.">
+      
+      
+      
+        
+      
+      
+        <link rel="prev" href="../learn/troubleshooting/">
+      
+      
+        <link rel="next" href="../downloads/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Setup - LaTeX for Academic Writing</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script defer src="/site.js"></script>
+<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
+.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
+.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
+.econ-nav a:hover{text-decoration:underline}</style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
+<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
+<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#setup-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="LaTeX for Academic Writing" class="md-header__button md-logo" aria-label="LaTeX for Academic Writing" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LaTeX for Academic Writing
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Setup
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ningzhanglab/LaTeX-for-Beginners" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ningzhanglab/LaTeX-for-Beginners
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../first-document/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../go-deeper/" class="md-tabs__link">
+          
+  
+  
+  Go Deeper
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../resources/" class="md-tabs__link">
+          
+  
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="LaTeX for Academic Writing" class="md-nav__button md-logo" aria-label="LaTeX for Academic Writing" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LaTeX for Academic Writing
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ningzhanglab/LaTeX-for-Beginners" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ningzhanglab/LaTeX-for-Beginners
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    See your first PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-a-paragraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a paragraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../read-an-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read an equation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../read-a-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read a research table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../insert-a-figure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Put a figure in your paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cite-a-paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cite a paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../review-your-paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and share your work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go Deeper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Go Deeper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go-deeper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study by topic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handbook contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-week learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find a resource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learn/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-understand-the-pieces-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Understand the pieces first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-route-a-overleaf-no-local-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Route A: Overleaf — no local setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Route A: Overleaf — no local setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-route-b-lyx-visual-latex-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Route B: LyX — visual LaTeX editing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Route B: LyX — visual LaTeX editing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-install-a-tex-distribution-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: install a TeX distribution first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-lyx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: install LyX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-run-the-built-in-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: run the built-in tutorial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-test-pdf-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: test PDF output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-lyx-use-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can LyX use TinyTeX?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lyx-or-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LyX or VS Code?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-route-c-vs-code-latex-workshop-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Route C: VS Code + LaTeX Workshop + TinyTeX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Route C: VS Code + LaTeX Workshop + TinyTeX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-install-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Install VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-latex-workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Install LaTeX Workshop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-install-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Install TinyTeX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Install TinyTeX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#route-1-install-through-r-easiest-for-many-beginners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 1: install through R — easiest for many beginners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-2-macos-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 2: macOS without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-3-linux-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 3: Linux without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-4-windows-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 4: Windows without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verify-the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verify the installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-compile-your-first-file-in-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Compile your first file in VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-then-test-a-real-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Then test a real template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-missing-latex-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Missing LaTeX packages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tinytex-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. TinyTeX maintenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-if-vs-code-cannot-find-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. If VS Code cannot find TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-should-i-install-mactextex-livemiktex-instead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Should I install MacTeX/TeX Live/MiKTeX instead?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Should I install MacTeX/TeX Live/MiKTeX instead?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mactex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MacTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tex-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TeX Live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miktex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiKTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-vs-code-quality-of-life-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. VS Code quality-of-life setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-rstudio-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. RStudio + TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-github-is-optional-at-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. GitHub is optional at first
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. GitHub is optional at first">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beginner-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beginner level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Later
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-public-repository-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Public-repository safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-setup-decision-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Setup decision tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-five-minute-sanity-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Five-minute sanity checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official-setup-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official setup links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-understand-the-pieces-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Understand the pieces first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-route-a-overleaf-no-local-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Route A: Overleaf — no local setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Route A: Overleaf — no local setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-route-b-lyx-visual-latex-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Route B: LyX — visual LaTeX editing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Route B: LyX — visual LaTeX editing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-install-a-tex-distribution-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: install a TeX distribution first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-lyx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: install LyX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-run-the-built-in-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: run the built-in tutorial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-test-pdf-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: test PDF output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-lyx-use-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can LyX use TinyTeX?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lyx-or-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LyX or VS Code?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-route-c-vs-code-latex-workshop-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Route C: VS Code + LaTeX Workshop + TinyTeX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Route C: VS Code + LaTeX Workshop + TinyTeX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-install-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Install VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-install-latex-workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Install LaTeX Workshop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-install-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Install TinyTeX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Install TinyTeX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#route-1-install-through-r-easiest-for-many-beginners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 1: install through R — easiest for many beginners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-2-macos-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 2: macOS without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-3-linux-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 3: Linux without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-4-windows-without-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route 4: Windows without R
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verify-the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verify the installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-compile-your-first-file-in-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Compile your first file in VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-then-test-a-real-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Then test a real template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-missing-latex-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Missing LaTeX packages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tinytex-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. TinyTeX maintenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-if-vs-code-cannot-find-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. If VS Code cannot find TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-should-i-install-mactextex-livemiktex-instead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Should I install MacTeX/TeX Live/MiKTeX instead?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Should I install MacTeX/TeX Live/MiKTeX instead?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mactex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MacTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tex-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TeX Live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miktex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiKTeX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-vs-code-quality-of-life-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. VS Code quality-of-life setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-rstudio-tinytex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. RStudio + TinyTeX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-github-is-optional-at-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. GitHub is optional at first
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. GitHub is optional at first">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beginner-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beginner level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Later
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-public-repository-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Public-repository safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-setup-decision-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Setup decision tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-five-minute-sanity-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Five-minute sanity checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official-setup-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official setup links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="setup-guide">Setup Guide<a class="headerlink" href="#setup-guide" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Which route should I take?</p>
+<table>
+<thead>
+<tr>
+<th>If you...</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>are brand new, use a managed computer, or collaborate online</td>
+<td><strong><a href="https://www.overleaf.com/">Overleaf</a></strong> (Route A): no installation</td>
+</tr>
+<tr>
+<td>prefer menus over typing LaTeX commands</td>
+<td><strong>LyX</strong> (Route B)</td>
+</tr>
+<tr>
+<td>want to learn the real <code>.tex</code> source and keep files on your computer</td>
+<td><strong>VS Code + LaTeX Workshop + TinyTeX</strong> (Route C)</td>
+</tr>
+<tr>
+<td>already use R, RStudio, or Quarto</td>
+<td><strong>TinyTeX from R</strong> (Route 1 under TinyTeX)</td>
+</tr>
+</tbody>
+</table>
+<p>Not sure? Start with Overleaf. You can switch later, because the <code>.tex</code> files are identical.</p>
+</div>
+<p>When your setup works, compile the <a href="../files/00_Start_Here/LaTeX_Installation_Test.tex">installation test</a> and then open a <a href="../templates/">template</a>.</p>
+<hr />
+<p>This guide is intentionally written for someone who has never configured a LaTeX environment before.</p>
+<blockquote>
+<p>Looking for Markdown instead? Markdown usually needs no compiler. See the <a href="https://github.com/ningzhanglab/Markdown-for-Beginners/blob/main/04_Markdown_Handbooks/Markdown_Setup_and_Editors_Guide.md">Markdown for Beginners editor guide</a> for VS Code, GitHub, HackMD, StackEdit, Jupyter/Colab, and Quarto workflows.</p>
+</blockquote>
+<p>If you only want to start writing immediately, use <strong>Overleaf</strong>. If you want a local workflow, use <strong>VS Code + LaTeX Workshop + TinyTeX</strong>.</p>
+<hr />
+<h2 id="1-understand-the-pieces-first">1. Understand the pieces first<a class="headerlink" href="#1-understand-the-pieces-first" title="Permanent link">&para;</a></h2>
+<p>A local LaTeX workflow has several separate parts:</p>
+<div class="highlight"><pre><span></span><code>Your .tex file
+      ↓
+Editor: VS Code
+      ↓
+VS Code helper: LaTeX Workshop
+      ↓
+Compiler/distribution: TinyTeX
+      ↓
+Your .pdf file
+</code></pre></div>
+<p>Installing VS Code alone is not enough. Installing TinyTeX alone does not give you a pleasant editor. They do different jobs.</p>
+<hr />
+<h2 id="2-route-a-overleaf-no-local-setup">2. Route A: Overleaf — no local setup<a class="headerlink" href="#2-route-a-overleaf-no-local-setup" title="Permanent link">&para;</a></h2>
+<p>Use this route if:</p>
+<ul>
+<li>you are brand new to LaTeX;</li>
+<li>you use a managed university computer;</li>
+<li>you do not want to troubleshoot software installation;</li>
+<li>you mainly collaborate with coauthors online.</li>
+</ul>
+<h3 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <a href="https://www.overleaf.com/">https://www.overleaf.com/</a>.</li>
+<li>Create an account.</li>
+<li>Download a template from the <a href="../templates/">Templates</a> page (each one has an <em>Open in Overleaf</em> button).</li>
+<li>In Overleaf, choose <strong>New Project → Upload Project</strong>.</li>
+<li>Upload the individual template ZIP. A single source file works only for self-contained templates.</li>
+<li>Click <strong>Recompile</strong>.</li>
+</ol>
+<p>Start with Minimal. For Paper, use a complete project ZIP including the bibliography and figures folder.</p>
+<h3 id="advantage">Advantage<a class="headerlink" href="#advantage" title="Permanent link">&para;</a></h3>
+<p>There is no local TeX installation to maintain.</p>
+<h3 id="limitation">Limitation<a class="headerlink" href="#limitation" title="Permanent link">&para;</a></h3>
+<p>Your source files live in an online project. For sensitive research files, follow your institution's data-security rules and do not upload restricted data.</p>
+<hr />
+<h2 id="3-route-b-lyx-visual-latex-editing">3. Route B: LyX — visual LaTeX editing<a class="headerlink" href="#3-route-b-lyx-visual-latex-editing" title="Permanent link">&para;</a></h2>
+<p>Use this route if:</p>
+<ul>
+<li>you want LaTeX-quality output but prefer a visual editor;</li>
+<li>you would rather insert equations, sections, figures, and citations through menus;</li>
+<li>you are writing a dissertation or long technical document;</li>
+<li>you do not want to memorize many LaTeX commands at the beginning.</li>
+</ul>
+<p>LyX is a structured document editor built on top of LaTeX. It is not a normal word processor: you still work with document structure such as sections, equations, figures, references, and theorem environments, but LyX hides much of the raw LaTeX syntax.</p>
+<h3 id="step-1-install-a-tex-distribution-first">Step 1: install a TeX distribution first<a class="headerlink" href="#step-1-install-a-tex-distribution-first" title="Permanent link">&para;</a></h3>
+<p>LyX needs a working LaTeX installation to produce PDF output. The LyX project recommends installing the TeX system before installing LyX so it can detect it during setup.</p>
+<p>Typical beginner combinations are:</p>
+<table>
+<thead>
+<tr>
+<th>Operating system</th>
+<th>Recommended TeX system for LyX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>TeX Live or MiKTeX</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>MacTeX</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>TeX Live from your distribution/package manager</td>
+</tr>
+</tbody>
+</table>
+<p>Official LyX download page:</p>
+<p><a href="https://www.lyx.org/Download">https://www.lyx.org/Download</a></p>
+<p>Official LyX documentation:</p>
+<p><a href="https://www.lyx.org/Documentation">https://www.lyx.org/Documentation</a></p>
+<h3 id="step-2-install-lyx">Step 2: install LyX<a class="headerlink" href="#step-2-install-lyx" title="Permanent link">&para;</a></h3>
+<p>Download the installer for your operating system and install it after the TeX distribution.</p>
+<h3 id="step-3-run-the-built-in-tutorial">Step 3: run the built-in tutorial<a class="headerlink" href="#step-3-run-the-built-in-tutorial" title="Permanent link">&para;</a></h3>
+<p>Open LyX and use the <strong>Help</strong> menu. LyX includes an <strong>Introduction</strong>, <strong>Tutorial</strong>, and <strong>User Guide</strong>. These are especially useful for beginners because they demonstrate LyX using LyX itself.</p>
+<h3 id="step-4-test-pdf-output">Step 4: test PDF output<a class="headerlink" href="#step-4-test-pdf-output" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Create a new LyX document.</li>
+<li>Type one sentence.</li>
+<li>Insert a displayed equation.</li>
+<li>Preview/export the document as PDF.</li>
+<li>If the PDF is created, the basic setup works.</li>
+</ol>
+<h3 id="can-lyx-use-tinytex">Can LyX use TinyTeX?<a class="headerlink" href="#can-lyx-use-tinytex" title="Permanent link">&para;</a></h3>
+<p>TinyTeX is based on TeX Live, so experienced users can often configure LyX to use an existing TinyTeX installation. However, for a complete beginner, the standard LyX-documented combinations above are usually easier because LyX expects to discover a conventional TeX installation automatically.</p>
+<p>If you already have TinyTeX working, you do not necessarily need to replace it. If LyX cannot find it, consult the LyX configuration documentation rather than installing multiple TeX systems blindly.</p>
+<h3 id="lyx-or-vs-code">LyX or VS Code?<a class="headerlink" href="#lyx-or-vs-code" title="Permanent link">&para;</a></h3>
+<p>Choose <strong>LyX</strong> if you want a visual, structured writing experience. Choose <strong>VS Code</strong> if you want to learn and control the actual <code>.tex</code> source. Both ultimately rely on LaTeX to create the PDF.</p>
+<hr />
+<h2 id="4-route-c-vs-code-latex-workshop-tinytex">4. Route C: VS Code + LaTeX Workshop + TinyTeX<a class="headerlink" href="#4-route-c-vs-code-latex-workshop-tinytex" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-install-vs-code">Step 1: Install VS Code<a class="headerlink" href="#step-1-install-vs-code" title="Permanent link">&para;</a></h3>
+<p>Download VS Code from:</p>
+<p><a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></p>
+<p>Install it normally and open it once.</p>
+<h3 id="step-2-install-latex-workshop">Step 2: Install LaTeX Workshop<a class="headerlink" href="#step-2-install-latex-workshop" title="Permanent link">&para;</a></h3>
+<p>In VS Code:</p>
+<ol>
+<li>open <strong>Extensions</strong>;</li>
+<li>search <strong>LaTeX Workshop</strong>;</li>
+<li>choose the extension by James Yu;</li>
+<li>click <strong>Install</strong>.</li>
+</ol>
+<p>Official page:</p>
+<p><a href="https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop">https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop</a></p>
+<p>LaTeX Workshop provides build commands, syntax support, log viewing, and an integrated PDF viewer. It still needs a LaTeX distribution installed on your computer.</p>
+<hr />
+<h2 id="5-install-tinytex">5. Install TinyTeX<a class="headerlink" href="#5-install-tinytex" title="Permanent link">&para;</a></h2>
+<p>TinyTeX is a lightweight distribution based on TeX Live.</p>
+<p>Official documentation:</p>
+<p><a href="https://yihui.org/tinytex/">https://yihui.org/tinytex/</a></p>
+<h3 id="route-1-install-through-r-easiest-for-many-beginners">Route 1: install through R — easiest for many beginners<a class="headerlink" href="#route-1-install-through-r-easiest-for-many-beginners" title="Permanent link">&para;</a></h3>
+<p>If you already use R/RStudio, open the R console and run:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">install.packages</span><span class="p">(</span><span class="s">"tinytex"</span><span class="p">)</span>
+<span class="n">tinytex</span><span class="o">::</span><span class="nf">install_tinytex</span><span class="p">(</span><span class="n">bundle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TinyTeX"</span><span class="p">)</span>
+</code></pre></div>
+<p>Then restart R/RStudio and VS Code.</p>
+<p>The capitalization matters conceptually:</p>
+<ul>
+<li><code>tinytex</code> = the R package;</li>
+<li><code>TinyTeX</code> = the LaTeX distribution.</li>
+</ul>
+<p>The larger <code>TinyTeX</code> bundle contains more packages than the minimal default bundle, which is useful for beginners who would rather avoid frequent missing-package messages.</p>
+<h3 id="route-2-macos-without-r">Route 2: macOS without R<a class="headerlink" href="#route-2-macos-without-r" title="Permanent link">&para;</a></h3>
+<p>Open <strong>Terminal</strong> and run:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sL<span class="w"> </span><span class="s2">"https://tinytex.yihui.org/install-bin-unix.sh"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<p>When it finishes:</p>
+<ol>
+<li>quit Terminal;</li>
+<li>quit VS Code;</li>
+<li>reopen them.</li>
+</ol>
+<h3 id="route-3-linux-without-r">Route 3: Linux without R<a class="headerlink" href="#route-3-linux-without-r" title="Permanent link">&para;</a></h3>
+<p>Open a terminal and run:</p>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>-qO-<span class="w"> </span><span class="s2">"https://tinytex.yihui.org/install-bin-unix.sh"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<p>Then restart your terminal and VS Code.</p>
+<h3 id="route-4-windows-without-r">Route 4: Windows without R<a class="headerlink" href="#route-4-windows-without-r" title="Permanent link">&para;</a></h3>
+<p>For a beginner, installing TinyTeX from R is usually the least confusing route.</p>
+<p>If you do not want R, use the official Windows installer instructions on:</p>
+<p><a href="https://yihui.org/tinytex/">https://yihui.org/tinytex/</a></p>
+<p>Pre-built releases are also available at:</p>
+<p><a href="https://github.com/rstudio/tinytex-releases">https://github.com/rstudio/tinytex-releases</a></p>
+<hr />
+<h2 id="6-verify-the-installation">6. Verify the installation<a class="headerlink" href="#6-verify-the-installation" title="Permanent link">&para;</a></h2>
+<p>Open a <strong>new</strong> terminal window.</p>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code>pdflatex<span class="w"> </span>--version
+</code></pre></div>
+<p>Then:</p>
+<div class="highlight"><pre><span></span><code>latexmk<span class="w"> </span>--version
+</code></pre></div>
+<p>You do not need to understand the output. You only want to see version information instead of an error saying that the command does not exist.</p>
+<p>If the commands are not found, restart your computer once before changing configuration files.</p>
+<hr />
+<h2 id="7-compile-your-first-file-in-vs-code">7. Compile your first file in VS Code<a class="headerlink" href="#7-compile-your-first-file-in-vs-code" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Download/unzip this repository.</li>
+<li>In VS Code choose <strong>File → Open Folder...</strong>.</li>
+<li>Open the repository folder, not just one isolated <code>.tex</code> file.</li>
+<li>Open:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>00_Start_Here/LaTeX_Installation_Test.tex
+</code></pre></div>
+<ol>
+<li>Open the Command Palette.</li>
+<li>run:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>LaTeX Workshop: Build LaTeX project
+</code></pre></div>
+<ol>
+<li>Open the PDF preview from LaTeX Workshop.</li>
+</ol>
+<p>If the test document builds, your basic setup works.</p>
+<hr />
+<h2 id="8-then-test-a-real-template">8. Then test a real template<a class="headerlink" href="#8-then-test-a-real-template" title="Permanent link">&para;</a></h2>
+<p>Open:</p>
+<div class="highlight"><pre><span></span><code>03_LaTeX_Templates/LaTeX_Template_02_Homework.tex
+</code></pre></div>
+<p>Build it.</p>
+<p>Then change one sentence and build again.</p>
+<p>Next change one equation and build again.</p>
+<p>This small-cycle workflow is much easier to debug than editing ten pages before compiling.</p>
+<p>When the homework template works, try the research-paper template:</p>
+<div class="highlight"><pre><span></span><code>03_LaTeX_Templates/LaTeX_Template_03_Paper.tex
+</code></pre></div>
+<p>It uses a bibliography file and an example figure, so keep the whole <code>03_LaTeX_Templates</code> folder together when you copy it.</p>
+<hr />
+<h2 id="9-missing-latex-packages">9. Missing LaTeX packages<a class="headerlink" href="#9-missing-latex-packages" title="Permanent link">&para;</a></h2>
+<p>A package error often looks like:</p>
+<div class="highlight"><pre><span></span><code>LaTeX Error: File `booktabs.sty' not found.
+</code></pre></div>
+<p>The source file may be perfectly fine. Your local TeX installation is simply missing the package.</p>
+<p>With TinyTeX/TeX Live, install a package with:</p>
+<div class="highlight"><pre><span></span><code>tlmgr<span class="w"> </span>install<span class="w"> </span>booktabs
+</code></pre></div>
+<p>If you use R:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tinytex</span><span class="o">::</span><span class="nf">tlmgr_install</span><span class="p">(</span><span class="s">"booktabs"</span><span class="p">)</span>
+</code></pre></div>
+<p>If you do not know which package contains a missing <code>.sty</code> file, search TeX Live:</p>
+<div class="highlight"><pre><span></span><code>tlmgr<span class="w"> </span>search<span class="w"> </span>--global<span class="w"> </span>--file<span class="w"> </span><span class="s2">"/booktabs.sty"</span>
+</code></pre></div>
+<p>Do not remove useful LaTeX code simply to silence a missing-package error.</p>
+<hr />
+<h2 id="10-tinytex-maintenance">10. TinyTeX maintenance<a class="headerlink" href="#10-tinytex-maintenance" title="Permanent link">&para;</a></h2>
+<p>You usually do not need to maintain TinyTeX frequently.</p>
+<p>For R users:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tinytex</span><span class="o">::</span><span class="nf">tlmgr_update</span><span class="p">()</span>
+</code></pre></div>
+<p>If a TeX Live year transition causes repository-version problems, the TinyTeX documentation may recommend reinstalling:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tinytex</span><span class="o">::</span><span class="nf">reinstall_tinytex</span><span class="p">()</span>
+</code></pre></div>
+<p>Do not reinstall LaTeX as your first response to every compilation error. Most errors are source-code errors, missing packages, or path problems.</p>
+<hr />
+<h2 id="11-if-vs-code-cannot-find-tinytex">11. If VS Code cannot find TinyTeX<a class="headerlink" href="#11-if-vs-code-cannot-find-tinytex" title="Permanent link">&para;</a></h2>
+<p>Symptom:</p>
+<div class="highlight"><pre><span></span><code>spawn latexmk ENOENT
+</code></pre></div>
+<p>or the terminal says:</p>
+<div class="highlight"><pre><span></span><code>latexmk: command not found
+</code></pre></div>
+<p>Try in this order:</p>
+<ol>
+<li>restart VS Code;</li>
+<li>open a new terminal;</li>
+<li>restart your computer;</li>
+<li>check <code>pdflatex --version</code>;</li>
+<li>check <code>latexmk --version</code>;</li>
+<li>confirm TinyTeX is installed;</li>
+<li>consult TinyTeX PATH documentation.</li>
+</ol>
+<p>If TinyTeX was installed from R, you can check its location with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tinytex</span><span class="o">::</span><span class="nf">tinytex_root</span><span class="p">()</span>
+</code></pre></div>
+<p>You can also ask TinyTeX to re-register itself:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tinytex</span><span class="o">::</span><span class="nf">use_tinytex</span><span class="p">()</span>
+</code></pre></div>
+<p>Then restart VS Code.</p>
+<hr />
+<h2 id="12-should-i-install-mactextex-livemiktex-instead">12. Should I install MacTeX/TeX Live/MiKTeX instead?<a class="headerlink" href="#12-should-i-install-mactextex-livemiktex-instead" title="Permanent link">&para;</a></h2>
+<p>You can. TinyTeX is not mandatory.</p>
+<h3 id="tinytex">TinyTeX<a class="headerlink" href="#tinytex" title="Permanent link">&para;</a></h3>
+<p>Good if you want:</p>
+<ul>
+<li>a smaller installation;</li>
+<li>cross-platform behavior;</li>
+<li>integration with R/R Markdown/Quarto;</li>
+<li>a TeX Live-based system.</li>
+</ul>
+<h3 id="mactex">MacTeX<a class="headerlink" href="#mactex" title="Permanent link">&para;</a></h3>
+<p>Good if you are on macOS and prefer a traditional comprehensive installation with many packages already included.</p>
+<h3 id="tex-live">TeX Live<a class="headerlink" href="#tex-live" title="Permanent link">&para;</a></h3>
+<p>Good if you want the standard full TeX ecosystem and disk size is not a concern.</p>
+<h3 id="miktex">MiKTeX<a class="headerlink" href="#miktex" title="Permanent link">&para;</a></h3>
+<p>Common on Windows and can automatically install missing packages.</p>
+<p>For this repository, any normal modern LaTeX distribution should work. TinyTeX is recommended because it is relatively lightweight and works especially well for researchers who already use R or Quarto.</p>
+<hr />
+<h2 id="13-vs-code-quality-of-life-setup">13. VS Code quality-of-life setup<a class="headerlink" href="#13-vs-code-quality-of-life-setup" title="Permanent link">&para;</a></h2>
+<p>For beginners, <strong>do not copy a huge <code>settings.json</code> from the internet</strong>.</p>
+<p>Start with LaTeX Workshop defaults. Change settings only when you understand why.</p>
+<p>Useful features to learn gradually:</p>
+<ul>
+<li>Build LaTeX project;</li>
+<li>View LaTeX PDF;</li>
+<li>SyncTeX: jump between source and PDF;</li>
+<li>autocomplete for <code>\ref</code>, <code>\cite</code>, and commands;</li>
+<li>error/warning navigation;</li>
+<li>recipe selection when you later need XeLaTeX/LuaLaTeX.</li>
+</ul>
+<p>For the templates in this repository, a standard <code>latexmk</code>/pdfLaTeX workflow is a good default unless the document explicitly says otherwise.</p>
+<hr />
+<h2 id="14-rstudio-tinytex">14. RStudio + TinyTeX<a class="headerlink" href="#14-rstudio-tinytex" title="Permanent link">&para;</a></h2>
+<p>If you already use RStudio, you may not need VS Code immediately.</p>
+<p>TinyTeX works especially well with:</p>
+<ul>
+<li>R Markdown;</li>
+<li>Quarto;</li>
+<li>PDF reports;</li>
+<li>automatically generated regression tables and figures.</li>
+</ul>
+<p>Install:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">install.packages</span><span class="p">(</span><span class="s">"tinytex"</span><span class="p">)</span>
+<span class="n">tinytex</span><span class="o">::</span><span class="nf">install_tinytex</span><span class="p">(</span><span class="n">bundle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TinyTeX"</span><span class="p">)</span>
+</code></pre></div>
+<p>You can later use VS Code for the paper source while continuing to run R code in RStudio.</p>
+<p>A very common research workflow is:</p>
+<div class="highlight"><pre><span></span><code>R/Stata/Python → generate tables/figures → LaTeX paper imports them
+</code></pre></div>
+<hr />
+<h2 id="15-github-is-optional-at-first">15. GitHub is optional at first<a class="headerlink" href="#15-github-is-optional-at-first" title="Permanent link">&para;</a></h2>
+<p>Do not try to learn LaTeX, Git, GitHub, VS Code, R, and the terminal on the same day.</p>
+<h3 id="beginner-level">Beginner level<a class="headerlink" href="#beginner-level" title="Permanent link">&para;</a></h3>
+<p>Download the repository as ZIP.</p>
+<h3 id="next-level">Next level<a class="headerlink" href="#next-level" title="Permanent link">&para;</a></h3>
+<p>Use GitHub Desktop.</p>
+<h3 id="later">Later<a class="headerlink" href="#later" title="Permanent link">&para;</a></h3>
+<p>Learn Git commands such as <code>clone</code>, <code>pull</code>, <code>commit</code>, and <code>push</code> if your research workflow benefits from them.</p>
+<hr />
+<h2 id="16-public-repository-safety">16. Public-repository safety<a class="headerlink" href="#16-public-repository-safety" title="Permanent link">&para;</a></h2>
+<p>Never commit secrets or restricted research materials.</p>
+<p>Before pushing to GitHub, check for:</p>
+<ul>
+<li>raw restricted data;</li>
+<li>student or participant identifiers;</li>
+<li>API tokens;</li>
+<li>passwords;</li>
+<li>private SSH keys;</li>
+<li>proprietary datasets;</li>
+<li>referee reports;</li>
+<li>confidential coauthor drafts.</li>
+</ul>
+<p>Use <code>.gitignore</code>, but do not rely on it blindly. Once sensitive material is committed and pushed, deleting the visible file may not remove it from Git history.</p>
+<hr />
+<h2 id="17-setup-decision-tree">17. Setup decision tree<a class="headerlink" href="#17-setup-decision-tree" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Do you want zero installation?
+│
+├── Yes → Use Overleaf.
+│
+└── No
+    │
+    ├── Do you prefer a visual editor and want to avoid raw LaTeX source?
+    │   │
+    │   └── Yes → Install a TeX distribution, then install LyX.
+    │
+    ├── Do you already use R/RStudio or Quarto?
+    │   │
+    │   ├── Yes → Install TinyTeX from R.
+    │   │          Use RStudio/Quarto and/or VS Code.
+    │   │
+    │   └── No → Install VS Code + LaTeX Workshop.
+    │              Install TinyTeX using the standalone instructions.
+    │
+    └── If local setup becomes frustrating → use Overleaf first and return later.
+</code></pre></div>
+<hr />
+<h2 id="18-five-minute-sanity-checklist">18. Five-minute sanity checklist<a class="headerlink" href="#18-five-minute-sanity-checklist" title="Permanent link">&para;</a></h2>
+<p>Before debugging your document, confirm:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> the file ends in <code>.tex</code>;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> you opened the correct project folder;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>pdflatex --version</code> works locally;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>latexmk --version</code> works locally;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> LaTeX Workshop is installed;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> you are building the intended root <code>.tex</code> file;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> image paths are relative and correct;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> bibliography files exist if cited;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> the first real error in the log is identified;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> you tried the minimal installation-test file.</li>
+</ul>
+<hr />
+<h2 id="official-setup-links">Official setup links<a class="headerlink" href="#official-setup-links" title="Permanent link">&para;</a></h2>
+<ul>
+<li>LyX: <a href="https://www.lyx.org/">https://www.lyx.org/</a></li>
+<li>LyX download: <a href="https://www.lyx.org/Download">https://www.lyx.org/Download</a></li>
+<li>
+<p>LyX documentation: <a href="https://www.lyx.org/Documentation">https://www.lyx.org/Documentation</a></p>
+</li>
+<li>
+<p>Overleaf: <a href="https://www.overleaf.com/">https://www.overleaf.com/</a></p>
+</li>
+<li>Overleaf Learn: <a href="https://www.overleaf.com/learn">https://www.overleaf.com/learn</a></li>
+<li>VS Code: <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></li>
+<li>LaTeX Workshop: <a href="https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop">https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop</a></li>
+<li>TinyTeX: <a href="https://yihui.org/tinytex/">https://yihui.org/tinytex/</a></li>
+<li>TinyTeX releases: <a href="https://github.com/rstudio/tinytex-releases">https://github.com/rstudio/tinytex-releases</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../learn/troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Troubleshooting">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../downloads/" class="md-footer__link md-footer__link--next" aria-label="Next: Downloads">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Downloads
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Ning Zhang &middot; Licensed under the <a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/LICENSE">MIT License</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5.3 Getting public data by code – Reading Python for Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/05-workflow/04-checking-ai.html" rel="next">
+<link href="../../lessons/05-workflow/02-folders-paths-scripts.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles-3b041e5f41be.css">
+<script defer src="/site.js"></script>
+<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
+.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
+.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
+.econ-nav a:hover{text-decoration:underline}</style></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
+<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
+<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Reading Python for Research</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#read"> 
+<span class="menu-text">Getting Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../lessons/index.html" aria-current="page"> 
+<span class="menu-text">Go Deeper</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../reference/index.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/05-workflow/01-local-installation.html">Part 5 · Reproducible workflow</a></li><li class="breadcrumb-item"><a href="../../lessons/05-workflow/03-public-data.html">5.3 Getting public data by code</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Go Deeper</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 0 · Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/01-what-python-is-for.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.1 What Python is for in social science</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/02-first-notebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.2 Your first notebook, in the browser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/00-start/03-how-to-learn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.3 How to use this course and get unstuck</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 1 · Python basics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/01-values-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Values and variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/02-lists-dictionaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Lists and dictionaries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/03-decisions-repetition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Making decisions and repeating things</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/04-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Functions: using them and writing your own</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/05-reading-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 Reading error messages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01-basics/06-importing-libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Importing libraries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 2 · Working with data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/01-loading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Loading data and looking at it</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/02-selecting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Selecting rows and columns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/03-transforming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Creating and transforming variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/04-missing-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4 Missing values and data types</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/05-group-summaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.5 Group summaries: the pivot table lesson</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/06-combining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.6 Combining datasets safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/07-reshaping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.7 Wide and long data; panel structure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02-data/08-dates-time-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.8 Dates and time series basics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 3 · Visualization</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/01-first-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 First plots from a DataFrame</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/02-readable-charts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Making a chart readable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/03-groups-small-multiples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Comparing groups and small multiples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03-viz/04-saving-figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Saving figures for a paper or slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part 4 · Statistics and regression</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/01-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Descriptive statistics and a Table 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/02-correlation-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 Correlation and simple OLS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/03-multiple-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 Multiple regression, categories and interactions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/04-robust-clustered.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 Robust and clustered standard errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/05-fixed-effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 Fixed effects and panel models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04-regression/06-regression-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Regression tables you can share</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part 5 · Reproducible workflow</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/01-local-installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Optional local Python installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/02-folders-paths-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Folders, paths, notebooks and scripts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/03-public-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5.3 Getting public data by code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05-workflow/04-checking-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4 Checking AI coding assistance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part 6 · Guided projects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guided projects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">6.1 Fertility and income</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/01-fertility-income/01-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Fertility and income in 2019 · Starter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/01-fertility-income/02-solution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Fertility and income in 2019 · Complete solution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">6.2 Internet use and urbanization</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/02-internet-urban/01-starter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Internet use and urbanization in 2019 · Starter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects/02-internet-urban/02-solution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Internet use and urbanization in 2019 · Complete solution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/stata-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stata → Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/r-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R → Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">pandas quick reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common errors and fixes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#you-will-learn" id="toc-you-will-learn" class="nav-link active" data-scroll-target="#you-will-learn">You will learn</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example">Worked example</a>
+  <ul class="collapse">
+  <li><a href="#inspect-a-tiny-response-before-making-a-table" id="toc-inspect-a-tiny-response-before-making-a-table" class="nav-link" data-scroll-target="#inspect-a-tiny-response-before-making-a-table">Inspect a tiny response before making a table</a></li>
+  <li><a href="#prepare-the-pinned-public-data-snapshot" id="toc-prepare-the-pinned-public-data-snapshot" class="nav-link" data-scroll-target="#prepare-the-pinned-public-data-snapshot">Prepare the pinned public-data snapshot</a></li>
+  <li><a href="#describe-the-request-explicitly" id="toc-describe-the-request-explicitly" class="nav-link" data-scroll-target="#describe-the-request-explicitly">Describe the request explicitly</a></li>
+  <li><a href="#inspect-the-actual-response-and-pagination" id="toc-inspect-the-actual-response-and-pagination" class="nav-link" data-scroll-target="#inspect-the-actual-response-and-pagination">Inspect the actual response and pagination</a></li>
+  <li><a href="#flatten-only-the-fields-you-need" id="toc-flatten-only-the-fields-you-need" class="nav-link" data-scroll-target="#flatten-only-the-fields-you-need">Flatten only the fields you need</a></li>
+  <li><a href="#use-geography-metadata-to-exclude-aggregates" id="toc-use-geography-metadata-to-exclude-aggregates" class="nav-link" data-scroll-target="#use-geography-metadata-to-exclude-aggregates">Use geography metadata to exclude aggregates</a></li>
+  <li><a href="#record-rights-and-version-before-using-results" id="toc-record-rights-and-version-before-using-results" class="nav-link" data-scroll-target="#record-rights-and-version-before-using-results">Record rights and version before using results</a></li>
+  </ul></li>
+  <li><a href="#try-it" id="toc-try-it" class="nav-link" data-scroll-target="#try-it">Try it</a>
+  <ul class="collapse">
+  <li><a href="#reconcile-the-missingness-with-the-prepared-project-csv." id="toc-reconcile-the-missingness-with-the-prepared-project-csv." class="nav-link" data-scroll-target="#reconcile-the-missingness-with-the-prepared-project-csv.">1. Reconcile the missingness with the prepared project CSV.</a></li>
+  <li><a href="#identify-a-changed-file-using-its-fingerprint." id="toc-identify-a-changed-file-using-its-fingerprint." class="nav-link" data-scroll-target="#identify-a-changed-file-using-its-fingerprint.">2. Identify a changed file using its fingerprint.</a></li>
+  <li><a href="#state-the-sample-available-for-the-next-project." id="toc-state-the-sample-available-for-the-next-project." class="nav-link" data-scroll-target="#state-the-sample-available-for-the-next-project.">3. State the sample available for the next project.</a></li>
+  </ul></li>
+  <li><a href="#when-it-goes-wrong" id="toc-when-it-goes-wrong" class="nav-link" data-scroll-target="#when-it-goes-wrong">When it goes wrong</a>
+  <ul class="collapse">
+  <li><a href="#the-response-structure-is-guessed" id="toc-the-response-structure-is-guessed" class="nav-link" data-scroll-target="#the-response-structure-is-guessed">The response structure is guessed</a></li>
+  <li><a href="#a-changed-input-is-accepted-without-review" id="toc-a-changed-input-is-accepted-without-review" class="nav-link" data-scroll-target="#a-changed-input-is-accepted-without-review">A changed input is accepted without review</a></li>
+  </ul></li>
+  <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/05-workflow/01-local-installation.html">Part 5 · Reproducible workflow</a></li><li class="breadcrumb-item"><a href="../../lessons/05-workflow/03-public-data.html">5.3 Getting public data by code</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5.3 Getting public data by code</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="lesson-tools">
+<p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/05-workflow/03-public-data.ipynb" class="btn btn-primary">Open in Colab</a> <a href="/python/downloads/05-workflow/03-public-data.ipynb" class="btn btn-outline-secondary">Download notebook</a></p>
+</div>
+<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If the GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. Each notebook starts afresh.</p>
+<p><strong>Time:</strong> about 35–40 minutes, including practice. <strong>Before you begin:</strong> Complete <a href="../../lessons/05-workflow/02-folders-paths-scripts.html">5.2 Folders, paths, notebooks and scripts</a>.</p>
+<section id="you-will-learn" class="level2">
+<h2 class="anchored" data-anchor-id="you-will-learn">You will learn</h2>
+<ul>
+<li>Read a documented API response and check its pagination.</li>
+<li>Separate an observation year from a retrieval date and a data revision.</li>
+<li>Verify a frozen input, preserve missingness and document reuse rights.</li>
+</ul>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>An <strong>API</strong> is a documented way for a program to request information from a service. It is not a guarantee of open reuse rights, a complete response or a permanently unchanged dataset. <strong>JSON</strong> is a text format containing named fields and lists. We first parse made-up numbers, then inspect the actual World Bank API snapshots used in the guided projects. The country-question workflow in lesson 5.2 uses the same principle: obtain an exact public input, check it, and keep provenance beside the analysis.</p>
+</section>
+<section id="worked-example" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example">Worked example</h2>
+<section id="inspect-a-tiny-response-before-making-a-table" class="level3">
+<h3 class="anchored" data-anchor-id="inspect-a-tiny-response-before-making-a-table">Inspect a tiny response before making a table</h3>
+<p>This text represents a made-up API response for fictional economies. JSON uses null for an absent value; Python converts it to None. Parse the text before selecting its records.</p>
+<div id="cell-005" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fictional_json <span class="op">=</span> <span class="st">'{"year": 2019, "records": [{"economy": "Northland", "internet_pct": 60.0}, {"economy": "Eastria", "internet_pct": null}]}'</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>fictional <span class="op">=</span> json.loads(fictional_json)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fictional[<span class="st">"year"</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fictional[<span class="st">"records"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2019
+[{'economy': 'Northland', 'internet_pct': 60.0}, {'economy': 'Eastria', 'internet_pct': None}]</code></pre>
+</div>
+</div>
+<p>One value is missing, not zero. A key such as records is defined by this fictional service; real APIs can have different structures. Read the provider’s documentation rather than guessing a table layout.</p>
+</section>
+<section id="prepare-the-pinned-public-data-snapshot" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-pinned-public-data-snapshot">Prepare the pinned public-data snapshot</h3>
+<p>Run this prepared setup. It uses the course files locally or recreates the exact frozen public-data snapshot bundled in this notebook. It verifies each checksum. The source observations are from 2019; the snapshot was retrieved on 2026-11-11. No account, key or private records are needed.</p>
+<div id="cell-008" class="cell" data-tags="[&quot;course-project-data-setup&quot;]" data-execution_count="2">
+<details class="code-fold">
+<summary>Prepared project-data setup</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> base64</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> zlib</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Frozen public-data snapshots, generated from the rights-documented course inputs.</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>expected_files <span class="op">=</span> {<span class="st">'raw/wb-internet-2019.json'</span>: <span class="st">'1c576afd87af68e35ba7142745ce821879337aa7812d860ae87b324f983f3a87'</span>, <span class="st">'raw/wb-economies.json'</span>: <span class="st">'c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce'</span>, <span class="st">'internet_urban_2019.csv'</span>: <span class="st">'95a88e1697502cff165ac757b29e8bac5c361c97615e4701b1dbfdd4d6a839e9'</span>}</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>saved_snapshots <span class="op">=</span> {<span class="st">'raw/wb-internet-2019.json'</span>: <span class="st">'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'</span>, <span class="st">'raw/wb-economies.json'</span>: <span class="st">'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'</span>, <span class="st">'internet_urban_2019.csv'</span>: <span class="st">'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'</span>}</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>data_paths <span class="op">=</span> {}</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, expected <span class="kw">in</span> expected_files.items():</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    destination <span class="op">=</span> Path(<span class="st">'data'</span>) <span class="op">/</span> name</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> destination.exists():</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        raw <span class="op">=</span> destination.read_bytes()</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        raw <span class="op">=</span> zlib.decompress(base64.b64decode(saved_snapshots[name]))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hashlib.sha256(raw).hexdigest() <span class="op">!=</span> expected:</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f'Changed project input: </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">. Review its source before continuing.'</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    destination.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    destination.write_bytes(raw)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    data_paths[name] <span class="op">=</span> destination</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Verified project data:'</span>, <span class="st">', '</span>.join(data_paths))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Verified project data: raw/wb-internet-2019.json, raw/wb-economies.json, internet_urban_2019.csv</code></pre>
+</div>
+</div>
+<p>Look for <strong>Verified project data</strong>. The <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data dictionary</a> records raw API URLs, licenses, transformations and limitations. A frozen snapshot makes the exercise reproducible; it does not make the observations current.</p>
+</section>
+<section id="describe-the-request-explicitly" class="level3">
+<h3 class="anchored" data-anchor-id="describe-the-request-explicitly">Describe the request explicitly</h3>
+<p>Build the World Bank URL from the indicator code and query parameters. urlencode handles query punctuation. This URL describes the original API request; we read the frozen response below so a normal rerun does not silently switch to a revised dataset.</p>
+<div id="cell-011" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.parse <span class="im">import</span> urlencode</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>indicator <span class="op">=</span> <span class="st">"IT.NET.USER.ZS"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>base_url <span class="op">=</span> <span class="ss">f"https://api.worldbank.org/v2/country/all/indicator/</span><span class="sc">{</span>indicator<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> urlencode({<span class="st">"date"</span>: <span class="st">"2019"</span>, <span class="st">"format"</span>: <span class="st">"json"</span>, <span class="st">"per_page"</span>: <span class="dv">1000</span>})</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>request_url <span class="op">=</span> base_url <span class="op">+</span> <span class="st">"?"</span> <span class="op">+</span> query</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(request_url)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?date=2019&amp;format=json&amp;per_page=1000</code></pre>
+</div>
+</div>
+<p>date selects the observation year, format requests JSON and per_page requests up to 1000 records. A server can still paginate; always inspect its returned metadata. No API key appears in this request. Other services may require credentials; never put a private key in a shared notebook or URL.</p>
+</section>
+<section id="inspect-the-actual-response-and-pagination" class="level3">
+<h3 class="anchored" data-anchor-id="inspect-the-actual-response-and-pagination">Inspect the actual response and pagination</h3>
+<p>Load the pinned JSON bytes. This API uses a two-element list: a metadata dictionary followed by observations. We explicitly refuse an incomplete multi-page response rather than treating its first page as the world.</p>
+<div id="cell-014" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>payload <span class="op">=</span> json.loads(data_paths[<span class="st">"raw/wb-internet-2019.json"</span>].read_text())</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>response_info, observations <span class="op">=</span> payload</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response_info)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> response_info[<span class="st">"pages"</span>] <span class="op">!=</span> <span class="dv">1</span> <span class="kw">or</span> response_info[<span class="st">"total"</span>] <span class="op">!=</span> <span class="bu">len</span>(observations):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Incomplete response: retrieve and validate every page before analysis."</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"API records:"</span>, <span class="bu">len</span>(observations))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'page': 1, 'pages': 1, 'per_page': 1000, 'total': 266, 'sourceid': '2', 'lastupdated': '2026-11-11'}
+API records: 266</code></pre>
+</div>
+</div>
+<p>The snapshot has 266 records and one page. Its lastupdated field is 2026-11-11, while each observation is for 2019. Retrieval date, database update date and observation year answer different questions. The API can revise older estimates, so the URL alone is not a complete version identifier.</p>
+</section>
+<section id="flatten-only-the-fields-you-need" class="level3">
+<h3 class="anchored" data-anchor-id="flatten-only-the-fields-you-need">Flatten only the fields you need</h3>
+<p>A loop creates one simple record per observation. countryiso3code is the source economy code, while country.value is its display name. We preserve missing indicator values.</p>
+<div id="cell-017" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>records <span class="op">=</span> []</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> observations:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    records.append({<span class="st">"economy_code"</span>: row[<span class="st">"countryiso3code"</span>], <span class="st">"api_name"</span>: row[<span class="st">"country"</span>][<span class="st">"value"</span>], <span class="st">"year"</span>: <span class="bu">int</span>(row[<span class="st">"date"</span>]), <span class="st">"internet_pct"</span>: row[<span class="st">"value"</span>]})</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>api_table <span class="op">=</span> pd.DataFrame(records)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(api_table[[<span class="st">"economy_code"</span>, <span class="st">"api_name"</span>, <span class="st">"year"</span>, <span class="st">"internet_pct"</span>]].head())</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Blank codes:"</span>, api_table[<span class="st">"economy_code"</span>].eq(<span class="st">""</span>).<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  economy_code                        api_name  year  internet_pct
+0          AFE     Africa Eastern and Southern  2019          21.6
+1          AFW      Africa Western and Central  2019          28.5
+2          ARB                      Arab World  2019           NaN
+3          CSS          Caribbean small states  2019           NaN
+4          CEB  Central Europe and the Baltics  2019           NaN
+Blank codes: 5</code></pre>
+</div>
+</div>
+<p>Five income aggregates have blank three-character codes in this response. Other aggregates have nonblank codes. Dropping blank codes alone would still leave regional totals mixed with individual economies, and could double-count observations.</p>
+</section>
+<section id="use-geography-metadata-to-exclude-aggregates" class="level3">
+<h3 class="anchored" data-anchor-id="use-geography-metadata-to-exclude-aggregates">Use geography metadata to exclude aggregates</h3>
+<p>The pinned country metadata classifies aggregates with region.id equal to NA. Build a lookup of individual economies and join it to the API records. The metadata were retrieved in 2026; these labels are not a reconstructed 2019 classification.</p>
+<div id="cell-020" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>metadata <span class="op">=</span> json.loads(data_paths[<span class="st">"raw/wb-economies.json"</span>].read_text())[<span class="dv">1</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>economy_rows <span class="op">=</span> []</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> metadata:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> row[<span class="st">"region"</span>][<span class="st">"id"</span>] <span class="op">!=</span> <span class="st">"NA"</span>:</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        economy_rows.append({<span class="st">"economy_code"</span>: row[<span class="st">"id"</span>], <span class="st">"economy"</span>: row[<span class="st">"name"</span>], <span class="st">"region"</span>: row[<span class="st">"region"</span>][<span class="st">"value"</span>].strip()})</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>economy_lookup <span class="op">=</span> pd.DataFrame(economy_rows)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>individual_records <span class="op">=</span> api_table.loc[api_table[<span class="st">"economy_code"</span>].ne(<span class="st">""</span>)]</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>verified_economies <span class="op">=</span> individual_records.merge(economy_lookup, on<span class="op">=</span><span class="st">"economy_code"</span>, how<span class="op">=</span><span class="st">"inner"</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Individual economies:"</span>, <span class="bu">len</span>(verified_economies))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing internet-use values:"</span>, verified_economies[<span class="st">"internet_pct"</span>].isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Individual economies: 217
+Missing internet-use values: 28</code></pre>
+</div>
+</div>
+<p>Now there are 217 economy observations and 28 missing internet-use estimates. An economy may be a country or territory; these labels are not a claim about sovereignty. Excluding aggregates and deciding how to handle missing indicators are separate operations.</p>
+</section>
+<section id="record-rights-and-version-before-using-results" class="level3">
+<h3 class="anchored" data-anchor-id="record-rights-and-version-before-using-results">Record rights and version before using results</h3>
+<p>The World Bank metadata for <a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IT.NET.USER.ZS">internet use</a> explicitly identifies <strong>CC BY 4.0</strong> and asks users to cite the <strong>International Telecommunication Union</strong>. The <a href="https://datacatalog.worldbank.org/public-licenses">World Bank data terms</a> include additional conditions. Publicly accessible does not mean every input has the same license. Document provider, exact request, retrieval date, observation year, source license, transformations and exclusions. The course’s original material still has no selected license.</p>
+<p>The committed raw response is retained unchanged, and a SHA-256 checksum identifies its bytes. A checksum is a fingerprint, not evidence that a provider’s definition or measurements are correct. If a live download changes, keep the earlier input and investigate the revision. Do not simply replace the expected checksum to make an analysis pass.</p>
+<p>The prepared setup cell recreates this notebook’s bundled public-data snapshot when local inputs are absent and verifies its bytes. Bundling the small, licensed snapshot keeps the browser exercise independent of repository access and prevents a live API revision from changing an old exercise. This separates reproducible learning from a live API update. For real research, plan an explicit refresh step, review new metadata and preserve the old version with the results that used it. Check rate limits and reuse terms before automating repeated requests.</p>
+</section>
+</section>
+<section id="try-it" class="level2">
+<h2 class="anchored" data-anchor-id="try-it">Try it</h2>
+<p>Work in your own copy. Add a cell for each task and attempt it before reading a solution.</p>
+<section id="reconcile-the-missingness-with-the-prepared-project-csv." class="level3">
+<h3 class="anchored" data-anchor-id="reconcile-the-missingness-with-the-prepared-project-csv.">1. Reconcile the missingness with the prepared project CSV.</h3>
+<details>
+<summary>
+Solution 1
+</summary>
+<p>Run this solution after your own attempt.</p>
+<div id="cell-025" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>prepared <span class="op">=</span> pd.read_csv(data_paths[<span class="st">"internet_urban_2019.csv"</span>])</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(prepared), prepared[<span class="st">"internet_pct"</span>].isna().<span class="bu">sum</span>())</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> prepared.merge(verified_economies[[<span class="st">"economy_code"</span>, <span class="st">"internet_pct"</span>]], on<span class="op">=</span><span class="st">"economy_code"</span>, validate<span class="op">=</span><span class="st">"one_to_one"</span>, suffixes<span class="op">=</span>(<span class="st">"_csv"</span>, <span class="st">"_api"</span>))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>pd.testing.assert_series_equal(comparison[<span class="st">"internet_pct_csv"</span>], comparison[<span class="st">"internet_pct_api"</span>], check_names<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Values and missingness agree."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>217 28
+Values and missingness agree.</code></pre>
+</div>
+</div>
+<p>The CSV retains all 217 economies, including 28 missing internet-use values. A missing value should survive a faithful transformation rather than being turned into a zero or silently removed.</p>
+</details>
+</section>
+<section id="identify-a-changed-file-using-its-fingerprint." class="level3">
+<h3 class="anchored" data-anchor-id="identify-a-changed-file-using-its-fingerprint.">2. Identify a changed file using its fingerprint.</h3>
+<details>
+<summary>
+Solution 2
+</summary>
+<p>Run this solution after your own attempt.</p>
+<div id="cell-028" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>original_bytes <span class="op">=</span> data_paths[<span class="st">"raw/wb-internet-2019.json"</span>].read_bytes()</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>original_hash <span class="op">=</span> hashlib.sha256(original_bytes).hexdigest()</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>changed_hash <span class="op">=</span> hashlib.sha256(original_bytes <span class="op">+</span> <span class="st">b" "</span>).hexdigest()</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Same bytes:"</span>, original_hash <span class="op">==</span> changed_hash)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Same bytes: False</code></pre>
+</div>
+</div>
+<p>Even adding whitespace changes the byte fingerprint, although parsed values might agree. A checksum failure requires inspecting both the version and the substantive content; it is not automatically evidence of changed statistics.</p>
+</details>
+</section>
+<section id="state-the-sample-available-for-the-next-project." class="level3">
+<h3 class="anchored" data-anchor-id="state-the-sample-available-for-the-next-project.">3. State the sample available for the next project.</h3>
+<details>
+<summary>
+Solution 3
+</summary>
+<p>Run this solution after your own attempt.</p>
+<div id="cell-031" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>complete_pairs <span class="op">=</span> prepared.dropna(subset<span class="op">=</span>[<span class="st">"internet_pct"</span>, <span class="st">"urban_pct"</span>])</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Complete pairs:"</span>, <span class="bu">len</span>(complete_pairs))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Observation years:"</span>, complete_pairs[<span class="st">"year"</span>].unique().tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Complete pairs: 189
+Observation years: [2019]</code></pre>
+</div>
+</div>
+<p>There are 189 complete pairs for 2019. These observations are not a random sample of all people, and economies with missing estimates may differ systematically from those retained.</p>
+</details>
+</section>
+</section>
+<section id="when-it-goes-wrong" class="level2">
+<h2 class="anchored" data-anchor-id="when-it-goes-wrong">When it goes wrong</h2>
+<p>These demonstrations catch a specific intended error so the notebook continues. Unexpected errors elsewhere should still stop execution.</p>
+<section id="the-response-structure-is-guessed" class="level3">
+<h3 class="anchored" data-anchor-id="the-response-structure-is-guessed">The response structure is guessed</h3>
+<p>Our fictional response did not use the key data.</p>
+<div id="cell-035" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    fictional[<span class="st">"data"</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">KeyError</span> <span class="im">as</span> error:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>KeyError: 'data'</code></pre>
+</div>
+</div>
+<p>Inspect the JSON type, actual keys and official API documentation. A successful HTTP response can even be an HTML notice rather than the JSON data you expected.</p>
+</section>
+<section id="a-changed-input-is-accepted-without-review" class="level3">
+<h3 class="anchored" data-anchor-id="a-changed-input-is-accepted-without-review">A changed input is accepted without review</h3>
+<p>This explicit guard rejects different bytes, rather than changing the original file.</p>
+<div id="cell-038" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hashlib.sha256(original_bytes <span class="op">+</span> <span class="st">b" "</span>).hexdigest() <span class="op">!=</span> original_hash:</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Input fingerprint changed; preserve the previous version and inspect the update."</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> error:</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ValueError: Input fingerprint changed; preserve the previous version and inspect the update.</code></pre>
+</div>
+</div>
+<p>Do not catch every error and continue with whatever old or partial data happen to be present. Make failed downloads, incomplete pages and changed versions visible.</p>
+</section>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
+<ul>
+<li>An API is a transport and format contract, not a data-quality or reuse guarantee.</li>
+<li>Check response structure, pagination, keys, units, missingness and geography.</li>
+<li>Keep observation year, retrieval date and update date separate.</li>
+<li>Preserve exact inputs and review revisions before changing a pinned analysis.</li>
+</ul>
+<p><strong>Next:</strong> <a href="../../lessons/05-workflow/04-checking-ai.html">5.4 Checking AI coding assistance</a>.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+window.addEventListener('load', () => {
+  const viewer = window.lightboxQuarto;
+  if (!viewer) return;
+  let openingLink = null;
+
+  // Remember the figure's link so Escape returns the reader to their place.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a.lightbox');
+    if (link) openingLink = link;
+  }, true);
+
+  viewer.on('open', () => {
+    const dialog = document.querySelector('.glightbox-container');
+    if (!dialog) return;
+    dialog.setAttribute('aria-label', 'Enlarged course figure');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.querySelector('button.gclose')?.focus();
+  });
+
+  viewer.on('slide_after_load', ({slideNode, trigger}) => {
+    const sourceAlt = trigger?.querySelector('img')?.alt;
+    const image = slideNode.querySelector('.gslide-image img');
+    if (image && sourceAlt) image.alt = sourceAlt;
+    const caption = slideNode.querySelector('.gslide-description');
+    if (caption) {
+      caption.tabIndex = 0;
+      caption.setAttribute('role', 'region');
+      caption.setAttribute('aria-label', 'Figure caption');
+    }
+  });
+
+  viewer.on('close', () => {
+    openingLink?.focus({preventScroll: true});
+    openingLink = null;
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ningzhanglab\.github\.io\/Python-for-Beginners\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/05-workflow/02-folders-paths-scripts.html" class="pagination-link" aria-label="5.2 Folders, paths, notebooks and scripts">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5.2 Folders, paths, notebooks and scripts</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../lessons/05-workflow/04-checking-ai.html" class="pagination-link" aria-label="5.4 Checking AI coding assistance">
+        <span class="nav-page-text">5.4 Checking AI coding assistance</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Ning Zhang · Economics &amp; social sciences</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Course in development · License undecided</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

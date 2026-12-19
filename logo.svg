@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc">
+  <title id="title">Demand and supply curves</title>
+  <desc id="desc">Two lines crossing at an equilibrium point.</desc>
+  <path d="M7 8v32h34" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linecap="round"/>
+  <path d="M9 11c8 3 14 8 18 14 4 6 9 10 18 13" fill="none" stroke="#252525" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M9 37c8-3 14-8 18-14 4-6 9-10 18-13" fill="none" stroke="#777" stroke-width="1.45" stroke-linecap="round"/>
+  <circle cx="25" cy="24" r="1.7" fill="#252525"/>
+</svg>
