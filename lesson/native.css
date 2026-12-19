@@ -534,3 +534,60 @@ econ-reader .original-pages :is(.admonition-title, .admonition > summary) {
 econ-reader .original-pages .original-title {
   clip: rect(0, 0, 0, 0);
 }
+/* Let Material preserve its high-contrast palette on dark devices. */
+body.reading-edition[data-md-color-scheme="default"] {
+  --action: #1f5c99;
+  --course-action: #1f5c99;
+}
+@media screen {
+  body.reading-edition[data-md-color-scheme="slate"] {
+    color-scheme: dark;
+    background: #12201f !important;
+    color: #f1f6f4 !important;
+    --paper: #12201f;
+    --sheet: #1b2b29;
+    --panel: #1b2b29;
+    --ink: #f1f6f4;
+    --soft: #bdd0ca;
+    --action: #8adbc6;
+    --line: #405451;
+    --md-default-bg-color: #12201f;
+    --md-typeset-color: #f1f6f4;
+    --md-typeset-a-color: #8adbc6;
+    --md-code-bg-color: #1b2b29;
+    --md-code-fg-color: #f1f6f4;
+  }
+  body.reading-edition[data-md-color-scheme="slate"]
+    econ-reader
+    .original-pages
+    main
+    :is(h2, h3, h4) {
+    color: #f1f6f4;
+  }
+  body.reading-edition[data-md-color-scheme="slate"]
+    econ-reader
+    .original-pages
+    main
+    a:not([class]) {
+    color: #8adbc6;
+  }
+  body.reading-edition[data-md-color-scheme="slate"]
+    econ-reader
+    .original-pages
+    main
+    :is(.admonition, blockquote, .box, .recap) {
+    color: #f1f6f4;
+    background: #1b2b29;
+  }
+  body.reading-edition[data-md-color-scheme="slate"] .ec-cover {
+    background: #12201f;
+    color: #f1f6f4;
+  }
+  body.reading-edition[data-md-color-scheme="slate"]
+    .ec-cover
+    .ec-actions
+    a:not(.ec-start),
+  body.reading-edition[data-md-color-scheme="slate"] .ec-cover .ec-note {
+    color: #8adbc6;
+  }
+}

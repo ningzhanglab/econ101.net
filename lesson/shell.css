@@ -218,3 +218,20 @@
     gap: 6px;
   }
 }
+@media screen {
+  :host-context([data-md-color-scheme="slate"]) {
+    --accent: #8adbc6;
+    --accent-soft: #1b2b29;
+    --ink: #f1f6f4;
+    --text: #f1f6f4;
+    --faint: #b2c5be;
+    --muted: #bdd0ca;
+    --line: #405451;
+    --bg: #12201f;
+    --panel: #1b2b29;
+    color-scheme: dark;
+  }
+  :host-context([data-md-color-scheme="slate"]) .results {
+    background: #12201f;
+  }
+}
