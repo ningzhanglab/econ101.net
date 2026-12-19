@@ -62,7 +62,15 @@ with sync_playwright() as pw:
             if name in ("", "read", "conversation"):
                 page.locator(".chart select").select_option("2002")
                 assert page.locator('g[data-year="2002"] circle:visible').count() == 142
-            assert page.locator(".econ-nav .ec-tools a").count() == 5
+            assert page.locator("econ-reader .topbar").is_visible()
+            assert page.locator("econ-reader #opening h1").is_visible()
+            page.locator("#focusBtn").click()
+            assert page.locator("econ-reader[focused]").count() == 1
+            page.locator("#focusBtn").click()
+            if width < 1300:
+                page.locator("[data-open-outline]").click()
+                assert page.locator("econ-reader .outline").is_visible()
+                page.keyboard.press("Escape")
             if name in ("ai", "github", "markdown", "python", "latex"):
                 assert page.locator(".ec-opening .ec-start").is_visible()
                 assert (
@@ -74,7 +82,7 @@ with sync_playwright() as pw:
                 assert page.locator(".ec-sheet").is_visible()
             if name == "ai":
                 assert "AI as Your Research Assistant" in page.title()
-                assert page.locator(".econ-nav").is_visible()
+                assert page.locator("econ-reader .prog").is_visible() == (width >= 1300)
             if name == "conversation":
                 assert page.locator(
                     'a[href="/ai/00_Start_Here/First_Conversation.html"]'
