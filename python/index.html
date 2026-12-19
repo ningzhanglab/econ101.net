@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e150db370d57f9553ed6cc07ce4a1f5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -118,13 +118,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="styles-3b041e5f41be.css">
-<script defer src="/site.js"></script>
-<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
-.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
-.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
-.econ-nav a:hover{text-decoration:underline}</style></head>
+<link rel="stylesheet" href="/reader.css"><script defer src="/site.js"></script></head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body data-course="python" data-opening class="nav-fixed quarto-light"><div class="econ-nav" data-pagefind-ignore>
+    <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Start here</a><a href="/guides/">Guides</a><a href="/workflows/">Workflows</a><a href="/reference/">Reference</a></div>
+    <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
+    <div class="ec-tools" role="navigation" aria-label="Course switcher"><a href="/ai/">AI</a><a href="/github/">GitHub</a><a href="/markdown/">Markdown</a><a href="/python/" aria-current="page">Python</a><a href="/latex/">LaTeX</a></div></div><div class="ec-cover"><div class="ec-opening">
+    <div><div class="ec-label">Guide 04 &nbsp; / &nbsp; 05</div>
+    <h1>Python</h1><p class="ec-deck">Read one line of code and see which countries enter a chart. Check whether the analysis answers your question.</p>
+    <div class="ec-actions"><a class="ec-start" href="#read">Read the example →</a><a href="lessons/">Go deeper</a><a href="reference/">Resources</a></div>
+    <div class="ec-note">Read here without an account. Only running and saving in Google Colab requires Google sign-in. You can also <a href="downloads/00-start/02-first-notebook.ipynb">download the notebook</a>.</div></div>
+    <div class="ec-sheet"><div class="ec-label">Income and life expectancy</div>
+<p><a href="lessons/income-life.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="lessons/income-life.svg" class="img-fluid" style="width:100.0%" alt="Across 142 countries in 2007, life expectancy generally rose with GDP per person but varied even among countries with similar incomes."></a></p>
+<p>Gapminder via Jennifer Bryan · 2007 historical extract. Each country counts equally. Equal horizontal distances mean equal ratios of inflation-adjusted GDP per person. The pattern shows an association.</p>
+</div>
+    </div></div><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -297,9 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
-<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
-<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+  <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -342,38 +349,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Reading Python for Research</h1>
-</div>
-
-
-
-<div class="quarto-title-meta column-page">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<div class="reading-grid">
-<div class="intro">
-<p><strong>Ning Zhang Lab · Research Tools</strong></p>
-<p>Can this code answer the question you asked? Read one line and see which countries enter the chart.</p>
-<p><strong>Do people live longer in richer countries?</strong> Each dot represents one country. As you look from left to right, where do the dots tend to sit?</p>
-<p><a href="#read" class="btn btn-primary">Read a data example</a></p>
-<p>Read here without an account. Only running and saving in Google Colab requires Google sign-in. You can also <a href="downloads/00-start/02-first-notebook.ipynb">download the notebook</a>.</p>
-</div>
-<div class="paper">
-<p><a href="lessons/income-life.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="lessons/income-life.svg" class="img-fluid" style="width:100.0%" alt="Across 142 countries in 2007, life expectancy generally rose with GDP per person but varied even among countries with similar incomes."></a></p>
-<p>Gapminder via Jennifer Bryan · 2007 historical extract. Each country counts equally. Equal horizontal distances mean equal ratios of inflation-adjusted GDP per person. The pattern shows an association.</p>
-</div>
-</div>
 <section id="read" class="level2">
 <h2 class="anchored" data-anchor-id="read">Getting Started</h2>
 <section id="which-year-did-we-actually-plot" class="level3">

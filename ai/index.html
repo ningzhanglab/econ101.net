@@ -8,14 +8,22 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
-<script defer src="/site.js"></script>
-<style>.econ-nav{background:#fafaf7;color:#21645a;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2vw;padding:8px 2%;border-bottom:1px solid #d9dfd8}
-.econ-nav a{color:inherit!important;font:600 clamp(12px,2vw,15px)/1.5 system-ui;text-decoration:none}
-.econ-nav a:first-child{font:600 clamp(16px,2vw,21px) Georgia,serif}
-.econ-nav a:hover{text-decoration:underline}</style></head>
-<body class="home guide"><div class="econ-nav" role="navigation" aria-label="Econ101" data-pagefind-ignore>
-<a href="/">Econ101</a><a href="/start/">Project</a><a href="/guides/">Guides</a>
-<a href="/reference/">Reference</a><a href="/search/">Search</a></div>
+<link rel="stylesheet" href="/reader.css"><script defer src="/site.js"></script></head>
+<body data-course="ai" data-opening class="home guide"><div class="econ-nav" data-pagefind-ignore>
+    <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Start here</a><a href="/guides/">Guides</a><a href="/workflows/">Workflows</a><a href="/reference/">Reference</a></div>
+    <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
+    <div class="ec-tools" role="navigation" aria-label="Course switcher"><a href="/ai/" aria-current="page">AI</a><a href="/github/">GitHub</a><a href="/markdown/">Markdown</a><a href="/python/">Python</a><a href="/latex/">LaTeX</a></div></div><div class="ec-cover"><div class="ec-opening">
+    <div><div class="ec-label">Guide 01 &nbsp; / &nbsp; 05</div>
+    <h1>AI for research</h1><p class="ec-deck">Ask for a plan before sharing data. Learn what an AI assistant can tell you and which claims you need to check.</p>
+    <div class="ec-actions"><a class="ec-start" href="00_Start_Here/First_Conversation.html">See a conversation →</a><a href="02_RA_Workflows/">Go deeper</a><a href="03_Templates/">Resources</a></div>
+    <div class="ec-note">Read along without an AI account.</div></div>
+    <div class="ec-sheet"><div class="ec-label">A first conversation</div>
+<p><strong>You</strong> · How could I compare income and life expectancy across countries in 2007?</p>
+<p><strong>AI · Simulated reply</strong> · Try a scatter plot with one dot per country. I would need the data to describe the pattern.</p>
+<p><strong>Keep</strong> the plan. Leave the result open.</p>
+</div>
+    </div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top-inner">
@@ -53,14 +61,7 @@
       
       
       <div class="content">
-<section class="hero"><div><p class="eyebrow">Ning Zhang Lab</p><h1>AI as Your Research Assistant</h1><p>Ask AI for a research plan. See what it can tell you before it has seen your data.</p>
-<p><strong><a class="primary" href="00_Start_Here/First_Conversation.html">See a first conversation</a></strong></p>
-<p>Read the example here. You need no AI account, paper or programming experience. To try it yourself later, open a chat tool you are allowed to use.</p>
-</div><blockquote>
-<p><strong>You</strong> · How could I compare income and life expectancy across countries in 2007?</p>
-<p><strong>AI · Simulated reply</strong> · Try a scatter plot with one dot per country. I would need the data to describe the pattern.</p>
-<p><strong>Keep</strong> the plan. Leave the result open.</p>
-</blockquote></section><div class="routes"><div>
+<div class="routes"><div>
 <h2 id="getting-started">Getting Started</h2>
 <p><a href="00_Start_Here/index.html">Follow six short steps</a> from your first question to a note you can save. If you already have a suitable account and a paper you may share, <a href="00_Start_Here/First_Task_In_15_Minutes.html">try a 15-minute paper summary</a>.</p>
 </div><div><h2 id="go-deeper">Go Deeper</h2>
