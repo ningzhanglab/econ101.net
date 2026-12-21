@@ -1,0 +1,34 @@
+{
+  "seed": 20261221,
+  "simulated": true,
+  "hours35": {
+    "eligible": 267,
+    "missing": 21,
+    "reported": 246,
+    "invalid_mean": 11.64,
+    "reported_mean": 21.09,
+    "simulated_full_mean": 20.91,
+    "by_education": {
+      "secondary": 15.56,
+      "college": 18.87,
+      "university": 22.67,
+      "postgraduate": 26.7
+    },
+    "slope": 1.87
+  },
+  "hours30": {
+    "eligible": 285,
+    "missing": 23,
+    "reported": 262,
+    "invalid_mean": 11.36,
+    "reported_mean": 21.05,
+    "simulated_full_mean": 20.86,
+    "by_education": {
+      "secondary": 15.34,
+      "college": 19.06,
+      "university": 22.73,
+      "postgraduate": 26.68
+    },
+    "slope": 1.88
+  }
+}

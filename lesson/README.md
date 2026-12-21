@@ -1,12 +1,13 @@
 # Reading layout
 
-The build uses the supplied template's CSS and toolbar, then builds course navigation from actual HTML titles. The example lesson, placeholder numbers and demo economics exercise are excluded. The hub regenerates its title index from the pinned course builds. Full-text search remains available at /search/. The reader's search field filters titles and sections.
+The build uses the supplied template's CSS and toolbar, then builds course navigation from actual HTML titles. The example lesson, placeholder numbers and demo economics exercise are excluded.
 
-- Edit the shared behavior in reader.js. It is compiled with the five tokens in build.py.
+- Edit the shared behavior in reader.js. It is compiled with its tokens in build.py.
 - Edit shell.css for the isolated layout and native.css for the existing editors and lesson text.
+- search-engine.js ranks results. The integrated site loads /search-index.json; a standalone snapshot embeds its own titles, headings and catalog aliases.
+- The shell shows breadcrumbs, the page title and one lead sentence. It adds no reading times, objectives or margin cards; a page's own content stays where it is.
 - All original article nodes stay in light DOM so original listeners, formulas, exercises, copy controls and links can keep working. Without JavaScript, the original course remains readable.
-- Check 320, 390, 1150 and 1440 px, print and keyboard navigation. Run python smoke.py after npm run build.
-- The header estimates reading time at 200 words per minute. The progress line measures scrolling. No accounts, invented completion scores or remote tracking.
+- Check 320 to 1440 px, print and keyboard navigation. Run python3 smoke.py after npm run build.
 
 ## Refresh standalone editions
 

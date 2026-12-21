@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { terms } from "../content/terms.js";
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+---
+
+<Base title="Glossary" lede="Words you meet across research tools, with the place each meaning belongs to.">
+  <dl class="x-terms">
+    {[...terms].sort((a, b) => a[0].localeCompare(b[0])).map(([term, where, meaning]) => (
+      <div id={slug(term)}><dt>{term} <small>{where}</small></dt><dd>{meaning}</dd></div>
+    ))}
+  </dl>
+</Base>

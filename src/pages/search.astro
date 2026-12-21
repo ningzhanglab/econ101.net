@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Search the textbook" search lede="Search words, commands, symbols or an error message. What you type stays in your browser.">
+  <form class="x-search" id="search" role="search" action="/search/">
+    <label>Search <input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
+    <label>Tool <select name="tool"><option value="">All</option><option value="hub">Econ101</option><option value="ai">AI</option><option value="github">GitHub</option><option value="markdown">Markdown</option><option value="python">Python</option><option value="latex">LaTeX</option></select></label>
+    <label>Type <select name="kind"><option value="">All</option><option>lesson</option><option>reference</option><option>error</option><option>example</option></select></label>
+  </form>
+  <p data-search-status role="status"></p>
+  <ol class="x-results" data-search-results></ol>
+  <noscript><p>Search needs JavaScript. Use <a href="/reference/">Reference</a> or <a href="/guides/">browse the tools</a>.</p></noscript>
+</Base>

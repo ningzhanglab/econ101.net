@@ -1,11 +1,11 @@
 /* One shared header and a worked example on every course. Pixel sizes isolate
    these elements from each book's different root font size. */
 :root {
-  --ec-ink: #202c29;
-  --ec-link: #195e54;
-  --ec-hair: #dce3df;
-  --ec-dim: #566862;
-  --ec-paper: #fbfcfa;
+  --ec-ink: #14171a;
+  --ec-link: #1f5c99;
+  --ec-hair: #e3e5e8;
+  --ec-dim: #505d69;
+  --ec-paper: #fbfbfa;
   --ec-type: EconText, system-ui, sans-serif;
   --ec-title: EconTitle, Georgia, serif;
 }
@@ -106,7 +106,7 @@
 }
 .ec-cover .ec-deck {
   font: 400 22px/1.45 var(--ec-type);
-  color: #40524d;
+  color: #505d69;
   margin: 19px 0 28px;
   max-width: 465px;
 }
@@ -294,7 +294,7 @@ body[data-course] .md-typeset {
 body[data-course]
   main
   :is(a.md-button--primary, a.primary, a.btn-primary, a.button:not(.continue)) {
-  background: #195e54;
+  background: #1f5c99;
   color: white;
   border-radius: 6px;
   border: 0;
@@ -331,29 +331,6 @@ body[data-opening] .bar .brand svg {
 }
 body[data-opening] main h2 {
   margin-top: 28px;
-}
-body:not([data-course]) {
-  --paper: var(--ec-paper);
-  --teal: var(--ec-link);
-}
-body:not([data-course]) .wrap {
-  width: min(90%, 1120px);
-}
-body:not([data-course]) .folder {
-  box-shadow: none;
-  border-radius: 10px;
-}
-body:not([data-course]) .cards article {
-  --accent: var(--ec-link) !important;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid var(--ec-hair);
-  padding-left: 0;
-}
-body:not([data-course]) .cards article .icon {
-  background: none;
-  padding: 0;
 }
 @media (max-width: 960px) {
   .ec-opening {

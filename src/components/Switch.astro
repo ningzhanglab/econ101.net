@@ -1,0 +1,17 @@
+---
+// Two precomputed views chosen with native radio buttons. Without :has support,
+// without CSS or in print, both views stay visible.
+const { name, legend, a, b, computed = false } = Astro.props;
+---
+
+<form class="x-switch">
+  <fieldset>
+    <legend>{legend}</legend>
+    <label><input type="radio" name={name} value="a" checked /> {a}</label>
+    <label><input type="radio" name={name} value="b" /> {b}</label>
+    <button type="reset">Reset</button>
+  </fieldset>
+  <div class="x-a"><p class="x-tag">{a}</p><slot name="a" /></div>
+  <div class="x-b"><p class="x-tag">{b}</p><slot name="b" /></div>
+  {computed && <p class="x-note">Precomputed from the simulated file. Nothing is calculated in your browser.</p>}
+</form>

@@ -1,7 +1,15 @@
 """Bundle the supplied course template without runtime dependencies."""
 
 from pathlib import Path
-import re, json, html
+import os, re, json, html, sys
+
+if __package__:
+    from .search_index import records
+    from .catalog import load
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from search_index import records
+    from catalog import load
 
 D = Path(__file__).resolve().parent
 template = (D / "template.html").read_text()
@@ -9,8 +17,9 @@ css = (
     template.split("<style>")[1]
     .split("</style>")[0]
     .replace(":root {", ":host {")
-    .replace("body {", ":host {")
 )
+# Only the element selector. A plain replace also rewrote ".m-branch .body {".
+css = re.sub(r"(?m)^(\s*)body \{", r"\1:host {", css)
 header = template[
     template.index('<header class="topbar">') : template.index('    <div class="prog">')
 ]
@@ -31,15 +40,13 @@ header += '<div id="library"></div></aside><div class="backdrop" data-close-outl
 
 def catalogue(key, folder):
     pages = []
+    skip = {"workflows.html"} if key == "github" else set()
     for f in sorted(folder.rglob("*.html")):
         rel = f.relative_to(folder).as_posix()
         if (
             f.name == "404.html"
             or rel.startswith("downloads/")
-            or (
-                key == "github"
-                and rel not in ["index.html", "course.html", "help.html"]
-            )
+            or rel in skip
         ):
             continue
         if key == "hub" and rel.split("/")[0] in [
@@ -57,15 +64,51 @@ def catalogue(key, folder):
             title,
         )[0]
         pages.append([rel, title])
-    return sorted(pages, key=lambda p: (p[0] != "index.html", p[0]))
+    pages.sort(key=lambda p: (p[0] != "index.html", p[0]))
+    if key == "ai":
+        order = native_order(folder)
+        pages.sort(key=lambda p: order.get(p[0], len(order)))
+    return pages
 
 
-def bundle(key, items):
+def native_order(folder):
+    """Reading order from the longest sidebar the course itself renders."""
+    best = []
+    for f in sorted(folder.rglob("*.html")):
+        block = re.search(r'<aside class="sidebar">(.*?)</aside>', f.read_text(), re.S)
+        if not block:
+            continue
+        links = []
+        for href in re.findall(r'href="([^"#?:]+\.html)"', block[1]):
+            target = os.path.normpath(os.path.join(f.parent.relative_to(folder).as_posix(), href))
+            if target not in links:
+                links.append(target)
+        if len(links) > len(best):
+            best = links
+    return {path: i for i, path in enumerate(best)}
+
+
+def local_index(key, folder):
+    """Titles and headings for a standalone edition, which has no server index."""
+    out = []
+    for rel, _ in catalogue(key, folder):
+        for r in records(key, rel, (folder / rel).read_text(), rel):
+            if r["h"]:
+                out.append({**r, "x": ""})
+    data = load(key, folder, folder) if (folder / "econ101.catalog.json").is_file() else None
+    for item in data["items"] if data else []:
+        out.append(dict(u=item["path"], t=item["title"], tool=key, kind=item["kind"], x=item["summary"], a=item["aliases"], l=item["literals"], c=1))
+    return out
+
+
+def bundle(key, items, local=()):
     return (
         (D / "reader.js")
         .read_text()
         .replace("CONFIG_TOKEN", json.dumps(items, ensure_ascii=False))
         .replace("KEY_TOKEN", json.dumps(key))
+        .replace("LOCAL_TOKEN", json.dumps(list(local), ensure_ascii=False))
+        .replace("ENGINE_TOKEN", (D / "search-engine.js").read_text())
         .replace("STYLE_TOKEN", json.dumps(css + (D / "shell.css").read_text()))
         .replace("BAR_TOKEN", json.dumps(header))
         .replace("NATIVE_TOKEN", json.dumps((D / "native.css").read_text()))
@@ -90,5 +133,6 @@ if __name__ == "__main__":
         parser.error("Expected a built course containing index.html")
     entries = catalogue(args.course, args.site)
     args.output.write_text(
-        bundle(args.course, {args.course: entries}), encoding="utf-8"
+        bundle(args.course, {args.course: entries}, local_index(args.course, args.site)),
+        encoding="utf-8",
     )

@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+const examples = [
+  ["Income and life expectancy, seven steps", "/examples/income-life/", "One question carried from a prompt to a figure in a paper. Public historical data."],
+  ["One wrong average", "/start/", "Trace a number back to its rows. Simulated data."],
+  ["Read a line of Python", "/read/", "Change the year and watch the chart."],
+  ["Your first conversation with AI", "/conversation/", "Ask for a plan before sharing data."],
+  ["GitHub practice simulator", "/github/course.html", "Commit and share in a pretend project."],
+  ["Python guided projects", "/python/projects/", "Starter and completed notebooks."],
+  ["Markdown templates", "/markdown/templates/", "Notes you can copy and fill in."],
+  ["LaTeX templates", "/latex/templates/", "Source files with their finished pages."],
+  ["AI templates", "/ai/03_Templates/", "Task brief, checklist and use log."],
+];
+---
+
+<Base title="Examples" lede="Start from something finished, then change one thing.">
+  <ul class="x-list">{examples.map(([name, url, what]) => <li><a href={url}><strong>{name}</strong></a><span>{what}</span></li>)}</ul>
+</Base>

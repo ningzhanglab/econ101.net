@@ -412,7 +412,6 @@ econ-reader .original-pages main .ec-numbered::before {
 econ-reader
   .original-pages
   :is(
-    .ec-goals,
     .md-typeset > .eyebrow,
     .ec-opening .ec-label,
     .hero .eyebrow,
@@ -589,5 +588,12 @@ body.reading-edition[data-md-color-scheme="default"] {
     a:not(.ec-start),
   body.reading-edition[data-md-color-scheme="slate"] .ec-cover .ec-note {
     color: #8adbc6;
+  }
+}
+
+/* Story switches and print: keep both views on paper. */
+@media print {
+  econ-reader .original-pages .x-switch :is(.x-a, .x-b) {
+    display: block !important;
   }
 }

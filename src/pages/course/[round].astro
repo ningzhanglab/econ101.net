@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { rounds, questions, units } from "../../content/units.js";
+export function getStaticPaths() {
+  return rounds.map((r) => ({ params: { round: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const i = rounds.indexOf(r);
+const own = units.filter((u) => u.round === r.id);
+---
+
+<Base title={r.name} lede={r.goal}>
+  <p><strong>You finish with:</strong> {r.product}</p>
+  {r.note && <p class="box">{r.note}</p>}
+  {own.map((u) => (
+    <section>
+      <h2 id={u.slug}>{questions[u.q]}</h2>
+      <p><a href={"/course/units/" + u.slug + "/"}><strong>{u.title}</strong></a> · {u.question}</p>
+    </section>
+  ))}
+  <p class="x-actions">
+    <a href="/course/">All units</a>
+    {rounds[i + 1] && <a href={"/course/" + rounds[i + 1].id + "/"}>Next: {rounds[i + 1].name}</a>}
+  </p>
+</Base>

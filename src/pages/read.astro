@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Figure from "../Figure.astro";
+---
+
+<Base title="Read a line of Python" lede="What changes when you replace 2007 with 2002 in a Python filter?">
+  <h2 id="part1">The question</h2>
+  <p>Each row of the table describes a country in one year. Suppose you only want observations from 2007. The table is already loaded under the name <code>data</code>.</p>
+  <Figure />
+  <h2 id="part2">Read the code</h2>
+  <pre>df = data[data["year"] == <span data-current>2007</span>]</pre>
+  <p>Read from the inside out. <code>data["year"]</code> selects the year column. <code>==</code> asks whether each value matches. The outer brackets keep matching rows. A single <code>=</code> names the result <code>df</code>.</p>
+  <p>Switch years in the figure. This demonstration updates the plot and example text in your browser; it does not run Python.</p>
+  <div class="box">
+    <p>Explain this line to a social scientist. What can I safely change? How can I verify the year? df = data[data["year"] == 2007]</p>
+    <button type="button" data-copy>Copy prompt</button>
+  </div>
+  <h2 id="part3">Check the result</h2>
+  <p>Both years contain 142 countries. To catch a wrong year, inspect the values as well as the count.</p>
+  <pre>{`df["year"].unique()\ndf["country"].nunique()`}</pre>
+  <p>The first result should contain only <span data-current>2007</span>. The second should be 142. Compare them with your research brief.</p>
+  <details><summary>I’m stuck</summary><p>If Python says <code>data</code> is undefined, load the table first. Check that the year column is numeric and spelled in lowercase. <a href="/python/lessons/02-data/01-loading-data.html">Review loading data</a></p></details>
+  <h2 id="review">Go deeper</h2>
+  <p><a href="/python/lessons/02-data/02-selecting.html">Open the full lesson</a> · <a href="/python/reference/pandas.html">pandas reference</a></p>
+  <p><a href="/examples/income-life/#step-5">Next · Make a figure →</a></p>
+</Base>
