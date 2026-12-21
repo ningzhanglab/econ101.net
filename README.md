@@ -44,6 +44,8 @@ The build writes search-index.json with one record per page section. Ranking liv
 
 Use English and introduce the research task before introducing syntax. Keep the first example accessible without a login. Preserve optional advanced material. Show a small change and a way to independently check it. Label prewritten AI replies and simulated data. Keep data sources and original course terms attached. Do not add reading times, invented objectives or generic margin cards.
 
+Hand-written margin notes use `<aside class="x-side">` before the paragraph they sit beside. Interactive pieces are in src/components (Switch, People, Flow, Quiz); their numbers come from case/expected.json.
+
 Keep old routes and anchors. The income and life expectancy walkthrough lives at /examples/income-life/. Check `case/generate.py --check` after touching any number.
 
 ## Cloudflare Pages

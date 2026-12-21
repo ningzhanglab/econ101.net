@@ -88,6 +88,27 @@ with sync_playwright() as pw:
         page.emulate_media(media="print")
         assert box.locator(".x-a").is_visible() and box.locator(".x-b").is_visible()
         page.emulate_media(media="screen")
+        # Margin notes sit beside the text on wide screens only.
+        page.goto(base + "start/")
+        note = page.locator(".x-side").first.bounding_box()
+        text = page.locator("#step-1 > p").first.bounding_box()
+        assert (note["x"] >= text["x"] + text["width"]) == (width >= 1100), (width, note, text)
+        # The slider swaps precomputed averages.
+        slider = page.locator(".x-people input")
+        slider.fill(str(FACTS["missing"]))
+        assert page.locator(".x-people [data-mean]").inner_text() == bad
+        assert page.locator(".x-grid .slipped").count() == FACTS["missing"]
+        slider.fill("0")
+        assert page.locator(".x-people [data-mean]").inner_text() == good
+        # Quiz feedback appears for the chosen answer only.
+        quiz = page.locator(".x-quiz").first
+        assert quiz.locator("p:visible").count() == 0
+        quiz.get_by_label("Who is in the average, and how many?").check()
+        assert quiz.locator("p:visible").all_inner_texts()[0].startswith("Yes.")
+        page.goto(base + "course/units/who-disappeared/")
+        assert page.locator(".x-flow").is_hidden()
+        page.locator(".x-compare summary").click()
+        assert page.locator(".x-flow").is_visible()
         # Old walkthrough keeps its anchors, file tabs and year switch.
         page.goto(base + "examples/income-life/#step-7")
         assert page.locator("#step-7").is_visible()

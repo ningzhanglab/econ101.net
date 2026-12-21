@@ -1,0 +1,16 @@
+---
+// Who is left after each rule. Bars are drawn from case/expected.json.
+import facts from "../../case/expected.json";
+const total = facts.flow[0][1] as number;
+---
+
+<ol class="x-flow" aria-label="People left after each rule">
+  {facts.flow.map(([rule, n], i) => (
+    <li>
+      <span>{rule}</span>
+      <b>{n}</b>
+      <i aria-hidden="true" style={`width:${((n as number) / total) * 100}%`} />
+      {i > 0 && <small>{(facts.flow[i - 1][1] as number) - (n as number)} leave the calculation here</small>}
+    </li>
+  ))}
+</ol>

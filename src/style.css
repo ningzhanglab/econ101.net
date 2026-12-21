@@ -314,3 +314,194 @@ select {
     break-before: page;
   }
 }
+
+/* Margin notes. They sit in the reader's empty right column on wide screens
+   and fall into the text everywhere else. */
+.x-side {
+  font: 14px/1.55 var(--sans);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  margin: 0 0 14px;
+}
+.x-side p {
+  margin: 0 0 4px;
+}
+.x-side b {
+  color: var(--ink);
+}
+.x-side details {
+  border: 0;
+  padding: 0;
+}
+.x-side summary {
+  font-size: 14px;
+}
+.x-side details details {
+  border-left: 1px dashed var(--accent);
+  padding-left: 12px;
+  margin-top: 8px;
+}
+.x-branch {
+  border-top: 1px dashed var(--accent);
+}
+.x-figure {
+  display: block;
+  font: 700 32px/1.2 var(--serif);
+}
+@media screen and (min-width: 1100px) {
+  econ-reader:not([focused]) .x-side {
+    float: right;
+    clear: right;
+    width: 250px;
+    margin-right: -298px;
+  }
+}
+[data-link].lit {
+  background: var(--soft);
+}
+.x-mark {
+  border-bottom: 1px dotted var(--accent);
+}
+
+.x-people {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font: 15px/1.55 var(--sans);
+}
+.x-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
+  gap: 3px;
+  margin: 12px 0;
+}
+.x-grid i {
+  aspect-ratio: 1;
+  background: #9fb9d3;
+  border-radius: 2px;
+}
+.x-grid i.code {
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+/* A slipped code gets a bar, so the change does not rely on colour. */
+.x-grid i.slipped {
+  background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat #f3c98b;
+}
+.x-people label {
+  display: block;
+  font-weight: 600;
+}
+.x-people output {
+  font-family: var(--mono);
+}
+.x-people input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+.x-read {
+  font-size: 18px;
+  margin: 4px 0;
+}
+.x-read strong {
+  font-size: 26px;
+}
+
+.x-flow {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  font: 15px/1.45 var(--sans);
+}
+.x-flow li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 10px;
+}
+.x-flow i {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-top: 4px;
+}
+.x-flow small {
+  grid-column: 1 / -1;
+}
+
+.x-quiz {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  font: 15px/1.55 var(--sans);
+}
+.x-quiz legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.x-quiz label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.x-quiz p {
+  margin: 0 0 8px 26px;
+  color: var(--muted);
+}
+@supports selector(:has(*)) {
+  .x-quiz > div:not(:has(input:checked)) p {
+    display: none;
+  }
+}
+@media print {
+  .x-people label,
+  .x-people input {
+    display: none;
+  }
+  .x-grid i,
+  .x-flow i {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .x-quiz > div p {
+    display: none !important;
+  }
+  .x-people,
+  .x-quiz,
+  .x-flow {
+    break-inside: avoid;
+  }
+}
+.x-side b.x-figure {
+  font: 700 32px/1.2 var(--serif);
+}
+.x-people label:has(input:focus-visible) {
+  outline: 0;
+}
+/* The reader sets body text on every main p; notes and widgets stay small. */
+econ-reader .original-pages main .x-side p {
+  font: 14px/1.55 var(--sans);
+}
+econ-reader .original-pages main .x-side p.x-tag {
+  font-size: 12px;
+}
+econ-reader .original-pages main .x-people p {
+  font: 15px/1.55 var(--sans);
+}
+econ-reader .original-pages main .x-people p.x-read {
+  font-size: 18px;
+}
+econ-reader .original-pages main .x-people p.x-note {
+  font-size: 13.5px;
+}
+econ-reader .original-pages main .x-quiz p {
+  font: 15px/1.55 var(--sans);
+}

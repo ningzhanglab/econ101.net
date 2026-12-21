@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import { rounds, questions, units } from "../../../content/units.js";
 import { link } from "../../../content/links.js";
+import Flow from "../../../components/Flow.astro";
 export function getStaticPaths() {
   return units.map((u) => ({ params: { slug: u.slug }, props: { u } }));
 }
@@ -32,7 +33,11 @@ const names = {
   <h2 id="discuss">Discuss</h2>
   <p>{u.discuss}</p>
   <h2 id="good">What good work looks like</h2>
-  <p>{u.good}</p>
+  <details class="x-compare">
+    <summary>Write your own answer first, then open this to compare</summary>
+    <p>{u.good}</p>
+    {u.slug === "who-disappeared" && <Flow />}
+  </details>
   <h2 id="teacher">For the teacher</h2>
   <div data-noindex>
     <p>{u.teacher}</p>

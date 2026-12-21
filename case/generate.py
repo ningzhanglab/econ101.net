@@ -72,6 +72,20 @@ def build(seed=SEED):
     w.writerow(["person_id", "age", "education", "employed", "hours_per_week", "hourly_wage"])
     w.writerows(rows)
     facts = dict(seed=seed, simulated=True, hours35=summarize(35), hours30=summarize(30))
+    eligible = [x for x in rows if x[4] >= 35 and 25 <= x[1] <= 55]
+    codes = [i for i, x in enumerate(eligible) if x[-1] == "-99"]
+    wages = [float(x[-1]) for x in eligible if x[-1] != "-99"]
+    # The average after the first k codes slip in as wages, k = 0 ... all.
+    facts["slips"] = [
+        round((sum(wages) - 99 * k) / (len(wages) + k), 2) for k in range(len(codes) + 1)
+    ]
+    facts["codes_at"] = codes
+    facts["flow"] = [
+        ["People in the survey", len(rows)],
+        ["Aged 25 to 55", sum(25 <= x[1] <= 55 for x in rows)],
+        ["Working at least 35 hours", len(eligible)],
+        ["Reported a wage", len(wages)],
+    ]
     return out.getvalue(), json.dumps(facts, indent=2) + "\n"
 
 
@@ -85,6 +99,9 @@ def check_fixture(text):
     want = (267, 21, 246, 11.64, 21.09, 20.91, 1.87, [15.56, 18.87, 22.67, 26.70], 285, 262, 21.05)
     if got != want:
         raise SystemExit(f"Default fixture changed: {got}")
+    slips = json.loads(text)["slips"]
+    if (len(slips), slips[0], slips[-1]) != (22, 21.09, 11.64):
+        raise SystemExit(f"Slider values disagree with the summary: {slips}")
 
 
 if __name__ == "__main__":

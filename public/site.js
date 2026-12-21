@@ -66,3 +66,27 @@ try {
     window.addEventListener("hashchange", save);
   }
 } catch {}
+
+// Key terms: pointing at a phrase or its margin note lights up both.
+for (const type of ["mouseover", "mouseout", "focusin", "focusout"])
+  document.addEventListener(type, (e) => {
+    const from = e.target.closest?.("[data-link]");
+    if (!from) return;
+    for (const el of document.querySelectorAll(`[data-link="${from.dataset.link}"]`))
+      el.classList.toggle("lit", type === "mouseover" || type === "focusin");
+  });
+
+// The squares: one precomputed average per slider position.
+for (const figure of document.querySelectorAll(".x-people")) {
+  const values = JSON.parse(figure.dataset.slips);
+  const slider = figure.querySelector("input");
+  const codes = figure.querySelectorAll(".x-grid .code");
+  slider.disabled = false;
+  slider.addEventListener("input", () => {
+    const k = Number(slider.value);
+    codes.forEach((square, i) => square.classList.toggle("slipped", i < k));
+    figure.querySelector("output").textContent = `${k} of ${codes.length}`;
+    figure.querySelector("[data-n]").textContent = Number(figure.dataset.reported) + k;
+    figure.querySelector("[data-mean]").textContent = "$" + values[k].toFixed(2);
+  });
+}

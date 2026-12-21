@@ -1,0 +1,18 @@
+---
+// One square per eligible person. The slider only swaps precomputed averages.
+import facts from "../../case/expected.json";
+const { eligible, reported, missing, reported_mean } = facts.hours35;
+const codes = new Set(facts.codes_at);
+---
+
+<figure class="x-people" data-slips={JSON.stringify(facts.slips)} data-reported={reported}>
+  <figcaption><b>Every eligible person, one square each.</b> {reported} filled squares reported a wage. {missing} outlined squares hold the code -99.</figcaption>
+  <div class="x-grid" role="img" aria-label={`${eligible} squares: ${reported} reported a wage, ${missing} did not.`}>
+    {Array.from({ length: eligible }, (_, i) => <i class={codes.has(i) ? "code" : undefined} />)}
+  </div>
+  <label>Let -99 codes slip into the average: <output>0 of {missing}</output>
+    <input type="range" min="0" max={missing} value="0" disabled />
+  </label>
+  <p class="x-read" aria-live="polite">Average of <b data-n>{reported}</b> numbers: <strong data-mean>${reported_mean.toFixed(2)}</strong></p>
+  <p class="x-note">Precomputed from the simulated file. Each slipped code turns one outlined square into a “wage” of minus 99 dollars.</p>
+</figure>
