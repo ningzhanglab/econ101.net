@@ -39,7 +39,10 @@ for name in courses:
         html = re.sub(r'<link[^>]*rel="canonical"[^>]*>', "", html)
         if f.name == "404.html":
             # A nested 404 is served under the course prefix.
-            html = re.sub(r'(href|src)="/assets/', rf'\1="/{name}/assets/', html)
+            # Upstream builds this page for its own base path, /Repo-Name/,
+            # which also appears in its inline search configuration.
+            html = re.sub(rf'(["\'])/{re.escape(courses[name]["repo"])}(?=[/"\'])', rf"\1/{name}", html)
+            html = re.sub(r'(href|src)="/(assets|stylesheets|javascripts)/', rf'\1="/{name}/\2/', html)
         html = integrate(html, name, f == root / "index.html")
         f.write_text(html)
     sitemap = root / "sitemap.xml"

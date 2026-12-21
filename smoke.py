@@ -160,6 +160,14 @@ with sync_playwright() as pw:
         page.locator('[data-done="1"]').first.click()
         assert page.locator('[data-done="1"]').first.get_attribute("aria-pressed") == "true"
         page.close()
+    # A nested not-found page still gets the shared shell and its styles.
+    for tool in ("latex", "markdown"):
+        missing = browser.new_page()
+        failed = []
+        missing.on("response", lambda r: failed.append(r.url) if r.status >= 400 else None)
+        missing.goto(base + tool + "/404.html")
+        assert missing.locator("econ-reader").count() == 1 and not failed, (tool, failed)
+        missing.close()
     # Without scripts the lessons and navigation still read.
     plain = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 920})
     plain.goto(base + "start/")
