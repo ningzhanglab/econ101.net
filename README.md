@@ -63,3 +63,5 @@ The homepage at / retains its existing layout. The other reading pages use the k
 For an embedded component, wrap its library markup in a div with the data-econ-kit attribute. See the two linked definitions in src/pages/start.astro. Keep the markup inside the wrapper and follow the library's ID and per-page limits. The reader scopes component styles and behavior to marked fragments to protect old course widgets. Use stable IDs. Reserve the right margin for optional material. Check the rendered result inside the host course as well as in the kit.
 
 The five standalone course repositories continue to use their own pinned reader snapshots until separately updated. Generate an updated snapshot with the commands in [lesson/README.md](lesson/README.md) and include font licenses when distributing it. Course authors may choose approved components but must not override the shared design.
+
+Keep one-off corrections in the affected article. Reproduce an issue across multiple pages before considering any shared template change.

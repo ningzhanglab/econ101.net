@@ -100,17 +100,8 @@ econ-reader .original-pages [data-econ-kit] .note {
     display: block;
   }
 }
-/* Legacy chart rows are flex containers. A kit row needs its own float context. */
-@media screen and (min-width: 1100px) {
-  [data-econ-kit] .row {
-    display: block;
-  }
-}
+/* The host carries the JS capability flag outside the component scope. */
 @media screen and (max-width: 1099px) {
-  [data-econ-kit] .row {
-    align-items: stretch;
-    gap: 0;
-  }
   [data-econ-kit].js .note:not(.locked) {
     display: none;
   }
