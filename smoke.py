@@ -122,6 +122,15 @@ with sync_playwright() as pw:
                 continue
             assert page.locator("#links a").count() == page.locator("main section").count() > 0, name
             assert page.locator("#search").is_visible()
+            # Previous sits on the left edge of the text, Next on the right edge.
+            left, right, text = page.evaluate("""() => {
+              const box = (e) => e.getBoundingClientRect(), nav = document.querySelector("nav.pager");
+              const [a, b] = nav.children;
+              return [getComputedStyle(a).textAlign, getComputedStyle(b).textAlign,
+                [box(nav).left, box(nav).right, box(b).right, box(document.querySelector("main section h2")).left, box(nav).width]];
+            }""")
+            assert left != "right" and right == "right", (name, left, right)
+            assert abs(text[1] - text[2]) < 1 and abs(text[0] - text[3]) < 1 and text[4] <= 660.5, (name, text)
             assert not page.locator("econ-reader, footer, .topbar, .md-footer, .footer-nav, .page-navigation").count(), name
         if width not in (390, 1440):
             page.close()

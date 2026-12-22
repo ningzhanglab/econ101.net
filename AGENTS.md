@@ -1,6 +1,6 @@
 # Econ101 design ownership
 
-The owner approved design-system/ version 2.8 for every page. The root homepage uses the kit's Home layout with its own text, which the owner has not replaced. Edit that text in src/pages/index.astro and keep the kit's markup.
+The owner approved design-system/ version 2.8.2 for every page. The root homepage uses the kit's Home layout with its own text, which the owner has not replaced. Edit that text in src/pages/index.astro and keep the kit's markup.
 
 For content work, keep the approved design fixed. Select and combine components from the library, supply content and use documented options. Do not edit shared CSS, scripts, tokens, icons, typography, layouts or navigation, add overrides or create competing widgets. Request missing functionality from the hub maintainer. Only perform a design change with explicit owner authorization. These rules apply to course snapshots as well.
 

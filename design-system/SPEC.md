@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.8, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.8.2, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -46,7 +46,7 @@ On a desktop, readers can start without scrolling.
 - **Code must run exactly as copied**, including imports and loading the data. Results in comments match the text.
 - "If you get an error" follows the code. List only the errors this code can cause.
 - "Commands on this page" closes the lesson for readers who return.
-- Every lesson has previous and next links.
+- Every lesson has previous and next links. Previous is aligned left and Next is aligned right, label and link alike. Together they are as wide as the text (660px).
 
 ## 4. Headings and numbering
 
