@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
-import json, re, shutil
+import hashlib, json, re, shutil
 from html import unescape
 
 out = Path("dist")
@@ -119,14 +119,19 @@ taught = [
 books["hub"].sort(
     key=lambda p: taught.index(p[0].removeprefix("course/units/")) if p[0].startswith("course/units/") else -1
 )
-(out / "textbook.js").write_text(bundle("hub", books))
+# Keep the stable URL for cached HTML. Fresh documents must always load
+# the matching reader, even when a browser still has an older script.
+reader = bundle("hub", books).encode("utf-8")
+script = "textbook-" + hashlib.sha256(reader).hexdigest()[:16] + ".js"
+(out / script).write_bytes(reader)
+(out / "textbook.js").write_bytes(reader)
 for page in out.rglob("*.html"):
     if "downloads" in page.parts and "python" in page.parts:
         continue
     if page.name == "404.html":
         continue
     doc = page.read_text().replace(
-        "</head>", '<script defer data-textbook src="/textbook.js"></script></head>', 1
+        "</head>", f'<script defer data-textbook src="/{script}"></script></head>', 1
     )
     page.write_text(doc)
 
