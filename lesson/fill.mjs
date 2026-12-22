@@ -280,7 +280,7 @@ function fill(key, path, entries, pos) {
         ? nodes(n, (e) => has(e, "draft"))
         : ["a", "b"].map((c) => byClass(n, "x-" + c));
       return (
-        '<div class="tabs"><fieldset><legend>' +
+        anchor(id(n)) + '<div class="tabs"><fieldset><legend>' +
         esc(label(find(n, "legend"))) +
         "</legend>" +
         labels
