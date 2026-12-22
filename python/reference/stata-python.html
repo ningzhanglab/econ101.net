@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e150db370d57f9553ed6cc07ce4a1f5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -294,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><div class="econ-nav" data-pagefind-ignore>
     <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
-    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Start here</a><a href="/guides/">Guides</a><a href="/workflows/">Workflows</a><a href="/reference/">Reference</a></div>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></div>
     <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
     <div class="ec-tools" role="navigation" aria-label="Course switcher"><a href="/ai/">AI</a><a href="/github/">GitHub</a><a href="/markdown/">Markdown</a><a href="/python/" aria-current="page">Python</a><a href="/latex/">LaTeX</a></div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
@@ -797,7 +797,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="execute-the-data-steps" class="level2">
 <h2 class="anchored" data-anchor-id="execute-the-data-steps">Execute the data steps</h2>
 <p>Read the documented historical country panel and inspect the first rows. These are real historical measurements, with the source/units in the <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data dictionary</a>.</p>
-<div id="ad6501a2" class="cell" data-execution_count="1">
+<div id="e281fcb4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -814,7 +814,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>There are 1704 country-year rows across twelve five-year observations. A displayed first row is not the whole sample definition.</p>
 <p>Select a year, create log income, and calculate regional means without replacing the full table.</p>
-<div id="147740a5" class="cell" data-execution_count="2">
+<div id="874fd774" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>year_2007 <span class="op">=</span> d.loc[d[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2007</span>].copy()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>year_2007[<span class="st">"log_gdp_pc"</span>] <span class="op">=</span> np.log(year_2007[<span class="st">"gdp_pc"</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>regional_means <span class="op">=</span> year_2007.groupby(<span class="st">"region"</span>)[<span class="st">"life_exp"</span>].mean()</span>
@@ -834,7 +834,7 @@ Original rows: 1704 Selected rows: 142</code></pre>
 </div>
 <p>The reduced summary has five region rows; the transformed group-mean column stays aligned with 142 country rows. Oceania includes only two countries in this extract. These are country-weighted means, not the average person’s outcome.</p>
 <p>Join the existing region lookup back onto a practice copy, then check which rows matched.</p>
-<div id="db619f57" class="cell" data-execution_count="3">
+<div id="6eef6964" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.read_csv(<span class="st">"data/country_regions.csv"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>joined <span class="op">=</span> d.drop(columns<span class="op">=</span><span class="st">"region"</span>).merge(lookup, on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"many_to_one"</span>, indicator<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(joined[<span class="st">"_merge"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -851,7 +851,7 @@ Name: count, dtype: int64</code></pre>
 <section id="reshape-and-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="reshape-and-estimate">Reshape and estimate</h2>
 <p>Check the panel key before creating one column per year. A wide table is a different arrangement of the same measurements.</p>
-<div id="0fe62125" class="cell" data-execution_count="4">
+<div id="67a39acd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> d.duplicated([<span class="st">"country"</span>, <span class="st">"year"</span>]).<span class="bu">any</span>()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> d.pivot(index<span class="op">=</span><span class="st">"country"</span>, columns<span class="op">=</span><span class="st">"year"</span>, values<span class="op">=</span><span class="st">"life_exp"</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Wide shape:"</span>, wide.shape)</span>

@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e150db370d57f9553ed6cc07ce4a1f5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -294,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><div class="econ-nav" data-pagefind-ignore>
     <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
-    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Start here</a><a href="/guides/">Guides</a><a href="/workflows/">Workflows</a><a href="/reference/">Reference</a></div>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></div>
     <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
     <div class="ec-tools" role="navigation" aria-label="Course switcher"><a href="/ai/">AI</a><a href="/github/">GitHub</a><a href="/markdown/">Markdown</a><a href="/python/" aria-current="page">Python</a><a href="/latex/">LaTeX</a></div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
@@ -728,7 +728,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-inspect-and-select" class="level2">
 <h2 class="anchored" data-anchor-id="load-inspect-and-select">Load, inspect and select</h2>
 <p>The real historical country panel is the same input used throughout the course. Inspect size, column names and types before transforming it.</p>
-<div id="5cb2ac35" class="cell" data-execution_count="1">
+<div id="52919f2f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"data/gapminder.csv"</span>)</span>
@@ -804,7 +804,7 @@ dtype: object
 </table>
 </div>
 <p>Select 2007, check positive GDP and create a named log column. <code>.copy()</code> makes the intended separate analysis table clear.</p>
-<div id="59fb46bc" class="cell" data-execution_count="2">
+<div id="52abd9ec" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>selected <span class="op">=</span> d.loc[d[<span class="st">"year"</span>] <span class="op">==</span> <span class="dv">2007</span>, [<span class="st">"country"</span>, <span class="st">"region"</span>, <span class="st">"life_exp"</span>, <span class="st">"gdp_pc"</span>]].copy()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> selected[<span class="st">"gdp_pc"</span>].gt(<span class="dv">0</span>).<span class="bu">all</span>()</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>selected[<span class="st">"log_gdp_pc"</span>] <span class="op">=</span> np.log(selected[<span class="st">"gdp_pc"</span>])</span>
@@ -821,7 +821,7 @@ dtype: object
 <section id="clean-with-an-audit" class="level2">
 <h2 class="anchored" data-anchor-id="clean-with-an-audit">Clean with an audit</h2>
 <p>These are made-up numbers and responses for fictional Northland respondents. Preserve raw age text and wage codes before defining cleaned fields.</p>
-<div id="48b5f763" class="cell" data-execution_count="3">
+<div id="158959ae" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>practice <span class="op">=</span> pd.DataFrame({<span class="st">"raw_age"</span>: [<span class="st">"34"</span>, <span class="st">"unknown"</span>, <span class="st">"52"</span>], <span class="st">"raw_wage"</span>: [<span class="fl">12.0</span>, <span class="op">-</span><span class="fl">99.0</span>, <span class="va">None</span>]})</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>practice[<span class="st">"age"</span>] <span class="op">=</span> pd.to_numeric(practice[<span class="st">"raw_age"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>).astype(<span class="st">"Int64"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>practice[<span class="st">"wage"</span>] <span class="op">=</span> practice[<span class="st">"raw_wage"</span>].mask(practice[<span class="st">"raw_wage"</span>].eq(<span class="op">-</span><span class="dv">99</span>))</span>
@@ -895,7 +895,7 @@ dtype: int64</code></pre>
 </table>
 </div>
 <p>Count countries and mean life expectancy by source region. Group means describe countries equally weighted here.</p>
-<div id="147b1f54" class="cell" data-execution_count="4">
+<div id="96acf8a4" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> selected.groupby(<span class="st">"region"</span>).agg(n<span class="op">=</span>(<span class="st">"country"</span>, <span class="st">"size"</span>), mean_life<span class="op">=</span>(<span class="st">"life_exp"</span>, <span class="st">"mean"</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary.<span class="bu">round</span>(<span class="dv">2</span>))</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.read_csv(<span class="st">"data/country_regions.csv"</span>)</span>
@@ -918,7 +918,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>All 1704 country-years match a lookup. Key validation and match validation answer different questions. pandas can match null join keys to each other, so investigate missing identifiers before a research join; a successful merge is not an identity audit.</p>
 <p>Reshape life expectancy to one column per year and back, then compare keys and values with the original selection.</p>
-<div id="5acfc03d" class="cell" data-execution_count="5">
+<div id="b875b247" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> d.duplicated([<span class="st">"country"</span>, <span class="st">"year"</span>]).<span class="bu">any</span>()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> d.pivot(index<span class="op">=</span><span class="st">"country"</span>, columns<span class="op">=</span><span class="st">"year"</span>, values<span class="op">=</span><span class="st">"life_exp"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">long</span> <span class="op">=</span> wide.reset_index().melt(id_vars<span class="op">=</span><span class="st">"country"</span>, var_name<span class="op">=</span><span class="st">"year"</span>, value_name<span class="op">=</span><span class="st">"life_exp"</span>)</span>

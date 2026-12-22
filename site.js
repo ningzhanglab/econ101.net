@@ -12,6 +12,23 @@ for (const b of document.querySelectorAll("[data-file]"))
     for (const p of document.querySelectorAll("[data-panel]"))
       p.hidden = p.dataset.panel !== b.dataset.file;
   };
+for (const input of document.querySelectorAll("[data-filter]")) {
+  input.closest("[hidden]").hidden = false;
+  input.oninput = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of document.querySelectorAll("main .x-list li")) {
+      const text = (li.textContent + " " + (li.dataset.terms || "")).toLowerCase();
+      li.hidden = !text.includes(q);
+      shown += !li.hidden;
+    }
+    document.querySelector("[data-filter-status]").textContent = q
+      ? shown
+        ? shown + " matches"
+        : "No match on this page. Try the search box at the top."
+      : "";
+  };
+}
 for (const b of document.querySelectorAll("[data-copy]"))
   b.onclick = async () => {
     try {
@@ -28,14 +45,14 @@ try {
   if (
     a &&
     last &&
-    /^\/(conversation|ai|github|markdown|python|latex|start|read)\//.test(last.path)
+    /^\/(conversation|ai|github|markdown|python|latex|start|read|course|examples|workflows)\//.test(last.path)
   ) {
     a.href = last.path;
     a.textContent = "Continue reading · " + last.title;
     a.hidden = false;
   }
   if (
-    /^\/(conversation|ai|github|markdown|python|latex|start|read)\//.test(location.pathname)
+    /^\/(conversation|ai|github|markdown|python|latex|start|read|course|examples|workflows)\//.test(location.pathname)
   ) {
     const save = () =>
       localStorage.setItem(
@@ -49,9 +66,27 @@ try {
     window.addEventListener("hashchange", save);
   }
 } catch {}
-if (document.querySelector("#search"))
-  new PagefindUI({
-    element: "#search",
-    showImages: false,
-    showSubResults: true,
+
+// Key terms: pointing at a phrase or its margin note lights up both.
+for (const type of ["mouseover", "mouseout", "focusin", "focusout"])
+  document.addEventListener(type, (e) => {
+    const from = e.target.closest?.("[data-link]");
+    if (!from) return;
+    for (const el of document.querySelectorAll(`[data-link="${from.dataset.link}"]`))
+      el.classList.toggle("lit", type === "mouseover" || type === "focusin");
   });
+
+// The squares: one precomputed average per slider position.
+for (const figure of document.querySelectorAll(".x-people")) {
+  const values = JSON.parse(figure.dataset.slips);
+  const slider = figure.querySelector("input");
+  const codes = figure.querySelectorAll(".x-grid .code");
+  slider.disabled = false;
+  slider.addEventListener("input", () => {
+    const k = Number(slider.value);
+    codes.forEach((square, i) => square.classList.toggle("slipped", i < k));
+    figure.querySelector("output").textContent = `${k} of ${codes.length}`;
+    figure.querySelector("[data-n]").textContent = Number(figure.dataset.reported) + k;
+    figure.querySelector("[data-mean]").textContent = "$" + values[k].toFixed(2);
+  });
+}
