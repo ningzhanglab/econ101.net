@@ -574,20 +574,20 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li class="now"><b>Topics</b><div id="links"><a href="#overview">In this guide</a></div></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li class="now"><b>Topics</b><div id="links"><a href="#overview">Overview</a><a href="#places">Places</a><a href="#recording">Recording</a><a href="#sharing">Sharing</a><a href="#proposing">Proposing</a><a href="#recovering">Recovering</a><a href="#protecting">Protecting</a></div></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Look it up</p>
 <h1>Topics</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 <p>Each entry gives the short answer first, then a link to the full explanation. Looking for a button or an error? Use <a href="help.html">Reference</a>.</p>
 
-<h3 id="places">Places</h3>
+</section>
+<section id="places"><h2>Places</h2>
 <span id="repository"></span>
 <h3>Repository</h3><p>A project folder that remembers its history.</p><p>Learn why: <a href="lessons/01-what-is-github.html">Lesson 1</a></p>
 
@@ -600,7 +600,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <span id="fork"></span>
 <h3>Fork</h3><p>Your own online copy of someone else’s project, used to propose a change when you cannot write to theirs.</p><p>Learn why: <a href="lessons/06-work-with-other-people.html#propose-a-change-from-your-own-copy-a-fork">Lesson 6</a></p>
 
-<h3 id="recording">Recording</h3>
+</section>
+<section id="recording"><h2>Recording</h2>
 <span id="changes-diff"></span>
 <h3>Changes and diff</h3><p><b>Changes</b> lists saved edits that are not committed. The diff shows added lines with + and removed lines with −.</p><p>Learn why: <a href="lessons/03-your-first-project.html">Lesson 3</a></p>
 
@@ -613,7 +614,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
   <div><b>History in Desktop</b><ul data-p="history"><li>Draft title</li></ul></div>
   <div><b>GitHub.com</b><ul data-p="online"><li>Draft title</li></ul></div>
 </div>
-<p class="acts"><button type="button" data-a="save">Save a line</button><button type="button" data-a="commit">Commit</button><button type="button" data-a="push">Push</button><button type="button" data-a="coauthor">Coauthor edits online</button><button type="button" data-a="fetch">Fetch</button><button type="button" data-a="pull">Pull</button><button type="button" data-a="reset">Start again</button></p>
+<p class="acts"><button type="button" data-a="save">Save a line</button> · <button type="button" data-a="commit">Commit</button> · <button type="button" data-a="push">Push</button> · <button type="button" data-a="coauthor">Coauthor edits online</button> · <button type="button" data-a="fetch">Fetch</button> · <button type="button" data-a="pull">Pull</button> · <button type="button" data-a="reset">Start again</button></p>
 <p class="say" role="status">All three places match.</p>
 </div>
 <div class="scroll"><table><thead><tr><th>After you…</th><th>Your folder</th><th>History in Desktop</th><th>GitHub.com</th></tr></thead><tbody><tr><td>Save in your editor</td><td>new text</td><td>nothing new</td><td>old text</td></tr><tr><td>Commit</td><td>new text</td><td>new entry</td><td>old text</td></tr><tr><td>Push</td><td>new text</td><td>same entry</td><td>new text on that branch</td></tr></tbody></table></div>
@@ -622,14 +623,16 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <span id="history"></span>
 <h3>History and tags</h3><p><b>History</b> lists commits. A tag gives one of them a lasting name, such as the version you submitted.</p><p>Learn why: <a href="lessons/11-trace-and-share.html">Lesson 11</a></p>
 
-<h3 id="sharing">Sharing</h3>
+</section>
+<section id="sharing"><h2>Sharing</h2>
 <span id="publish"></span>
 <h3>Publish</h3><p><b>Publish repository</b> puts a new project online. <b>Publish branch</b> does the same for a new branch. After that you push.</p><p>Learn why: <a href="lessons/03-your-first-project.html">Lesson 3</a></p>
 
 <span id="fetch-vs-pull"></span>
 <h3>Fetch vs. pull</h3><p><b>Fetch origin</b> checks GitHub.com for news and leaves your files alone. <b>Pull origin</b> brings the new commits into your folder.</p><p>Learn why: <a href="lessons/04-save-and-sync.html#part-b-bring-other-peoples-changes-down">Lesson 4</a> · See it: <a href="index.html#step-7">Story step 7</a></p>
 
-<h3 id="proposing">Proposing</h3>
+</section>
+<section id="proposing"><h2>Proposing</h2>
 <span id="branch"></span>
 <h3>Branch</h3><p>A separate line of commits in the same folder. Switching branches changes what the folder shows. A branch is not private.</p><p>Learn why: <a href="lessons/05-branches-and-pull-requests.html">Lesson 5</a></p>
 
@@ -645,11 +648,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <span id="conflict"></span>
 <h3>Merge conflict</h3><p>Two branches changed the same lines, so you choose the text. Or click <b>Abort merge</b> and decide later.</p><p>Learn why: <a href="lessons/09-resolve-a-conflict.html">Lesson 9</a></p>
 
-<h3 id="recovering">Recovering</h3>
+</section>
+<section id="recovering"><h2>Recovering</h2>
 <span id="undo-revert"></span>
 <h3>Undo, discard and revert</h3><p><b>Discard</b> drops uncommitted edits. <b>Undo</b> reopens your last unpushed commit. <b>Revert</b> adds a new commit that cancels a shared one.</p><p>Learn why: <a href="lessons/08-fix-mistakes.html">Lesson 8</a></p>
 
-<h3 id="protecting">Protecting</h3>
+</section>
+<section id="protecting"><h2>Protecting</h2>
 <span id="ignore"></span>
 <h3>Ignored files</h3><p><code>.gitignore</code> lists files to leave out of future commits. It does not remove anything already committed.</p><p>Learn why: <a href="lessons/10-keep-things-out.html">Lesson 10</a></p>
 
@@ -661,9 +666,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></span><span></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></span><span><small>Next</small><a href="/github/lessons/ai-prompts.html">AI prompt library</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -574,21 +574,20 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li class="now"><b>Start from a small example</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></li><li class="now"><b>Start from a small example</b><div id="links"><a href="#overview">Overview</a><a href="#own-paper">Start your own paper project</a><a href="#one-file-edit">A coauthor changes exactly one file</a><a href="#ai-overreach">An AI changes more than you asked</a><a href="#undo-shared-wording">Take back wording you already shared</a><a href="#topic-15">A reviewed change you can inspect</a></div></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Advanced</p>
 <h1>Start from a small example</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 <p>Everything here is fictional. Use a <b>new practice folder</b> so a download never replaces your own file. You can also read the files below without downloading.</p>
 <ul><li><a href="#own-paper">Start your own paper project</a></li><li><a href="#one-file-edit">A coauthor changes exactly one file</a></li><li><a href="#ai-overreach">An AI changes more than you asked</a></li><li><a href="#undo-shared-wording">Take back wording you already shared</a></li></ul>
-<span id="own-paper"></span>
-<h3>Start your own paper project</h3><dl><dt>Result</dt><dd>Record a first version of your own research note.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>Add one dated sentence under Findings, then commit.</dd><dt>Check</dt><dd>History shows your commit. The diff has one added line.</dd><dt>Background</dt><dd><a href="lessons/03-your-first-project.html">Lesson 3</a></dd></dl>
+</section>
+<section id="own-paper"><h2>Start your own paper project</h2><dl><dt>Result</dt><dd>Record a first version of your own research note.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>Add one dated sentence under Findings, then commit.</dd><dt>Check</dt><dd>History shows your commit. The diff has one added line.</dd><dt>Background</dt><dd><a href="lessons/03-your-first-project.html">Lesson 3</a></dd></dl>
 <h3>Start files</h3><h4><code>notes.md</code> · <a href="examples/own-paper/start/notes.md" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-1">Copy code</button></div><pre id="example-1"># Study notes (fictional)
 
 ## Question
@@ -603,9 +602,8 @@ Did average hourly wages rise between 2024 and 2025?
 
 ## Findings
 2026-03-02: In the Alpha sample, the mean wage rose from $25 to $26 (+4%).</pre></div></details>
-
-<span id="one-file-edit"></span>
-<h3>A coauthor changes exactly one file</h3><dl><dt>Result</dt><dd>Propose a one-file correction on a branch.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>In results.md, say “percentage points” for the unemployment change. Leave data.csv alone.</dd><dt>Check</dt><dd>Files changed lists only results.md.</dd><dt>Background</dt><dd><a href="lessons/05-branches-and-pull-requests.html">Lesson 5</a></dd></dl>
+</section>
+<section id="one-file-edit"><h2>A coauthor changes exactly one file</h2><dl><dt>Result</dt><dd>Propose a one-file correction on a branch.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>In results.md, say “percentage points” for the unemployment change. Leave data.csv alone.</dd><dt>Check</dt><dd>Files changed lists only results.md.</dd><dt>Background</dt><dd><a href="lessons/05-branches-and-pull-requests.html">Lesson 5</a></dd></dl>
 <h3>Start files</h3><h4><code>results.md</code> · <a href="examples/one-file-edit/start/results.md" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-3">Copy code</button></div><pre id="example-3"># Results (fictional)
 
 Unemployment in Alpha fell 0.5% (5.0% to 4.5%).
@@ -619,9 +617,8 @@ Unemployment in Alpha fell 0.5 percentage points (5.0% to 4.5%).
 The mean hourly wage rose from $25 to $26.</pre></div><h4><code>data.csv</code> · <a href="examples/one-file-edit/expected/data.csv" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">county,year,unemployment_rate_pct,mean_hourly_wage_usd
 Alpha,2024,5.0,25.0
 Alpha,2025,4.5,26.0</pre></div></details>
-
-<span id="ai-overreach"></span>
-<h3>An AI changes more than you asked</h3><dl><dt>Result</dt><dd>Catch a changed number inside a helpful-looking proposal.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>The request was: add dictionary.md only. Copy the files from the simulated proposal over the start files and read Changes.</dd><dt>Check</dt><dd>Keep dictionary.md. Restore 4.5% in notes.md before committing.</dd><dt>Background</dt><dd><a href="lessons/07-work-with-ai.html">Lesson 7</a></dd></dl>
+</section>
+<section id="ai-overreach"><h2>An AI changes more than you asked</h2><dl><dt>Result</dt><dd>Catch a changed number inside a helpful-looking proposal.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>The request was: add dictionary.md only. Copy the files from the simulated proposal over the start files and read Changes.</dd><dt>Check</dt><dd>Keep dictionary.md. Restore 4.5% in notes.md before committing.</dd><dt>Background</dt><dd><a href="lessons/07-work-with-ai.html">Lesson 7</a></dd></dl>
 <h3>Start files</h3><h4><code>notes.md</code> · <a href="examples/ai-overreach/start/notes.md" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-7">Copy code</button></div><pre id="example-7"># Wage study notes (fictional)
 
 | Year | Unemployment | Wage |
@@ -646,9 +643,8 @@ Alpha,2025,4.5,26.0</pre></div></details>
 
 - unemployment: percent of the labour force
 - wage: US dollars per hour</pre></div></details>
-
-<span id="undo-shared-wording"></span>
-<h3>Take back wording you already shared</h3><dl><dt>Result</dt><dd>Undo a shared text error and keep the record.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>Commit and push the start file. Replace it with the mistake file, commit and push. Then revert that commit.</dd><dt>Check</dt><dd>The file matches the finished version and History shows both the mistake and the revert.</dd><dt>Background</dt><dd><a href="lessons/08-fix-mistakes.html">Lesson 8</a></dd></dl>
+</section>
+<section id="undo-shared-wording"><h2>Take back wording you already shared</h2><dl><dt>Result</dt><dd>Undo a shared text error and keep the record.</dd><dt>You need</dt><dd>GitHub Desktop. An account only to share online.</dd><dt>Change</dt><dd>Commit and push the start file. Replace it with the mistake file, commit and push. Then revert that commit.</dd><dt>Check</dt><dd>The file matches the finished version and History shows both the mistake and the revert.</dd><dt>Background</dt><dd><a href="lessons/08-fix-mistakes.html">Lesson 8</a></dd></dl>
 <h3>Start files</h3><h4><code>summary.md</code> · <a href="examples/undo-shared-wording/start/summary.md" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-12">Copy code</button></div><pre id="example-12"># Summary (fictional)
 
 Higher training hours are associated with higher wages in this sample.</pre></div>
@@ -658,15 +654,12 @@ Higher training hours cause higher wages.</pre></div></details>
 <details><summary>Finished version</summary><h4><code>summary.md</code> · <a href="examples/undo-shared-wording/expected/summary.md" download>Download</a></h4><div class="code"><div class="codebar"><span>Example</span><button data-copy="example-14">Copy code</button></div><pre id="example-14"># Summary (fictional)
 
 Higher training hours are associated with higher wages in this sample.</pre></div></details>
-
-
-<h3>A reviewed change you can inspect</h3><p>The <a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/economics">fictional economics project</a> has a real Issue and Pull Request on GitHub.com (internet needed).</p>
-
-
+</section>
+<section id="topic-15"><h2>A reviewed change you can inspect</h2><p>The <a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/economics">fictional economics project</a> has a real Issue and Pull Request on GitHub.com (internet needed).</p>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/course.html">GitHub for Research</a></span><span><small>Next</small><a href="/github/help.html">Quick answers · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></span><span><small>Next</small><a href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

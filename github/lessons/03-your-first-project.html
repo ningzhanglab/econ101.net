@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li class="now"><b>Your first project</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/learn.html">Learning paths</a></li><li><a class="go" href="/github/course.html">Practice simulator</a></li><li><a class="go" href="/github/help.html">Quick answers</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it?</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></li><li class="now"><b>Your first project</b><div id="links"><a href="#overview">Overview</a><a href="#steps">Steps</a><a href="#you-did-it">You did it</a><a href="#bring-a-markdown-note">Bring a Markdown note</a><a href="#check-yourself">Check yourself</a><a href="#try-it-in-the-simulator">Try it in the simulator</a></div></li><li><a class="go" href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Beginner</p>
 <h1>Your first project</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,22 +589,17 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>To create a project, change one file, save a checkpoint, and see it online. This is the whole GitHub idea in six steps.</p>
+<p>Time: <b>15 minutes</b> · You need: <b><a href="02-get-set-up.html">Lesson 2</a> done</b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>15 minutes</b>You need: <b><a href="02-get-set-up.html">Lesson 2</a> done</b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Create a project and change one file</li><li>Commit, then publish privately</li></ol>
-
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Create a project and change one file</li><li>Commit, then publish privately</li></ul></div>
 
 
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/first.svg"><figcaption>The route for this lesson. Follow the line: it starts in GitHub Desktop, visits your folder to edit a file, and ends on GitHub.com.</figcaption></figure>
 <blockquote>
 <p> <b>Practise on your own new project</b>, not on someone else's shared project. Then nothing you try can affect anyone else.</p>
 </blockquote>
-<h3 id="steps">01Steps</h3>
+</section>
+<section id="steps"><h2>Steps</h2>
 <h3 id="step-1-create-a-repository">Step 1: Create a repository</h3>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> choose <b>File → New repository…</b> and fill in:</p>
@@ -632,10 +626,8 @@ This is my practice project.
 
 
 
-
-Key term<b>Diff</b>: The view showing added (green) and removed (red) lines
-
-Green lines were added. Red lines were removed. A changed line appears as one of each.
+<div class="def"><small>Definition</small><b>Diff</b><p>The view showing added (green) and removed (red) lines</p></div>
+<p>Green lines were added. Red lines were removed. A changed line appears as one of each.</p>
 
 
 
@@ -654,13 +646,7 @@ Green lines were added. Red lines were removed. A changed line appears as one of
 
 
 
-
-Key term<b>Commit</b>: A named checkpoint. Made in Desktop, it stays on your computer until you push; made on GitHub.com, it is already online
-
-Think first<p>What makes a useful summary?</p><details><summary>Reveal</summary>
-It says what changed, such as “Add the 2025 wage”, not “update”.
-</details>
-
+<p><b>Commit.</b> A named checkpoint. Made in Desktop, it stays on your computer until you push; made on GitHub.com, it is already online</p><div class="row"><aside class="side"><small>Think first</small><p class="q">What makes a useful summary?</p><details><summary>One answer</summary><p>It says what changed, such as “Add the 2025 wage”, not “update”.</p></details></aside></div>
 
 
 
@@ -673,16 +659,16 @@ It says what changed, such as “Add the 2025 wage”, not “update”.
 <p><b>You can stop here.</b> Open History and select your first note. Your computer holds the recorded version. Continue only if you want a private online copy. This does not invite a coauthor.</p>
 
 
-Definition
+<p>Definition</p>
 
-Commit
+<p>Commit</p>
 <p>A named record of the selected changes. It stays on your computer until you push.</p>
 
 
 
-Worked example
+<p>Worked example</p>
 <p><b>Mia changes one line and wants a record of it.</b></p><ol><li>Save the file in the editor.</li><li>Read the diff under Changes: one line removed, one added.</li><li>Type a summary that says what changed, then Commit to main.</li></ol>
-Answer: History has one new entry. GitHub.com is unchanged.
+<p>Answer: History has one new entry. GitHub.com is unchanged.</p>
 
 
 
@@ -700,11 +686,12 @@ Answer: History has one new entry. GitHub.com is unchanged.
 <p> <b>On GitHub.com</b></p>
 <p><b>Do this:</b> choose <b>Repository → View on GitHub</b>.</p>
 <p><b>You'll see:</b> your browser shows <code>my-first-notes</code> with the text you wrote.</p>
-<h3 id="you-did-it">02You did it</h3>
+</section>
+<section id="you-did-it"><h2>You did it</h2>
 
 
 
-<a href="../examples.html#own-paper"><small>More practice</small><b>Start your own paper project</b></a>
+<p><a href="../examples.html#own-paper"><small>More practice</small><b>Start your own paper project</b></a></p>
 
 
 
@@ -714,7 +701,8 @@ Answer: History has one new entry. GitHub.com is unchanged.
 
 
 
-<h3 id="bring-a-markdown-note">03Bring a Markdown note</h3>
+</section>
+<section id="bring-a-markdown-note"><h2>Bring a Markdown note</h2>
 <h3 id="keep-the-original-safe">Keep the original safe</h3>
 <p> <b>In your project folder</b></p>
 <p><b>Do this:</b> repeat the project setup in a separate empty practice folder. Copy your approved UTF-8 <code>notes.md</code> there. If that name exists, stop and choose another empty project. Without a note, save these two lines as plain text instead.</p>
@@ -725,30 +713,25 @@ Unemployment fell from 5.0% to 4.5%.</pre></div>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> read the added lines, select only your practice note, enter <code>Add first note</code> in Summary and commit to the practice project’s main. Open History.</p>
 <p><b>You'll see:</b> the entry and the lines you recorded. No upload is required.</p>
-<h3 id="check-yourself">04Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>What's the difference between the Changes tab and the History tab?</summary>
 <p><b>Changes</b> shows edits you haven't committed yet. <b>History</b> shows checkpoints you've already committed.</p>
 </details>
 <details><summary>You make a second edit tomorrow. Which buttons do you use?</summary>
 <p>Save the file, then in Desktop: review <b>Changes</b>, <b>Commit to main</b>, then <b>Push origin</b>. (<a href="04-save-and-sync.html">Lesson 4</a> covers this.)</p>
 </details>
-
-
-Quick check
-
-A file you edited is not listed in Changes. What is the likeliest reason?<label> You have not saved it, or saved another copy</label><label> GitHub is offline</label><label> You need to push first</label>
-<p></p><details><summary>Show answer</summary><p>Changes reads the saved files in the project folder.</p></details>
-
-<h3 id="try-it-in-the-simulator">05Try it in the simulator</h3>
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>A file you edited is not listed in Changes. What is the likeliest reason?</legend><div><label><input type="radio" name="q-check-yourself"> You have not saved it, or saved another copy</label><p class="ok"><b>Yes.</b> Changes reads the saved files in the project folder.</p></div><div><label><input type="radio" name="q-check-yourself"> GitHub is offline</label><p><b>Not quite.</b> Changes reads the saved files in the project folder.</p></div><div><label><input type="radio" name="q-check-yourself"> You need to push first</label><p><b>Not quite.</b> Changes reads the saved files in the project folder.</p></div></fieldset>
+</section>
+<section id="try-it-in-the-simulator"><h2>Try it in the simulator</h2>
 <p>Want to rehearse before touching the real app? The <a href="/github/course.html">interactive course</a> opens a simulation. Select lesson 3 to practise creating a project, recording a change and publishing privately. It uses a sample README and never uploads your files.</p>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></span><span><small>Next</small><a href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

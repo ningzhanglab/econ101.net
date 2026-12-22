@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day · GitHub for Research</a></li><li class="now"><b>Branches and pull requests</b><div id="links"><a href="#overview">In this guide</a></div></li></ol><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li class="now"><b>Branches and pull requests</b><div id="links"><a href="#overview">Overview</a><a href="#why-bother">Why bother?</a><a href="#steps">Steps</a><a href="#switching-branches-with-unfinished-edits">Switching branches with unfinished edits</a><a href="#a-real-pull-request-to-look-at">A real pull request to look at</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></li><li><a class="go" href="/github/examples.html">Examples and starting files</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Advanced</p>
 <h1>Branches and pull requests</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,26 +589,17 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>How to try a change without touching the accepted version, then have it reviewed before it's accepted.</p>
+<p>Time: <b>20 minutes</b> · You need: <b>your project from <a href="03-your-first-project.html">Lesson 3</a></b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>20 minutes</b>You need: <b>your project from <a href="03-your-first-project.html">Lesson 3</a></b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Try a change on a branch</li><li>Review and merge a pull request</li></ol>
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Try a change on a branch</li><li>Review and merge a pull request</li></ul></div>
 
 
-
-<h3 id="why-bother">01Why bother?</h3>
+</section>
+<section id="why-bother"><h2>Why bother?</h2>
 
 
 
-
-Key term<b>Branch</b>: A separate working version of the project
-<details><summary>Common misconception<s>A branch is a second copy of my folder.</s><br>Why not?</summary>
-It is one folder. Switching branches changes which version of the files it shows.
-</details>
+<div class="def"><small>Definition</small><b>Branch</b><p>A separate working version of the project</p></div><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“A branch is a second copy of my folder.”</p><details><summary>Why not?</summary><p>It is one folder. Switching branches changes which version of the files it shows.</p></details></aside></div>
 
 
 
@@ -622,16 +612,17 @@ new-controls</pre></div>
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/pr.svg"><figcaption>The route for this lesson. Notice the middle part: the review happens on GitHub.com before anything reaches main.</figcaption></figure>
 
 
-Definition
+<p>Definition</p>
 
-Branch
+<p>Branch</p>
 <p>A named line of commits where you can change files without changing main.</p>
 
 
 
 
 
-<h3 id="steps">02Steps</h3>
+</section>
+<section id="steps"><h2>Steps</h2>
 <h3 id="step-1-start-from-the-latest-main">Step 1: Start from the latest main</h3>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> <b>Current Branch → main</b>, then <b>Fetch origin</b>, and <b>Pull origin</b> if it appears.</p>
@@ -659,9 +650,7 @@ Branch
 
 
 
-
-Key term<b>Pull request</b>: A review page proposing to bring one branch’s changes into another
-
+<p><b>Pull request.</b> A review page proposing to bring one branch’s changes into another</p>
 
 
 
@@ -690,13 +679,7 @@ Key term<b>Pull request</b>: A review page proposing to bring one branch’s cha
 
 
 
-
-Key term<b>Merge</b>: Accept a pull request, so its changes join the other branch
-
-Think first<p>After merging online, what does your folder show?</p><details><summary>Reveal</summary>
-The old version, until you switch to main and pull.
-</details>
-
+<p><b>Merge.</b> Accept a pull request, so its changes join the other branch</p><p><b>Think first.</b> After merging online, what does your folder show?</p><details><summary>One answer</summary><p>The old version, until you switch to main and pull.</p></details>
 
 
 
@@ -715,7 +698,8 @@ The old version, until you switch to main and pull.
 <p><b>Do this:</b> <b>Current Branch → main</b>, then <b>Fetch origin</b> and <b>Pull origin</b>.</p>
 <p><b>You'll see:</b> your folder's <code>main</code> now includes the accepted change.</p>
 <p><b>In one line</b>Branch, commit, publish, open a pull request, review, merge, pull.</p>
-<h3 id="switching-branches-with-unfinished-edits">03Switching branches with unfinished edits</h3>
+</section>
+<section id="switching-branches-with-unfinished-edits"><h2>Switching branches with unfinished edits</h2>
 <h3 id="choose-where-the-edits-go">Choose where the edits go</h3>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> if <b>Changes</b> is not empty and you pick another branch under <b>Current Branch</b>, Desktop may ask what to do. Choose one:</p>
@@ -726,30 +710,25 @@ The old version, until you switch to main and pull.
 <blockquote>
 <p> <b>Watch out:</b> Edits set aside are easy to forget and are not online. If they matter, commit them before you switch.</p>
 </blockquote>
-<h3 id="a-real-pull-request-to-look-at">04A real pull request to look at</h3>
+</section>
+<section id="a-real-pull-request-to-look-at"><h2>A real pull request to look at</h2>
 <p><a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4</a> in this repository proposed four documentation files for a made-up economics dataset. Open <b>Files changed</b> and notice that the data file itself was not touched. That's what a well-scoped PR looks like.</p>
-<h3 id="check-yourself">05Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>You opened a pull request. Has main changed?</summary>
 <p>No. A pull request is only a proposal. <code>main</code> changes when someone clicks <b>Merge</b>.</p>
 </details>
 <details><summary>Your experiment failed. What happens to main?</summary>
 <p>Nothing. Close the pull request without merging (or never open one), and switch back to <code>main</code>.</p>
 </details>
-
-
-Quick check
-
-A pull request is open. Has main changed?<label> Yes, as soon as it was opened</label><label> No, not until it is merged</label><label> Only on your computer</label>
-<p></p><details><summary>Show answer</summary><p>A pull request is a proposal. Merging accepts it.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>A pull request is open. Has main changed?</legend><div><label><input type="radio" name="q-check-yourself"> Yes, as soon as it was opened</label><p><b>Not quite.</b> A pull request is a proposal. Merging accepts it.</p></div><div><label><input type="radio" name="q-check-yourself"> No, not until it is merged</label><p class="ok"><b>Yes.</b> A pull request is a proposal. Merging accepts it.</p></div><div><label><input type="radio" name="q-check-yourself"> Only on your computer</label><p><b>Not quite.</b> A pull request is a proposal. Merging accepts it.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></span><span><small>Next</small><a href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

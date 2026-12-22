@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li class="now"><b>Practise everything</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/github/topics.html">Topics</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library</a></li><li class="now"><b>Practise everything</b><div id="links"><a href="#overview">Overview</a><a href="#warm-up-inspect-a-real-example-no-clicking-needed">Warm-up: inspect a real example (no clicking needed)</a><a href="#lab-1-branch-and-commit-10-minutes">Lab 1: Branch and commit (10 minutes)</a><a href="#lab-2-pull-request-and-merge-10-minutes">Lab 2: Pull request and merge (10 minutes)</a><a href="#lab-3-an-ai-assistants-proposal-15-minutes">Lab 3: An AI assistant's proposal (15 minutes)</a><a href="#lab-4-break-it-and-fix-it-10-minutes">Lab 4: Break it and fix it (10 minutes)</a><a href="#lab-5-a-conflict-on-purpose-10-minutes">Lab 5: A conflict on purpose (10 minutes)</a><a href="#files-to-start-from">Files to start from</a><a href="#can-you-do-all-of-these">Can you do all of these?</a></div></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Look it up</p>
 <h1>Practise everything</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -591,7 +590,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 <p>Hands-on labs with a clear finish line.</p>
 
-<a href="../help.html#wrong">Something looks different?</a>
+<p><a href="../help.html#wrong">Something looks different?</a></p>
 
 
 
@@ -599,42 +598,49 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <blockquote>
 <p><b>Four short labs</b> that repeat the lessons with your own hands. Use <b>your own practice project</b> (from <a href="03-your-first-project.html">Lesson 3</a>) and nothing private.</p>
 </blockquote>
-<h3 id="warm-up-inspect-a-real-example-no-clicking-needed">01Warm-up: inspect a real example (no clicking needed)</h3>
+</section>
+<section id="warm-up-inspect-a-real-example-no-clicking-needed"><h2>Warm-up: inspect a real example (no clicking needed)</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>Open</th><th>Find</th></tr></thead><tbody><tr><td></td><td><a href="https://github.com/ningzhanglab/Github-for-Beginners/issues/3">Issue #3</a></td><td>What was asked for, and how &quot;done&quot; was defined</td></tr><tr><td></td><td><a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4, Files changed</a></td><td>How many files changed? Was the data file changed?</td></tr><tr><td></td><td><a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/examples/economics/draft_results.md">The accepted results</a></td><td>Check the arithmetic: 5.0% → 4.5% is −0.5 percentage points; $25 → $26 is +4.0%</td></tr></tbody></table></div>
 
 <p>The example project's files are in <a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/examples/economics/README.md">examples/economics</a>. The counties and numbers are invented.</p>
-<h3 id="lab-1-branch-and-commit-10-minutes">02Lab 1: Branch and commit (10 minutes)</h3>
+</section>
+<section id="lab-1-branch-and-commit-10-minutes"><h2>Lab 1: Branch and commit (10 minutes)</h2>
 <p> <b>Goal:</b> make a change on a branch and see that <code>main</code> stays untouched.</p>
 <ol><li><b>Current Branch → New branch</b>: <code>practice/lab-1-note</code>.</li><li>In your folder, create <code>my-practice-note.md</code> with a heading and three bullet points. Save.</li><li>In Desktop, look at <b>Changes</b>, then <b>Commit to practice/lab-1-note</b>.</li><li>Click <b>Publish branch</b>.</li><li>On GitHub.com, use the branch selector to view <code>practice/lab-1-note</code>, then <code>main</code>.</li></ol>
 <p><b>Done when:</b> the file is on your branch and not on <code>main</code>.</p>
-<h3 id="lab-2-pull-request-and-merge-10-minutes">03Lab 2: Pull request and merge (10 minutes)</h3>
+</section>
+<section id="lab-2-pull-request-and-merge-10-minutes"><h2>Lab 2: Pull request and merge (10 minutes)</h2>
 <p> <b>Goal:</b> accept a change through review.</p>
 <ol><li>In Desktop, <b>Preview Pull Request → Create pull request</b>.</li><li>Check <b>base: main</b> and <b>compare: practice/lab-1-note</b>.</li><li>Create it, then read <b>Files changed</b>.</li><li>Click <b>Merge pull request → Confirm merge</b>.</li><li>In Desktop, <b>Current Branch → main → Fetch origin → Pull origin</b>.</li></ol>
 <p><b>Done when:</b> <code>my-practice-note.md</code> is in your folder while on <code>main</code>.</p>
-<h3 id="lab-3-an-ai-assistants-proposal-15-minutes">04Lab 3: An AI assistant's proposal (15 minutes)</h3>
+</section>
+<section id="lab-3-an-ai-assistants-proposal-15-minutes"><h2>Lab 3: An AI assistant's proposal (15 minutes)</h2>
 <p> <b>Goal:</b> review an AI's work like a coauthor's.</p>
 <ol><li>Create the branch <code>agent/lab-3-note</code>.</li><li>Ask any AI assistant: <em>&quot;Add one short paragraph to <code>my-practice-note.md</code> explaining Commit versus Push. Keep the three bullets. Don't change other files. If you can't edit files, give me the text to paste.&quot;</em></li><li>Apply the change (or let the AI edit, if it can reach your folder).</li><li>In Desktop <b>Changes</b>, confirm only that one file changed and nothing was removed.</li><li>Commit, publish, open a pull request, read <b>Files changed</b>, merge.</li></ol>
 <p><b>Done when:</b> you can say exactly what the AI changed, and what you checked yourself.</p>
-<h3 id="lab-4-break-it-and-fix-it-10-minutes">05Lab 4: Break it and fix it (10 minutes)</h3>
+</section>
+<section id="lab-4-break-it-and-fix-it-10-minutes"><h2>Lab 4: Break it and fix it (10 minutes)</h2>
 <p> <b>Goal:</b> practise recovery without fear.</p>
 <ol><li>On <code>main</code>, delete one bullet from your note, commit, and push.</li><li>In <b>History</b>, right-click that commit → <b>Revert changes in commit</b>, then <b>Push origin</b>.</li><li>Edit the note again but <b>don't commit</b>. Right-click it in <b>Changes</b> → <b>Discard changes…</b></li></ol>
 <p><b>Done when:</b> the bullet is back and History shows both the mistake and the revert.</p>
-<h3 id="lab-5-a-conflict-on-purpose-10-minutes">06Lab 5: A conflict on purpose (10 minutes)</h3>
+</section>
+<section id="lab-5-a-conflict-on-purpose-10-minutes"><h2>Lab 5: A conflict on purpose (10 minutes)</h2>
 <p> <b>Goal:</b> meet a conflict when nothing is at stake. Follow <a href="09-resolve-a-conflict.html">Lesson 9</a> in a fresh local project.</p>
 <p><b>Done when:</b> the file has the sentence you chose, no marker lines, and History shows the merge.</p>
-<h3 id="files-to-start-from">07Files to start from</h3>
+</section>
+<section id="files-to-start-from"><h2>Files to start from</h2>
 <p>The <a href="../examples.html">example packs</a> give you a starting file and a finished one to compare with.</p>
-<h3 id="can-you-do-all-of-these">08Can you do all of these?</h3>
+</section>
+<section id="can-you-do-all-of-these"><h2>Can you do all of these?</h2>
 <ul><li>☐ Name the three places and what happens in each</li><li>☐ Commit, then push, and explain the difference</li><li>☐ Fetch, then pull, and explain the difference</li><li>☐ Make a branch, open a pull request, merge it, and pull <code>main</code></li><li>☐ Review an AI's changes before accepting them</li><li>☐ Undo an uncommitted edit and revert a pushed one</li></ul>
 
 
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></span><span><small>Next</small><a href="/github/topics.html">Topics · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/ai-prompts.html">AI prompt library</a></span><span></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

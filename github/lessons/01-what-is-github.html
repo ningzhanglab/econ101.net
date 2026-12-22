@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li class="now"><b>What is GitHub, and why use it?</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/learn.html">Learning paths</a></li><li><a class="go" href="/github/course.html">Practice simulator</a></li><li><a class="go" href="/github/help.html">Quick answers</a></li><li class="now"><b>What is GitHub, and why use it?</b><div id="links"><a href="#overview">Overview</a><a href="#the-problem-github-solves">The problem GitHub solves</a><a href="#the-three-places-your-work-lives">The three places your work lives</a><a href="#six-words-youll-see-everywhere">Six words you'll see everywhere</a><a href="#when-is-github-a-good-idea">When is GitHub a good idea?</a><a href="#see-a-real-example-nothing-to-install">See a real example (nothing to install)</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project</a></li><li><a class="go" href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Beginner</p>
 <h1>What is GitHub, and why use it?</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,19 +589,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>What GitHub does, the three places where your work lives, and the six words you'll see most.</p>
+<p>Time: <b>10 minutes</b> · You need: <b>nothing yet. Just read</b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>10 minutes</b>You need: <b>nothing yet. Just read</b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Name the three places your work lives</li><li>Tell a commit from a push</li></ol>
-
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Name the three places your work lives</li><li>Tell a commit from a push</li></ul></div>
 
 
 <p><b>Read first.</b> One local file can have many recorded versions. Desktop shows the file in its folder and the history of those versions. A website copy exists only after sharing online.</p>
-<h3 id="the-problem-github-solves">01The problem GitHub solves</h3>
+</section>
+<section id="the-problem-github-solves"><h2>The problem GitHub solves</h2>
 <p>You're writing an economics paper. After a few weeks your folder looks like this:</p>
 <div class="code"><div class="codebar"><span>Example</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">paper_final.docx
 paper_final_v2.docx
@@ -613,21 +607,18 @@ paper_final_REALLY_final.docx</pre></div>
 <p><b>GitHub keeps one project with a history of named checkpoints.</b> You can look back at any earlier version, see exactly which lines changed, and decide whether to accept someone else's edit before it becomes the official version.</p>
 
 
-Definition
+<p>Definition</p>
 
-Repository
+<p>Repository</p>
 <p>A project folder that keeps the history of its files, so you can see what changed, when, and why.</p>
 
 <p><b>In one line</b>GitHub keeps one project with its history, instead of many renamed copies.</p>
-<h3 id="the-three-places-your-work-lives">02The three places your work lives</h3>
+</section>
+<section id="the-three-places-your-work-lives"><h2>The three places your work lives</h2>
 
 
 
-
-Key term<b>Repository</b>: A project folder that remembers its history
-<details><summary>Common misconception<s>Saving a file puts it online.</s><br>Why not?</summary>
-Saving only writes the file on your computer. It goes online after you commit and push.
-</details>
+<div class="def"><small>Definition</small><b>Repository</b><p>A project folder that remembers its history</p></div><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“Saving a file puts it online.”</p><details><summary>Why not?</summary><p>Saving only writes the file on your computer. It goes online after you commit and push.</p></details></aside></div>
 
 
 
@@ -644,22 +635,19 @@ Saving only writes the file on your computer. It goes online after you commit an
   <div><b>History in Desktop</b><ul data-p="history"><li>Draft title</li></ul></div>
   <div><b>GitHub.com</b><ul data-p="online"><li>Draft title</li></ul></div>
 </div>
-<p class="acts"><button type="button" data-a="save">Save a line</button><button type="button" data-a="commit">Commit</button><button type="button" data-a="push">Push</button><button type="button" data-a="coauthor">Coauthor edits online</button><button type="button" data-a="fetch">Fetch</button><button type="button" data-a="pull">Pull</button><button type="button" data-a="reset">Start again</button></p>
+<p class="acts"><button type="button" data-a="save">Save a line</button> · <button type="button" data-a="commit">Commit</button> · <button type="button" data-a="push">Push</button> · <button type="button" data-a="coauthor">Coauthor edits online</button> · <button type="button" data-a="fetch">Fetch</button> · <button type="button" data-a="pull">Pull</button> · <button type="button" data-a="reset">Start again</button></p>
 <p class="say" role="status">All three places match.</p>
 </div><p><b>In one line</b>Folder, Desktop, GitHub.com: you edit, record, then share.</p>
 
 
 
 
-<h3 id="six-words-youll-see-everywhere">03Six words you'll see everywhere</h3>
+</section>
+<section id="six-words-youll-see-everywhere"><h2>Six words you'll see everywhere</h2>
 
 
 
-
-Think first<p>You committed. Can your coauthor read it?</p><details><summary>Reveal</summary>
-Not yet. A commit stays on your computer until you push.
-</details>
-
+<p><b>Think first.</b> You committed. Can your coauthor read it?</p><details><summary>One answer</summary><p>Not yet. A commit stays on your computer until you push.</p></details>
 
 
 
@@ -671,12 +659,13 @@ Not yet. A commit stays on your computer until you push.
 
 
 
-<h3 id="when-is-github-a-good-idea">04When is GitHub a good idea?</h3>
+</section>
+<section id="when-is-github-a-good-idea"><h2>When is GitHub a good idea?</h2>
 
 
 
 
-Word documents and PDFs can be stored too, but GitHub cannot show their changes line by line.
+<p>Word documents and PDFs can be stored too, but GitHub cannot show their changes line by line.</p>
 
 
 
@@ -688,32 +677,27 @@ Word documents and PDFs can be stored too, but GitHub cannot show their changes 
 
 
 
-<h3 id="see-a-real-example-nothing-to-install">05See a real example (nothing to install)</h3>
+</section>
+<section id="see-a-real-example-nothing-to-install"><h2>See a real example (nothing to install)</h2>
 <p>This repository contains a tiny, made-up economics project with real GitHub records you can click:</p>
 <ol><li> <a href="https://github.com/ningzhanglab/Github-for-Beginners/commit/ef5dc6484fa1b9027c1e28eed92f9d2a7fccf6b4">The first saved version</a>: a checkpoint of the original files.</li><li> <a href="https://github.com/ningzhanglab/Github-for-Beginners/issues/3">Issue #3</a>: a written task asking for variable definitions and a calculation check.</li><li> <a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4, Files changed</a>: the proposed edits, line by line, before they were accepted.</li></ol>
 <p>The counties and numbers are fictional. The GitHub records are real.</p>
-<h3 id="check-yourself">06Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>You clicked Commit. Can your coauthor see your change yet?</summary>
 <p>No. A commit is saved on your computer only. You need to <b>Push</b> before it appears on GitHub.com.</p>
 </details>
 <details><summary>Where do you actually edit a file: GitHub Desktop or your editor?</summary>
 <p>Your editor (for example TextEdit, Notepad, Word or VS Code). GitHub Desktop shows and saves the changes; it isn't where you type.</p>
 </details>
-
-
-Quick check
-
-You saved a file in your editor. Who can see the change?<label> Only you, on your computer</label><label> Anyone with access on GitHub.com</label><label> Your coauthor, after a minute</label>
-<p></p><details><summary>Show answer</summary><p>Saving writes your own file. Sharing needs a commit and a push.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>You saved a file in your editor. Who can see the change?</legend><div><label><input type="radio" name="q-check-yourself"> Only you, on your computer</label><p class="ok"><b>Yes.</b> Saving writes your own file. Sharing needs a commit and a push.</p></div><div><label><input type="radio" name="q-check-yourself"> Anyone with access on GitHub.com</label><p><b>Not quite.</b> Saving writes your own file. Sharing needs a commit and a push.</p></div><div><label><input type="radio" name="q-check-yourself"> Your coauthor, after a minute</label><p><b>Not quite.</b> Saving writes your own file. Sharing needs a commit and a push.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/learn.html">Learning paths · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/help.html">Quick answers</a></span><span><small>Next</small><a href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

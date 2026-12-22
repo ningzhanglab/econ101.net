@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li class="now"><b>Fix mistakes</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/learn.html">Learning paths</a></li><li><a class="go" href="/github/course.html">Practice simulator</a></li><li><a class="go" href="/github/help.html">Quick answers</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it?</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project</a></li><li><a class="go" href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></li><li class="now"><b>Fix mistakes</b><div id="links"><a href="#overview">Overview</a><a href="#which-situation-is-yours">Which situation is yours?</a><a href="#steps">Steps</a><a href="#i-cant-see-my-changes">&quot;I can't see my changes&quot;</a><a href="#push-was-rejected-or-permission-denied">&quot;Push was rejected&quot; or &quot;permission denied&quot;</a><a href="#before-you-share-anything">Before you share anything</a><a href="#check-yourself">Check yourself</a></div></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Beginner</p>
 <h1>Fix mistakes</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,27 +589,22 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>How to undo safely at each stage, and what to check when something looks missing.</p>
+<p>Time: <b>15 minutes. <b>Use it:</b> whenever something goes wrong</b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>15 minutes. <b>Use it:</b> whenever something goes wrong</b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Work out how far a mistake has travelled</li><li>Choose the recovery that fits</li></ol>
-
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Work out how far a mistake has travelled</li><li>Choose the recovery that fits</li></ul></div>
 
 
 <p><b>First rule:</b> don't panic-click <b>Discard</b>, delete branches, or follow advice to &quot;force push&quot;. Find out where you are first.</p>
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/fix.svg"><figcaption>The recovery route. Work down it and stop at the first step that matches your situation.</figcaption></figure>
-<h3 id="which-situation-is-yours">01Which situation is yours?</h3>
+</section>
+<section id="which-situation-is-yours"><h2>Which situation is yours?</h2>
 
 
 
 <div class="box widget" data-widget="recover">
 <div class="lbl">Try it: how far has the mistake travelled?</div>
 <label class="range">Move the slider<input type="range" min="0" max="3" step="1" value="0" aria-valuetext="Only in my file"></label>
-<div class="stops" aria-hidden="true"><span>Only in my file</span><span>Committed, not pushed</span><span>Pushed or merged</span><span>A secret is in it</span></div>
+<div class="stops" aria-hidden="true"><span>Only in my file</span> · <span>Committed, not pushed</span> · <span>Pushed or merged</span> · <span>A secret is in it</span></div>
 <ol class="cases"><li data-i="0"><b>Only in my file.</b> Copy what you want to keep, then Changes → right-click → Discard changes. <em>The edit leaves your folder.</em></li><li data-i="1"><b>Committed, not pushed.</b> Click Undo at the bottom of the Changes tab. <em>Your edits come back so you can fix them.</em></li><li data-i="2"><b>Pushed or merged.</b> History → right-click → Revert changes in commit, then Push origin. <em>A new commit cancels the old one. Both stay visible.</em></li><li data-i="3"><b>A secret is in it.</b> Cancel the password or key first, then tell the project owner. <em>A revert leaves the old commit readable.</em></li></ol>
 </div>
 
@@ -624,7 +618,8 @@ By the end you can
 
 
 
-<h3 id="steps">02Steps</h3>
+</section>
+<section id="steps"><h2>Steps</h2>
 <h3 id="step-1-find-out-where-you-are">Step 1: Find out where you are</h3>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> check <b>Current Repository</b>, <b>Current Branch</b>, the <b>Changes</b> tab and the <b>History</b> tab.</p>
@@ -648,20 +643,16 @@ By the end you can
 </blockquote>
 
 
-Worked example
+<p>Worked example</p>
 <p><b>You committed a typo and have not pushed.</b></p><ol><li>Open the Changes tab.</li><li>Click Undo at the bottom.</li><li>Fix the typo and commit again.</li></ol>
-Answer: History shows only the corrected commit.
+<p>Answer: History shows only the corrected commit.</p>
 
 
 <h3 id="step-4-the-mistake-is-already-pushed-or-merged">Step 4: The mistake is already pushed or merged</h3>
 
 
 
-
-Key term<b>Revert</b>: A new checkpoint that cancels an earlier one
-<details><summary>Common misconception<s>Revert deletes the mistake.</s><br>Why not?</summary>
-It adds a new commit that cancels it. Both stay in History.
-</details>
+<div class="def"><small>Definition</small><b>Revert</b><p>A new checkpoint that cancels an earlier one</p></div><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“Revert deletes the mistake.”</p><details><summary>Why not?</summary><p>It adds a new commit that cancels it. Both stay in History.</p></details></aside></div>
 
 
 
@@ -682,35 +673,32 @@ It adds a new commit that cancels it. Both stay in History.
 <blockquote>
 <p> <b>Watch out:</b> Don't assume your version (or the AI's) should win. Ask the person who wrote the other version.</p>
 </blockquote>
-<h3 id="i-cant-see-my-changes">03&quot;I can't see my changes&quot;</h3>
+</section>
+<section id="i-cant-see-my-changes"><h2>&quot;I can't see my changes&quot;</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>What you see</th><th>Most likely reason</th><th>Do this</th></tr></thead><tbody><tr><td></td><td>GitHub.com shows the old file</td><td>You committed but didn't push, or you're viewing another branch</td><td><b>Push origin</b>; check the branch selector on the website</td></tr><tr><td></td><td>Your folder shows the old file</td><td>Someone changed it online</td><td><b>Fetch origin → Pull origin</b> on the right branch</td></tr><tr><td></td><td>An AI says it finished, but nothing changed</td><td>It worked on GitHub.com, or on a different folder</td><td>Ask for the pull request link or the folder path</td></tr><tr><td></td><td>Files &quot;disappeared&quot; after switching branches</td><td>That branch has a different version</td><td>Switch back with <b>Current Branch</b></td></tr><tr><td></td><td>Desktop doesn't know about your folder</td><td>It's a ZIP download, not a clone</td><td><b>File → Clone repository…</b> once, then work there</td></tr></tbody></table></div>
 
-<h3 id="push-was-rejected-or-permission-denied">04&quot;Push was rejected&quot; or &quot;permission denied&quot;</h3>
+</section>
+<section id="push-was-rejected-or-permission-denied"><h2>&quot;Push was rejected&quot; or &quot;permission denied&quot;</h2>
 <ul><li>Check you're signed into the right account (Desktop settings → <b>Accounts</b>).</li><li>You may not have write access. Ask the owner, or open a pull request instead.</li><li>The online branch may have newer commits. Click <b>Fetch origin</b>, then <b>Pull origin</b>, then push again.</li><li>A very large file can be refused. Keep big datasets outside the repository.</li></ul>
-<h3 id="before-you-share-anything">05Before you share anything</h3>
+</section>
+<section id="before-you-share-anything"><h2>Before you share anything</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>Check</th></tr></thead><tbody><tr><td></td><td>No passwords, keys, private data or student records</td></tr><tr><td></td><td>No unexpected deletions or unrelated edits</td></tr><tr><td></td><td>Right project, right branch</td></tr><tr><td></td><td>The full diff has been read</td></tr></tbody></table></div>
 
-<h3 id="check-yourself">06Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>You pushed a wrong number to main yesterday. Undo or Revert?</summary>
 <p><b>Revert.</b> Undo is only for the commit you just made and haven't pushed.</p>
 </details>
-
-
-Quick check
-
-A wrong sentence is already pushed. Which action keeps the shared record intact?<label> Discard changes</label><label> Revert changes in commit, then push</label><label> Delete the branch</label>
-<p></p><details><summary>Show answer</summary><p>Revert adds a commit that cancels the earlier one.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>A wrong sentence is already pushed. Which action keeps the shared record intact?</legend><div><label><input type="radio" name="q-check-yourself"> Discard changes</label><p><b>Not quite.</b> Revert adds a commit that cancels the earlier one.</p></div><div><label><input type="radio" name="q-check-yourself"> Revert changes in commit, then push</label><p class="ok"><b>Yes.</b> Revert adds a commit that cancels the earlier one.</p></div><div><label><input type="radio" name="q-check-yourself"> Delete the branch</label><p><b>Not quite.</b> Revert adds a commit that cancels the earlier one.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></span><span><small>Next</small><a href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

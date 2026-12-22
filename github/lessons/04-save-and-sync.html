@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li class="now"><b>Save and sync every day</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests · GitHub for Research</a></li></ol><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/learn.html">Learning paths</a></li><li><a class="go" href="/github/course.html">Practice simulator</a></li><li><a class="go" href="/github/help.html">Quick answers</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it?</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project</a></li><li class="now"><b>Save and sync every day</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-send-anything">Before you send anything</a><a href="#part-a-send-your-changes-up">Part A: Send your changes up</a><a href="#part-b-bring-other-peoples-changes-down">Part B: Bring other people's changes down</a><a href="#looking-back-in-time">Looking back in time</a><a href="#the-two-line-summary">The two-line summary</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Advanced</p>
+<p class="crumbs">GitHub / Beginner</p>
 <h1>Save and sync every day</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,33 +589,27 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>The two routines you'll use most: sending your changes up, and bringing other people's changes down.</p>
+<p>Time: <b>10 minutes</b> · You need: <b>a published project from <a href="03-your-first-project.html">Lesson 3</a></b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>10 minutes</b>You need: <b>a published project from <a href="03-your-first-project.html">Lesson 3</a></b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Send your commits with Push</li><li>Check with Fetch and bring changes down with Pull</li></ol>
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Send your commits with Push</li><li>Check with Fetch and bring changes down with Pull</li></ul></div>
 
 
-
-<h3 id="before-you-send-anything">01Before you send anything</h3>
+</section>
+<section id="before-you-send-anything"><h2>Before you send anything</h2>
 <p><b>Coauthor still sees the old version?</b> Look in <b>Changes</b> for a saved edit, then <b>History</b> for the recorded version, then compare the same branch online. The full check is in <a href="../help.html#old-version">My coauthor sees the old version</a>. Only send commits you have reviewed and are allowed to share.</p>
 
 
-Worked example
+<p>Worked example</p>
 <p><b>Your coauthor still sees last week’s number. Where did the new one stop?</b></p><ol><li>Changes lists nothing for that file.</li><li>History shows a commit with the new number.</li><li>The top bar shows Push origin with a 1.</li></ol>
-Answer: The commit is still only on your computer. Push it.
+<p>Answer: The commit is still only on your computer. Push it.</p>
 
 
-<h3 id="part-a-send-your-changes-up">02Part A: Send your changes up</h3>
+</section>
+<section id="part-a-send-your-changes-up"><h2>Part A: Send your changes up</h2>
 
 
 
-
-Key term<b>Push</b>: Upload your checkpoints to GitHub.com
-
+<div class="def"><small>Definition</small><b>Push</b><p>Upload your checkpoints to GitHub.com</p></div>
 
 
 
@@ -629,7 +622,7 @@ Key term<b>Push</b>: Upload your checkpoints to GitHub.com
   <div><b>History in Desktop</b><ul data-p="history"><li>Draft title</li></ul></div>
   <div><b>GitHub.com</b><ul data-p="online"><li>Draft title</li></ul></div>
 </div>
-<p class="acts"><button type="button" data-a="save">Save a line</button><button type="button" data-a="commit">Commit</button><button type="button" data-a="push">Push</button><button type="button" data-a="coauthor">Coauthor edits online</button><button type="button" data-a="fetch">Fetch</button><button type="button" data-a="pull">Pull</button><button type="button" data-a="reset">Start again</button></p>
+<p class="acts"><button type="button" data-a="save">Save a line</button> · <button type="button" data-a="commit">Commit</button> · <button type="button" data-a="push">Push</button> · <button type="button" data-a="coauthor">Coauthor edits online</button> · <button type="button" data-a="fetch">Fetch</button> · <button type="button" data-a="pull">Pull</button> · <button type="button" data-a="reset">Start again</button></p>
 <p class="say" role="status">All three places match.</p>
 </div>
 
@@ -681,7 +674,8 @@ The two routines<dl><dt>Send</dt><dd>Changes → Commit → Push origin</dd><dt>
 <blockquote>
 <p> <b>Watch out:</b> Still old? Check the branch selector on the website matches the branch you pushed.</p>
 </blockquote>
-<h3 id="part-b-bring-other-peoples-changes-down">03Part B: Bring other people's changes down</h3>
+</section>
+<section id="part-b-bring-other-peoples-changes-down"><h2>Part B: Bring other people's changes down</h2>
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/update.svg"><figcaption>When the online copy changed, the route goes the other way: from GitHub.com, through Desktop, into your folder.</figcaption></figure>
 <p>Your folder <b>does not update by itself</b>. When a coauthor, an AI assistant, or you on another computer changes the project online, you bring it down like this:</p>
 <h3 id="step-1-finish-your-own-edits-first">Step 1: Finish your own edits first</h3>
@@ -699,11 +693,7 @@ The two routines<dl><dt>Send</dt><dd>Changes → Commit → Push origin</dd><dt>
 
 
 
-
-Key term<b>Fetch</b>: Check GitHub.com for anything new, without changing your files
-<details><summary>Common misconception<s>Fetch updates my files.</s><br>Why not?</summary>
-Fetch only looks. Pull changes your folder.
-</details>
+<p><b>Fetch.</b> Check GitHub.com for anything new, without changing your files</p><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“Fetch updates my files.”</p><details><summary>Why not?</summary><p>Fetch only looks. Pull changes your folder.</p></details></aside></div>
 
 
 
@@ -722,14 +712,13 @@ Fetch only looks. Pull changes your folder.
 <blockquote>
 <p> <b>Watch out:</b> If Desktop says there's a conflict, stop and read <a href="09-resolve-a-conflict.html">Lesson 9</a>.</p>
 </blockquote>
-<h3 id="looking-back-in-time">04Looking back in time</h3>
+</section>
+<section id="looking-back-in-time"><h2>Looking back in time</h2>
 <h3 id="use-history-to-see-older-versions">Use History to see older versions</h3>
 
 
 
-
-Key term<b>History</b>: The list of all checkpoints
-
+<p><b>History.</b> The list of all checkpoints</p>
 
 
 
@@ -741,33 +730,28 @@ Key term<b>History</b>: The list of all checkpoints
 
 
 
-<h3 id="the-two-line-summary">05The two-line summary</h3>
+</section>
+<section id="the-two-line-summary"><h2>The two-line summary</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>When</th><th>Click</th></tr></thead><tbody><tr><td></td><td><b>You</b> changed something</td><td>Commit → <b>Push origin</b></td></tr><tr><td></td><td><b>Someone else</b> changed something</td><td><b>Fetch origin</b> → <b>Pull origin</b></td></tr></tbody></table></div>
 
 <p><b>In one line</b>Your changes go up with Push; other people’s come down with Pull.</p>
-<h3 id="check-yourself">06Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>What's the difference between Fetch and Pull?</summary>
 <p><b>Fetch</b> checks GitHub.com for anything new. <b>Pull</b> actually brings it into your folder.</p>
 </details>
 <details><summary>You pushed, but the website shows the old file. What do you check?</summary>
 <p>That the website is showing the same branch you pushed, and that you refreshed the page.</p>
 </details>
-
-
-Quick check
-
-Which button changes the files in your folder?<label> Fetch origin</label><label> Pull origin</label><label> Push origin</label>
-<p></p><details><summary>Show answer</summary><p>Fetch only looks and Push only sends.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>Which button changes the files in your folder?</legend><div><label><input type="radio" name="q-check-yourself"> Fetch origin</label><p><b>Not quite.</b> Fetch only looks and Push only sends.</p></div><div><label><input type="radio" name="q-check-yourself"> Pull origin</label><p class="ok"><b>Yes.</b> Fetch only looks and Push only sends.</p></div><div><label><input type="radio" name="q-check-yourself"> Push origin</label><p><b>Not quite.</b> Fetch only looks and Push only sends.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project</a></span><span><small>Next</small><a href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

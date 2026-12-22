@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li class="now"><b>Work with an AI assistant</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></li><li><a class="go" href="/github/examples.html">Examples and starting files</a></li><li class="now"><b>Work with an AI assistant</b><div id="links"><a href="#overview">Overview</a><a href="#the-one-idea">The one idea</a><a href="#which-kind-of-assistant-do-you-have">Which kind of assistant do you have?</a><a href="#part-a-an-assistant-that-edits-your-folder">Part A: An assistant that edits your folder</a><a href="#part-b-an-assistant-that-works-on-githubcom">Part B: An assistant that works on GitHub.com</a><a href="#part-c-a-chat-only-assistant">Part C: A chat-only assistant</a><a href="#an-instruction-you-can-copy">An instruction you can copy</a><a href="#before-you-merge-an-ais-work">Before you merge an AI's work</a><a href="#a-real-example">A real example</a><a href="#check-an-ai-edit-that-looks-right">Check an AI edit that looks right</a><a href="#review-a-research-claim">Review a research claim</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Advanced</p>
 <h1>Work with an AI assistant</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,26 +589,17 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>How to let an AI assistant help with your project while you stay in control of what's accepted.</p>
+<p>Time: <b>20 minutes</b> · You need: <b><a href="05-branches-and-pull-requests.html">Lesson 5</a> (branches and pull requests)</b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>20 minutes</b>You need: <b><a href="05-branches-and-pull-requests.html">Lesson 5</a> (branches and pull requests)</b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Give an assistant a small, bounded task</li><li>Find changes you did not ask for</li></ol>
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Give an assistant a small, bounded task</li><li>Find changes you did not ask for</li></ul></div>
 
 
-
-<h3 id="the-one-idea">01The one idea</h3>
+</section>
+<section id="the-one-idea"><h2>The one idea</h2>
 
 
 
-
-Key term<b>Agent</b>: AI software that may suggest, edit, or open pull requests, if allowed
-<details><summary>Common misconception<s>The assistant said it is done, so it is done.</s><br>Why not?</summary>
-Read the changes yourself. A report is not the result.
-</details>
+<div class="def"><small>Definition</small><b>Agent</b><p>AI software that may suggest, edit, or open pull requests, if allowed</p></div><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“The assistant said it is done, so it is done.”</p><details><summary>Why not?</summary><p>Read the changes yourself. A report is not the result.</p></details></aside></div>
 
 
 
@@ -617,22 +607,24 @@ Read the changes yourself. A report is not the result.
 <p>Mia’s story calls the file <code>dictionary.md</code>. This separate practice project uses <code>data_dictionary.md</code>. Check the exact path named in each task. Use only approved practice files. To check a reworded finding instead of a file list, <a href="#review-a-research-claim">read the claim example</a>.</p>
 
 
-Definition
+<p>Definition</p>
 
-Review
+<p>Review</p>
 <p>Reading the proposed changes and deciding to accept them, ask for changes, or reject them.</p>
 
 
 
 
 
-<h3 id="which-kind-of-assistant-do-you-have">02Which kind of assistant do you have?</h3>
+</section>
+<section id="which-kind-of-assistant-do-you-have"><h2>Which kind of assistant do you have?</h2>
 <p><img alt="Where local and cloud AI assistants make their edits" src="../assets/illustrations/agent-local-cloud-econ.svg"></p>
 
 <div class="scroll"><table><thead><tr><th></th><th>Your assistant…</th><th>Where its work appears</th><th>Follow</th></tr></thead><tbody><tr><td></td><td>Can <b>only chat</b></td><td>Nowhere, until you paste its text into a file yourself</td><td>Part C</td></tr><tr><td></td><td>Edits files <b>on your computer</b> (for example, an AI-enabled editor)</td><td>GitHub Desktop <b>Changes</b></td><td>Part A</td></tr><tr><td></td><td>Works <b>on GitHub.com</b> and opens pull requests</td><td>A <b>pull request</b> on GitHub.com</td><td>Part B</td></tr></tbody></table></div>
 
 <p>Not sure? Ask it: &quot;Can you edit files in my project, and where?&quot; If it can't show you a changed file or a pull request link, treat it as chat-only.</p>
-<h3 id="part-a-an-assistant-that-edits-your-folder">03Part A: An assistant that edits your folder</h3>
+</section>
+<section id="part-a-an-assistant-that-edits-your-folder"><h2>Part A: An assistant that edits your folder</h2>
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/localai.svg"><figcaption>Local AI route. The dashed station is the step the AI does; every other step is you checking and accepting.</figcaption></figure>
 <h3 id="step-1-make-a-branch-for-the-ai">Step 1: Make a branch for the AI</h3>
 <p> <b>In GitHub Desktop</b></p>
@@ -667,7 +659,8 @@ Review
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> <b>Commit to agent/data-dictionary</b>, <b>Publish branch</b>, then <b>Preview Pull Request → Create pull request</b>. Read <b>Files changed</b> once more, merge, and pull <code>main</code> (as in <a href="05-branches-and-pull-requests.html">Lesson 5</a>).</p>
 <p><b>You'll see:</b> After merging and pulling, the reviewed dictionary is on local main.</p>
-<h3 id="part-b-an-assistant-that-works-on-githubcom">04Part B: An assistant that works on GitHub.com</h3>
+</section>
+<section id="part-b-an-assistant-that-works-on-githubcom"><h2>Part B: An assistant that works on GitHub.com</h2>
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/cloudai.svg"><figcaption>Cloud AI route. Almost everything happens on GitHub.com; your folder only changes when you pull at the end.</figcaption></figure>
 <p>Some assistants connect to GitHub and open pull requests by themselves. What's available depends on the product, your plan and the project's permissions.</p>
 <h3 id="step-1-write-a-clear-issue">Step 1: Write a clear Issue</h3>
@@ -700,24 +693,29 @@ Review
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> <b>Current Branch → main</b>, <b>Fetch origin</b>, <b>Pull origin</b>. Check that local main now includes the accepted work.</p>
 <p><b>You'll see:</b> The accepted version appears in History on main.</p>
-<h3 id="part-c-a-chat-only-assistant">05Part C: A chat-only assistant</h3>
+</section>
+<section id="part-c-a-chat-only-assistant"><h2>Part C: A chat-only assistant</h2>
 <h3 id="paste-review-commit">Paste, review, commit</h3>
 <p> <b>In your project folder</b></p>
 <p><b>Do this:</b> ask for the text, paste it into your file, save, then review it in Desktop's <b>Changes</b> and commit it yourself, exactly as in <a href="04-save-and-sync.html">Lesson 4</a>.</p>
 <p><b>You'll see:</b> The pasted edit appears in Changes after saving and in History after committing.</p>
-<h3 id="an-instruction-you-can-copy">06An instruction you can copy</h3>
+</section>
+<section id="an-instruction-you-can-copy"><h2>An instruction you can copy</h2>
 <blockquote>
 <p>Please add a short data dictionary explaining my variables and their units. <b>Only edit <code>data_dictionary.md</code>. Do not change the CSV or <code>main</code>.</b> Work on the branch <code>agent/data-dictionary</code> if you can edit files. Tell me exactly which files you changed and what you checked. <b>Do not merge anything.</b> If you can't edit files, give me the text to paste myself.</p>
 </blockquote>
 <p>More ready-made instructions: <a href="ai-prompts.html">AI prompt library</a>.</p>
-<h3 id="before-you-merge-an-ais-work">07Before you merge an AI's work</h3>
+</section>
+<section id="before-you-merge-an-ais-work"><h2>Before you merge an AI's work</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>Check</th><th>Look at</th></tr></thead><tbody><tr><td></td><td>Only the files you allowed changed</td><td>Desktop <b>Changes</b>, or <b>Files changed</b> on the PR</td></tr><tr><td></td><td>Nothing important was deleted or renamed</td><td>The file list in the diff</td></tr><tr><td></td><td>The numbers and facts are right</td><td>Open the files and recheck them yourself</td></tr><tr><td></td><td>No passwords or private data were added</td><td>The diff</td></tr><tr><td></td><td>You, not the AI, click Merge</td><td>The pull request page</td></tr></tbody></table></div>
 
 <p><b>In one line</b>The AI proposes, you check against the source, you decide.</p>
-<h3 id="a-real-example">08A real example</h3>
+</section>
+<section id="a-real-example"><h2>A real example</h2>
 <p>In this repository, <a href="https://github.com/ningzhanglab/Github-for-Beginners/issues/3">Issue #3</a> asked for variable definitions and a check of two calculations in a made-up economics dataset. An AI assistant (ChatGPT, using authorized GitHub tools) opened <a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4</a>, which a human reviewed and merged. Notice in <b>Files changed</b> that four documentation files changed and the data file did not, and that the results describe 5.0% → 4.5% as <b>0.5 percentage points</b>, not 0.5%.</p>
-<h3 id="check-an-ai-edit-that-looks-right">09Check an AI edit that looks right</h3>
+</section>
+<section id="check-an-ai-edit-that-looks-right"><h2>Check an AI edit that looks right</h2>
 <h3 id="review-against-the-source-not-against-the-explanation">Review against the source, not against the explanation</h3>
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> before reading the assistant's summary, write down which files and lines you expected to change. Then read the diff. For every changed number, open the source file it came from and recompute it.</p>
@@ -733,20 +731,19 @@ Review
 <div class="lbl">Try it: find the change you did not ask for</div>
 <p>You asked: “Add the units to the unemployment line.” Choose the changed line that goes further.</p>
 <div class="diff">
-  <button type="button" data-ok="yes"><span>− Unemployment: 5.0 to 4.5</span><span>+ Unemployment (%): 5.0 to 4.5</span></button>
-  <button type="button" data-ok="no"><span>− Training is associated with higher wages.</span><span>+ Training raises wages.</span></button>
-  <button type="button" data-ok="same"><span>&nbsp; Sample: two fictional counties.</span></button>
+  <button type="button" data-ok="yes"><span>− Unemployment: 5.0 to 4.5</span> · <span>+ Unemployment (%): 5.0 to 4.5</span></button> · <button type="button" data-ok="no"><span>− Training is associated with higher wages.</span> · <span>+ Training raises wages.</span></button> · <button type="button" data-ok="same"><span>&nbsp; Sample: two fictional counties.</span></button>
 </div>
 <p class="say" role="status"></p>
 <details><summary>Show the answer</summary><p>The second line. It turns an association into a causal claim, which nobody asked for.</p></details>
-</div><h3 id="review-a-research-claim">10Review a research claim</h3>
+</div></section>
+<section id="review-a-research-claim"><h2>Review a research claim</h2>
 <h3 id="compare-the-evidence-with-the-edit">Compare the evidence with the edit</h3>
 
 
 
 <details><summary>Side pathWhy is “causes” a bigger claim?</summary>
 An association can arise because something else moves both numbers, or because the effect runs the other way.<details><summary>What would support it?</summary>
-A design that compares otherwise similar cases, such as a randomised experiment, with its assumptions stated.
+<p>A design that compares otherwise similar cases, such as a randomised experiment, with its assumptions stated.</p>
 </details>
 </details>
 
@@ -767,25 +764,19 @@ A design that compares otherwise similar cases, such as a randomised experiment,
 <p><b>Do this:</b> for local edits read Changes, or select the commit in History. For a real remote proposal use Files changed on GitHub.com. Ask for the sample and association to be restored. Check the revised source, rebuild the document with whatever tool you write in and reopen the result beside the original figure.</p>
 <p><b>You'll see:</b> the sentence, caption and figure agree on the year and country comparison. Inspect PDFs visually. Complex notebooks and PDFs may not show a useful line comparison.</p>
 <p>You can stop with this decision.</p>
-<h3 id="check-yourself">11Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>The AI says &quot;All done!&quot; but Desktop shows no changes. What now?</summary>
 <p>Ask for evidence: which folder, which branch, which pull request link. A cloud assistant's work appears as a pull request on GitHub.com, not in your folder.</p>
 </details>
-
-
-Quick check
-
-The diff changes a number you did not mention. What is the safest next step?<label> Accept it, the table looks tidier</label><label> Compare it with the data file and restore it if unsupported</label><label> Ask the assistant whether it is sure</label>
-<p></p><details><summary>Show answer</summary><p>The source settles it. The assistant’s confidence does not.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>The diff changes a number you did not mention. What is the safest next step?</legend><div><label><input type="radio" name="q-check-yourself"> Accept it, the table looks tidier</label><p><b>Not quite.</b> The source settles it. The assistant’s confidence does not.</p></div><div><label><input type="radio" name="q-check-yourself"> Compare it with the data file and restore it if unsupported</label><p class="ok"><b>Yes.</b> The source settles it. The assistant’s confidence does not.</p></div><div><label><input type="radio" name="q-check-yourself"> Ask the assistant whether it is sure</label><p><b>Not quite.</b> The source settles it. The assistant’s confidence does not.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/examples.html">Examples and starting files</a></span><span><small>Next</small><a href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li class="now"><b>AI prompt library</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/github/topics.html">Topics</a></li><li class="now"><b>AI prompt library</b><div id="links"><a href="#overview">Overview</a><a href="#1-look-first-change-nothing">1. Look first, change nothing</a><a href="#2-one-small-controlled-edit">2. One small, controlled edit</a><a href="#3-edit-my-local-folder-but-let-me-review-before-committing">3. Edit my local folder, but let me review before committing</a><a href="#4-work-on-githubcom-and-open-a-pull-request">4. Work on GitHub.com and open a pull request</a><a href="#5-second-opinion-on-a-pull-request">5. Second opinion on a pull request</a><a href="#6-improve-one-section-only">6. Improve one section only</a><a href="#7-handover-note-for-the-next-session">7. Handover note for the next session</a><a href="#8-explain-a-deletion-before-i-accept-it">8. Explain a deletion before I accept it</a><a href="#add-this-line-when-it-matters">Add this line when it matters</a><a href="#what-a-good-answer-looks-like">What a good answer looks like</a></div></li><li><a class="go" href="/github/lessons/practice.html">Practise everything</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Look it up</p>
 <h1>AI prompt library</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -591,57 +590,67 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 <p>Instructions to copy for an AI assistant.</p>
 
-<a href="../help.html#wrong">Something looks different?</a>
+<p><a href="../help.html#wrong">Something looks different?</a></p>
 
 
 
 <p>For chat only, use fictional text: “Suggest a clearer sentence. Preserve the year, sample and association. List any uncertainty. Return text only.” Review it before pasting.</p>
 <p>Ready-made instructions for working with an AI assistant on a GitHub project. Replace the words in <code>CAPITALS</code>. These are templates, not guarantees: what an assistant can actually do depends on the product and the access you give it. New to this? Read <a href="07-work-with-ai.html">Lesson 7</a> first.</p>
-<h3 id="1-look-first-change-nothing">011. Look first, change nothing</h3>
+</section>
+<section id="1-look-first-change-nothing"><h2>1. Look first, change nothing</h2>
 <p><b>Use when:</b> starting with an unfamiliar project.</p>
 <blockquote>
 <p>Review the repository <code>OWNER/REPO</code>. Summarize what each folder and important file is for, and list unclear text or broken links. <b>Do not make any edits.</b> Recommend changes in order of importance, and say what you couldn't check.</p>
 </blockquote>
-<h3 id="2-one-small-controlled-edit">022. One small, controlled edit</h3>
+</section>
+<section id="2-one-small-controlled-edit"><h2>2. One small, controlled edit</h2>
 <p><b>Use when:</b> you want one specific improvement.</p>
 <blockquote>
 <p>Work in <code>OWNER/REPO</code> on a new branch <code>agent/TASK</code>. Goal: <code>ONE-SENTENCE OUTCOME</code>. Only edit <code>FILES</code>. Do <b>not</b> change <code>main</code>, delete other files, or change settings. Keep existing useful content. Tell me exactly which files you changed and what you checked. <b>Do not merge.</b> If you can't edit the repository, give me a complete draft to paste.</p>
 </blockquote>
-<h3 id="3-edit-my-local-folder-but-let-me-review-before-committing">033. Edit my local folder, but let me review before committing</h3>
+</section>
+<section id="3-edit-my-local-folder-but-let-me-review-before-committing"><h2>3. Edit my local folder, but let me review before committing</h2>
 <p><b>Use when:</b> the assistant can edit files on your computer.</p>
 <blockquote>
 <p>Before editing, tell me the full folder path and the current branch. Stop if they aren't <code>EXPECTED-FOLDER</code> and <code>agent/TASK</code>. Edit only <code>FILES</code> to <code>GOAL</code>. <b>Don't commit, push, switch branches or delete files.</b> When finished, list the changes so I can review them in GitHub Desktop.</p>
 </blockquote>
-<h3 id="4-work-on-githubcom-and-open-a-pull-request">044. Work on GitHub.com and open a pull request</h3>
+</section>
+<section id="4-work-on-githubcom-and-open-a-pull-request"><h2>4. Work on GitHub.com and open a pull request</h2>
 <p><b>Use when:</b> the assistant is connected to GitHub and can open pull requests.</p>
 <blockquote>
 <p>Complete Issue <code>#NUMBER</code> in <code>OWNER/REPO</code>. Use a new branch <code>agent/TASK</code>. Don't change <code>main</code>, force-push, or merge. Only change <code>PATHS</code>. Open a <b>draft</b> pull request into <code>main</code> describing what changed, what you checked, and what still needs a human decision. Don't claim success unless I can see the pull request.</p>
 </blockquote>
-<h3 id="5-second-opinion-on-a-pull-request">055. Second opinion on a pull request</h3>
+</section>
+<section id="5-second-opinion-on-a-pull-request"><h2>5. Second opinion on a pull request</h2>
 <p><b>Use when:</b> you want a review before you merge.</p>
 <blockquote>
 <p>Review the pull request at <code>URL</code> against its Issue. Look for wrong files, unexpected deletions, broken links, inconsistent terms and claims that aren't supported. Sort findings into <b>must fix</b>, <b>nice to have</b> and <b>couldn't check</b>, with file names. <b>Don't edit, approve or merge anything.</b></p>
 </blockquote>
-<h3 id="6-improve-one-section-only">066. Improve one section only</h3>
+</section>
+<section id="6-improve-one-section-only"><h2>6. Improve one section only</h2>
 <p><b>Use when:</b> polishing writing without a rewrite.</p>
 <blockquote>
 <p>In <code>OWNER/REPO</code>, improve only the section <code>HEADING</code> in <code>FILE</code>. Keep all numbers, equations, links and examples unless they're clearly wrong. Write for a beginner in short sentences. Don't add new sections. Show me a before/after summary.</p>
 </blockquote>
-<h3 id="7-handover-note-for-the-next-session">077. Handover note for the next session</h3>
+</section>
+<section id="7-handover-note-for-the-next-session"><h2>7. Handover note for the next session</h2>
 <p><b>Use when:</b> pausing work or moving to a new chat.</p>
 <blockquote>
 <p>Write a short handover: goal, repository and branch, files looked at, files changed, checks done, open questions, and the exact next step. Label anything you didn't verify. Don't describe suggested changes as saved unless you've confirmed the commit.</p>
 </blockquote>
-<h3 id="8-explain-a-deletion-before-i-accept-it">088. Explain a deletion before I accept it</h3>
+</section>
+<section id="8-explain-a-deletion-before-i-accept-it"><h2>8. Explain a deletion before I accept it</h2>
 <p><b>Use when:</b> a pull request removes files.</p>
 <blockquote>
 <p>The pull request at <code>URL</code> removes <code>FILES</code>. For each one, was the removal requested? Could it break links or anything else? What's the safest way to restore it if needed? <b>Read only; don't change the repository.</b></p>
 </blockquote>
-<h3 id="add-this-line-when-it-matters">09Add this line when it matters</h3>
+</section>
+<section id="add-this-line-when-it-matters"><h2>Add this line when it matters</h2>
 <blockquote>
 <p><b>Show proof, not claims:</b> name the branch and every file changed; separate what you changed from what you only suggested; say which checks passed, failed or weren't run. No private data, no passwords, no deleting files, no changes to <code>main</code>.</p>
 </blockquote>
-<h3 id="what-a-good-answer-looks-like">10What a good answer looks like</h3>
+</section>
+<section id="what-a-good-answer-looks-like"><h2>What a good answer looks like</h2>
 
 <div class="scroll"><table><thead><tr><th>Weak</th><th>Better</th></tr></thead><tbody><tr><td>&quot;Done.&quot;</td><td>&quot;Updated <code>docs/intro.md</code> on <code>agent/intro</code>; see pull request #7.&quot;</td></tr><tr><td>&quot;Everything works.&quot;</td><td>&quot;Checked all links in the file; didn't test the website.&quot;</td></tr><tr><td>&quot;I fixed the data.&quot;</td><td>&quot;Added a source note for one row; two values still need checking.&quot;</td></tr></tbody></table></div>
 
@@ -650,9 +659,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/topics.html">Topics</a></span><span><small>Next</small><a href="/github/lessons/practice.html">Practise everything</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

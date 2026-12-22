@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li class="now"><b>Keep things out of a project</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></li><li><a class="go" href="/github/examples.html">Examples and starting files</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li class="now"><b>Keep things out of a project</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-commit">Before you commit</a><a href="#if-a-secret-or-private-data-got-in">If a secret or private data got in</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Advanced</p>
 <h1>Keep things out of a project</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,25 +589,20 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>To keep generated, large and sensitive files out of history, and what to do when a secret got in anyway.</p>
+<p>Time: <b>15 minutes</b> · You need: <b><a href="03-your-first-project.html">Lesson 3</a></b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>15 minutes</b>You need: <b><a href="03-your-first-project.html">Lesson 3</a></b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Ignore files before the first commit</li><li>Respond when a secret was committed</li></ol>
-
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Ignore files before the first commit</li><li>Respond when a secret was committed</li></ul></div>
 
 
 <p>History keeps what you commit. Deciding before you commit is far easier than removing it later.</p>
-<h3 id="before-you-commit">01Before you commit</h3>
+</section>
+<section id="before-you-commit"><h2>Before you commit</h2>
 <h3 id="decide-what-belongs">Decide what belongs</h3>
 
 
 
 
-One number100 MBGitHub.com rejects a push that contains a larger file.GitHub’s documented file limit
+<p>One number100 MBGitHub.com rejects a push that contains a larger file.GitHub’s documented file limit</p>
 
 
 
@@ -627,9 +621,7 @@ One number100 MBGitHub.com rejects a push that contains a larger file.GitHub’s
 
 
 
-
-Key term<b>Ignore</b>: A list of files that Desktop should leave out of future commits
-
+<div class="def"><small>Definition</small><b>Ignore</b><p>A list of files that Desktop should leave out of future commits</p></div>
 
 
 
@@ -643,16 +635,13 @@ Key term<b>Ignore</b>: A list of files that Desktop should leave out of future c
 
 
 
-<h3 id="if-a-secret-or-private-data-got-in">02If a secret or private data got in</h3>
+</section>
+<section id="if-a-secret-or-private-data-got-in"><h2>If a secret or private data got in</h2>
 <h3 id="act-on-the-secret-first">Act on the secret first</h3>
 
 
 
-
-Key term<b>Secret</b>: A password, key or token that gives access to something; never commit one
-<details><summary>Common misconception<s>Deleting the file removes the password.</s><br>Why not?</summary>
-Older commits still hold it. Cancel the password itself.
-</details>
+<p><b>Secret.</b> A password, key or token that gives access to something; never commit one</p><div class="row"><aside class="side"><small>Common mistake</small><p class="q">“Deleting the file removes the password.”</p><details><summary>Why not?</summary><p>Older commits still hold it. Cancel the password itself.</p></details></aside></div>
 
 
 
@@ -665,9 +654,9 @@ Older commits still hold it. Cancel the password itself.
 </blockquote>
 
 
-Definition
+<p>Definition</p>
 
-Secret
+<p>Secret</p>
 <p>A password, access key or token. Anyone who reads it can use it until it is cancelled.</p>
 
 <p><b>In one line</b>Cancel the secret first; cleaning history comes second.</p>
@@ -675,25 +664,19 @@ Secret
 
 
 
-<h3 id="check-yourself">03Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>You ignored a data file that you committed last week. Is it safe now?</summary>
 <p>No. The committed version is still in history. Ignoring affects only files that were never committed.</p>
 </details>
-
-
-Quick check
-
-You added a data file to .gitignore after committing it. Is it gone?<label> Yes, from all history</label><label> No, earlier commits still hold it</label><label> Only on GitHub.com</label>
-<p></p><details><summary>Show answer</summary><p>Ignoring only affects files that are not yet recorded.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>You added a data file to .gitignore after committing it. Is it gone?</legend><div><label><input type="radio" name="q-check-yourself"> Yes, from all history</label><p><b>Not quite.</b> Ignoring only affects files that are not yet recorded.</p></div><div><label><input type="radio" name="q-check-yourself"> No, earlier commits still hold it</label><p class="ok"><b>Yes.</b> Ignoring only affects files that are not yet recorded.</p></div><div><label><input type="radio" name="q-check-yourself"> Only on GitHub.com</label><p><b>Not quite.</b> Ignoring only affects files that are not yet recorded.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></span><span><small>Next</small><a href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

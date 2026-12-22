@@ -574,7 +574,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li class="now"><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#name-error">NameError: name is not defined</a><a href="#type-error">TypeError: unsupported operand or can only concatenate</a><a href="#key-error">KeyError: ‘name of a column or key’</a><a href="#index-error">IndexError: out of range</a><a href="#value-error">ValueError: invalid literal or could not convert</a><a href="#file-not-found">FileNotFoundError: no such file or directory</a><a href="#module-not-found">ModuleNotFoundError: No module named</a><a href="#indentation-error">IndentationError and SyntaxError</a><a href="#merge-error">MergeError: Merge keys are not unique</a><a href="#attribute-error">AttributeError: object has no attribute</a><a href="#wrong-result">No error, but a surprising result</a><a href="#asking-for-help">Asking for help</a></div></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li class="now"><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#name-error">NameError: name is not defined</a><a href="#type-error">TypeError: unsupported operand or can only concatenate</a><a href="#key-error">KeyError: ‘name of a column or key’</a><a href="#index-error">IndexError: out of range</a><a href="#value-error">ValueError: invalid literal or could not convert</a><a href="#file-not-found">FileNotFoundError: no such file or directory</a><a href="#module-not-found">ModuleNotFoundError: No module named</a><a href="#indentation-error">IndentationError and SyntaxError</a><a href="#merge-error">MergeError: Merge keys are not unique</a><a href="#attribute-error">AttributeError: object has no attribute</a><a href="#wrong-result">No error, but a surprising result</a><a href="#asking-for-help">Asking for help</a></div></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -606,7 +606,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 <p>Find the last line of your error report, then open that entry. Each example catches its error so this page can finish; in your notebook you also see a longer <strong>traceback</strong> above the last line. Its arrow shows where Python stopped. <em>Example names and values are made up.</em></p>
 <p><a href="#name-error">NameError</a> · <a href="#type-error">TypeError</a> · <a href="#key-error">KeyError</a> · <a href="#index-error">IndexError</a> · <a href="#value-error">ValueError</a> · <a href="#file-not-found">FileNotFoundError</a> · <a href="#module-not-found">ModuleNotFoundError</a> · <a href="#indentation-error">IndentationError and SyntaxError</a> · <a href="#merge-error">MergeError</a> · <a href="#attribute-error">AttributeError</a> · <a href="#wrong-result">No error, but a surprising result</a></p>
-<span id="9cb13a9a"></span>
+<span id="608569a9"></span>
 
 
 <span id="cb1"></span>
@@ -621,7 +621,7 @@ practice = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;East
 <section id="name-error"><h2>NameError: name is not defined</h2>
 
 <p><strong>Means:</strong> the running session has no value under that name. <strong>Likely causes:</strong> the defining cell did not run, or the spelling or capital letters differ. <strong>Check first:</strong> find where the name is created. <strong>Fix:</strong> run that cell, or correct the spelling. <strong>Verify:</strong> restart and run from the top.</p>
-<span id="6ef906e3"></span>
+<span id="5b92ea3b"></span>
 
 
 <span id="cb2"></span>
@@ -643,7 +643,7 @@ except NameError as error:
 <section id="type-error"><h2>TypeError: unsupported operand or can only concatenate</h2>
 
 <p><strong>Means:</strong> an operation received a type it cannot use. <strong>Likely causes:</strong> a number stored as text, or a function given the wrong kind of input. <strong>Check first:</strong> <code>type(value)</code> or <code>d.dtypes</code>. <strong>Fix:</strong> convert with a stated rule, and count failures. <strong>Verify:</strong> rerun and compare one value by hand.</p>
-<span id="ad2b1035"></span>
+<span id="1f989b46"></span>
 
 
 <span id="cb4"></span>
@@ -665,7 +665,7 @@ except TypeError as error:
 <section id="key-error"><h2>KeyError: ‘name of a column or key’</h2>
 
 <p><strong>Means:</strong> that exact key does not exist. <strong>Likely causes:</strong> different spelling or capitals, or a column that was renamed or never loaded. <strong>Check first:</strong> <code>print(d.columns.tolist())</code>. <strong>Fix:</strong> use the real name after checking the codebook. <strong>Verify:</strong> look at a few rows of the selected column.</p>
-<span id="f67df6bc"></span>
+<span id="02eeec47"></span>
 
 
 <span id="cb6"></span>
@@ -690,7 +690,7 @@ print(practice.columns.tolist())</pre></div>
 <section id="index-error"><h2>IndexError: out of range</h2>
 
 <p><strong>Means:</strong> you asked for a position that does not exist. <strong>Likely causes:</strong> counting from 1, or an empty result from an earlier filter. <strong>Check first:</strong> <code>len(...)</code>. <strong>Fix:</strong> positions run from 0 to length − 1. <strong>Verify:</strong> print the length and the selected item.</p>
-<span id="877d7726"></span>
+<span id="d0bdc56b"></span>
 
 
 <span id="cb8"></span>
@@ -712,7 +712,7 @@ except IndexError as error:
 <section id="value-error"><h2>ValueError: invalid literal or could not convert</h2>
 
 <p><strong>Means:</strong> the type is acceptable but this value is not. <strong>Likely causes:</strong> text such as <code>unknown</code>, or a stray space or symbol. <strong>Check first:</strong> list the unusual values. <strong>Fix:</strong> recode with a documented rule, such as <code>pd.to_numeric(..., errors=&quot;coerce&quot;)</code>, and keep the raw column. <strong>Verify:</strong> count the new missing values. See <a href="../topics/missing-values.html">missing values</a>.</p>
-<span id="e89462d5"></span>
+<span id="407271f9"></span>
 
 
 <span id="cb10"></span>
@@ -735,7 +735,7 @@ except ValueError as error:
 <section id="file-not-found"><h2>FileNotFoundError: no such file or directory</h2>
 
 <p><strong>Means:</strong> nothing exists at that path from the current folder. <strong>Likely causes:</strong> the file is elsewhere, or the name differs, for example <code>data.csv.txt</code>. <strong>Check first:</strong> <code>Path.cwd()</code> and the list of files. <strong>Fix:</strong> move the file or correct the path; do not create an empty file. <strong>Verify:</strong> read it and check the row count.</p>
-<span id="da2bdc1a"></span>
+<span id="4bc937b4"></span>
 
 
 <span id="cb12"></span>
@@ -758,7 +758,7 @@ except FileNotFoundError as error:
 <section id="module-not-found"><h2>ModuleNotFoundError: No module named</h2>
 
 <p><strong>Means:</strong> this Python cannot find that module. <strong>Likely causes:</strong> a misspelled name, or the package is installed in a different environment. <strong>Check first:</strong> spelling and <code>sys.executable</code>. <strong>Fix:</strong> install the course requirements into the environment your notebook uses. <strong>Verify:</strong> import it again after a restart. See <a href="../lessons/05-workflow/01-local-installation.html">local setup</a>.</p>
-<span id="1f87d8db"></span>
+<span id="6015e3fd"></span>
 
 
 <span id="cb14"></span>
@@ -782,7 +782,7 @@ except ModuleNotFoundError as error:
 
 <p><strong>Means:</strong> Python cannot read the structure, so no line of the cell runs. <strong>Likely causes:</strong> a missing indent after a colon, or an unclosed quote or bracket on the line above. <strong>Check first:</strong> the indicated line and the one before it. <strong>Fix:</strong> correct the structure. <strong>Verify:</strong> run the whole cell.</p>
 <p>Because a structure error stops the whole cell, this example asks Python to read a short piece of text as code.</p>
-<span id="9c098d15"></span>
+<span id="29d7c5f2"></span>
 
 
 <span id="cb16"></span>
@@ -804,7 +804,7 @@ except IndentationError as error:
 <section id="merge-error"><h2>MergeError: Merge keys are not unique</h2>
 
 <p><strong>Means:</strong> the join broke the rule you stated in <code>validate</code>. <strong>Likely causes:</strong> repeated records, or a key that needs a second column such as year. <strong>Check first:</strong> <code>lookup[lookup[&quot;economy&quot;].duplicated(keep=False)]</code>. <strong>Fix:</strong> correct the key with evidence from the source. <strong>Verify:</strong> row count, unique IDs and unmatched rows. See <a href="../topics/duplicate-keys.html">duplicate keys</a>.</p>
-<span id="a47009f9"></span>
+<span id="5dbe5369"></span>
 
 
 <span id="cb18"></span>
@@ -831,7 +831,7 @@ Northland ...</pre></div>
 <section id="attribute-error"><h2>AttributeError: object has no attribute</h2>
 
 <p><strong>Means:</strong> this object has no method or field with that name. <strong>Likely causes:</strong> an invented or misspelled method, or an object of a different type than you expect. <strong>Check first:</strong> <code>type(obj)</code> and the official documentation. <strong>Fix:</strong> use the documented name. <strong>Verify:</strong> test on a small table with a known answer.</p>
-<span id="226aae40"></span>
+<span id="0efb6c1e"></span>
 
 
 <span id="cb20"></span>
@@ -864,7 +864,7 @@ except AttributeError as error:
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/cheat-sheet.html">Python cheat sheet</a></span><span><small>Next</small><a href="/python/reference/glossary.html">Glossary</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/python-basics.html">Python syntax reference</a></span><span><small>Next</small><a href="/python/reference/pandas.html">pandas quick reference</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

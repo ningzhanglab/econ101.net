@@ -574,7 +574,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li class="now"><b>pandas quick reference</b><div id="links"><a href="#overview">Overview</a><a href="#load-inspect-and-select">Load, inspect and select</a><a href="#clean-with-an-audit">Clean with an audit</a><a href="#summarize-join-and-reshape">Summarize, join and reshape</a></div></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li class="now"><b>pandas quick reference</b><div id="links"><a href="#overview">Overview</a><a href="#load-inspect-and-select">Load, inspect and select</a><a href="#clean-with-an-audit">Clean with an audit</a><a href="#summarize-join-and-reshape">Summarize, join and reshape</a></div></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -610,7 +610,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="load-inspect-and-select"><h2>Load, inspect and select</h2>
 
 <p>The real historical country panel is the same input used throughout the course. Inspect size, column names and types before transforming it.</p>
-<span id="b0516d40"></span>
+<span id="c5cec71f"></span>
 
 
 <span id="cb1"></span>
@@ -696,7 +696,7 @@ dtype: object
 
 
 <p>Select 2007, check positive GDP and create a named log column. <code>.copy()</code> makes the intended separate analysis table clear.</p>
-<span id="61a77363"></span>
+<span id="344fa653"></span>
 
 
 <span id="cb3"></span>
@@ -722,7 +722,7 @@ print(selected.sort_values(&quot;life_exp&quot;, ascending=False).head(3))</pre>
 <section id="clean-with-an-audit"><h2>Clean with an audit</h2>
 
 <p>These are made-up numbers and responses for fictional Northland respondents. Preserve raw age text and wage codes before defining cleaned fields.</p>
-<span id="c37d8154"></span>
+<span id="2caffd66"></span>
 
 
 <span id="cb5"></span>
@@ -807,7 +807,7 @@ dtype: int64</pre></div>
 
 
 <p>Count countries and mean life expectancy by source region. Group means describe countries equally weighted here.</p>
-<span id="afafded5"></span>
+<span id="62d2d370"></span>
 
 
 <span id="cb7"></span>
@@ -838,7 +838,7 @@ Name: count, dtype: int64</pre></div>
 
 <p>All 1704 country-years match a lookup. Key validation and match validation answer different questions. pandas can match null join keys to each other, so investigate missing identifiers before a research join; a successful merge is not an identity audit.</p>
 <p>Reshape life expectancy to one column per year and back, then compare keys and values with the original selection.</p>
-<span id="63162f5a"></span>
+<span id="8fa26627"></span>
 
 
 <span id="cb9"></span>
@@ -866,7 +866,7 @@ print(&quot;Reshape preserved:&quot;, len(roundtrip), &quot;measurements&quot;)<
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/">Reference</a></span><span><small>Next</small><a href="/python/reference/python-basics.html">Python syntax reference</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/errors.html">Common errors and fixes</a></span><span><small>Next</small><a href="/python/reference/glossary.html">Glossary</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

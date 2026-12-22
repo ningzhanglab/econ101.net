@@ -574,15 +574,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li class="now"><b>Work with other people</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group">Advanced</p><p class="group">Look it up</p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></li><li class="now"><b>Work with other people</b><div id="links"><a href="#overview">Overview</a><a href="#steps">Steps</a><a href="#when-you-have-no-write-access">When you have no write access</a><a href="#write-tasks-as-issues">Write tasks as Issues</a><a href="#good-habits-for-shared-projects">Good habits for shared projects</a><a href="#check-yourself">Check yourself</a></div></li><li><a class="go" href="/github/examples.html">Examples and starting files</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol><p class="group">Look it up</p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Beginner</p>
+<p class="crumbs">GitHub / Advanced</p>
 <h1>Work with other people</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
-
+<section id="overview"><h2>Overview</h2>
 
 
 
@@ -590,19 +589,14 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>How to join a coauthor's project, write tasks as Issues, and get your work reviewed.</p>
+<p>Time: <b>20 minutes</b> · You need: <b><a href="05-branches-and-pull-requests.html">Lesson 5</a>, and a coauthor's project (or a friend willing to try)</b> · <a href="../help.html#wrong">Something looks different?</a></p>
 
-Time: <b>20 minutes</b>You need: <b><a href="05-branches-and-pull-requests.html">Lesson 5</a>, and a coauthor's project (or a friend willing to try)</b><a href="../help.html#wrong">Something looks different?</a>
-
-
-
-
-By the end you can
-<ol><li>Clone a shared project</li><li>Ask for a review and respond to it</li></ol>
-
+<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Clone a shared project</li><li>Ask for a review and respond to it</li></ul></div>
 
 
 <figure><img alt="Route picture: each numbered circle is one step, placed in the lane where it happens" src="../assets/routes/team.svg"><figcaption>The route for joining someone's project. Dashed stations are steps your teammate does.</figcaption></figure>
-<h3 id="steps">01Steps</h3>
+</section>
+<section id="steps"><h2>Steps</h2>
 <h3 id="step-1-get-access">Step 1: Get access</h3>
 <p> <b>Done by your teammate, on GitHub.com</b></p>
 <p><b>Do this:</b> ask the project's owner to add you. On GitHub.com they open the project's <b>Settings → Collaborators</b>, click <b>Add people</b> and type your username. You accept the invitation from your email or from GitHub notifications.</p>
@@ -614,9 +608,7 @@ By the end you can
 
 
 
-
-Key term<b>Clone</b>: A connected copy of an online project on your computer
-
+<div class="def"><small>Definition</small><b>Clone</b><p>A connected copy of an online project on your computer</p></div>
 
 
 
@@ -647,7 +639,7 @@ Key term<b>Clone</b>: A connected copy of an online project on your computer
 
 
 
-Say what you changed, why, and what you want the reviewer to check.
+<p>Say what you changed, why, and what you want the reviewer to check.</p>
 
 
 
@@ -675,14 +667,13 @@ Say what you changed, why, and what you want the reviewer to check.
 <p> <b>In GitHub Desktop</b></p>
 <p><b>Do this:</b> <b>Current Branch → main</b>, <b>Fetch origin</b>, <b>Pull origin</b>.</p>
 <p><b>You'll see:</b> History on main includes the accepted update.</p>
-<h3 id="when-you-have-no-write-access">02When you have no write access</h3>
+</section>
+<section id="when-you-have-no-write-access"><h2>When you have no write access</h2>
 <h3 id="propose-a-change-from-your-own-copy-a-fork">Propose a change from your own copy (a fork)</h3>
 
 
 
-
-Key term<b>Fork</b>: Your own online copy of someone else’s project, used when you can’t upload to theirs
-
+<p><b>Fork.</b> Your own online copy of someone else’s project, used when you can’t upload to theirs</p>
 
 
 
@@ -696,14 +687,13 @@ Key term<b>Fork</b>: Your own online copy of someone else’s project, used when
 
 
 
-<h3 id="write-tasks-as-issues">03Write tasks as Issues</h3>
+</section>
+<section id="write-tasks-as-issues"><h2>Write tasks as Issues</h2>
 <h3 id="an-issue-is-a-written-to-do-on-githubcom">An Issue is a written to-do on GitHub.com</h3>
 
 
 
-
-Key term<b>Issue</b>: A written task or question on GitHub.com
-
+<p><b>Issue.</b> A written task or question on GitHub.com</p>
 
 
 
@@ -717,33 +707,28 @@ Key term<b>Issue</b>: A written task or question on GitHub.com
 
 
 
-<h3 id="good-habits-for-shared-projects">04Good habits for shared projects</h3>
+</section>
+<section id="good-habits-for-shared-projects"><h2>Good habits for shared projects</h2>
 
 <div class="scroll"><table><thead><tr><th></th><th>Habit</th><th>Why</th></tr></thead><tbody><tr><td></td><td><b>Pull before you start</b></td><td>You begin from everyone's latest work</td></tr><tr><td></td><td><b>One branch per task</b></td><td>Reviews stay small and clear</td></tr><tr><td></td><td><b>Small, clearly named commits</b></td><td>History explains itself: &quot;Fix wage units&quot;, not &quot;stuff&quot;</td></tr><tr><td></td><td><b>Nobody merges their own work unreviewed</b></td><td>A second pair of eyes catches mistakes</td></tr><tr><td></td><td><b>Two people editing the same paragraph?</b> Talk first</td><td>Overlapping edits cause conflicts (<a href="08-fix-mistakes.html">Lesson 8</a>)</td></tr></tbody></table></div>
 
 <p><b>In one line</b>One task, one branch, one pull request, one reviewer.</p>
-<h3 id="check-yourself">05Check yourself</h3>
+</section>
+<section id="check-yourself"><h2>Check yourself</h2>
 <details><summary>Your teammate asked for changes. Do you open a new pull request?</summary>
 <p>No. Push new commits to the <b>same branch</b>; the existing pull request updates by itself.</p>
 </details>
 <details><summary>Why clone instead of downloading a ZIP?</summary>
 <p>A clone stays connected to GitHub.com, so you can Push and Pull. A ZIP is a disconnected copy.</p>
 </details>
-
-
-Quick check
-
-Your reviewer asks for a fix. What do you do?<label> Open a second pull request</label><label> Commit on the same branch and push</label><label> Edit main directly</label>
-<p></p><details><summary>Show answer</summary><p>The open pull request picks up new commits from its branch.</p></details>
-
+<p><b>Quick check</b></p><fieldset class="quiz"><legend>Your reviewer asks for a fix. What do you do?</legend><div><label><input type="radio" name="q-check-yourself"> Open a second pull request</label><p><b>Not quite.</b> The open pull request picks up new commits from its branch.</p></div><div><label><input type="radio" name="q-check-yourself"> Commit on the same branch and push</label><p class="ok"><b>Yes.</b> The open pull request picks up new commits from its branch.</p></div><div><label><input type="radio" name="q-check-yourself"> Edit main directly</label><p><b>Not quite.</b> The open pull request picks up new commits from its branch.</p></div></fieldset>
 
 <p></p>
 
 
 
-
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests · GitHub for Research</a></span><span><small>Next</small><a href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></span><span><small>Next</small><a href="/github/examples.html">Examples and starting files</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
