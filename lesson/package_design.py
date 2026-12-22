@@ -8,7 +8,7 @@ def package(out):
         'lesson/fill.mjs', 'lesson/standalone.py',
         'public/exercises.js', 'design-system/build.py', 'design-system/VERSION',
         'design-system/README.md','design-system/SPEC.md','design-system/AGENTS.md')]
-    for folder in ['src', 'fonts']:
+    for folder in ['src', 'fonts', 'logo']:
         files.extend(sorted((Path('design-system') / folder).glob('*')))
     target = out / 'econ101.zip'
     with zipfile.ZipFile(target, 'w') as bundle:

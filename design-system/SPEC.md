@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.4, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.8, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -116,6 +116,16 @@ Each color has one meaning.
 - **One exception:** a file comparison uses GitHub's red and green with plus and minus signs, because readers will see the same thing on GitHub.
 - The five tools don't get colors of their own.
 - Neutral gray is the owner's choice for panels. `src/tokens.css` lists two tested alternatives.
+
+### Logo
+
+- Use `logo/econ101-logo.svg` in the page header, 28px high. Use `logo/favicon.svg` for the browser tab. It adapts to light and dark browsers.
+- The logo is a page with a footnote. The three bars form the E: two lines of text, then the note in blue. The raised 101 is the note number, so it is blue too.
+- The letters and numbers are drawn for this logo. Don't retype them in a font.
+- Leave clear space around the logo equal to twice the thickness of one bar of the E.
+- In spaces too narrow for the full logo, use `logo/econ101-mark.svg`, the E with 101 above it. It is drawn on a 16 by 16 grid, so show it at 16, 32 or 48px where you can.
+- Use the white version on dark backgrounds and the black version for one-color printing. Don't change the colors, stretch the logo or add effects.
+- The logo is the one place where blue doesn't show that readers can select something.
 
 ## 7. Layout
 

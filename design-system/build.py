@@ -29,6 +29,11 @@ def fonts():
     return css
 
 
+logo = (ROOT / "logo/econ101-logo.svg").read_text(encoding="utf-8").strip()
+logo = logo.replace('role="img" aria-label="Econ101"', 'aria-hidden="true"')  # the link has the name
+icon = (ROOT / "logo/favicon.svg").read_bytes()
+favicon = "data:image/svg+xml;base64," + base64.b64encode(icon).decode()
+
 css = fonts() + read("tokens.css") + read("base.css") + read("components.css")
 shared = read("reader.js") + "\n" + read("components.js")
 before, after = read("library.js").split("//SPLIT\n")
@@ -41,7 +46,7 @@ for source, output in PAGES.items():
     prefix = re.search(r"--no:'([^']*)'", page)
     for position, (i, _) in enumerate(links, 1):
         page = page.replace("{{no:" + i + "}}", (prefix[1] if prefix else "") + str(position))
-    for key, value in {**json.loads(read("icons.json")), "css": css, "js": script}.items():
+    for key, value in {**json.loads(read("icons.json")), "logo": logo, "favicon": favicon, "css": css, "js": script}.items():
         page = page.replace("{{" + key + "}}", value)
     assert "{{" not in page, source
     (ROOT / output).write_text(page, encoding="utf-8")
