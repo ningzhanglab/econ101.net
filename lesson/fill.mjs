@@ -77,7 +77,7 @@ const omit = new Set(
   "script style link template iframe footer nav noscript dialog".split(" "),
 );
 const skipClasses =
-  "topbar code-bar headerlink anchorjs-link sidebar pager foot toc quarto-title-meta title-block-header md-content__button md-code__nav md-clipboard code-copy-button done-row kicker top-links x-filter search crumb eyebrow md-path series".split(
+  "finder topbar code-bar headerlink anchorjs-link sidebar pager foot toc quarto-title-meta title-block-header md-content__button md-code__nav md-clipboard code-copy-button done-row kicker top-links x-filter search crumb eyebrow md-path series".split(
     " ",
   );
 const group = (key, path) => {
@@ -261,6 +261,7 @@ function fill(key, path, entries, pos) {
       n === lead
     )
       return "";
+    if (key === "markdown" && id(n) === "reset") return serializeOuter(n);
     if (n === heading && path !== "course.html") return anchor(id(n));
     if (
       attr(n, "data-econ-kit") ||
@@ -279,7 +280,7 @@ function fill(key, path, entries, pos) {
         ? nodes(n, (e) => has(e, "draft"))
         : ["a", "b"].map((c) => byClass(n, "x-" + c));
       return (
-        '<div class="tabs"><fieldset><legend>' +
+        anchor(id(n)) + '<div class="tabs"><fieldset><legend>' +
         esc(label(find(n, "legend"))) +
         "</legend>" +
         labels
@@ -419,6 +420,18 @@ function fill(key, path, entries, pos) {
           .join("") +
         "</div>"
       );
+    }
+    // Keep just the exercise markup that the pinned teaching scripts address.
+    if (
+      (key === "github" && attr(n, "data-widget")) ||
+      (["markdown", "latex"].includes(key) && has(n, "try")) ||
+      (key === "ai" &&
+        ["data-widget", "data-e", "data-claim"].some((a) => attr(n, a)))
+    ) {
+      const fragment = serializeOuter(n);
+      if (/<(?:style|script|nav|footer|header)\b|\son\w+=/i.test(fragment))
+        throw Error("Unexpected widget markup: " + file);
+      return fragment.replace(/ style="[^"]*"/g, "");
     }
     if (tag === "input" && attr(n, "type") === "checkbox")
       return serializeOuter(n);
@@ -571,6 +584,10 @@ function fill(key, path, entries, pos) {
     }
     const parts = kids(n).map(convert);
     let inner = parts.join("");
+    // Keep the heading inside the Quarto anchor for the exercise loader.
+    // Only top-level lesson sections belong to the kit's contents list.
+    if (key === "python" && tag === "section" && ident)
+      return "<div" + mark + ">" + inner + "</div>";
     if (has(n, "x-actions")) inner = parts.filter((t) => t.trim()).join(" · ");
     if (tag === "li" && has(n.parentNode, "x-list"))
       inner = parts.filter((t) => t.trim()).join(" ");
@@ -860,6 +877,63 @@ function fill(key, path, entries, pos) {
     scripts.push("/markdown/assets/javascripts/practice.js");
   if (key === "hub" || byClass(article, "tabbed-set"))
     scripts.push("/exercises.js");
+  const root = "dist/" + key + "/";
+  if (key === "python" && byId(doc, "page-notes")) {
+    const data = JSON.parse(text(byId(doc, "page-notes")));
+    page = page.replace(
+      "</body>",
+      () =>
+        '<script type="application/json" id="page-notes">' +
+        JSON.stringify(data).replaceAll("<", "\\u003c") +
+        "</script></body>",
+    );
+    scripts.push("/python/notes.js");
+  }
+  if (key === "github" && byAttr(article, "data-widget")) {
+    const widget = nodes(
+      doc,
+      (e) =>
+        e.tagName === "script" && text(e).includes('all("[data-widget=places]'),
+    ).at(0);
+    if (widget) {
+      const raw = text(widget),
+        start = raw.lastIndexOf(
+          "(function ()",
+          raw.indexOf('all("[data-widget=places]'),
+        );
+      const end = raw.indexOf("})();", start);
+      if (start < 0 || end < 0) throw Error("Review GitHub widget script");
+      fs.writeFileSync(root + "activities.js", raw.slice(start, end + 5));
+      scripts.push("/github/activities.js");
+    }
+  }
+  if (["ai", "markdown", "latex"].includes(key)) {
+    const rel =
+      key === "markdown"
+        ? "assets/javascripts/widgets.js"
+        : "assets/widgets.js";
+    if (fs.existsSync(root + rel)) {
+      let js = read(root + rel);
+      if (key === "ai")
+        js = js
+          .slice(0, js.indexOf("\n})();") + 6)
+          .replace(
+            "e.classList.toggle('w-hit', on)",
+            "e.classList.toggle('w-hit', on); e.toggleAttribute('data-highlight',on); if(on && e.parentElement.tagName!=='MARK'){const m=document.createElement('mark');m.dataset.evidence='';e.before(m);m.append(e)}else if(!on&&e.parentElement.hasAttribute('data-evidence'))e.parentElement.replaceWith(e)",
+          )
+          .replace(
+            "e.classList.remove('w-hit');",
+            "e.classList.remove('w-hit'); if(e.parentElement.hasAttribute('data-evidence'))e.parentElement.replaceWith(e);",
+          );
+      if (key === "markdown") js = js.replace("article .try", "main .try");
+      if (key === "latex")
+        js =
+          js.split("// The shared reader")[0] +
+          'document.querySelectorAll(".try[data-slider]").forEach(setUp);})();';
+      fs.writeFileSync(root + "activities.js", js);
+      scripts.push("/" + key + "/activities.js");
+    }
+  }
   page = page.replace(
     "</body>",
     scripts.map((src) => '<script defer src="' + src + '"></script>').join("") +

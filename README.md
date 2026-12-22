@@ -1,6 +1,6 @@
 # Econ101
 
-Static textbook for social scientists. The main site owns the story, the course, reference pages, search and navigation. Edit full lessons in the course repositories. Only the five public commits in courses.json are fetched. The full AI guide lives at /ai/ and the interactive project primer at /conversation/. Do not import private course materials or secrets.
+Static textbook for social scientists. The main site owns the story, the course, reference pages, search and navigation. Edit full lessons in the course repositories. Only the five public repositories in courses.json are fetched. The full AI guide lives at /ai/ and the interactive project primer at /conversation/. Do not import private course materials or secrets.
 
 ## Build from a clean checkout
 
@@ -63,3 +63,11 @@ The homepage retains its existing layout. For every reading page, lesson/fill.mj
 Keep course navigation, footers, theme controls and styles out of the imported body. Keep learning activities in place. For examples see the simulation in /github/course.html, the scatterplot in /read/ and the two definitions in src/pages/start.astro. Check the interactions with python3 smoke.py. The five standalone course repositories are maintained separately.
 
 Fix individual content problems in the corresponding article or importer. Shared design changes require explicit owner approval.
+
+## Standalone releases
+
+The approved design stays in design-system. The hub and each course use lesson/fill.mjs. A successful main build publishes a deterministic bundle under /design-release/ containing only the templates, documentation, fonts, licenses and rendering utilities. No private repository access is required. Treat the version as immutable. Increment design-system/VERSION when updating any bundled file, including the importer. Never reuse a version with different bytes.
+
+Course builds include their own snapshot and validate it on pull requests. Daily and main builds resolve the public manifest and verify the digest before running the standalone renderer. Run python econ101.py --sync after a native build to refresh a pinned snapshot for review. The five scheduled builds are staggered from 07:07 to 07:47 UTC. Python, LaTeX and Markdown keep their Pages publishers. AI and GitHub export static build artifacts without enabling hosting.
+
+The integrated production workflow resolves the configured public main branches before staging. It records the exact inputs in /course-versions.json. Pull requests and local builds use courses.json. To reproduce a deployment, use its recorded course-versions.json as courses.json and check out the hub revision in the deploy commit message. A failed build leaves the previous deployment intact.
