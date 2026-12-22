@@ -149,10 +149,8 @@ function chapter(key, path, entries, links, title) {
   for (const name of namesFor(key)) {
     const rows = entries.filter(([p]) => group(key, p) === name);
     if (!rows.length || (key === "hub" && name !== current)) continue;
-    if (name !== names[key]) {
-      const label = name === current ? name : link([rows[0][0], name]);
-      out += '<p class="group">' + label + "</p>";
-    }
+    // Starter and Lesson use plain group labels. Links belong to chapter rows.
+    if (name !== names[key]) out += '<p class="group">' + esc(name) + "</p>";
     if (name !== current) continue;
     const numberedRows = key === "python" && rows.some(([p]) => /^lessons\/\d/.test(p));
     out += numberedRows ? '<ol class="chapters lessons">' : '<ol class="chapters">';
