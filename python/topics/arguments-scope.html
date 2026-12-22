@@ -113,6 +113,7 @@ pre i{font-style:normal;color:var(--muted)}
 .site-in-menu{display:none}
 details{border-block:1px solid var(--rule);margin-bottom:20px;border-width:1px 0 0}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s4);padding-top:20px;border-top:1px solid var(--rule);max-width:var(--column);color:var(--ink)}
+.pager span:last-child{text-align:right}
 .pager small{display:block;font-size:var(--t-small);color:var(--muted)}
 dialog{width:min(92vw,520px);max-height:80vh;border:1px solid var(--rule);border-radius:var(--radius);padding:var(--s3);font:var(--t-ui)/1.5 var(--sans)}
 dialog::backdrop{background:#14253755}
@@ -613,7 +614,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="local-name"><h2>A local name</h2>
 
 <p><code>rate</code> is created inside <code>add_rate</code>, so it does not exist outside. <em>These are made-up numbers.</em></p>
-<span id="214a4d12"></span>
+<span id="10722a31"></span>
 
 
 <span id="cb1"></span>
@@ -641,7 +642,7 @@ NameError: name 'rate' is not defined</pre></div>
 <section id="default-arguments"><h2>Default and keyword arguments</h2>
 
 <p>A <strong>default</strong> is used when the caller leaves an argument out. Naming an argument in the call makes its meaning visible.</p>
-<span id="be95209c"></span>
+<span id="ba9bb9f8"></span>
 
 
 <span id="cb3"></span>
@@ -665,7 +666,7 @@ print(round(add_rate(100, rate=0.25), 2))</pre></div>
 <section id="mutable-default"><h2>A common surprise</h2>
 
 <p>A list used as a default is created once and reused by later calls.</p>
-<span id="49f334b5"></span>
+<span id="2c0acda7"></span>
 
 
 <span id="cb5"></span>
@@ -686,7 +687,7 @@ print(remember(2))</pre></div>
 
 
 <p>Use <code>None</code> as the default and create the list inside the function.</p>
-<span id="f64216f5"></span>
+<span id="88fa8d57"></span>
 
 
 <span id="cb7"></span>
