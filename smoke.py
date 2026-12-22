@@ -94,10 +94,9 @@ for path in Path(".").rglob("*.html"):
     assert "<iframe" not in html, path
     if path.parts[0] in {"ai", "python", "github", "markdown", "latex"} and path.name != "404.html":
         rail = html.split('<aside id="rail">', 1)[1].split("</aside>", 1)[0]
-        assert rail.count('<p class="group">') == 7, path
-        assert re.findall(r'<p class="group">([^<]+)</p>', rail) == [
-            "Overview", "Quick Start", "Beginner", "Intermediate", "Advanced", "Examples", "Reference"
-        ], path
+        assert '<p class="group">' not in rail, path
+        assert rail.count('<ol class="chapters">') == 1, path
+        assert rail.count('<li><a class="go" href=') >= 6, path
         assert rail.count('id="links"') == 1, path
     else:
         assert '<p class="group"><a' not in html, path
@@ -134,9 +133,11 @@ with sync_playwright() as pw:
                 groups = ["Overview", "Quick Start", "Beginner", "Intermediate",
                           "Advanced", "Examples", "Reference"]
                 for rail in ("#rail", "#drawer"):
-                    assert page.locator(rail + " .group").all_text_contents() == groups, name
-                    assert page.locator(rail + " .group *").count() == 0, name
-                    assert page.locator(rail + " .chapters .now").count() == 1, name
+                    rows = page.locator(rail + " .chapters > li")
+                    assert rows.locator(":scope > :is(b, a.go)").all_text_contents() == groups, name
+                    assert rows.locator(":scope > a.go[href]").count() == 6, name
+                    assert rows.locator(":scope > b").count() == 1, name
+                    assert page.locator(rail + " .group a").count() == 0, name
             assert page.locator("#search").is_visible()
             # Previous sits on the left edge of the text, Next on the right edge.
             left, right, text = page.evaluate("""() => {

@@ -146,16 +146,30 @@ function chapter(key, path, entries, links, title) {
     "</p>";
   const link = ([p, t]) =>
     '<a class="go" href="' + esc(url(key, p)) + '">' + esc(t) + "</a>";
+  // Course entries use the kit's chapter list. Only the active chapter
+  // contains lessons. The hub keeps its existing single group and page list.
+  const course = key !== "hub";
+  if (course) out += '<ol class="chapters">';
   for (const name of namesFor(key)) {
     const rows = entries.filter(([p]) => group(key, p) === name);
-    if (!rows.length || (key === "hub" && name !== current)) continue;
-    // Starter and Lesson use plain group labels. Links belong to chapter rows.
-    if (name !== names[key]) out += '<p class="group">' + esc(name) + "</p>";
-    if (name !== current) continue;
-    const numberedRows = key === "python" && rows.some(([p]) => /^lessons\/\d/.test(p));
-    out += numberedRows ? '<ol class="chapters lessons">' : '<ol class="chapters">';
+    if (!rows.length || (!course && name !== current)) continue;
+    if (course && name !== current) {
+      out += "<li>" + link([rows[0][0], name]) + "</li>";
+      continue;
+    }
+    if (course) {
+      out += '<li class="now"><b>' + esc(name) + "</b>";
+      if (rows.length === 1) {
+        out += links + "</li>";
+        continue;
+      }
+      out += '<ol class="lessons">';
+    } else {
+      if (name !== names[key]) out += '<p class="group">' + esc(name) + "</p>";
+      out += '<ol class="chapters">';
+    }
     for (const [p, t] of rows) {
-      const match = numberedRows && p.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
+      const match = key === "python" && p.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
       const prefix = match ? '<span class="no">' + Number(match[1]) + "." + Number(match[2]) + "</span>" : "";
       const label = t === "Learn" ? "Learning paths" : p === path ? title : t;
       const clean = match ? label.replace(/^\d+\.\d+\s+/, "") : label;
@@ -163,9 +177,9 @@ function chapter(key, path, entries, links, title) {
         ? '<li class="now">' + prefix + "<b>" + esc(clean) + "</b>" + links + "</li>"
         : "<li>" + prefix + link([p, clean]) + "</li>";
     }
-    out += "</ol>";
+    out += course ? "</ol></li>" : "</ol>";
   }
-  return out;
+  return course ? out + "</ol>" : out;
 }
 function fill(key, path, entries, pos) {
   const file = "dist/" + (key === "hub" ? "" : key + "/") + path;
