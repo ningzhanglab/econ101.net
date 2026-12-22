@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e150db370d57f9553ed6cc07ce4a1f5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-497c7c7224bb90c94d264256f6128c3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6e09f206df571a69f133eee5c54089e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9e5deec4f18013310fe34fa46cccd720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -803,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="names-types-and-keys" class="level2">
 <h2 class="anchored" data-anchor-id="names-types-and-keys">Names, types and keys</h2>
 <p>A name belongs to a live kernel; seeing a cell on screen does not mean it has been executed in the current session.</p>
-<div id="31d3e800" class="cell" data-execution_count="1">
+<div id="70cd3a78" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(income_not_defined_for_this_example)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">NameError</span> <span class="im">as</span> error:</span>
@@ -814,7 +814,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Define the intended value and run cells in order. An assistant cannot infer the right research variable merely by replacing an unknown name with another one.</p>
 <p>These made-up Northland responses include text that is not automatically a number.</p>
-<div id="4367ceb0" class="cell" data-execution_count="2">
+<div id="44ddde3d" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"34"</span> <span class="op">+</span> <span class="dv">1</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> error:</span>
@@ -825,7 +825,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Choose a conversion based on the codebook, and count conversion failures. Blindly coercing every unexpected entry to missing can change the analysis sample.</p>
 <p>Inspect a small table’s actual columns before requesting a guessed name.</p>
-<div id="1ae4c2bd" class="cell" data-execution_count="3">
+<div id="fa5c9e86" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>practice <span class="op">=</span> pd.DataFrame({<span class="st">"economy"</span>: [<span class="st">"Northland"</span>, <span class="st">"Eastria"</span>], <span class="st">"age_text"</span>: [<span class="st">"34"</span>, <span class="st">"unknown"</span>]})</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
@@ -843,7 +843,7 @@ Actual columns: ['economy', 'age_text']</code></pre>
 <section id="positions-and-invalid-values" class="level2">
 <h2 class="anchored" data-anchor-id="positions-and-invalid-values">Positions and invalid values</h2>
 <p>A two-row table has positions 0 and 1. A label and a position are different selection concepts.</p>
-<div id="3d29555f" class="cell" data-execution_count="4">
+<div id="84d7b407" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    practice.iloc[<span class="dv">2</span>]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">IndexError</span> <span class="im">as</span> error:</span>
@@ -862,7 +862,7 @@ ValueError: invalid literal for int() with base 10: 'unknown'</code></pre>
 <section id="files-and-packages" class="level2">
 <h2 class="anchored" data-anchor-id="files-and-packages">Files and packages</h2>
 <p>This intentionally absent file demonstrates a path failure without depending on your computer’s private folder names.</p>
-<div id="6e59620e" class="cell" data-execution_count="5">
+<div id="db182524" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    Path(<span class="st">"scratch/intentionally-absent-reference-input.csv"</span>).read_text()</span>
@@ -871,12 +871,12 @@ ValueError: invalid literal for int() with base 10: 'unknown'</code></pre>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Working folder name:"</span>, Path.cwd().name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>FileNotFoundError: check the starting folder and documented input path.
-Working folder name: python-course-build-utoqg4md</code></pre>
+Working folder name: python-course-build-ga5dntmg</code></pre>
 </div>
 </div>
 <p>Paths on one computer are not universal. The <a href="../lessons/05-workflow/02-folders-paths-scripts.html">portable project</a> anchors inputs to the script location and distinguishes inputs from generated results.</p>
 <p>A deliberately misspelled module demonstrates why checking the name comes before installing anything.</p>
-<div id="507216ab" class="cell" data-execution_count="6">
+<div id="95f544d1" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> pandas_typo_for_this_reference</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ModuleNotFoundError</span> <span class="im">as</span> error:</span>
@@ -890,7 +890,7 @@ Working folder name: python-course-build-utoqg4md</code></pre>
 <section id="structure-and-join-contracts" class="level2">
 <h2 class="anchored" data-anchor-id="structure-and-join-contracts">Structure and join contracts</h2>
 <p>Ordinarily an indentation error prevents a cell from starting. This prepared demonstration asks Python to compile a short text string, so we can catch and display that parsing error.</p>
-<div id="f7e6bdae" class="cell" data-execution_count="7">
+<div id="5b1264b6" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">compile</span>(<span class="st">"if True:</span><span class="ch">\n</span><span class="st">print('Northland')"</span>, <span class="st">"fictional_example"</span>, <span class="st">"exec"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">IndentationError</span> <span class="im">as</span> error:</span>
@@ -901,7 +901,7 @@ Working folder name: python-course-build-utoqg4md</code></pre>
 </div>
 <p>Indent the body after a colon. An error position can also be caused by an unclosed quote or bracket on the preceding line; inspect the surrounding structure rather than changing random whitespace.</p>
 <p>A duplicated lookup violates a many-to-one join contract even though the economy names look plausible.</p>
-<div id="6223e05e" class="cell" data-execution_count="8">
+<div id="7c581171" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.DataFrame({<span class="st">"economy"</span>: [<span class="st">"Northland"</span>, <span class="st">"Northland"</span>], <span class="st">"region"</span>: [<span class="st">"North"</span>, <span class="st">"North"</span>]})</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    practice.merge(lookup, on<span class="op">=</span><span class="st">"economy"</span>, how<span class="op">=</span><span class="st">"left"</span>, validate<span class="op">=</span><span class="st">"many_to_one"</span>)</span>
@@ -920,7 +920,7 @@ Northland ...</code></pre>
 <section id="code-that-runs-can-still-be-wrong" class="level2">
 <h2 class="anchored" data-anchor-id="code-that-runs-can-still-be-wrong">Code that runs can still be wrong</h2>
 <p>A method or result field can sound reasonable and still not exist. Different packages expose different interfaces.</p>
-<div id="9100c00a" class="cell" data-execution_count="9">
+<div id="c092a666" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    practice.average_age_that_was_never_defined()</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">AttributeError</span> <span class="im">as</span> error:</span>
