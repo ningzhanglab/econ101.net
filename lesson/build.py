@@ -45,7 +45,7 @@ def catalogue(key, folder):
         rel = f.relative_to(folder).as_posix()
         if (
             f.name == "404.html"
-            or rel.startswith("downloads/")
+            or (rel.startswith("downloads/") and rel != "downloads/index.html")
             or rel in skip
         ):
             continue

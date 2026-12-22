@@ -165,13 +165,12 @@ function chapter(key, path, entries, links, title, number) {
     }
     return out + "</ol>";
   }
+  // As in the kit, group names are plain labels and only the current group is listed.
+  // The site header already leads to the hub's other groups.
   for (const name of namesFor(key)) {
     const rows = entries.filter(([p]) => group(key, p) === name);
-    if (!rows.length) continue;
-    out +=
-      '<p class="group">' +
-      (name === current ? name : link([rows[0][0], name])) +
-      "</p>";
+    if (!rows.length || (key === "hub" && name !== current)) continue;
+    if (name !== names[key]) out += '<p class="group">' + name + "</p>";
     if (name === current)
       out +=
         '<ol class="chapters">' +
@@ -250,9 +249,7 @@ function fill(key, path, entries, pos) {
       );
     if (tag === "iframe" && has(n, "pdf-frame"))
       return (
-        '<iframe width="100%" height="600" title="LaTeX reference" src="' +
-        esc(attr(n, "src")) +
-        '"></iframe>'
+        '<p><a href="' + esc(attr(n, "src")) + '">Open the PDF</a></p>'
       );
     if (
       !n.tagName ||

@@ -30,7 +30,7 @@ def template(s):
     return re.findall(r'<(?:style|script)>.*?</(?:style|script)>',s,re.S)
 approved = [template(Path('design-system/Econ101-'+name+'.html').read_text()) for name in ('Starter','Lesson-Numbered')]
 for f in dest.rglob('*.html'):
-    if 'downloads' in f.relative_to(dest).parts: continue
+    if 'downloads' in f.relative_to(dest).parts and f!=dest/'downloads/index.html': continue
     s=f.read_text()
     if key=="github" and f==dest/"workflows.html" and "location.replace" in s: continue
     if re.search(r'<meta[^>]+http-equiv=["\x27]refresh',s,re.I): continue
