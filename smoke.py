@@ -27,7 +27,7 @@ PAGES = (
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
     "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows", "ai/03_Templates",
-    "python", "github", "latex", "markdown",
+    "python", "python/lessons/02-data/06-combining.html", "python/reference", "github", "latex", "markdown",
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
@@ -91,7 +91,14 @@ for path in Path(".").rglob("*.html"):
     html = path.read_text()
     assert template_parts(path) in kits, path
     assert '<link rel="stylesheet"' not in html and 'data-local-reader' not in html, path
-    assert '<p class="group"><a' not in html and "<iframe" not in html, path
+    assert "<iframe" not in html, path
+    if path.parts[0] in {"ai", "python", "github", "markdown", "latex"} and path.name != "404.html":
+        rail = html.split('<aside id="rail">', 1)[1].split("</aside>", 1)[0]
+        assert rail.count('<p class="group">') == 7, path
+        assert rail.count('<p class="group"><a') == 6, path
+        assert rail.count('id="links"') == 1, path
+    else:
+        assert '<p class="group"><a' not in html, path
     assert html.count('<nav class="pager"') == 1 and '<footer' not in html, path
 
 # The homepage has its own content in the kit's Home layout.
@@ -121,6 +128,13 @@ with sync_playwright() as pw:
                     assert page.locator("#drawer a").count() == 4
                 continue
             assert page.locator("#links a").count() == page.locator("main section").count() > 0, name
+            if name.split("/")[0] in {"ai", "python", "github", "markdown", "latex"}:
+                groups = ["Overview", "Quick Start", "Beginner", "Intermediate",
+                          "Advanced", "Examples", "Reference"]
+                for rail in ("#rail", "#drawer"):
+                    assert page.locator(rail + " .group").all_text_contents() == groups, name
+                    assert page.locator(rail + " .group a[href]").count() == 6, name
+                    assert page.locator(rail + " .chapters .now").count() == 1, name
             assert page.locator("#search").is_visible()
             # Previous sits on the left edge of the text, Next on the right edge.
             left, right, text = page.evaluate("""() => {

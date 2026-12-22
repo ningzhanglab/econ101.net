@@ -1,6 +1,6 @@
 # Econ101 design ownership
 
-The owner approved design-system/ version 2.8.3 for every page. The root homepage uses the kit's Home layout with its own text, which the owner has not replaced. Edit that text in src/pages/index.astro and keep the kit's markup.
+The shared package uses the owner-approved 2.8.3 visual design on every page. The root homepage uses the kit's Home layout with its own text, which the owner has not replaced. Edit that text in src/pages/index.astro and keep the kit's markup.
 
 For content work, keep the approved design fixed. Select and combine components from the library, supply content and use documented options. Do not edit shared CSS, scripts, tokens, icons, typography, layouts or navigation, add overrides or create competing widgets. Request missing functionality from the hub maintainer. Only perform a design change with explicit owner authorization. These rules apply to course snapshots as well.
 
@@ -12,4 +12,4 @@ Fix an isolated issue in the affected lesson's content, markup, example or legac
 
 Do not publish any page design or layout that the kit does not have. Components may be chosen and combined freely, within the limits in SPEC.md. The logo is the one in design-system/logo. `lesson/strict.py` compares every published page with the kit and stops the build, here and in the five courses. If it reports a class or an element, change the content or use a kit component. Extend its list of hooks only for a reviewed teaching activity.
 
-Page order and sidebar groups come from `paths` in each course's `econ101.catalog.json`.
+Each course uses Overview, Quick Start, Beginner, Intermediate, Advanced, Examples and Reference. Edit paths and levels in the course's econ101.catalog.json. The shared course_order in lesson/build.py resolves overlaps, landing pages and numbered sequences for both the hub and standalone builds.
