@@ -21,6 +21,6 @@ Fix an isolated issue in the affected lesson's content, markup, example or legac
 
 Do not publish any page design or layout that the kit does not have. Components may be chosen and combined freely, within the limits in SPEC.md. The logo is the one in design-system/logo. `lesson/strict.py` compares every published page with the kit and stops the build, here and in the five courses. If it reports a class or an element, change the content or use a kit component. Extend its list of hooks only for a reviewed teaching activity.
 
-Each course uses Overview, Quick Start, Beginner, Intermediate, Advanced, Examples and Reference. Edit paths and levels in the course's econ101.catalog.json. The shared course_order in lesson/build.py resolves overlaps, landing pages and numbered sequences for both the hub and standalone builds.
+Each course uses seven regular chapter entries in the template’s `ol.chapters` list. These are Overview, Quick Start, Beginner, Intermediate, Advanced, Examples and Reference. Edit paths and levels in the course's econ101.catalog.json. The shared course_order in lesson/build.py resolves overlaps, landing pages and numbered sequences for both the hub and standalone builds.
 
-Keep sidebar group labels as plain text in the template’s `<p class="group">`. Put chapter links in the chapter list only.
+Use the existing chapter link pattern for each inactive entry. Open its first page and show only the current chapter’s lessons and current page’s section links. Plain group captions (`p.group`) are not navigation. Never use them in place of these seven chapter entries.
