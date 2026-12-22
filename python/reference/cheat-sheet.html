@@ -574,11 +574,11 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Beginner</p><p class="group">Advanced</p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li class="now"><b>Python cheat sheet</b><div id="links"><a href="#overview">Overview</a><a href="#cheat-python">Python</a><a href="#load">Open and look</a><a href="#select">Select</a><a href="#clean">Clean</a><a href="#summarize">Summarize</a><a href="#join">Join and reshape</a><a href="#chart">Chart and save</a><a href="#errors">When it fails</a></div></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Overview</a></p><p class="group"><a class="go" href="/python/lessons/">Quick Start</a></p><p class="group"><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group"><a class="go" href="/python/projects/">Examples</a></p><p class="group">Reference</p><ol class="chapters"><li><a class="go" href="/python/reference/">Reference</a></li><li class="now"><b>Python cheat sheet</b><div id="links"><a href="#overview">Overview</a><a href="#cheat-python">Python</a><a href="#load">Open and look</a><a href="#select">Select</a><a href="#clean">Clean</a><a href="#summarize">Summarize</a><a href="#join">Join and reshape</a><a href="#chart">Chart and save</a><a href="#errors">When it fails</a></div></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">Python / Look it up</p>
+<p class="crumbs">Python / Reference</p>
 <h1>Python cheat sheet</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
@@ -605,7 +605,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>Short reminders with their imports. Replace <code>d</code>, the column names and the file name with yours. Print it with your browser’s print command; the printed version fits on one or two A4 pages.</p>
-<span id="379c7efe"></span>
+<span id="0fa32f09"></span>
 
 
 <span id="cb1"></span>
@@ -618,7 +618,7 @@ d = pd.DataFrame({&quot;group&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;b&quot
 </section>
 <section id="cheat-python"><h2>Python</h2>
 
-<span id="74a7e2d9"></span>
+<span id="764b107f"></span>
 
 
 <span id="cb2"></span>
@@ -646,7 +646,7 @@ big: 3</pre></div>
 <section id="load"><h2>Open and look</h2>
 
 <p><code>pd.read_csv(&quot;data/file.csv&quot;)</code>, <code>pd.read_excel(...)</code>, <code>pd.read_stata(...)</code>.</p>
-<span id="b4bde618"></span>
+<span id="b87e01d5"></span>
 
 
 <span id="cb4"></span>
@@ -673,7 +673,7 @@ dtype: object
 </section>
 <section id="select"><h2>Select</h2>
 
-<span id="bdf61490"></span>
+<span id="d238dd0b"></span>
 
 
 <span id="cb6"></span>
@@ -688,7 +688,7 @@ both = d[(d[&quot;year&quot;] == 2007) &amp; (d[&quot;group&quot;] == &quot;b&qu
 </section>
 <section id="clean"><h2>Clean</h2>
 
-<span id="e2eda44f"></span>
+<span id="0c891809"></span>
 
 
 <span id="cb7"></span>
@@ -707,7 +707,7 @@ print(d[&quot;clean&quot;].isna().sum(), d[&quot;clean&quot;].mean())</pre></div
 </section>
 <section id="summarize"><h2>Summarize</h2>
 
-<span id="0f76074c"></span>
+<span id="864bbe01"></span>
 
 
 <span id="cb9"></span>
@@ -728,7 +728,7 @@ b         2      1   3.0</pre></div>
 </section>
 <section id="join"><h2>Join and reshape</h2>
 
-<span id="209bf022"></span>
+<span id="60d66b6c"></span>
 
 
 <span id="cb11"></span>
@@ -744,7 +744,7 @@ long = wide.reset_index().melt(id_vars=&quot;group&quot;, var_name=&quot;year&qu
 </section>
 <section id="chart"><h2>Chart and save</h2>
 
-<span id="e50da492"></span>
+<span id="9795d82f"></span>
 
 
 <span id="cb12"></span>
@@ -800,7 +800,7 @@ plt.close(fig)</pre></div>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></span><span><small>Next</small><a href="/python/reference/python-basics.html">Python syntax reference</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/">Reference</a></span><span><small>Next</small><a href="/python/reference/errors.html">Common errors and fixes</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
