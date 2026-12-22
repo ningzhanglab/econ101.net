@@ -65,14 +65,12 @@
     const root = host.attachShadow({ mode: "open" }),
       $ = (s) => first(s, root),
       $$ = (s) => all(s, root);
-    const kit = !(integrated && key === "hub" && home);
     root.innerHTML =
       "<style>" +
-      (kit ? KIT_CSS : STYLE_TOKEN) +
+      STYLE_TOKEN +
       '</style><div class="book"><div class="progress"></div>' +
-      (kit ? KIT_BAR : BAR_TOKEN) +
+      BAR_TOKEN +
       "</div>";
-    if (kit) $(".progress").id = "progress";
     const target = first(".ec-cover h1,main h1,article h1,h1");
     const landing = home && key !== "hub";
     const title = sim
@@ -243,6 +241,13 @@
           "</a>",
       )
       .join("");
+    if (!sim)
+      headings.forEach((h, i) => {
+        if (h.tagName === "H2" && !story && key !== "hub") {
+          h.classList.add("ec-numbered");
+          h.dataset.section = String(i + 1).padStart(2, "0");
+        }
+      });
     const sections = headings.map((h, i) => {
       const dest = h.closest(".step[id]") || h;
       if (!dest.id) dest.id = "econ-section-" + i;
@@ -263,67 +268,52 @@
         )
         .join("") +
       "</ul>";
-    if (!kit) {
-      const units = [...buckets]
-        .map(
-          ([unit, entries], i) =>
-            '<details class="unit" ' +
-            (entries.some(([p]) => p === path) ? "open" : "") +
-            '><summary><span class="n">' +
-            String(i + 1).padStart(2, "0") +
-            "</span>" +
-            esc(unit) +
-            '</summary><ul class="lessons">' +
-            entries
-              .map(
-                ([p, t]) =>
-                  "<li>" +
-                  (p === path
-                    ? '<a aria-current="page" href ="' +
-                      esc(loc(p)) +
-                      '">' +
-                      esc(t) +
-                      "</a>" +
-                      onpage
-                    : item(p, t)) +
-                  "</li>",
-              )
-              .join("") +
-            "</ul></details>",
-        )
-        .join("");
-      const switcher = integrated
-        ? '<details class="unit" ' +
-          "" +
-          '><summary>All five guides</summary><ul class="lessons">' +
-          Object.keys(names)
-            .slice(1)
-            .map((k) => '<li><a href ="/' + k + '/">' + names[k] + "</a></li>")
+    const units = [...buckets]
+      .map(
+        ([unit, entries], i) =>
+          '<details class="unit" ' +
+          (entries.some(([p]) => p === path) ? "open" : "") +
+          '><summary><span class="n">' +
+          String(i + 1).padStart(2, "0") +
+          "</span>" +
+          esc(unit) +
+          '</summary><ul class="lessons">' +
+          entries
+            .map(
+              ([p, t]) =>
+                "<li>" +
+                (p === path
+                  ? '<a aria-current="page" href ="' +
+                    esc(loc(p)) +
+                    '">' +
+                    esc(t) +
+                    "</a>" +
+                    onpage
+                  : item(p, t)) +
+                "</li>",
+            )
             .join("") +
-          "</ul></details>"
-        : "";
-      $("#library").innerHTML =
-        '<div class="prog">' +
-        esc(names[key]) +
-        " · " +
-        pages.length +
-        ' pages<div class="bar"><i></i></div></div>' +
-        switcher +
-        units;
-    } else {
-      $("#library").innerHTML = '<p class="tool">' + esc(names[key]) + '</p>' +
-        (summary ? '<p class="toolq">' + esc(summary) + '</p>' : "") +
-        [...buckets].map(([label,entries]) => {
-          if (!entries.some(([p]) => p === path))
-            return '<p class="group">' + item(entries[0][0],label) + '</p>';
-          return '<p class="group">' + esc(label) + '</p><ol class="chapters">' +
-            entries.map(([p,t]) => p === path
-              ? '<li class="now"><b>' + esc(t) + '</b><div class="onpage links">' +
-                sections.map(([el,text]) => '<a href="#' + esc(encodeURIComponent(el.id)) + '">' + esc(text) + '</a>').join("") +
-                '</div></li>'
-              : '<li>' + item(p,t) + '</li>').join("") + '</ol>';
-        }).join("");
-    }
+          "</ul></details>",
+      )
+      .join("");
+    const switcher = integrated
+      ? '<details class="unit" ' +
+        "" +
+        '><summary>All five guides</summary><ul class="lessons">' +
+        Object.keys(names)
+          .slice(1)
+          .map((k) => '<li><a href ="/' + k + '/">' + names[k] + "</a></li>")
+          .join("") +
+        "</ul></details>"
+      : "";
+    $("#library").innerHTML =
+      '<div class="prog">' +
+      esc(names[key]) +
+      " · " +
+      pages.length +
+      ' pages<div class="bar"><i></i></div></div>' +
+      switcher +
+      units;
     const prev = pages[pos - 1],
       next = pages[pos + 1];
     function connections() {
@@ -382,21 +372,13 @@
       "</h1>" +
       (intro ? '<p class="lede">' + esc(intro) + "</p>" : "");
     $("#next").innerHTML = key === "hub" ? "" : connections();
-    $("#notes")?.remove();
+    $("#notes").remove();
     const lookup = $("#q");
-    const results = $("#results") || document.createElement("div");
+    const results = document.createElement("div");
     results.className = "results";
     results.id = "results";
     results.hidden = true;
     lookup.after(results);
-    if (kit) {
-      $("#search").onclick = () => {
-        $("#finder").showModal();
-        lookup.focus();
-        find();
-      };
-      results.addEventListener("click", () => $("#finder").close());
-    }
     const home_ = (p) => p.replace(/index\.html(?=$|#)/, "");
     const titles = Object.entries(catalog).flatMap(([k, arr]) =>
       arr.map(([p, t]) => ({
@@ -477,41 +459,27 @@
           ?.click();
       $("#printBtn").before(theme);
     }
-    if (kit) {
-      const drawer = $("#drawer");
-      const contents = $("#library").cloneNode(true);
-      contents.removeAttribute("id");
-      const nav = $(".topnav").cloneNode(true);
-      nav.className = "site-in-menu";
-      drawer.append(nav,contents);
-      $("#menu").onclick = () => {
-        drawer.showModal();
-        drawer.querySelector('[aria-current="location"],.now')?.scrollIntoView({block:"nearest"});
-      };
-      drawer.onclick = e => {if(e.target.closest("a")) drawer.close()};
-    } else {
-      const outline = $(".outline"),
-        opener = $("[data-open-outline]");
-      function drawer(open) {
-        outline.classList.toggle("open", open);
-        $(".backdrop").classList.toggle("show", open);
-        opener.setAttribute("aria-expanded", open);
-        (open ? $(".outline-head button") : opener).focus({
-          preventScroll: true,
-        });
-      }
-      opener.onclick = () => drawer(true);
-      $$("[data-close-outline]").forEach(
-        (b) => (b.onclick = () => drawer(false)),
-      );
-      outline.onkeydown = (e) => {
-        if (e.key === "Escape") drawer(false);
-      };
-      outline.onclick = (e) => {
-        if (e.target.closest("a") && outline.classList.contains("open"))
-          drawer(false);
-      };
+    const outline = $(".outline"),
+      opener = $("[data-open-outline]");
+    function drawer(open) {
+      outline.classList.toggle("open", open);
+      $(".backdrop").classList.toggle("show", open);
+      opener.setAttribute("aria-expanded", open);
+      (open ? $(".outline-head button") : opener).focus({
+        preventScroll: true,
+      });
     }
+    opener.onclick = () => drawer(true);
+    $$("[data-close-outline]").forEach(
+      (b) => (b.onclick = () => drawer(false)),
+    );
+    outline.onkeydown = (e) => {
+      if (e.key === "Escape") drawer(false);
+    };
+    outline.onclick = (e) => {
+      if (e.target.closest("a") && outline.classList.contains("open"))
+        drawer(false);
+    };
     $("#focusBtn").onclick = () => {
       const on = $(".book").classList.toggle("focus");
       $("#focusBtn").setAttribute("aria-pressed", on);
@@ -531,29 +499,15 @@
       sections.forEach(([el], i) => {
         if (el.getBoundingClientRect().top < 165) cur = i;
       });
+      $$(".onpage a").forEach((a, i) =>
+        a.classList.toggle("active", i === cur),
+      );
       const max = document.documentElement.scrollHeight - innerHeight;
-      if (kit && sections.length && scrollY >= max - 2) cur = sections.length - 1;
-      $$(".onpage").forEach(list => {
-        all("a", list).forEach((a,i) => {
-          a.classList.toggle("active", i === cur);
-          if (!kit || i !== cur) return a.removeAttribute("aria-current");
-          if (a.hasAttribute("aria-current")) return;
-          a.setAttribute("aria-current","location");
-          const nav = a.closest("#library");
-          if (nav) {
-            const rect = a.getBoundingClientRect(), frame = nav.getBoundingClientRect();
-            if (rect.top < frame.top + 30 || rect.bottom > frame.bottom - 30)
-              nav.scrollTop += rect.top - frame.top - frame.height / 2;
-          }
-        });
-      });
-      const width = (max > 0 ? Math.min(100, (scrollY * 100) / max) : 0) + "%";
-      $(".progress").style.width = width;
-      if (!kit) $(".prog i").style.width = width;
+      $(".progress").style.width = $(".prog i").style.width =
+        (max > 0 ? Math.min(100, (scrollY * 100) / max) : 0) + "%";
     }
     const style = document.createElement("style");
     style.textContent = NATIVE_TOKEN;
-    if (kit) style.textContent += KIT_NATIVE;
     document.head.append(style);
     const skip = document.createElement("a");
     skip.href = "#";
@@ -566,11 +520,6 @@
       heading.focus();
     };
     $(".book").prepend(skip);
-    if (kit) {
-      host.dataset.design = "2.4";
-      $(".progress").setAttribute("aria-hidden", "true");
-      if (integrated && key !== "hub") $('.topnav a[href="/guides/"]').setAttribute("aria-current","page");
-    }
     host.dataset.book = key;
     if (home) host.classList.add("ec-landing");
     if (sim) host.classList.add("ec-simulator");
@@ -600,13 +549,8 @@
     host.append(native);
     document.body.prepend(host);
     document.body.classList.add("reading-edition");
-    if (kit && host.querySelector("[data-econ-kit]")) {
-      host.querySelectorAll("[data-econ-kit]").forEach(el => el.classList.add("js"));
-      KIT_WIDGETS
-    }
     if (sim || document.body.hasAttribute("data-wide") || document.querySelector("#source") || (home && key !== "hub"))
       $(".workspace").classList.add("wide");
-    if (kit) new ResizeObserver(progress).observe(host);
     addEventListener("scroll", progress, { passive: true });
     addEventListener("resize", progress);
     requestAnimationFrame(() => {

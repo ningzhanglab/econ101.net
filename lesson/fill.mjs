@@ -1,0 +1,879 @@
+// Fill the owner's compiled templates. No site or course stylesheet or reader
+// script is imported. The kit itself supplies all page controls and behavior.
+import fs from "node:fs";
+import { parse, parseFragment, serialize, serializeOuter } from "parse5";
+const read = (p) => fs.readFileSync(p, "utf8");
+const books = JSON.parse(read(0));
+const kit = (name) => read("design-system/Econ101-" + name + ".html");
+const starter = kit("Starter"),
+  numbered = kit("Lesson-Numbered");
+const kids = (n) => n?.childNodes || [];
+const attr = (n, key) => n?.attrs?.find((a) => a.name === key)?.value || "";
+const has = (n, c) => attr(n, "class").split(/\s+/).includes(c);
+const id = (n) => attr(n, "id");
+const nodes = (n, test) =>
+  kids(n).flatMap((c) => (test(c) ? [c] : nodes(c, test)));
+const find = (n, tag) => nodes(n, (x) => x.tagName === tag)[0];
+const byClass = (n, c) => nodes(n, (x) => has(x, c))[0];
+const text = (n) => n?.value ?? kids(n).map(text).join("");
+const label = (n) => text(n).replace(/¶/g, "").replace(/\s+/g, " ").trim();
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const library = parse(read("design-system/src/library.html"));
+function component(key) {
+  const c = nodes(library, (n) => id(n) === "c-" + key)[0];
+  if (!c) throw Error(key);
+  return kids(c)
+    .filter((x) => x.tagName)
+    .slice(2)
+    .map(serializeOuter)
+    .join("\n");
+}
+const names = {
+  hub: "Econ101",
+  ai: "AI",
+  github: "GitHub",
+  markdown: "Markdown",
+  python: "Python",
+  latex: "LaTeX",
+};
+const questions = {
+  hub: "Research tools in the age of AI",
+  ai: "How can I check an AI response?",
+  github: "What changed and who can see it?",
+  markdown: "How can I share readable research notes?",
+  python: "Where does the number come from?",
+  latex: "How do I turn my draft into a paper?",
+};
+const url = (key, path) =>
+  "/" + (key === "hub" ? "" : key + "/") + path.replace(/index\.html$/, "");
+const plain = new Set(
+  "p ol ul li dl dt dd strong em b i sup sub kbd details summary blockquote table caption thead tbody tfoot tr td th img figure figcaption a code pre hr br wbr mark small h3 h4 h5 h6 s del ins abbr".split(
+    " ",
+  ),
+);
+const reserved = new Set([
+  "top",
+  "lesson",
+  "progress",
+  "menu",
+  "search",
+  "focus",
+  "print",
+  "rail",
+  "links",
+  "drawer",
+  "finder",
+  "query",
+  "results",
+]);
+const byAttr = (n, s) => nodes(n, (x) => x.attrs?.some((a) => a.name === s))[0];
+const byId = (n, s) => nodes(n, (x) => id(x) === s)[0];
+const omit = new Set(
+  "script style link template iframe footer nav noscript dialog".split(" "),
+);
+const skipClasses =
+  "topbar code-bar headerlink anchorjs-link sidebar pager foot toc quarto-title-meta title-block-header md-content__button md-code__nav md-clipboard code-copy-button done-row kicker top-links x-filter search crumb eyebrow md-path series".split(
+    " ",
+  );
+const group = (key, path) => {
+  if (key === "hub")
+    return path.startsWith("course/")
+      ? "Course"
+      : /^(examples|read|conversation)/.test(path)
+        ? "Examples"
+        : /^(workflows|reference|glossary|search|about)/.test(path)
+          ? "Reference"
+          : "Econ101";
+  if (
+    /^(reference|cheatsheet|cheat-sheets|templates|resources|03_Templates|help|walkthroughs|about)/.test(
+      path,
+    )
+  )
+    return "Look it up";
+  return /^(go-deeper|handbooks|deep|projects|02_RA|lessons\/0[45])/.test(path)
+    ? "Advanced"
+    : "Beginner";
+};
+const slugName = (p) =>
+  p
+    .replace(/^\d+[-_]/, "")
+    .replaceAll("-", " ")
+    .replace(/\b\w/, (s) => s.toUpperCase())
+    .replace("Viz", "Charts");
+const namesFor = (key) =>
+  key === "hub"
+    ? ["Econ101", "Course", "Examples", "Reference"]
+    : ["Beginner", "Advanced", "Look it up"];
+function chapter(key, path, entries, links, title, number) {
+  const current = group(key, path);
+  let out =
+    '<p class="tool">' +
+    names[key] +
+    '</p><p class="toolq">' +
+    questions[key] +
+    "</p>";
+  const link = ([p, t]) =>
+    '<a class="go" href="' + esc(url(key, p)) + '">' + esc(t) + "</a>";
+  if (number) {
+    out += '<ol class="chapters from-zero">';
+    for (const dir of [
+      ...new Set(
+        entries
+          .filter(([p]) => /^lessons\/\d+-.+\//.test(p))
+          .map(([p]) => p.split("/")[1]),
+      ),
+    ].sort()) {
+      const part = entries.filter(([p]) =>
+        p.startsWith("lessons/" + dir + "/"),
+      );
+      const name = slugName(dir);
+      out +=
+        dir === path.split("/")[1]
+          ? '<li class="now"><b>' +
+            name +
+            '</b><ol class="lessons">' +
+            part
+              .map(([p, t]) => {
+                const no =
+                  t.match(/^\d+\.\d+/)?.[0] ||
+                  p
+                    .split("/")
+                    .slice(1)
+                    .map((s) => parseInt(s))
+                    .join(".");
+                const clean = t.replace(/^\d+\.\d+\s*/, "");
+                return (
+                  "<li" +
+                  (p === path ? ' class="now"' : "") +
+                  '><span class="no">' +
+                  no +
+                  "</span>" +
+                  (p === path
+                    ? "<b>" + esc(clean) + "</b>" + links
+                    : link([p, clean])) +
+                  "</li>"
+                );
+              })
+              .join("") +
+            "</ol></li>"
+          : "<li>" + link([part[0][0], name]) + "</li>";
+    }
+    return out + "</ol>";
+  }
+  for (const name of namesFor(key)) {
+    const rows = entries.filter(([p]) => group(key, p) === name);
+    if (!rows.length) continue;
+    out +=
+      '<p class="group">' +
+      (name === current ? name : link([rows[0][0], name])) +
+      "</p>";
+    if (name === current)
+      out +=
+        '<ol class="chapters">' +
+        rows
+          .map(([p, t]) =>
+            p === path
+              ? '<li class="now"><b>' + esc(title) + "</b>" + links + "</li>"
+              : "<li>" + link([p, t]) + "</li>",
+          )
+          .join("") +
+        "</ol>";
+  }
+  return out;
+}
+function fill(key, path, entries, pos) {
+  const file = "dist/" + (key === "hub" ? "" : key + "/") + path;
+  const input = read(file);
+  if (/<meta[^>]+http-equiv=["']refresh/i.test(input)) return;
+  const doc = parse(
+    path === "404.html"
+      ? '<main><h1>Page not found</h1><h2>Find a lesson</h2><p><a href="/guides/">Browse the tools</a></p></main>'
+      : input,
+  );
+  const main = find(doc, "main");
+  const article =
+    nodes(main, (n) => has(n, "md-content__inner"))[0] ||
+    (key === "ai" ? find(main, "article") : null) ||
+    main;
+  if (!article) throw Error("Missing article " + file);
+  const heading = find(article, "h1"),
+    lead = nodes(article, (n) =>
+      n.attrs?.some((a) => a.name === "data-lede"),
+    )[0];
+  const title =
+    path === "course.html"
+      ? "GitHub practice simulator"
+      : label(heading) || entries[pos][1];
+  const number =
+    key === "python" && path.startsWith("lessons/")
+      ? title.match(/^\d+\.\d+(?=\s)/)?.[0]
+      : null;
+  const sections = [],
+    used = new Set(reserved);
+  let seq = 0;
+  const claim = (s) => {
+    if (!s || used.has(s)) return "";
+    used.add(s);
+    return s;
+  };
+  const anchor = (s) => (claim(s) ? '<span id="' + esc(s) + '"></span>' : "");
+  const code = (v) => "<pre>" + esc(v) + "</pre>";
+  const sim = key === "github" && path === "course.html";
+  const convertOptional = (n) => (n ? convert(n) : "");
+  function convert(n) {
+    const tag = n.nodeName;
+    if (
+      id(n) === "quarto-back-to-top" ||
+      (key === "github" && id(n) === "none")
+    )
+      return "";
+    if (
+      tag === "p" &&
+      (/^(Next|Previous) ·/.test(label(n)) ||
+        / \/ \d+ of \d+$/.test(label(n)) ||
+        (key === "latex" && label(n).endsWith(" →") && kids(n).length === 1))
+    )
+      return "";
+    if (tag === "#text")
+      return esc(
+        key === "github" && path === "help.html"
+          ? n.value.replace(
+              "Type a word, or scroll.",
+              "Use Search this page or scroll.",
+            )
+          : n.value,
+      );
+    if (tag === "iframe" && has(n, "pdf-frame"))
+      return (
+        '<iframe width="100%" height="600" title="LaTeX reference" src="' +
+        esc(attr(n, "src")) +
+        '"></iframe>'
+      );
+    if (
+      !n.tagName ||
+      omit.has(tag) ||
+      skipClasses.some((c) => has(n, c)) ||
+      n === lead
+    )
+      return "";
+    if (n === heading && path !== "course.html") return anchor(id(n));
+    if (
+      attr(n, "data-econ-kit") ||
+      n.attrs.some((a) => a.name === "data-econ-kit")
+    )
+      return serialize(n);
+    if (has(n, "x-people")) return component("slider");
+    if (has(n, "x-flow")) return component("flow");
+    if (has(n, "x-quiz"))
+      return serializeOuter(n)
+        .replace('class="x-quiz"', 'class="quiz"')
+        .replaceAll("<p><b>Yes.", '<p class="ok"><b>Yes.');
+    if (has(n, "x-switch") || has(n, "versions")) {
+      const labels = nodes(n, (e) => e.tagName === "label");
+      const variants = has(n, "versions")
+        ? nodes(n, (e) => has(e, "draft"))
+        : ["a", "b"].map((c) => byClass(n, "x-" + c));
+      return (
+        '<div class="tabs"><fieldset><legend>' +
+        esc(label(find(n, "legend"))) +
+        "</legend>" +
+        labels
+          .map(
+            (l, i) =>
+              '<label><input type="radio" name="' +
+              esc(attr(find(n, "input"), "name")) +
+              '" value="' +
+              "ab"[i] +
+              '"' +
+              (i ? "" : " checked") +
+              ">" +
+              esc(label(l)) +
+              "</label>",
+          )
+          .join("") +
+        "</fieldset>" +
+        variants
+          .map(
+            (v, i) =>
+              '<div class="p' +
+              "ab"[i] +
+              '">' +
+              (has(n, "versions")
+                ? code(
+                    nodes(v, (e) => has(e, "ln"))
+                      .map(text)
+                      .join("\n"),
+                  ) +
+                  "<p>" +
+                  esc(label(find(v, "footer"))) +
+                  "</p>"
+                : kids(v)
+                    .filter((e) => !has(e, "x-tag"))
+                    .map(convert)
+                    .join("")) +
+              "</div>",
+          )
+          .join("") +
+        convertOptional(byClass(n, "x-note")) +
+        "</div>"
+      );
+    }
+    if (has(n, "x-side")) {
+      const fold = find(n, "details");
+      if (has(n, "x-branch"))
+        return (
+          '<div class="row"><details class="branch"><summary><small>Side path</small>Why not “raises”?</summary>' +
+          kids(fold)
+            .filter((e) => e.tagName !== "summary")
+            .map(convert)
+            .join("") +
+          "</details></div>"
+        );
+      if (label(n).startsWith("Think first"))
+        return (
+          '<div class="row"><aside class="side"><small>Think first</small><p class="q">' +
+          esc(label(nodes(n, (e) => e.tagName === "p")[1])) +
+          "</p>" +
+          convert(fold) +
+          "</aside></div>"
+        );
+      return kids(n)
+        .filter((e) => !has(e, "x-tag"))
+        .map(convert)
+        .join("");
+    }
+    if (has(n, "chart"))
+      return (
+        "<figure><strong>" +
+        esc(label(find(n, "strong"))) +
+        "</strong> " +
+        serializeOuter(find(n, "select")) +
+        serializeOuter(find(n, "svg")) +
+        convert(find(n, "figcaption")) +
+        "</figure>"
+      );
+    if (n.attrs.some((a) => a.name === "data-current"))
+      return serializeOuter(n);
+    if (has(n, "folder"))
+      return (
+        '<div class="tabs"><fieldset><legend class="sr">Project files</legend>' +
+        nodes(n, (x) => attr(x, "data-file"))
+          .map(
+            (b, i) =>
+              '<label><input type="radio" name="file" value="' +
+              esc(attr(b, "data-file")) +
+              '"' +
+              (i ? "" : " checked") +
+              ">" +
+              esc(label(b)) +
+              "</label>",
+          )
+          .join("") +
+        "</fieldset>" +
+        nodes(n, (x) => attr(x, "data-panel"))
+          .map(
+            (v, i) =>
+              '<div data-panel="' +
+              esc(attr(v, "data-panel")) +
+              '"' +
+              (i ? " hidden" : "") +
+              ">" +
+              kids(v).map(convert).join("") +
+              "</div>",
+          )
+          .join("") +
+        "</div>"
+      );
+    if (has(n, "tabbed-set")) {
+      const labels = nodes(n, (e) => e.tagName === "label");
+      const panels = nodes(n, (x) => has(x, "tabbed-block"));
+      return (
+        '<div class="tabs"><fieldset><legend class="sr">Examples</legend>' +
+        labels
+          .map(
+            (l, i) =>
+              '<label><input type="radio" name="example" value="' +
+              i +
+              '"' +
+              (i ? "" : " checked") +
+              ">" +
+              esc(label(l)) +
+              "</label>",
+          )
+          .join("") +
+        "</fieldset>" +
+        panels
+          .map(
+            (v, i) =>
+              '<div data-example="' +
+              i +
+              '">' +
+              kids(v).map(convert).join("") +
+              "</div>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    if (tag === "input" && attr(n, "type") === "checkbox")
+      return serializeOuter(n);
+    if (tag === "label" && find(n, "input"))
+      return "<label>" + kids(n).map(convert).join("") + "</label>";
+    if (key === "ai" && has(n, "task"))
+      return '<li class="task">' + kids(n).map(convert).join("") + "</li>";
+    if (key === "markdown" && path.includes("/practice/")) {
+      if (id(n) === "practice")
+        return (
+          '<div class="wide two" id="practice"><div><label class="lab" for="source">Your Markdown</label>' +
+          serializeOuter(find(n, "textarea")) +
+          '</div><div><p class="lab" id="viewlabel">Example preview</p>' +
+          serializeOuter(byId(n, "preview")) +
+          "</div></div>"
+        );
+      if (["examples", "tools", "message", "example-guide"].includes(id(n)))
+        return serializeOuter(n).replace(/ class="[^"]*"/g, "");
+    }
+    if (has(n, "how") || has(n, "footer-nav") || has(n, "continue")) return "";
+    if (
+      sim &&
+      [
+        "button",
+        "input",
+        "label",
+        "textarea",
+        "div",
+        "span",
+        "fieldset",
+        "legend",
+        "p",
+        "pre",
+      ].includes(tag)
+    ) {
+      const attrs = n.attrs
+        .filter((a) => !["class", "style"].includes(a.name))
+        .map((a) => " " + a.name + '="' + esc(a.value) + '"')
+        .join("");
+      if (tag === "input") return "<input" + attrs + ">";
+      return (
+        "<" +
+        tag +
+        attrs +
+        ">" +
+        kids(n).map(convert).join("") +
+        "</" +
+        tag +
+        ">" +
+        (tag === "button" ? " " : "")
+      );
+    }
+    if (key === "github" && has(n, "board"))
+      return (
+        "<details><summary>What changed in each place?</summary>" +
+        nodes(n, (e) => has(e, "pane"))
+          .map(
+            (e) =>
+              "<p><strong>" +
+              esc(label(find(e, "figcaption"))) +
+              "</strong></p>" +
+              kids(e)
+                .filter((c) => c.tagName !== "figcaption")
+                .map(convert)
+                .join(""),
+          )
+          .join("") +
+        "</details>"
+      );
+    if (key === "github" && has(n, "launch-panel")) return "";
+    if (key === "github" && has(n, "chapter"))
+      return anchor(id(n)) + kids(n).map(convert).join("");
+    if (tag === "svg" && attr(n, "viewBox") && !has(n, "ic") && label(n)) {
+      const svg = serializeOuter(n).replace(
+        "<svg ",
+        '<svg xmlns="http://www.w3.org/2000/svg" ',
+      );
+      return (
+        '<img alt="' +
+        esc(attr(n, "aria-label") || label(n).slice(0, 120)) +
+        '" src="data:image/svg+xml;base64,' +
+        Buffer.from(svg).toString("base64") +
+        '">'
+      );
+    }
+    if (
+      tag === "svg" ||
+      tag === "input" ||
+      tag === "button" ||
+      tag === "select" ||
+      tag === "label" ||
+      tag === "canvas"
+    )
+      return "";
+    if (tag === "textarea") return anchor(id(n)) + code(text(n));
+    if (tag === "pre") {
+      const v = nodes(n, (e) => e.tagName === "code")[0] || n;
+      const lines = kids(v).filter((x) => x.tagName === "span" && id(x));
+      const preid = claim(id(n)) || claim("example-" + ++seq);
+      const raw = lines.length > 1 ? lines.map(text).join("\n") : text(v);
+      return (
+        lines.map((e) => anchor(id(e))).join("") +
+        '<div class="code"><div class="codebar"><span>' +
+        ({ python: "Python", latex: "LaTeX", markdown: "Markdown" }[key] ||
+          "Example") +
+        '</span><button data-copy="' +
+        preid +
+        '">Copy code</button></div><pre id="' +
+        preid +
+        '">' +
+        (byAttr(v, "data-current") ? kids(v).map(convert).join("") : esc(raw)) +
+        "</pre></div>"
+      );
+    }
+    if (tag === "img" && attr(n, "src"))
+      return (
+        anchor(id(n)) +
+        '<img alt="' +
+        esc(attr(n, "alt")) +
+        '" src="' +
+        esc(attr(n, "src")) +
+        '">'
+      );
+    const ident = claim(id(n));
+    const mark = ident ? ' id="' + esc(ident) + '"' : "";
+    if (
+      key === "hub" &&
+      tag === "button" &&
+      n.attrs.some((a) => a.name === "data-copy")
+    )
+      return "";
+    if (
+      key === "hub" &&
+      tag === "p" &&
+      kids(n.parentNode).some(
+        (e) =>
+          e.tagName === "button" && e.attrs.some((a) => a.name === "data-copy"),
+      )
+    ) {
+      const target = ident || claim("prompt-" + ++seq);
+      return (
+        '<p id="' +
+        target +
+        '">' +
+        kids(n).map(convert).join("") +
+        '</p><button data-copy="' +
+        target +
+        '">Copy prompt</button>'
+      );
+    }
+    const parts = kids(n).map(convert);
+    let inner = parts.join("");
+    if (has(n, "x-actions")) inner = parts.filter((t) => t.trim()).join(" · ");
+    if (tag === "li" && has(n.parentNode, "x-list"))
+      inner = parts.filter((t) => t.trim()).join(" ");
+    if (tag === "table")
+      return (
+        '<div class="scroll"><table' + mark + ">" + inner + "</table></div>"
+      );
+    if (
+      tag === "a" &&
+      attr(n, "href") &&
+      !/^javascript:/i.test(attr(n, "href"))
+    )
+      return (
+        "<a" +
+        mark +
+        ' href="' +
+        esc(attr(n, "href")) +
+        '"' +
+        (n.attrs.some((a) => a.name === "download") ? " download" : "") +
+        ">" +
+        inner +
+        "</a>"
+      );
+    if (tag === "h1" || tag === "h2")
+      return "<h3" + mark + ">" + inner + "</h3>";
+    if (tag === "br" || tag === "hr" || tag === "wbr")
+      return "<" + tag + mark + ">";
+    if (plain.has(tag) && tag !== "a" && tag !== "img") {
+      const span = ["td", "th"].includes(tag)
+        ? ["colspan", "rowspan"]
+            .map((a) =>
+              attr(n, a) ? " " + a + '="' + esc(attr(n, a)) + '"' : "",
+            )
+            .join("")
+        : "";
+      return "<" + tag + mark + span + ">" + inner + "</" + tag + ">";
+    }
+    const block = [
+      "section",
+      "div",
+      "article",
+      "header",
+      "fieldset",
+      "aside",
+      "form",
+    ].includes(tag);
+    return (
+      (ident ? "<span" + mark + "></span>" : "") +
+      (block ? "\n" : "") +
+      inner +
+      (block ? "\n" : "")
+    );
+  }
+  const blocks = [];
+  if (key === "hub" && path === "search/index.html") {
+    const topics = JSON.parse(read("course-map.json")).lookups;
+    const catalog = Object.entries(books)
+      .map(
+        ([k, list]) =>
+          '<h2 id="topics-' +
+          k +
+          '">' +
+          names[k] +
+          "</h2><ul>" +
+          list
+            .map(
+              ([p, t]) =>
+                '<li><a href="' + esc(url(k, p)) + '">' + esc(t) + "</a></li>",
+            )
+            .join("") +
+          "</ul>",
+      )
+      .join("");
+    const answers =
+      '<h2 id="common">Common questions</h2><ul>' +
+      topics
+        .map(
+          (t) =>
+            '<li><a href="' +
+            esc(t.url) +
+            '">' +
+            esc(t.title) +
+            "</a> " +
+            esc(t.summary) +
+            "</li>",
+        )
+        .join("") +
+      "</ul>";
+    article.childNodes = parseFragment(answers + catalog).childNodes;
+  }
+  // Split at the source's semantic section boundaries, preserving deep links.
+  function split(n) {
+    const direct = kids(n).find((e) => e.tagName === "h2");
+    const step = key === "github" && has(n, "step") && find(n, "h3");
+    if (n.tagName === "section" && (direct || step) && !has(n, "versions")) {
+      const h = direct || step;
+      blocks.push({ heading: h, slug: id(n) || id(h) });
+      for (const c of kids(n))
+        if (c !== h && !(step && has(c, "step-text"))) blocks.push(c);
+        else if (step && has(c, "step-text"))
+          blocks.push(...kids(c).filter((e) => !has(e, "step-head")));
+    } else if (n.tagName === "h2") blocks.push({ heading: n, slug: id(n) });
+    else if (
+      id(n) === "story" ||
+      id(n) === "answers" ||
+      has(n, "course-home") ||
+      (has(n, "content") && key === "ai")
+    ) {
+      blocks.push({ raw: anchor(id(n)) });
+      kids(n).forEach(split);
+    } else if (has(n, "chapter") && key === "github") {
+      blocks.push({ heading: find(n, "h1"), slug: id(n) });
+      blocks.push(
+        { raw: anchor("lesson-" + (Number(id(n).split("-")[1]) + 1)) },
+        ...kids(byClass(n, "hero")).filter((e) => e.tagName === "p"),
+        ...kids(n).filter((e) => !has(e, "hero")),
+      );
+    } else blocks.push(n);
+  }
+  kids(article).forEach(split);
+  let intro = "";
+  for (const b of blocks) {
+    if (b.heading) {
+      const name = label(b.heading) || title;
+      const target = claim(b.slug) || claim("topic-" + ++seq);
+      sections.push({ target, name, html: anchor(id(b.heading)) });
+      continue;
+    }
+    const out = b.raw ?? convert(b);
+    if (sections.length) sections.at(-1).html += out;
+    else intro += out;
+  }
+  if (!sections.length || intro.trim()) {
+    if (
+      sections.length &&
+      !intro.replace(/<span id="[^"]*"><\/span>/g, "").trim()
+    )
+      sections[0].html = intro + sections[0].html;
+    else
+      sections.unshift({
+        target: claim("overview") || claim("topic-" + ++seq),
+        name: sections.length ? "Overview" : "In this guide",
+        html: intro,
+      });
+  }
+  if (key === "github" && path === "index.html")
+    sections[0].html += component("places");
+  const links =
+    '<div id="links">' +
+    sections
+      .map((s) => '<a href="#' + esc(s.target) + '">' + esc(s.name) + "</a>")
+      .join("") +
+    "</div>";
+  const body = sections
+    .map(
+      (s) =>
+        '<section id="' +
+        esc(s.target) +
+        '"><h2>' +
+        esc(s.name) +
+        "</h2>" +
+        s.html +
+        "</section>",
+    )
+    .join("\n");
+  const pager = [entries[pos - 1], entries[pos + 1]]
+    .map((item, i) =>
+      item
+        ? "<span><small>" +
+          (i ? "Next" : "Previous") +
+          '</small><a href="' +
+          esc(url(key, item[0])) +
+          '">' +
+          esc(item[1]) +
+          "</a></span>"
+        : "<span></span>",
+    )
+    .join("");
+  const crumb = [
+    ...new Set([
+      names[key],
+      number ? "Part " + number.split(".")[0] : group(key, path),
+    ]),
+  ].join(" / ");
+  const headingText = number
+    ? '<span class="no">' +
+      number +
+      "</span> " +
+      esc(title.slice(number.length).trim())
+    : esc(title);
+  const summary =
+    path === "search/index.html"
+      ? "Use Search this page to find a topic or a question in the index."
+      : label(lead);
+  const source = number ? numbered : starter;
+  const active =
+    key !== "hub"
+      ? "guides"
+      : path.startsWith("course/")
+        ? "course"
+        : group(key, path) === "Reference"
+          ? "reference"
+          : path.startsWith("guides/")
+            ? "guides"
+            : "start";
+  const prefix = source
+    .slice(0, source.indexOf('<p class="tool">'))
+    .replace(
+      /<title>.*?<\/title>/,
+      () => "<title>" + esc(title) + " · Econ101</title>",
+    )
+    .replace(
+      '<body id="top" class="numbered" style="--no:\'4.1.\'',
+      '<body id="top" class="numbered" style="--no:\'' + number + ".'",
+    )
+    .replaceAll("https://econ101.net/", "/")
+    .replace(' aria-current="true"', "")
+    .replace(
+      'href="/' + active + '/"',
+      'href="/' + active + '/" aria-current="true"',
+    );
+  const suffix = source.slice(source.indexOf("</nav>\n</main>"));
+  let page =
+    prefix +
+    chapter(key, path, entries, links, title, number) +
+    '\n</nav></aside>\n<main id="lesson">\n<header class="intro">\n<p class="crumbs">' +
+    esc(crumb) +
+    "</p>\n<h1>" +
+    headingText +
+    "</h1>\n" +
+    (summary ? '<p class="lede">' + esc(summary) + "</p>" : "") +
+    "</header>\n" +
+    body +
+    '\n<nav class="pager" aria-label="Chapters">' +
+    pager +
+    suffix;
+  // The global search route accepts queries originating on the homepage.
+  // Render its results as ordinary lesson links without changing the page finder.
+  if (path === "search/index.html")
+    page = page
+      .replace(
+        '<section id="common">',
+        '<div data-search-results></div><section id="common">',
+      )
+      .replace("</body>", '<script defer src="/search.js"></script></body>');
+  const scripts = [];
+  if (sim) {
+    // Import only the pinned exercises. The kit owns navigation and progress.
+    let js = text(
+      nodes(
+        doc,
+        (e) =>
+          e.tagName === "script" && text(e).includes("function renderSim()"),
+      )[0],
+    );
+    if (!js.includes("function openLesson()"))
+      throw Error("Review GitHub practice source");
+    js =
+      js.slice(0, js.indexOf("function goto(")) +
+      "function goto(n){location.hash='chapter-'+n;}\n" +
+      js.slice(js.indexOf("document.querySelectorAll('[data-platform]"));
+    js =
+      js.slice(0, js.indexOf("$id('prev')")) +
+      js.slice(js.indexOf("$id('showDiff')"));
+    js = js.slice(0, js.indexOf("function openLesson()")) + "})();";
+    js = js
+      .replace(/ (class|style)="[^"]*"/g, "")
+      .replace(/\$id\('quizResponse'\)\.style.color='[^']*'/g, "void 0")
+      .replace(/<svg[^>]*>[\s\S]*?<\/svg>/g, "")
+      .replaceAll("</span>", "</span> ")
+      .replaceAll("</button>", "</button> ");
+    fs.writeFileSync("dist/github/practice.js", js);
+    scripts.push("/github/practice.js");
+  }
+  if (key === "ai") {
+    const helper = read("dist/ai/assets/site.js").split(
+      "// Econ101 reading shell",
+    )[0];
+    fs.writeFileSync(
+      "dist/ai/tasks.js",
+      helper.slice(0, helper.indexOf("// Copy buttons")) +
+        helper.slice(helper.indexOf("// Remember ticked")),
+    );
+    scripts.push("/ai/tasks.js");
+  }
+  if (key === "markdown" && path.includes("/practice/"))
+    scripts.push("/markdown/assets/javascripts/practice.js");
+  if (key === "hub" || byClass(article, "tabbed-set"))
+    scripts.push("/exercises.js");
+  page = page.replace(
+    "</body>",
+    scripts.map((src) => '<script defer src="' + src + '"></script>').join("") +
+      "</body>",
+  );
+  fs.writeFileSync(file, page);
+}
+for (const [key, items] of Object.entries(books)) {
+  if (fs.existsSync("dist/" + (key === "hub" ? "" : key + "/") + "404.html"))
+    fill(key, "404.html", [["404.html", "Page not found"]], 0);
+  const entries = items.filter(
+    ([p]) => p !== "workflows.html" || key !== "github",
+  );
+  entries.forEach(([p], i) => {
+    if (key !== "hub" || p !== "index.html") fill(key, p, entries, i);
+  });
+}

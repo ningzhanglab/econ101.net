@@ -4,12 +4,10 @@ from pathlib import Path
 import os, re, json, html, sys
 
 if __package__:
-    from . import kit
     from .search_index import records
     from .catalog import load
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import kit
     from search_index import records
     from catalog import load
 
@@ -111,10 +109,6 @@ def bundle(key, items, local=()):
         .replace("KEY_TOKEN", json.dumps(key))
         .replace("LOCAL_TOKEN", json.dumps(list(local), ensure_ascii=False))
         .replace("ENGINE_TOKEN", (D / "search-engine.js").read_text())
-        .replace("KIT_WIDGETS", kit.components())
-        .replace("KIT_BAR", json.dumps(kit.shell()))
-        .replace("KIT_CSS", json.dumps(kit.styles()))
-        .replace("KIT_NATIVE", json.dumps(kit.native(key == "hub")))
         .replace("STYLE_TOKEN", json.dumps(css + (D / "shell.css").read_text()))
         .replace("BAR_TOKEN", json.dumps(header))
         .replace("NATIVE_TOKEN", json.dumps((D / "native.css").read_text()))

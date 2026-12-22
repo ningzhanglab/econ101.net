@@ -38,7 +38,7 @@ Review upstream changes, including executable lessons and licensing, then update
 
 A course may ship `econ101.catalog.json` (schema 1) at its repository root. Without one the course keeps its earlier behaviour. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
 
-The build writes search-index.json with one record per page section. Ranking lives in lesson/search-engine.js and is shared by the top bar and /search/. Symbols such as `#`, `.loc` and `\begin` are matched as typed. Queries never leave the browser. Add `data-noindex` to keep a block, such as teacher notes, out of the index.
+The build writes search-index.json with one record per page section. Ranking lives in lesson/search-engine.js and is shared by the homepage and /search/. Reading pages use the template’s local section search. Symbols such as `#`, `.loc` and `\begin` are matched as typed. Queries never leave the browser. Add `data-noindex` to keep a block, such as teacher notes, out of the index.
 
 ## Editorial conventions
 
@@ -58,10 +58,8 @@ In Pages select deploy as the production branch, enable automatic production dep
 
 The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 40 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
 
-The homepage at / retains its existing layout. The other reading pages use the kit through lesson/kit.py and the existing course importer. The kit Home example, authoring templates and component gallery are not published as student pages. The hub publishes the font files and licenses, and keeps cross-site search and existing Markdown and LaTeX theme controls. Course pins have not changed.
+The homepage retains its existing layout. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. Only the homepage loads the legacy reader. Do not publish the component gallery as course material.
 
-For an embedded component, wrap its library markup in a div with the data-econ-kit attribute. See the two linked definitions in src/pages/start.astro. Keep the markup inside the wrapper and follow the library's ID and per-page limits. The reader scopes component styles and behavior to marked fragments to protect old course widgets. Use stable IDs. Reserve the right margin for optional material. Check the rendered result inside the host course as well as in the kit.
+Keep course navigation, footers, theme controls and styles out of the imported body. Keep learning activities in place. For examples see the simulation in /github/course.html, the scatterplot in /read/ and the two definitions in src/pages/start.astro. Check the interactions with python3 smoke.py. The five standalone course repositories are maintained separately.
 
-The five standalone course repositories continue to use their own pinned reader snapshots until separately updated. Generate an updated snapshot with the commands in [lesson/README.md](lesson/README.md) and include font licenses when distributing it. Course authors may choose approved components but must not override the shared design.
-
-Keep one-off corrections in the affected article. Reproduce an issue across multiple pages before considering any shared template change.
+Fix individual content problems in the corresponding article or importer. Shared design changes require explicit owner approval.
