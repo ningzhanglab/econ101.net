@@ -31,7 +31,7 @@ for name in courses:
     # prepare.py decides which GitHub files are staged.
     shutil.copytree(src, root, dirs_exist_ok=name == "github")
     for f in root.rglob("*.html"):
-        if "downloads" in f.parts:
+        if "downloads" in f.parts and f != root / "downloads/index.html":
             continue
         html = f.read_text()
         for slug, item in courses.items():
@@ -76,7 +76,7 @@ for page in sorted(out.rglob("*.html")):
     local = "/".join(parts[1:]) if tool != "hub" else rel
     if (
         page.name == "404.html"
-        or "downloads" in parts
+        or ("downloads" in parts and local != "downloads/index.html")
         or local.startswith("search/")
         or (tool == "github" and local == "workflows.html")
     ):
@@ -125,11 +125,16 @@ reader = bundle("hub", books).encode("utf-8")
 script = "textbook-" + hashlib.sha256(reader).hexdigest()[:16] + ".js"
 (out / script).write_bytes(reader)
 (out / "textbook.js").write_bytes(reader)
-home = out / "index.html"
-home.write_text(home.read_text().replace("</head>", f'<script defer data-textbook src="/{script}"></script></head>', 1))
-
-# Only the homepage uses the old reader. Fill exact compiled kit pages elsewhere.
+# Every page is a compiled kit page. The homepage supplies the kit's <main>, the importer fills the rest.
 subprocess.run([sys.executable, "design-system/build.py"], check=True)
+home = out / "index.html"
+content = home.read_text()
+main = r"<main id=\"lesson\">.*?</main>"
+page = Path("design-system/Econ101-Home.html").read_text()
+for part in (r"<title>.*?</title>", main):
+    page, count = re.subn(part, lambda _: re.search(part, content, re.S)[0], page, count=1, flags=re.S)
+    assert count == 1, part
+home.write_text(page.replace('href="https://econ101.net/', 'href="/'))
 subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
 
 class Links(HTMLParser):
@@ -170,7 +175,7 @@ for record in index:
     if not target.is_file():
         errors.add(f"search index: missing {record['u']}")
 for f, p in pages.items():
-    if f.name in ("404.html",) or "downloads" in f.relative_to(out).parts:
+    if f.name in ("404.html",) or ("downloads" in f.relative_to(out).parts and f.name != "index.html"):
         continue
     for ref in p.refs:
         url = urlsplit(urljoin("/" + f.relative_to(out).as_posix(), ref))

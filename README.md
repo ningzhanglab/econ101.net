@@ -58,7 +58,7 @@ In Pages select deploy as the production branch, enable automatic production dep
 
 The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 40 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
 
-The homepage retains its existing layout. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. Only the homepage loads the legacy reader. Do not publish the component gallery as course material.
+The homepage uses the kit’s Home page. Its text lives in src/pages/index.astro, in the kit’s markup, and assemble.py puts it into the compiled page. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. No page loads the legacy reader. Do not publish the component gallery as course material.
 
 Keep course navigation, footers, theme controls and styles out of the imported body. Keep learning activities in place. For examples see the simulation in /github/course.html, the scatterplot in /read/ and the two definitions in src/pages/start.astro. Check the interactions with python3 smoke.py. The five standalone course repositories are maintained separately.
 

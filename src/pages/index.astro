@@ -1,5 +1,6 @@
 ---
-import Base from "../layouts/Base.astro";
+// Homepage content in the kit's Home markup. assemble.py puts this <main> into the
+// compiled Econ101-Home.html, so keep the kit's elements and class names as they are.
 import { tools } from "../content/tools.js";
 import { link } from "../content/links.js";
 import facts from "../../case/expected.json";
@@ -10,40 +11,21 @@ const lookups = [
   ["The assistant made up a citation", "/ai/walkthroughs/troubleshooting.html#it-gave-me-a-reference-that-doesnt-exist"],
   ["My Markdown table is not working", link("markdown.tables")],
   ["LaTeX stops with an error", "/latex/learn/troubleshooting/#find-your-error"],
+  ["Cheat sheets", "/reference/#sheets"],
 ];
+const to = (tool, name) => tool.links.find(([label]) => label === name)[1];
 ---
 
-<Base title="Research Tools in the Age of AI" wide lede="Built for beginners. Useful at every level." description="Explore how research tools work together, learn one from the beginning, or find the command you need.">
-  <p>Explore how research tools work together, learn one from the beginning, or find the command you need.</p>
-  <div class="x-actions">
-    <a class="primary" href="/start/">Follow the story</a>
-    <a href="/guides/">Browse tools</a>
-    <a href="/search/">Search topics</a>
-    <a href="/reference/#sheets">Cheat sheets</a>
-  </div>
-  <p><a id="resume" hidden></a></p>
-  <section class="x-card x-question">
-    <p class="x-tag">A simulated survey</p>
-    <p class="x-big">“Average hourly wage: ${facts.hours35.invalid_mean}.”</p>
-    <p><strong>Would you publish this number?</strong> <a href="/start/#step-1">Find out what went wrong →</a></p>
-  </section>
-  <section>
-    <h2 id="tools">Choose a tool</h2>
-    <ul class="x-list">
-      {tools.map((t) => (
-        <li><a href={"/" + t.id + "/"}><strong>{t.name}</strong></a><span>{t.use}</span></li>
-      ))}
-    </ul>
-  </section>
-  <section data-noindex>
-    <h2 id="problems">Start from a problem</h2>
-    <ul class="x-links">{lookups.map(([name, url]) => <li><a href={url}>{name}</a></li>)}</ul>
-  </section>
-  <section>
-    <h2 id="more">Learn it in order, or teach it</h2>
-    <ul class="x-list">
-      <li><a href="/course/"><strong>The course</strong></a><span>Five questions, three rounds, with units you can teach.</span></li>
-      <li><a href="/examples/"><strong>Finished examples</strong></a><span>Start from a figure, a file or a note and change one thing.</span></li>
-    </ul>
-  </section>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Research Tools in the Age of AI | Econ101</title></head>
+  <body>
+    <main id="lesson"><header class="intro"><div><h1>Research Tools in the Age of AI</h1><p class="lede">Built for beginners. Useful at every level. Explore how research tools work together, learn one from the beginning, or find the command you need.</p>
+<form class="find" action="/search/" role="search"><input name="q" type="search" aria-label="Search all guides" placeholder="Try: undo a commit, -99, KeyError"><button>Search</button></form></div>
+<aside class="case" aria-label="A simulated survey"><p>A simulated survey. Average hourly wage:</p><span class="figure">${facts.hours35.invalid_mean}</span><p><strong>Would you publish this number?</strong></p><a href="/start/#step-1">Find out what went wrong</a></aside></header>
+<div class="split"><section><h2>Choose a tool</h2><ul class="tl">{tools.map((t) => <li><b>{t.name}</b><span>{t.use}</span><span class="go"><a href={to(t, "Learn")} aria-label={"Start: " + t.name}>Start</a><a href={to(t, "Reference")} aria-label={"Look it up: " + t.name}>Look it up</a></span></li>)}</ul></section>
+<section data-noindex><h2>Start from a problem</h2><ul class="pl">{lookups.map(([name, url]) => <li><a href={url}>{name}</a></li>)}</ul></section></div>
+<section class="more" aria-label="Learn it in order, or teach it"><div><a href="/course/">The course</a><p>Five questions, three rounds, with units you can teach.</p></div><div><a href="/examples/">Finished examples</a><p>Start from a figure, a file or a note and change one thing.</p></div></section>
+</main>
+  </body>
+</html>

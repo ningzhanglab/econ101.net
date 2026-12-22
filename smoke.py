@@ -1,8 +1,10 @@
 """Run with python -m pip install playwright and playwright install chromium."""
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from html.parser import HTMLParser
 from threading import Thread
 from pathlib import Path
+from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
 import json, os
 
@@ -45,9 +47,32 @@ QUERIES = {
 
 
 def results(page):
-    return page.locator("econ-reader .results a:not(.all)").evaluate_all(
+    return page.locator("[data-search-results] a").evaluate_all(
         "els => els.slice(0, 3).map(a => a.getAttribute('href'))"
     )
+
+
+class Shape(HTMLParser):
+    """Element and class names inside <main>, once for each repeated list item."""
+
+    def __init__(self, path):
+        super().__init__()
+        self.path, self.inside, self.seen = [], False, []
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        self.inside = self.inside or tag == "main"
+        if self.inside:
+            self.path.append(tag + "." + (dict(attrs).get("class") or ""))
+            if "/".join(self.path) not in self.seen:
+                self.seen.append("/".join(self.path))
+            if tag == "input":
+                self.path.pop()
+
+    def handle_endtag(self, tag):
+        if self.inside:
+            self.path.pop()
+            self.inside = tag != "main"
 
 
 import re
@@ -61,12 +86,19 @@ def template_parts(path):
 kits = [template_parts(ROOT / f"design-system/Econ101-{name}.html")
         for name in ("Starter", "Lesson-Numbered")]
 for path in Path(".").rglob("*.html"):
-    if "downloads" in path.parts or str(path) in ("index.html", "github/workflows.html"):
+    if ("downloads" in path.parts and path.name != "index.html") or str(path) in ("index.html", "github/workflows.html"):
         continue
     html = path.read_text()
     assert template_parts(path) in kits, path
     assert '<link rel="stylesheet"' not in html and 'data-local-reader' not in html, path
+    assert '<p class="group"><a' not in html and "<iframe" not in html, path
     assert html.count('<nav class="pager"') == 1 and '<footer' not in html, path
+
+# The homepage has its own content in the kit's Home layout.
+kit_home = ROOT / "design-system/Econ101-Home.html"
+assert template_parts(Path("index.html")) == template_parts(kit_home)
+assert Shape(Path("index.html")).seen == Shape(kit_home).seen
+assert "<link rel=\"stylesheet\"" not in Path("index.html").read_text()
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
@@ -82,7 +114,11 @@ with sync_playwright() as pw:
             page.evaluate("document.fonts.ready")
             assert page.evaluate("document.documentElement.scrollWidth") <= width, (name, width)
             if not name:
-                assert page.locator("econ-reader .topbar").is_visible()
+                assert page.locator(".find input").is_visible()
+                assert page.locator(".tl li").count() == 5
+                if width < 860:
+                    page.click("#menu")
+                    assert page.locator("#drawer a").count() == 4
                 continue
             assert page.locator("#links a").count() == page.locator("main section").count() > 0, name
             assert page.locator("#search").is_visible()
@@ -141,13 +177,14 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelector('#preview').textContent.includes('Seminar note')")
         assert page.locator("#save").is_visible()
         page.goto(base)
+        page.fill(".find input", "undo a commit")
+        page.click(".find button")
+        page.wait_for_url("**/search/?q=undo+a+commit")
+        page.wait_for_selector("[data-search-results] a")
         if width == 1440:
-            lookup = page.locator("econ-reader #q")
-            lookup.focus()
-            page.wait_for_load_state("networkidle")
             for query, want in QUERIES.items():
-                lookup.fill(query)
-                page.wait_for_selector("econ-reader .results a:not(.all)")
+                page.goto(base + "search/?" + urlencode({"q": query}))
+                page.wait_for_selector("[data-search-results] a")
                 assert want in results(page), (query, results(page))
         page.goto(base + "search/?q=merge")
         page.wait_for_selector("[data-search-results] a")

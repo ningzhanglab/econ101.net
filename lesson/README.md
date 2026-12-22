@@ -1,6 +1,6 @@
 # Filling the approved reading pages
 
-Run the integrated build from the repository root. assemble.py prepares the page catalog and index, runs design-system/build.py and passes the catalog to fill.mjs. The importer fills the original compiled pages. The homepage keeps its previous reader. Legacy reader.js and build.py also remain available for existing standalone snapshots.
+Run the integrated build from the repository root. assemble.py prepares the page catalog and index, runs design-system/build.py and passes the catalog to fill.mjs. The importer fills the original compiled pages. assemble.py puts the homepage text into the compiled Home page. Legacy reader.js and build.py also remain available for existing standalone snapshots.
 
 Use an existing library component for a matching exercise. Supply its content, stable IDs and links. Keep activity scripts limited to the body. Preserve student input, readouts and keyboard operation. Never add course styles, a second page header or a footer. When updating a pinned exercise, check that its script still works independently of the old site navigation.
 
