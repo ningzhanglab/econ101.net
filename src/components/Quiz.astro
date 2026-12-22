@@ -1,0 +1,14 @@
+---
+// Immediate feedback without scripts. Without :has or in print, every reply shows.
+const { name, question, options } = Astro.props;
+---
+
+<fieldset class="x-quiz" data-noindex>
+  <legend>{question}</legend>
+  {options.map(([text, right, why], i) => (
+    <div>
+      <label><input type="radio" name={name} value={i} /> {text}</label>
+      <p><b>{right ? "Yes." : "Not quite."}</b> {why}</p>
+    </div>
+  ))}
+</fieldset>

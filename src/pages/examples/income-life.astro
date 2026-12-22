@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import Figure from "../../Figure.astro";
+const samples = [
+  ["figure", "Figure", "", "", "/python/lessons/03-viz/04-saving-figures.html", "Make a figure"],
+  ["note", "README.md", "# Income and health\n\nCompare countries in 2007.\n- One observation per country\n- Describe the pattern", "The # creates a heading. Each dash starts a list item.", "/markdown/start-here/practice/", "Preview Markdown"],
+  ["data", "data.csv", "country,year,life_exp\nAfghanistan,2007,43.828", "Three columns from the Gapminder file. The last value gives life expectancy at birth in years.", "/python/data/gapminder.csv", "Open the full CSV"],
+  ["code", "analysis.py", "", "The year follows ==. Switch the year in Figure and compare this line.", "/read/", "Read this code"],
+  ["paper", "paper.tex", "\\includegraphics[width=\\linewidth]\n  {income-life-2007.pdf}", "This line places the exported graph in your paper. The filename must match exactly.", "/latex/insert-a-figure/", "Insert a figure"],
+];
+const steps = [
+  ["AI", "Ask a question", "Before sharing any data, ask for a plan. “How could I describe the relationship between income and life expectancy across countries?” A good first answer suggests a scatterplot and asks which year to use.", "/conversation/", "Read the conversation"],
+  ["Markdown", "Write a brief", "In README.md write “# Income and health” followed by “Compare countries in 2007. One point per country.” The # marks a heading. Keep the question and year visible for the next person.", "/markdown/start-here/practice/", "Preview a note"],
+  ["GitHub", "Save a checkpoint", "A commit records a version you can return to. Save the note with the message “Define the 2007 sample”. The linked story uses a separate wage project to demonstrate the same operation.", "/github/#step-3", "See a commit"],
+  ["Python", "Read the analysis", "Select 2007 from the historical Gapminder data. Check that every row is from 2007 and that each of the 142 countries appears once. A count alone cannot detect a change of year.", "/read/", "Change the year"],
+  ["Python", "Make a figure", "Plot GDP per person on a log scale and life expectancy in years. Save income-life-2007.pdf with a caption that identifies the year, units, sample and source.", "/python/lessons/03-viz/04-saving-figures.html", "See how to export"],
+  ["LaTeX", "Place the figure", "Put the PDF beside your paper file. In a document with the graphicx package, use \\includegraphics{income-life-2007.pdf}. Compile and compare the figure to the original.", "/latex/insert-a-figure/", "Insert a figure"],
+  ["GitHub", "Review an AI edit", "Suppose AI replaces “is associated with” with “causes”. A cross-country plot cannot support that edit. Compare the two versions and keep the descriptive wording. Try spotting a numerical error in Mia’s review.", "/github/#step-14", "Review the changes"],
+];
+---
+
+<Base title="Do people live longer in richer countries?" lede="One question, seven steps, from the first prompt to the final figure.">
+  <div class="folder">
+    <p class="x-tag">Inside a research project</p>
+    <div class="tabs">{samples.map(([id, name], i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-file={id}>{name}</button>)}</div>
+    {samples.map(([id, , code, hint, url, label], i) => (
+      <div data-panel={id} hidden={i !== 0}>
+        {i === 0 ? <Figure /> : (
+          <>
+            <pre>{id === "code" ? <>df = data[data["year"] == <span data-current>2007</span>]</> : code}</pre>
+            <p>{hint}</p>
+          </>
+        )}
+        <p><a href={url}>{label} →</a></p>
+      </div>
+    ))}
+  </div>
+  {steps.map(([tool, name, body, url, cta], i) => (
+    <section class="step x-step" id={"step-" + (i + 1)}>
+      <p class="x-tag">{tool}</p>
+      <h2>{name}</h2>
+      <p>{body}</p>
+      <p><a href={url}>{cta} →</a></p>
+    </section>
+  ))}
+</Base>

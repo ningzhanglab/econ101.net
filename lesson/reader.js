@@ -1,7 +1,9 @@
 // Econ101 reading shell. Course builds embed a local copy, including the outline.
 (() => {
   const catalog = CONFIG_TOKEN,
-    edition = KEY_TOKEN;
+    edition = KEY_TOKEN,
+    local = LOCAL_TOKEN;
+  ENGINE_TOKEN
   const source = document.currentScript?.src;
   function mount() {
     if (
@@ -92,66 +94,41 @@
 
     const item = (p, t) => '<a href ="' + esc(loc(p)) + '">' + esc(t) + "</a>";
     const summary = {
-      hub: [
-        "Follow one question from your first AI conversation to a finished paper. No programming experience required.",
-        "Draft a research plan and check what AI suggests.",
-        "Read a note, a code change and a figure.",
-      ],
-      ai: [
-        "What can an assistant do for your project, and what do you need to verify?",
-        "Ask for a plan before sharing data.",
-        "Separate a suggestion from a result.",
-      ],
-      github: [
-        "Your coauthor sees a different draft. How do you find out which changes were saved and shared?",
-        "Compare a local file with a saved version.",
-        "Check which edits reached GitHub.",
-      ],
-      markdown: [
-        "How do a few plain-text marks turn a research question into a structured note?",
-        "Read a heading and a list in plain text.",
-        "Preview your note and save a copy.",
-      ],
-      python: [
-        "Which countries are behind the dots in a scatterplot? Read the code and check the sample.",
-        "Identify the year selected by a filter.",
-        "Compare the output with the original research question.",
-      ],
-      latex: [
-        "How does a plain-text source file become a typeset paper?",
-        "Recognize the title and author commands.",
-        "Compile a document and compare it with the source.",
-      ],
+      ai: "What can an assistant do for your project, and what do you need to verify?",
+      github: "Your coauthor sees a different draft. How do you find out which changes were saved and shared?",
+      markdown: "How do a few plain-text marks turn a research question into a structured note?",
+      python: "Which countries are behind the dots in a scatterplot? Read the code and check the sample.",
+      latex: "How does a plain-text source file become a typeset paper?",
     }[key];
     const ordered = {
       hub: [
         "index.html",
         "start/",
+        "guides/",
+        "examples/index",
+        "examples/",
         "conversation/",
         "read/",
-        "guides/",
-        "workflows/",
+        "course/index",
+        "course/check/",
+        "course/analyze/",
+        "course/own/",
+        "course/teach/",
+        "course/units/",
         "reference/",
+        "workflows/",
         "glossary/",
         "search/",
         "about/",
       ],
-      ai: [
-        "index.html",
-        "00_Start_Here/index",
-        "00_Start_Here/First_Conversation",
-        "00_Start_Here/What_",
-        "00_Start_Here/Ground",
-        "00_Start_Here/Check",
-        "00_Start_Here/First_Task",
-      ],
+      ai: [],
       markdown: [
         "index.html",
         "start-here/first-note",
         "start-here/practice",
-        "start-here/save",
         "start-here/organize",
         "start-here/instructions",
+        "start-here/save",
         "start-here/troubleshooting",
         "start-here/exercises",
         "handbooks/",
@@ -192,7 +169,13 @@
     for (const [p, t] of pages) {
       let label =
         key === "hub"
-          ? "Explore Econ101"
+          ? p.startsWith("course/")
+            ? "Course"
+            : p.startsWith("examples/") || /^(read|conversation)\//.test(p)
+              ? "Examples"
+              : /^(reference|workflows|glossary|search)\//.test(p)
+                ? "Reference"
+                : "Econ101"
           : key === "github"
             ? "GitHub for research"
             : p === "index.html"
@@ -234,30 +217,33 @@
     }
     const menu = integrated
       ? [
-          ["/guides/", "Guides"],
-          ["/glossary/", "Glossary"],
-          ["/workflows/", "Workflows"],
-          ["/about/", "About"],
+          ["/start/", "Story"],
+          ["/guides/", "Tools"],
+          ["/course/", "Course"],
+          ["/reference/", "Reference"],
         ]
       : pages
           .slice(0, 3)
-          .map(([p, t], i) => [
+          .map(([p], i) => [
             loc(p),
-            i === 0
-              ? "Overview"
-              : i === 1
-                ? "Start here"
-                : key === "github"
-                  ? "Help"
-                  : "Next lesson",
+            i === 0 ? "Overview" : i === 1 ? "Start here" : key === "github" ? "Help" : "Next lesson",
           ]);
     $(".brand").href = site("");
     $(".topnav").innerHTML = menu
-      .map(([url, name]) => '<a href ="' + esc(url) + '">' + name + "</a>")
+      .map(
+        ([url, name]) =>
+          '<a href ="' +
+          esc(url) +
+          '"' +
+          (integrated && key === "hub" && ("/" + path).startsWith(url) ? ' aria-current="page"' : "") +
+          ">" +
+          esc(name) +
+          "</a>",
+      )
       .join("");
     if (!sim)
       headings.forEach((h, i) => {
-        if (h.tagName === "H2" && !story) {
+        if (h.tagName === "H2" && !story && key !== "hub") {
           h.classList.add("ec-numbered");
           h.dataset.section = String(i + 1).padStart(2, "0");
         }
@@ -312,7 +298,7 @@
       .join("");
     const switcher = integrated
       ? '<details class="unit" ' +
-        (key === "hub" ? "open" : "") +
+        "" +
         '><summary>All five guides</summary><ul class="lessons">' +
         Object.keys(names)
           .slice(1)
@@ -345,26 +331,9 @@
         )
         .join("");
     }
-    const firstP = target?.nextElementSibling;
+    const own = first("main [data-lede]");
+    const firstP = own || target?.nextElementSibling;
     const leads = {
-      "read/index.html":
-        "What changes when you replace 2007 with 2002 in a Python filter?",
-      "conversation/index.html":
-        "How do you ask for a useful analysis plan before you have any data?",
-      "start/index.html":
-        "Follow one question from your first prompt to a figure in your paper.",
-      "workflows/index.html":
-        "Choose a task and follow it across two research tools.",
-      "guides/index.html":
-        "Start with a tool you need today, or follow one project through all five guides.",
-      "reference/index.html":
-        "Find a command, work out what a file contains or look up a common error.",
-      "glossary/index.html":
-        "Look up the technical words you encounter in a research project.",
-      "about/index.html":
-        "A guide for researchers starting with AI, code and academic writing.",
-      "search/index.html":
-        "Find a topic across the five guides and their worked examples.",
       "start-here/practice/index.html":
         "Which marks create headings, lists and emphasis? Try changing one line of a reading note.",
       "insert-a-figure/index.html":
@@ -374,284 +343,101 @@
       "help.html":
         "Look up a GitHub Desktop task or find your way back after a mistake.",
     };
-    const goalList = first("section#you-will-learn ul");
     const canLift =
-      firstP?.matches("p") &&
-      !firstP.children.length &&
-      firstP.innerText.length > 38 &&
-      firstP.innerText.length < 220 &&
-      !firstP.className;
-    const intro = home
-      ? summary[0]
-      : sim
-        ? "Try a change in a fictional project without touching your own files."
-        : leads[path] ||
-          (key === "ai" ? first("meta[name=description]")?.content : null) ||
-          (canLift ? clean(firstP.innerText) : null) ||
-          (goalList
-            ? "Learn to " +
-              clean(goalList.innerText.split("\n")[0]).replace(/^./, (c) =>
-                c.toLowerCase(),
-              )
-            : null);
-    const goals = first("section#you-will-learn");
-    const objectives = goals
-      ? all("li", goals)
-          .slice(0, 4)
-          .map((li) => clean(li.innerText))
-      : [];
-    const overview = home
-      ? summary.slice(1)
-      : objectives.length
-        ? objectives
-        : sections
-            .map((s) => s[1])
-            .filter((s) => !/^Contents|^On this page|^You will learn/i.test(s))
-            .slice(0, 3);
-    const minutes = Math.max(
-      1,
-      Math.round(main.innerText.trim().split(/\s+/).length / 200),
-    );
-    const hasGoals = home || objectives.length;
+      own ||
+      (firstP?.matches("p") &&
+        !firstP.children.length &&
+        firstP.innerText.length > 38 &&
+        firstP.innerText.length < 220 &&
+        !firstP.className);
+    const lifted = canLift ? clean(firstP.innerText) : null;
+    const intro = own
+      ? lifted
+      : home && key !== "hub"
+        ? summary
+        : sim
+          ? "Try a change in a fictional project without touching your own files."
+          : leads[path] ||
+            (key === "ai" ? first("meta[name=description]")?.content : null) ||
+            lifted;
     $("#opening").innerHTML =
       '<nav class="crumbs" aria-label="Breadcrumb"><a href ="' +
       esc(site("")) +
-      '">Econ101</a> / ' +
-      item("index.html", names[key]) +
-      '</nav><div class="kicker">' +
-      esc(names[key]) +
-      " · " +
-      (home
-        ? "Overview"
-        : pos >= 0
-          ? "Page " + (pos + 1) + " of " + pages.length
-          : "Guide") +
-      "</div><h1>" +
+      '">' +
+      esc(integrated ? "Econ101" : names[key]) +
+      "</a>" +
+      (integrated && key !== "hub" ? " / " + item("index.html", names[key]) : "") +
+      "</nav><h1>" +
       esc(title) +
       "</h1>" +
-      (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") +
-      '<div class="facts"><span><b>' +
-      (sim ? "15–20</b> min practice" : minutes + "</b> min read") +
-      "</span><span>" +
-      esc(
-        home
-          ? "Getting started"
-          : [...buckets].find(([, list]) =>
-              list.some(([p]) => p === path),
-            )?.[0] || names[key],
-      ) +
-      "</span></div>" +
-      (overview.length
-        ? '<div class="split head-split"><div class="box outlined"><div class="lbl">' +
-          (hasGoals ? "By the end you can" : "In this guide") +
-          "</div><ol>" +
-          overview.map((x) => "<li>" + esc(x) + "</li>").join("") +
-          '</ol></div><nav class="m m-connect card"><span class="m-lbl">Connections</span>' +
-          connections() +
-          "</nav></div>"
-        : "");
-    $("#next").innerHTML = connections();
-    const tip = {
-      ai: [
-        "Prompt",
-        "The question or instructions you give an AI assistant.",
-        "Ask for a plan.",
-        "Tell the assistant what evidence it can use and which information is missing.",
-        "A polished answer is verified.",
-        "Open the source and check each claim.",
-      ],
-      github: [
-        "Commit",
-        "A named checkpoint of selected changes.",
-        "Saved locally",
-        "A commit records a version on your computer.",
-        "Shared online",
-        "Push publishes local commits to the remote repository.",
-      ],
-      markdown: [
-        "Heading",
-        "A line starting with a hash and a space introduces a section.",
-        "Source",
-        "# Research notes",
-        "Preview",
-        "Research notes",
-      ],
-      python: [
-        "Filter",
-        "A condition that selects the observations you want to keep.",
-        "Code",
-        'data[data["year"] == 2007]',
-        "Meaning",
-        "Keep only observations from 2007.",
-      ],
-      latex: [
-        "Compile",
-        "Turn a .tex source file into a typeset document.",
-        "Source",
-        "\\section{Results}",
-        "PDF",
-        "1  Results",
-      ],
-      hub: [
-        "Replication",
-        "Repeating an analysis to check whether you obtain the reported results.",
-        "Research question",
-        "Do people live longer in richer countries?",
-        "Evidence",
-        "Compare countries in one year. Describe the pattern without claiming causality.",
-      ],
-    }[key];
-    const views =
-      '<div class="m card m-views"><span class="m-lbl">Two views</span><div class="tabs" role="tablist">' +
-      [2, 4]
-        .map(
-          (n, i) =>
-            '<button role="tab" aria-selected="' +
-            !i +
-            '">' +
-            esc(tip[n]) +
-            "</button>",
-        )
-        .join("") +
-      "</div>" +
-      [3, 5]
-        .map(
-          (n, i) =>
-            '<div role="tabpanel" data-name="' +
-            esc(tip[n - 1]) +
-            '" ' +
-            (i ? "hidden" : "") +
-            ">" +
-            esc(tip[n]) +
-            "</div>",
-        )
-        .join("") +
-      "</div>";
-    const special = [
-      [
-        /citation|cite-a-paper|literature.review/i,
-        "Citation",
-        "A reference to the source behind a specific claim. Check the author, title and original passage.",
-      ],
-      [
-        /equation|regression|ols|fixed.effects/i,
-        "Coefficient",
-        "The number attached to a variable in a model. Check its units and which comparison it describes.",
-      ],
-      [
-        /privacy|ground.rules|disclosure/i,
-        "Permission",
-        "Access to material does not automatically include permission to share it with an AI service.",
-      ],
-      [
-        /missing/i,
-        "Missing value",
-        "An absent measurement. Treating it as zero can change your results.",
-      ],
-      [
-        /figure|chart|plot|viz/i,
-        "Caption",
-        "A short description of a figure. Include the sample, time period, units and source.",
-      ],
-      [
-        /merg|combin|join/i,
-        "Key",
-        "A column or group of columns that identifies records in a table. Check for duplicates before joining.",
-      ],
-      [
-        /table/i,
-        "Unit of observation",
-        "What a single row represents, such as a country in one year.",
-      ],
-      [
-        /folder|path|organize/i,
-        "Relative path",
-        "A file location described from a starting folder.",
-      ],
-      [
-        /error|troubleshoot/i,
-        "Minimal example",
-        "The smallest piece of your work that still reproduces a problem.",
-      ],
-      [
-        /notebook/i,
-        "Cell",
-        "One editable block in a notebook. A code cell can be run on its own.",
-      ],
-    ].find(([pattern]) => pattern.test(path));
-    if (special) {
-      tip[0] = special[1];
-      tip[1] = special[2];
-    }
-    const note =
-      '<div class="note term"><span class="lbl">Key term</span><b>' +
-      tip[0] +
-      "</b> · " +
-      tip[1] +
-      "</div>";
-    const slider =
-      '<div class="m card m-slider"><label>Sample year <output>2007</output></label><input type="range" min="2002" max="2007" step="5" value="2007" aria-label="Sample year"><code>year == <b>2007</b></code><span class="demo">Both years have 142 countries. Check the year as well as the count.</span></div>';
-    const branch =
-      '<details class="m m-branch card"><summary><span class="m-lbl">Go deeper</span><span class="t">What should I check?</span><span class="act"></span></summary><div class="body">' +
-      {
-        ai: "Compare each number and citation to the actual paper. Record the page or table.",
-        github:
-          "Compare the changed lines before you commit. Check the branch before sharing.",
-        markdown:
-          "Preview the saved .md file. Check headings, links and list indentation.",
-        python:
-          "Check units, missing values and the number of rows before and after a filter.",
-        latex:
-          "Compile after each small change and read the first error before fixing later ones.",
-        hub: "Before using an AI edit, compare it to a saved version of your work.",
-      }[key] +
-      "</div></details>";
-    $("#notes").innerHTML =
-      note +
-      (key === "ai"
-        ? '<details class="m m-myth card"><summary><span class="m-lbl">Common misconception</span><b>' +
-          tip[4] +
-          '</b></summary><div class="body">' +
-          tip[5] +
-          "</div></details>"
-        : views) +
-      (key === "python" || key === "hub" ? slider : "") +
-      branch;
-    if (special) $(".m-views")?.remove();
-    if (key === "latex" && path.includes("equation"))
-      $("#notes").insertAdjacentHTML(
-        "beforeend",
-        '<div class="m card m-pin"><span class="m-lbl">Reading an equation</span><div class="eq">yᵢ = α + βxᵢ + εᵢ</div><dl><dt>α</dt><dd>Intercept</dd><dt>β</dt><dd>Slope</dd><dt>εᵢ</dt><dd>Error term</dd></dl></div>',
-      );
+      (intro ? '<p class="lede">' + esc(intro) + "</p>" : "");
+    $("#next").innerHTML = key === "hub" ? "" : connections();
+    $("#notes").remove();
     const lookup = $("#q");
     const results = document.createElement("div");
     results.className = "results";
+    results.id = "results";
     results.hidden = true;
     lookup.after(results);
-    function find() {
-      const q = lookup.value.trim().toLowerCase();
-      results.hidden = !q;
-      const library = Object.entries(catalog).flatMap(([k, arr]) =>
-        arr.map(([p, t]) => [
-          integrated
-            ? "/" + (k === "hub" ? "" : k + "/") + p.replace(/index\.html$/, "")
-            : loc(p),
-          names[k] + " · " + t,
-        ]),
-      );
-      const matches = library
-        .concat(sections.map(([e, t]) => ["#" + encodeURIComponent(e.id), t]))
-        .filter(([, t]) => t.toLowerCase().includes(q))
-        .slice(0, 9);
-      results.innerHTML =
-        matches
-          .map(([u, t]) => '<a href ="' + esc(u) + '">' + esc(t) + "</a>")
-          .join("") || "No matching titles";
+    const home_ = (p) => p.replace(/index\.html(?=$|#)/, "");
+    const titles = Object.entries(catalog).flatMap(([k, arr]) =>
+      arr.map(([p, t]) => ({
+        u: integrated ? "/" + (k === "hub" ? "" : k + "/") + home_(p) : loc(p),
+        t,
+        tool: k,
+        x: "",
+      })),
+    );
+    const bundled = local.map((r) => ({
+      ...r,
+      u: new URL(location.protocol === "file:" ? r.u : home_(r.u) || "./", base).href,
+    }));
+    let index = integrated ? null : titles.concat(bundled),
+      failed = false;
+    function load() {
+      if (index || failed) return;
+      fetch("/search-index.json")
+        .then((r) => {
+          if (!r.ok) throw Error(r.status);
+          return r.json();
+        })
+        .then((data) => ((index = data), find()))
+        .catch(() => ((failed = true), find()));
     }
+    function find() {
+      const q = lookup.value.trim();
+      results.hidden = !q;
+      if (!q) return;
+      load();
+      const here = sections.map(([e, t]) => ({
+        u: "#" + encodeURIComponent(e.id),
+        t: "On this page",
+        h: t,
+        tool: key,
+        x: "",
+      }));
+      const matches = econSearch((index || titles).concat(index ? [] : here), q).slice(0, 8);
+      const label = (r) => (r.tool === "hub" ? "Econ101" : names[r.tool]) + " · " + r.t + (r.h ? " › " + r.h : "");
+      results.innerHTML =
+        (matches
+          .map((r) => '<a href ="' + esc(r.u) + '">' + esc(label(r)) + "</a>")
+          .join("") ||
+          "<p>" + (integrated && !index && !failed ? "Loading…" : "No match. Try fewer words.") + "</p>") +
+        (integrated
+          ? '<a class="all" href ="/search/?q=' + encodeURIComponent(q) + '">Search all text for “' + esc(q) + "”</a>"
+          : "");
+    }
+    lookup.setAttribute("aria-label", "Search");
+    lookup.setAttribute("autocomplete", "off");
+    lookup.addEventListener("focus", load);
     lookup.addEventListener("input", find);
     lookup.onkeydown = (e) => {
       if (e.key === "Enter") first("a", results)?.click();
+      if (e.key === "ArrowDown") (e.preventDefault(), first("a", results)?.focus());
       if (e.key === "Escape") results.hidden = true;
+    };
+    results.onkeydown = (e) => {
+      if (e.key === "Escape") ((results.hidden = true), lookup.focus());
     };
     root.addEventListener("click", (e) => {
       if (e.target !== lookup) results.hidden = true;
@@ -659,6 +445,20 @@
     document.addEventListener("click", (e) => {
       if (e.target !== host) results.hidden = true;
     });
+    // Courses that ship a light and a dark palette keep their switch.
+    const palettes = all("input[name=__palette]");
+    if (palettes.length > 1) {
+      const theme = document.createElement("button");
+      theme.type = "button";
+      theme.className = "tbtn";
+      theme.id = "themeBtn";
+      theme.textContent = "Theme";
+      theme.onclick = () =>
+        palettes
+          .find((p) => p.dataset.mdColorScheme !== document.body.dataset.mdColorScheme)
+          ?.click();
+      $("#printBtn").before(theme);
+    }
     const outline = $(".outline"),
       opener = $("[data-open-outline]");
     function drawer(open) {
@@ -688,53 +488,12 @@
     $("#printBtn").onclick = () => window.print();
     let opened = [];
     addEventListener("beforeprint", () => {
-      opened = [
-        ...all("details:not([open])", host),
-        ...$$("#notes details:not([open])"),
-      ];
+      opened = all("details:not([open])", host);
       opened.forEach((d) => (d.open = true));
     });
     addEventListener("afterprint", () =>
       opened.forEach((d) => (d.open = false)),
     );
-    const tabs = $$("[role=tab]");
-    tabs.forEach((t, i) => {
-      t.onclick = () => {
-        tabs.forEach((b, j) => b.setAttribute("aria-selected", i === j));
-        $$("[role=tabpanel]").forEach((p, j) => (p.hidden = i !== j));
-      };
-      t.onkeydown = (e) => {
-        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-          tabs[1 - i].focus();
-          tabs[1 - i].click();
-        }
-      };
-    });
-    const range = $(".m-slider input");
-    if (range)
-      range.oninput = () => {
-        for (const e of $$(".m-slider output,.m-slider b"))
-          e.textContent = range.value;
-        const chart = first(".chart select");
-        if (chart) {
-          chart.value = range.value;
-          chart.dispatchEvent(new Event("change"));
-        }
-      };
-    const chart = first(".chart select");
-    if (chart && range)
-      chart.addEventListener("change", () => {
-        range.value = chart.value;
-        for (const e of $$(".m-slider output,.m-slider b"))
-          e.textContent = chart.value;
-      });
-    if (
-      (key === "python" &&
-        !home &&
-        !/selecting|loading-data|viz|summaries/.test(path)) ||
-      (key === "hub" && !home && !chart)
-    )
-      $(".m-slider")?.remove();
     function progress() {
       let cur = -1;
       sections.forEach(([el], i) => {
@@ -750,24 +509,28 @@
     const style = document.createElement("style");
     style.textContent = NATIVE_TOKEN;
     document.head.append(style);
+    const skip = document.createElement("a");
+    skip.href = "#";
+    skip.className = "skip";
+    skip.textContent = "Skip to content";
+    skip.onclick = (e) => {
+      e.preventDefault();
+      const heading = $("#opening h1");
+      heading.tabIndex = -1;
+      heading.focus();
+    };
+    $(".book").prepend(skip);
     host.dataset.book = key;
     if (home) host.classList.add("ec-landing");
     if (sim) host.classList.add("ec-simulator");
     if (story) host.classList.add("ec-story");
     if (target && !sim) target.classList.add("original-title");
-    if (!home && !sim && canLift && intro === clean(firstP.innerText))
+    if (!sim && canLift && intro === lifted && (own || !home))
       firstP.classList.add("original-intro");
     if (key === "ai" && intro)
       for (const el of all("article p"))
         if (!el.children.length && clean(el.innerText) === intro)
           el.classList.add("original-intro");
-    if (
-      objectives.length &&
-      goalList &&
-      goalList.children.length === objectives.length &&
-      !goalList.querySelector("a,code")
-    )
-      goalList.closest("section").classList.add("ec-goals");
     if (story && first(".frame .side")) {
       const side = first(".frame .side");
       side.slot = "story";
@@ -786,7 +549,7 @@
     host.append(native);
     document.body.prepend(host);
     document.body.classList.add("reading-edition");
-    if (home || sim || document.querySelector("#source"))
+    if (sim || document.body.hasAttribute("data-wide") || document.querySelector("#source") || (home && key !== "hub"))
       $(".workspace").classList.add("wide");
     addEventListener("scroll", progress, { passive: true });
     addEventListener("resize", progress);

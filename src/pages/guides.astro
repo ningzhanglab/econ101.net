@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { tools } from "../content/tools.js";
+---
+
+<Base title="Tools" lede="Each tool stands on its own. Pick the one your work needs today.">
+  {tools.map((t) => (
+    <section id={t.id}>
+      <h2>{t.name}</h2>
+      <p>{t.use}</p>
+      <p><strong>You can leave with:</strong> {t.outcome}</p>
+      <p class="x-actions">{t.links.map(([name, url]) => <a href={url}>{name}</a>)}</p>
+    </section>
+  ))}
+</Base>

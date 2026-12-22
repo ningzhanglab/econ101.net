@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { tasks } from "../content/tasks.js";
+---
+
+<Base title="Research workflows" lede="Tasks that cross more than one tool. Each gives a first action and a way to tell that it worked.">
+  <p><a href="/reference/">Back to Reference</a></p>
+  {tasks.map((t, i) => (
+    <section class="x-task" id={"task-" + (i + 1)}>
+      <h2>{t.name}</h2>
+      {t.files && <pre>{t.files}</pre>}
+      <p><strong>Do this.</strong> {t.do}</p>
+      <p><strong>You should see.</strong> {t.see}</p>
+      <p><strong>If not.</strong> {t.not}</p>
+      <p class="x-actions">{t.links.map(([name, url]) => <a href={url}>{name}</a>)}</p>
+      <details><summary>Ask an assistant</summary><p>{t.prompt}</p><button type="button" data-copy>Copy prompt</button></details>
+    </section>
+  ))}
+</Base>

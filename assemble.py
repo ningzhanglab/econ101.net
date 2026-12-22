@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 import json, re, shutil
+from html import unescape
 
 out = Path("dist")
 shutil.copy("logo.svg", out)
@@ -26,18 +27,8 @@ for page in out.rglob("*.html"):
 for name in courses:
     root = out / name
     src = Path(".courses") / name
-    if name == "github":
-        shutil.copytree(src / "assets", root / "assets")
-        for f in [
-            "index.html",
-            "course.html",
-            "workflows.html",
-            "help.html",
-            "LICENSE",
-        ]:
-            shutil.copy(src / f, root)
-    else:
-        shutil.copytree(src, root)
+    # prepare.py decides which GitHub files are staged.
+    shutil.copytree(src, root, dirs_exist_ok=name == "github")
     for f in root.rglob("*.html"):
         if "downloads" in f.parts:
             continue
@@ -46,6 +37,12 @@ for name in courses:
             origin = "https://ningzhanglab.github.io/" + item["repo"] + "/"
             html = html.replace('href="' + origin, 'href="/' + slug + "/")
         html = re.sub(r'<link[^>]*rel="canonical"[^>]*>', "", html)
+        if f.name == "404.html":
+            # A nested 404 is served under the course prefix.
+            # Upstream builds this page for its own base path, /Repo-Name/,
+            # which also appears in its inline search configuration.
+            html = re.sub(rf'(["\'])/{re.escape(courses[name]["repo"])}(?=[/"\'])', rf"\1/{name}", html)
+            html = re.sub(r'(href|src)="/(assets|stylesheets|javascripts)/', rf'\1="/{name}/\2/', html)
         html = integrate(html, name, f == root / "index.html")
         f.write_text(html)
     sitemap = root / "sitemap.xml"
@@ -58,12 +55,69 @@ for name in courses:
         )
         (root / "sitemap.xml.gz").write_bytes(gzip.compress(sitemap.read_bytes()))
 
-import subprocess
 from lesson.build import catalogue, bundle
+from lesson.catalog import load
+from lesson.search_index import records
+
+# Tool catalogs are optional. A broken one stops the release here.
+catalogs = {name: load(name, Path(".courses") / name, out / name) for name in courses}
+
+def public_url(rel):
+    return "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
+
+
+# One record per section, built before the shell is added to any page.
+index = []
+for page in sorted(out.rglob("*.html")):
+    rel = page.relative_to(out).as_posix()
+    parts = page.relative_to(out).parts
+    tool = parts[0] if parts[0] in courses else "hub"
+    local = "/".join(parts[1:]) if tool != "hub" else rel
+    if (
+        page.name == "404.html"
+        or "downloads" in parts
+        or local.startswith("search/")
+        or (tool == "github" and local == "workflows.html")
+    ):
+        continue
+    index += records(tool, local, page.read_text(), public_url(rel))
+
+overlay = json.loads(Path("course-map.json").read_text())
+for entry in overlay["lookups"]:
+    index.append(
+        dict(u=entry["url"], t=entry["title"], h="", tool=entry["tool"], kind="reference",
+             x=entry["summary"], s=entry["summary"], a=entry["terms"], l=entry["terms"], c=1)
+    )
+for block in re.finditer(r'<div id="([^"]+)">\s*<dt>(.*?)<small>(.*?)</small></dt>\s*<dd>(.*?)</dd>', (out / "glossary/index.html").read_text(), re.S):
+    ident, term, where, meaning = (unescape(re.sub(r"<[^>]+>", "", g)).strip() for g in block.groups())
+    index.append(
+        dict(u="/glossary/#" + ident, t="Glossary", h=term, tool="hub", kind="reference",
+             x=where + " " + meaning, s=meaning, a=[term], l=[], c=1)
+    )
+for name, data in catalogs.items():
+    for item in data["items"] if data else []:
+        index.append(
+            dict(u=public_url(name + "/" + item["path"]), t=item["title"], h="", tool=name,
+                 kind=item["kind"], x=item["summary"] + " " + " ".join(item["topics"]),
+                 s=item["summary"], a=item["aliases"], l=item["literals"], c=1)
+        )
+(out / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+(out / "search.js").write_text(
+    Path("lesson/search-engine.js").read_text() + Path("lesson/search-page.js").read_text()
+)
 
 # Install the shell only on reading pages, never inside student downloads.
 books = {key: catalogue(key, out / key) for key in courses}
 books["hub"] = catalogue("hub", out)
+# Course units read in teaching order, not alphabetically.
+taught = [
+    slug + "/index.html"
+    for round_ in ("check", "analyze", "own")
+    for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
+]
+books["hub"].sort(
+    key=lambda p: taught.index(p[0].removeprefix("course/units/")) if p[0].startswith("course/units/") else -1
+)
 (out / "textbook.js").write_text(bundle("hub", books))
 for page in out.rglob("*.html"):
     if "downloads" in page.parts and "python" in page.parts:
@@ -74,9 +128,6 @@ for page in out.rglob("*.html"):
         "</head>", '<script defer data-textbook src="/textbook.js"></script></head>', 1
     )
     page.write_text(doc)
-
-subprocess.run(["node_modules/.bin/pagefind", "--site", "dist"], check=True)
-
 
 class Links(HTMLParser):
     def __init__(self):
@@ -93,14 +144,30 @@ class Links(HTMLParser):
                 self.refs.append(a[key])
 
 
+# Hand-written links into course pages must resolve too, including fragments.
+wanted = [e["url"] for e in overlay["lookups"]] + list(overlay["links"].values())
 pages = {}
 for f in out.rglob("*.html"):
     p = Links()
     p.feed(f.read_text())
     pages[f] = p
 errors = set()
+for ref in wanted:
+    url = urlsplit(ref)
+    target = out / unquote(url.path).lstrip("/")
+    if target.is_dir():
+        target /= "index.html"
+    if target not in pages or (url.fragment and unquote(url.fragment) not in pages[target].ids):
+        errors.add(f"course-map.json: missing {ref}")
+for record in index:
+    url = urlsplit(record["u"])
+    target = out / unquote(url.path).lstrip("/")
+    if target.is_dir():
+        target /= "index.html"
+    if not target.is_file():
+        errors.add(f"search index: missing {record['u']}")
 for f, p in pages.items():
-    if f.name == "404.html":
+    if f.name == "404.html" or "downloads" in f.relative_to(out).parts:
         continue
     for ref in p.refs:
         url = urlsplit(urljoin("/" + f.relative_to(out).as_posix(), ref))

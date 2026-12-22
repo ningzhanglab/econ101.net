@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import sources from "../../courses.json";
+---
+
+<Base title="About Econ101" lede="Research tools for social scientists, for first-time and experienced readers.">
+  <p>Read the examples at your own pace. Your last page is stored only in this browser when local storage is available. No account is needed. AI replies shown here are written in advance.</p>
+  <h2 id="data">Data and credit</h2>
+  <p><strong>Education and wages</strong> is simulated for the story and the course. It describes no real person or population.</p>
+  <p><strong>Income and life expectancy</strong> uses the historical Gapminder teaching extract via Jennifer Bryan (CC0). Each country has equal weight. The sample covers 142 countries and does not describe individuals or current conditions. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and limitations</a></p>
+  <h2 id="sources">Course sources and terms</h2>
+  <p>Each course is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p>
+  <ul class="x-list">
+    {Object.values(sources).map(({ repo, sha }) => (
+      <li><a href={"https://github.com/ningzhanglab/" + repo + "/tree/" + sha}>{repo} <code>{sha.slice(0, 7)}</code></a></li>
+    ))}
+  </ul>
+  <h2 id="updates">Updates</h2>
+  <p>Courses are updated one at a time after review. Screens and buttons in outside services change; check the date on a lesson before relying on a button name.</p>
+</Base>

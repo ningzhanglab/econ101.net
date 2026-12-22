@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Figure from "../Figure.astro";
+---
+
+<Base title="Your first conversation with AI" lede="How do you ask for a useful analysis plan before you have any data?">
+  <h2 id="part1">Meet the tool</h2>
+  <p>An AI assistant is a tool you talk to in ordinary language. You type a request, called a <a href="/glossary/#prompt">prompt</a>. A model generates a reply. It can explain an idea or propose a plan, and it can confidently make mistakes.</p>
+  <p>Read the example below, or paste the question into a new chat in an approved AI tool. Leave out participant records, unpublished material and confidential files.</p>
+  <h2 id="part2">Try a prompt</h2>
+  <div class="box">
+    <p>I want to compare income and life expectancy across countries. I have not shared any data. Suggest one chart, explain what a dot represents and tell me what you still need.</p>
+    <button type="button" data-copy>Copy prompt</button>
+  </div>
+  <h3>Example reply (prewritten)</h3>
+  <blockquote><p>Try a scatterplot. Each dot could represent one country in a single year. Put GDP per person on the horizontal axis and life expectancy on the vertical axis. Which year, data source and units should we use?</p></blockquote>
+  <p>No data have been shared yet. The assistant can suggest a design. It has no evidence for an actual result.</p>
+  <h2 id="part3">Check the answer</h2>
+  <p>Now look at the public Gapminder sample. Choose 2007. Check the axes and how widely the dots vary at similar incomes.</p>
+  <Figure />
+  <p>Higher-income countries generally have higher life expectancy in this sample. A claim that higher income <em>caused</em> the difference would go beyond this chart.</p>
+  <details><summary>I’m stuck</summary><p>Different replies are normal. Try asking for only the two axis labels and a list of missing information. Compare them to the chart.</p></details>
+  <h2 id="review">Go deeper</h2>
+  <p><a href="/ai/">Full AI guide</a> · <a href="/ai/00_Start_Here/First_Conversation.html">First conversation walkthrough</a></p>
+  <p>Keep a copy of the original. Ask for one edit at a time. Compare the revised text with the evidence, especially numbers, citations and causal claims.</p>
+  <p><a href="/examples/income-life/#step-2">Next · Write a brief →</a></p>
+</Base>

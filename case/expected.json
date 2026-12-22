@@ -1,0 +1,99 @@
+{
+  "seed": 20261221,
+  "simulated": true,
+  "hours35": {
+    "eligible": 267,
+    "missing": 21,
+    "reported": 246,
+    "invalid_mean": 11.64,
+    "reported_mean": 21.09,
+    "simulated_full_mean": 20.91,
+    "by_education": {
+      "secondary": 15.56,
+      "college": 18.87,
+      "university": 22.67,
+      "postgraduate": 26.7
+    },
+    "slope": 1.87
+  },
+  "hours30": {
+    "eligible": 285,
+    "missing": 23,
+    "reported": 262,
+    "invalid_mean": 11.36,
+    "reported_mean": 21.05,
+    "simulated_full_mean": 20.86,
+    "by_education": {
+      "secondary": 15.34,
+      "college": 19.06,
+      "university": 22.73,
+      "postgraduate": 26.68
+    },
+    "slope": 1.88
+  },
+  "slips": [
+    21.09,
+    20.6,
+    20.12,
+    19.64,
+    19.17,
+    18.7,
+    18.23,
+    17.76,
+    17.31,
+    16.85,
+    16.4,
+    15.95,
+    15.5,
+    15.06,
+    14.62,
+    14.19,
+    13.75,
+    13.33,
+    12.9,
+    12.48,
+    12.06,
+    11.64
+  ],
+  "codes_at": [
+    8,
+    12,
+    32,
+    36,
+    67,
+    72,
+    79,
+    89,
+    91,
+    101,
+    109,
+    134,
+    169,
+    173,
+    199,
+    203,
+    204,
+    229,
+    232,
+    258,
+    260
+  ],
+  "flow": [
+    [
+      "People in the survey",
+      600
+    ],
+    [
+      "Aged 25 to 55",
+      392
+    ],
+    [
+      "Working at least 35 hours",
+      267
+    ],
+    [
+      "Reported a wage",
+      246
+    ]
+  ]
+}

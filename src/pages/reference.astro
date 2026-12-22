@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import { tasks } from "../content/tasks.js";
+import { link } from "../content/links.js";
+import map from "../../course-map.json";
+const sheets = [
+  ["AI", "Prompt library", "/ai/03_Templates/Prompt_Library.html"],
+  ["GitHub", "Help: quick answers", "/github/help.html"],
+  ["Markdown", "Simple cheat sheet", "/markdown/cheat-sheets/simple/"],
+  ["Python", "pandas quick reference", "/python/reference/pandas.html"],
+  ["LaTeX", "Cheat sheet", "/latex/cheatsheet/"],
+];
+const errors = [
+  ["Common errors and fixes", "/python/reference/errors.html", "Python"],
+  ["Troubleshooting", "/latex/learn/troubleshooting/", "LaTeX"],
+  ["Troubleshooting", "/markdown/start-here/troubleshooting/", "Markdown"],
+  ["Troubleshooting", "/ai/walkthroughs/troubleshooting.html", "AI"],
+  ["Something looks different", "/github/help.html#wrong", "GitHub"],
+];
+const files = [
+  [".md", "Research notes", link("markdown.first-note")],
+  [".py", "Python script", "/read/"],
+  [".ipynb", "Notebook", link("python.first-notebook")],
+  [".tex", "Paper source", link("latex.first-document")],
+  [".bib", "Bibliography", link("latex.citations")],
+  [".csv", "Table of data", "/python/lessons/02-data/01-loading-data.html"],
+  [".zip", "Project archive", "/workflows/#task-1"],
+];
+---
+
+<Base title="Quick reference" lede="Find an answer without reading a course.">
+  <nav class="x-actions" aria-label="Reference sections">
+    <a href="#sheets">Cheat sheets</a><a href="#problems">Problems</a><a href="#errors">Errors</a><a href="#tasks">Tasks</a><a href="#words">Words</a><a href="#files">Files</a>
+  </nav>
+  <p class="x-filter" hidden><label>Filter this page <input type="search" data-filter autocomplete="off" /></label> <span data-filter-status role="status"></span></p>
+  <h2 id="sheets">Cheat sheets</h2>
+  <p>Open a sheet and use your browser’s Print command to keep a copy.</p>
+  <ul class="x-list">{sheets.map(([tool, name, url]) => <li><a href={url}><strong>{tool}</strong> · {name}</a></li>)}</ul>
+  <h2 id="problems">Problems and commands</h2>
+  <ul class="x-list" data-noindex>{map.lookups.map((x) => <li data-terms={x.terms.join(" ")}><a href={x.url}>{x.title}</a><span>{x.summary}</span></li>)}</ul>
+  <h2 id="errors">Error pages</h2>
+  <ul class="x-list">{errors.map(([name, url, tool]) => <li><a href={url}>{tool} · {name}</a></li>)}</ul>
+  <h2 id="tasks">I want to…</h2>
+  <ul class="x-list">{tasks.map((t, i) => <li><a href={"/workflows/#task-" + (i + 1)}>{t.name}</a><span>{t.do}</span></li>)}</ul>
+  <h2 id="words">Words</h2>
+  <p>Some words mean different things in different tools, such as <em>merge</em> and <em>environment</em>. <a href="/glossary/">Open the glossary</a>.</p>
+  <h2 id="files">Someone sent me a file</h2>
+  <ul class="x-list">{files.map(([ext, label, url]) => <li><a href={url}><code>{ext}</code> {label}</a></li>)}</ul>
+  <details><summary>.yml · Configuration file</summary><p>Open it in a text editor. A line such as <code>title: My paper</code> sets a named option. Indentation groups related settings. Keep the spacing when editing.</p></details>
+</Base>

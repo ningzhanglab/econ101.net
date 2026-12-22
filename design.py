@@ -55,13 +55,18 @@ GUIDES = {
 
 def font_css(out):
     css = ""
+    # The reader asks for the plain family names; course pages never load the
+    # hub bundle, so declare them here for every page.
     for family, name in [
         ("EconText", "source-sans-3"),
         ("EconTitle", "source-serif-4"),
         ("EconCode", "jetbrains-mono"),
+        ("Inter", "inter"),
+        ("Source Serif 4", "source-serif-4"),
+        ("JetBrains Mono", "jetbrains-mono"),
     ]:
         (path,) = (out / "_astro").glob(name + "-latin-wght-normal.*.woff2")
-        css += f'@font-face{{font-family:{family};src:url(/{path.relative_to(out)}) format("woff2");font-weight:100 900;font-display:swap}}\n'
+        css += f'@font-face{{font-family:"{family}";src:url(/{path.relative_to(out)}) format("woff2");font-weight:100 900;font-display:swap}}\n'
     return css
 
 
@@ -74,7 +79,7 @@ def navigation(active, current=None):
     )
     bar = f"""<div class="econ-nav" data-pagefind-ignore>
     <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
-    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Start here</a><a href="/guides/">Guides</a><a href="/workflows/">Workflows</a><a href="/reference/">Reference</a></div>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></div>
     <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
     <div class="ec-tools" role="navigation" aria-label="Course switcher">{links}</div></div>"""
     if current:

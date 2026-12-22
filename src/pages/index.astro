@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { tools } from "../content/tools.js";
+import { link } from "../content/links.js";
+import facts from "../../case/expected.json";
+const lookups = [
+  ["My average became negative or too small", link("python.missing-values")],
+  ["My merge added rows", link("python.merge")],
+  ["My coauthor sees the old version", link("github.commit-push")],
+  ["The assistant made up a citation", "/ai/walkthroughs/troubleshooting.html#it-gave-me-a-reference-that-doesnt-exist"],
+  ["My Markdown table is not working", link("markdown.tables")],
+  ["LaTeX stops with an error", "/latex/learn/troubleshooting/#find-your-error"],
+];
+---
+
+<Base title="Research Tools in the Age of AI" wide lede="Built for beginners. Useful at every level." description="Explore how research tools work together, learn one from the beginning, or find the command you need.">
+  <p>Explore how research tools work together, learn one from the beginning, or find the command you need.</p>
+  <div class="x-actions">
+    <a class="primary" href="/start/">Follow the story</a>
+    <a href="/guides/">Browse tools</a>
+    <a href="/search/">Search topics</a>
+    <a href="/reference/#sheets">Cheat sheets</a>
+  </div>
+  <p><a id="resume" hidden></a></p>
+  <section class="x-card x-question">
+    <p class="x-tag">A simulated survey</p>
+    <p class="x-big">“Average hourly wage: ${facts.hours35.invalid_mean}.”</p>
+    <p><strong>Would you publish this number?</strong> <a href="/start/#step-1">Find out what went wrong →</a></p>
+  </section>
+  <section>
+    <h2 id="tools">Choose a tool</h2>
+    <ul class="x-list">
+      {tools.map((t) => (
+        <li><a href={"/" + t.id + "/"}><strong>{t.name}</strong></a><span>{t.use}</span></li>
+      ))}
+    </ul>
+  </section>
+  <section data-noindex>
+    <h2 id="problems">Start from a problem</h2>
+    <ul class="x-links">{lookups.map(([name, url]) => <li><a href={url}>{name}</a></li>)}</ul>
+  </section>
+  <section>
+    <h2 id="more">Learn it in order, or teach it</h2>
+    <ul class="x-list">
+      <li><a href="/course/"><strong>The course</strong></a><span>Five questions, three rounds, with units you can teach.</span></li>
+      <li><a href="/examples/"><strong>Finished examples</strong></a><span>Start from a figure, a file or a note and change one thing.</span></li>
+    </ul>
+  </section>
+</Base>
