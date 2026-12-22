@@ -19,8 +19,7 @@ body {
   background: var(--paper);
   font: 19px/1.65 var(--serif);
 }
-.x-page,
-.x-foot {
+.x-page {
   width: min(760px, 90%);
   margin: auto;
 }
@@ -48,13 +47,11 @@ label:has(input:focus-visible) {
 .x-tag,
 small,
 caption,
-.x-list span,
-.x-foot {
+.x-list span {
   font: 15px/1.55 var(--sans);
   color: var(--muted);
 }
-.x-note a,
-.x-foot a {
+.x-note a {
   color: var(--accent);
 }
 .x-tag {
@@ -276,19 +273,10 @@ select {
   font-size: 12px;
   fill: var(--muted);
 }
-.x-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  border-top: 1px solid var(--line);
-  padding: 24px 0;
-  margin-top: 40px;
-}
 @media print {
   .x-switch fieldset,
   .x-actions,
   .x-filter,
-  .x-foot,
   button {
     display: none !important;
   }

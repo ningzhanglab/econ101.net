@@ -27,11 +27,5 @@ const { title, description, lede, wide = false, search = false } = Astro.props;
       {lede && <p data-lede>{lede}</p>}
       <slot />
     </main>
-    <footer data-noindex class="x-foot">
-      <a href="/">Econ101</a>
-      <a href="/glossary/">Glossary</a>
-      <a href="/about/">About &amp; sources</a>
-      <a href="https://github.com/ningzhanglab">GitHub ↗</a>
-    </footer>
   </body>
 </html>
