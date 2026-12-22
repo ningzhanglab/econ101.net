@@ -680,7 +680,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="a-complete-python-sequence"><h2>A complete Python sequence</h2>
 
 <p>Load the historical country data and inspect its schema. pandas usually uses brackets for named fields rather than R’s dollar-field notation.</p>
-<span id="38dc499b"></span>
+<span id="29200559"></span>
 
 
 <span id="cb1"></span>
@@ -704,7 +704,7 @@ print(d.head(2))</pre></div>
 
 <p>A DataFrame has both named columns and a row index. The index may be labels rather than observation numbers. For the first row by position use <code>.iloc[0]</code>; Python positions begin at zero.</p>
 <p>Create an explicit 2007 copy and log the positive income field. Count the retained sample rather than relying on the formula to silently remove observations.</p>
-<span id="88f02d5e"></span>
+<span id="cf56a2d5"></span>
 
 
 <span id="cb3"></span>
@@ -730,7 +730,7 @@ Oceania       2  80.72</pre></div>
 
 <p>All 142 countries remain. Each regional mean uses the number in its own count column. R formula aggregation and pandas grouping can treat missing fields and grouping values differently in other data; define the intended denominator explicitly rather than assuming these commands always select identical rows.</p>
 <p>Join a known unique lookup with a stated left-join contract. Do not rely on output row order as the meaning of an observation.</p>
-<span id="6d5512b3"></span>
+<span id="c8a93274"></span>
 
 
 <span id="cb5"></span>
@@ -752,7 +752,7 @@ Name: count, dtype: int64</pre></div>
 
 <p>The selected table and lookup each have one row per country. <code>one_to_one</code> would be inappropriate for a repeated country panel; that join would use <code>many_to_one</code>. Check keys and matches after each sample restriction.</p>
 <p>Fit simple and region-adjusted OLS, choosing HC1 t-based approximate inference explicitly.</p>
-<span id="e8a2ec45"></span>
+<span id="ef282397"></span>
 
 
 <span id="cb7"></span>
