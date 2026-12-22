@@ -12,7 +12,7 @@ const levels = Object.entries(a.by_education);
 ---
 
 <Base title="One Number, Five Questions" lede="Mia has a survey about education and wages. An assistant gave her an average. Should she publish it?">
-  <p class="x-note">About 15 to 30 minutes (not yet tried with readers). Everything you need is on this page. No installation, no account. The survey is simulated and the AI replies are written in advance.</p>
+  <p class="x-note">Everything you need is on this page. No installation, no account. The survey is simulated and the AI replies are written in advance.</p>
   <p class="x-note"><a href="/guides/">Skip the story and choose a tool</a> · Looking for the income and life expectancy walkthrough? <a href="/examples/income-life/">It moved here</a>.</p>
 
   <section class="step x-step" id="step-1">
@@ -24,10 +24,8 @@ const levels = Object.entries(a.by_education);
       <p>What would you want to see before you trust one average?</p>
       <details><summary>One answer</summary><p>Who was counted, how many, in what unit, and what was left out.</p></details>
     </aside>
-    <aside class="x-side">
-      <details><summary>Common mistake: “The code ran, so the number is right.”</summary><p>Software checks that a calculation can be done. It does not check that it answers your question.</p></details>
-    </aside>
     <p>The code ran. No error appeared. To trust the number you need to trace what was asked, which rules applied, what changed and which rows were counted.</p>
+    <details><summary>Why can a program give the wrong answer?</summary><p>Software checks that a calculation can be done. It does not check that it answers your question.</p></details>
   </section>
 
   <section class="step x-step" id="step-2">
@@ -45,11 +43,12 @@ Return the number eligible, not reported and used.`}</pre><p>Each assumption is 
 
   <section class="step x-step" id="step-3">
     <h2>What are the rules?</h2>
-    <aside class="x-side" data-link="dictionary">
-      <p class="x-tag">Key term</p>
-      <p><b>Data dictionary.</b> The note that says what each column and code means.</p>
-    </aside>
-    <p>Mia asked an assistant to tidy her notes. One line did not survive. Find it before you switch.</p>
+    <div data-econ-kit>
+      <div class="row">
+        <aside class="note" data-key="dictionary"><button>Data dictionary</button>The note that says what each column and code means.</aside>
+        <p>Mia asked an assistant to tidy her notes. One line from the <button class="anchor" data-key="dictionary">data dictionary</button> did not survive. Find it before you switch.</p>
+      </div>
+    </div>
     <Switch name="rules" legend="Compare the notes" a="Tidied notes" b="Original notes">
       <Fragment slot="a"><pre>{`## Sample
 - Full time: at least 35 hours a week
@@ -88,13 +87,14 @@ Return the number eligible, not reported and used.`}</pre><p>Each assumption is 
 
   <section class="step x-step" id="step-5">
     <h2>Where did the number come from?</h2>
-    <aside class="x-side" data-link="denominator">
-      <p class="x-tag">Key term</p>
-      <p><b>Denominator.</b> The number you divide by: here, the number of wages that entered the sum.</p>
-    </aside>
-    <p>The <span class="x-mark" data-link="dictionary">data dictionary</span> has one line that matters here: <strong>-99 means “wage not reported”.</strong></p>
+    <div data-econ-kit>
+      <div class="row">
+        <aside class="note" data-key="denominator"><button>Denominator</button>The number you divide by. Here, it is the number of wages that entered the sum.</aside>
+        <p>The data dictionary says <strong>−99 means “wage not reported.”</strong> Watch what happens to the <button class="anchor" data-key="denominator">denominator</button> when you count those codes as wages.</p>
+      </div>
+    </div>
     <Switch computed name="code" legend="How should -99 be read?" a="Treat -99 as not reported" b="Count -99 as a wage">
-      <Fragment slot="a"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>{a.missing}</td></tr><tr><th>Wages in the average</th><td>{a.reported}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.reported_mean)}</strong></td></tr></tbody></table><p>{a.reported} + {a.missing} = {a.eligible}. Ask for all three numbers whenever someone gives you an average, starting with the <span class="x-mark" data-link="denominator">denominator</span>.</p></Fragment>
+      <Fragment slot="a"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>{a.missing}</td></tr><tr><th>Wages in the average</th><td>{a.reported}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.reported_mean)}</strong></td></tr></tbody></table><p>{a.reported} + {a.missing} = {a.eligible}. Ask for all three numbers whenever someone gives you an average, starting with the denominator.</p></Fragment>
       <Fragment slot="b"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>hidden</td></tr><tr><th>Wages in the average</th><td>{a.eligible}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.invalid_mean)}</strong></td></tr></tbody></table><p>{a.missing} codes entered the average as if people earned minus 99 dollars an hour.</p></Fragment>
     </Switch>
     <People />

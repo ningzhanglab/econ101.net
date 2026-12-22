@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 Descriptive statistics and a Table 1 · Econ101</title>
+<script>document.documentElement.classList.add("js")</script>
+<style>{{css}}</style>
+</head>
+<body id="top" class="numbered" style="--no:'4.1.'">
+<a class="skip" href="#lesson">Skip to text</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar"><div class="in">
+<a class="brand" href="https://econ101.net/">econ<span>101</span></a>
+<nav class="site" aria-label="Site"><a href="https://econ101.net/start/">Story</a><a href="https://econ101.net/guides/" aria-current="true">Tools</a><a href="https://econ101.net/course/">Course</a><a href="https://econ101.net/reference/">Reference</a></nav>
+<div class="tools">
+<button id="menu" >{{list}}<span>Menu</span></button>
+<button id="search" aria-label="Search this page">{{search}}<span>Search this page</span></button>
+<button id="focus" aria-label="Focus mode" aria-pressed="false">{{focus}}<span>Focus</span></button>
+<button id="print" aria-label="Print">{{print}}<span>Print</span></button>
+</div></div></header>
+<div class="page">
+<aside id="rail"><nav aria-label="Contents">
+<p class="tool">Python</p><p class="toolq">Advanced course</p>
+<ol class="chapters from-zero">
+<li><a class="go" href="https://econ101.net/python/lessons/00-start/01-what-python-is-for.html">Start</a></li>
+<li><a class="go" href="https://econ101.net/python/lessons/01-basics/01-values-variables.html">Basics</a></li>
+<li><a class="go" href="https://econ101.net/python/lessons/02-data/01-loading-data.html">Data</a></li>
+<li><a class="go" href="https://econ101.net/python/lessons/03-viz/01-first-plots.html">Charts</a></li>
+<li class="now"><b>Regression</b><ol class="lessons">
+<li class="now"><span class="no">4.1</span><b>Descriptive statistics and a Table 1</b><div id="links">{{contents}}</div></li>
+<li><span class="no">4.2</span><a class="go" href="https://econ101.net/python/lessons/04-regression/02-correlation-ols.html">Correlation and simple OLS</a></li>
+<li><span class="no">4.3</span><a class="go" href="https://econ101.net/python/lessons/04-regression/03-multiple-regression.html">Multiple regression</a></li>
+<li><span class="no">4.4</span><a class="go" href="https://econ101.net/python/lessons/04-regression/04-robust-clustered.html">Robust and clustered errors</a></li>
+<li><span class="no">4.5</span><a class="go" href="https://econ101.net/python/lessons/04-regression/05-fixed-effects.html">Fixed effects</a></li>
+<li><span class="no">4.6</span><a class="go" href="https://econ101.net/python/lessons/04-regression/06-regression-tables.html">Regression tables</a></li>
+</ol></li>
+<li><a class="go" href="https://econ101.net/python/lessons/05-workflow/01-local-installation.html">Workflow</a></li>
+</ol>
+</nav></aside>
+<main id="lesson">
+<header class="intro">
+<p class="crumbs"><a href="https://econ101.net/python/">Python</a> / Advanced / Part 4, Regression</p>
+<h1><span class="no">4.1</span> Descriptive statistics and a Table 1</h1>
+<p class="lede">Before you estimate anything, show readers who is in your data and what a typical person looks like.</p>
+</header>
+
+<section id="sample" data-aliases="denominator sample size">
+<h2>Say who is in the table</h2>
+<p>The wage survey has 600 people. You want full-time workers aged 25 to 55, and only some of them reported a wage. Show each step, so that nobody has to guess where your number of observations came from.</p>
+<div class="bars flow"><span>In the survey</span><div class="bar1"><i style="--v:600"></i><b>600</b></div><span>Aged 25 to 55</span><div class="bar1"><i style="--v:392"></i><b>392</b></div><span>At least 35 hours</span><div class="bar1"><i style="--v:267"></i><b>267</b></div><span>Reported a wage</span><div class="bar1"><i style="--v:246"></i><b>246</b></div></div>
+<p class="cap">Simulated data.</p>
+</section>
+
+<section id="centre" data-aliases="mean median standard deviation">
+<h2>Report a typical value and the spread</h2>
+<div class="row">
+<aside class="note" data-key="sd"><button>Standard deviation</button>Roughly how far a typical wage is from the mean. A small one means that most wages sit close together.</aside>
+<p>Among the 246 people, the mean wage is $21.09 an hour. The <button class="anchor" data-key="sd">standard deviation</button> is $4.79. Give both, because two groups can have the same mean and look nothing alike.</p>
+</div>
+<h3>When the mean and the median disagree</h3>
+<p>The median here is about $20.65, close to the mean, so either one describes these wages well. If they were far apart, a few very high or very low values would be pulling the mean, and you would report the median too.</p>
+<h3>Check the ends</h3>
+<p>The lowest wage is $9.90 and the highest is $31.62. A −99 would show up here at once.</p>
+</section>
+
+<section id="groups" data-aliases="table 1 by education">
+<h2>Compare groups in one table</h2>
+<p>Put the number of people next to every mean. The sample is the one you defined in <a href="#sample">{{no:sample}}</a>.</p>
+<div class="scroll"><table>
+<caption>Reported hourly wage by education, full-time workers aged 25 to 55. Simulated data.</caption>
+<thead><tr><th>Education</th><th class="n">People</th><th class="n">Mean wage</th></tr></thead>
+<tbody><tr><td>Secondary</td><td class="n">48</td><td class="n">$15.56</td></tr><tr><td>College</td><td class="n">73</td><td class="n">$18.87</td></tr><tr><td>University</td><td class="n">68</td><td class="n">$22.67</td></tr><tr><td>Postgraduate</td><td class="n">57</td><td class="n">$26.70</td></tr></tbody></table></div>
+</section>
+
+<section id="note" data-aliases="table note caption">
+<h2>Write the note under the table</h2>
+<p>A reader should be able to understand the table without the text around it. Say who is included, what is missing and what the unit is.</p>
+<blockquote><p>Mean hourly wage in dollars for 246 full-time workers aged 25 to 55 who reported a wage. Another 21 did not report one.</p></blockquote>
+<p class="remember"><b>What to remember</b>Readers can’t judge a mean until they know who is behind it.</p>
+</section>
+<nav class="pager" aria-label="Lessons"><span><small>Previous</small><a href="https://econ101.net/python/lessons/03-viz/04-saving-figures.html">3.4 Saving figures</a></span><span><small>Next</small><a href="https://econ101.net/python/lessons/04-regression/02-correlation-ols.html">4.2 Correlation and simple OLS</a></span></nav>
+</main></div>
+<dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
+<input id="query" type="search" placeholder="Try −99 or mean"><div id="results"></div></dialog>
+<script>{{js}}</script>
+</body></html>

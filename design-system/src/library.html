@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · Econ101</title>
+<script>document.documentElement.classList.add("js")</script>
+<style>{{css}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#lesson">Skip to text</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar"><div class="in">
+<a class="brand" href="https://econ101.net/">econ<span>101</span></a>
+<nav class="site" aria-label="Site"><a href="https://econ101.net/start/">Story</a><a href="https://econ101.net/guides/" aria-current="true">Tools</a><a href="https://econ101.net/course/">Course</a><a href="https://econ101.net/reference/">Reference</a></nav>
+<div class="tools">
+<button id="menu" >{{list}}<span>Menu</span></button>
+<button id="search" aria-label="Search this page">{{search}}<span>Search this page</span></button>
+<button id="focus" aria-label="Focus mode" aria-pressed="false">{{focus}}<span>Focus</span></button>
+<button id="print" aria-label="Print">{{print}}<span>Print</span></button>
+</div></div></header>
+<div class="page">
+<aside id="rail"><nav aria-label="Contents">
+<p class="tool">Design system</p><p class="toolq">How Econ101 pages are built</p>
+<p class="group">Components</p>
+<ol class="chapters"><li><a class="ch" href="#margin">In the margin</a><div class="links2"><a href="#c-term">A term</a><a href="#c-paragraph">A whole paragraph</a><a href="#c-think">Think first</a><a href="#c-mistake">Common mistake</a><a href="#c-side">Side path</a><a href="#c-smallchart">A small chart</a><a href="#c-sectionnote">A whole section</a><a href="#c-practice">More practice</a><a href="#c-connections">Connections</a></div></li><li><a class="ch" href="#text">In the text</a><div class="links2"><a href="#c-basics">Basic text</a><a href="#c-definition">Definition</a><a href="#c-wordcard">Word card</a><a href="#c-steps">Worked example</a><a href="#c-equation">Numbered equation</a><a href="#c-pinned">Pinned equation</a><a href="#c-warning">Warning</a><a href="#c-table">Data table</a><a href="#c-remember">What to remember</a><a href="#c-oneline">In one line</a><a href="#c-objectives">Objectives</a><a href="#c-takeaways">Key takeaways</a></div></li><li><a class="ch" href="#try">To try</a><div class="links2"><a href="#c-slider">Slider</a><a href="#c-linked">Slider with a chart and text</a><a href="#c-pieces">Read code piece by piece</a><a href="#c-preview">Write and preview</a><a href="#c-question">A question of judgment</a><a href="#c-choice">Two choices and a number</a></div></li><li><a class="ch" href="#compare">To compare</a><div class="links2"><a href="#c-versions">Two versions</a><a href="#c-change">A change in a file</a><a href="#c-places">Three places</a><a href="#c-setup">Choose your setup</a><a href="#c-approaches">Two approaches</a></div></li><li><a class="ch" href="#data">Data and charts</a><div class="links2"><a href="#c-widechart">A wide chart</a><a href="#c-flow">Who is left in the sample</a><a href="#c-smalldata">A few values</a></div></li><li><a class="ch" href="#lookup">To look up</a><div class="links2"><a href="#c-entry">Reference entry</a><a href="#c-files">Files</a><a href="#c-code">Code with the changed step marked</a><a href="#c-error">If you get an error</a><a href="#c-commands">Commands on this page</a></div></li></ol><div id="links" hidden></div>
+</nav></aside>
+<main id="lesson" class="gallery">
+<header class="intro">
+<p class="crumbs">Design system / Components</p>
+<h1>What can you put on a lesson page?</h1>
+<p class="lede">Every component here uses Mia’s wage survey. Copy the ones that help your reader, and leave the rest.</p>
+<p class="need"><a href="#margin">Margin</a><a href="#text">Text</a><a href="#try">Try</a><a href="#compare">Compare</a><a href="#data">Data</a><a href="#lookup">Look up</a></p>
+</header>
+
+<section id="margin"><h2>In the margin</h2>
+<p>The margin holds what a reader can skip. If readers need it to get the right answer, put it in the text.</p>
+<div class="comp" id="c-term"><h3>A term</h3>
+<p>Explain a word the first time it appears. Select the word or the note to keep the pair highlighted.</p>
+<div class="row"><aside class="note" data-key="denominator"><button>Denominator</button>The number you divide by. Here it is the number of wages that went into the sum.</aside>
+<p>An average depends on two numbers, the total and the <button class="anchor" data-key="denominator">denominator</button>. When an assistant gives you only the average, ask for both.</p></div>
+</div>
+<div class="comp" id="c-paragraph"><h3>A whole paragraph</h3>
+<p>Put the number at the end when the note is about everything the paragraph says.</p>
+<div class="row"><aside class="note" data-key="whole"><button>Ask your assistant</button>“Which values did you leave out, and where is that rule written down?”</aside>
+<p>Among the 246 people who reported a wage, the average was $21.09 an hour. Another 21 people did not report one.<button class="anchor" data-key="whole" aria-label="Note on the whole paragraph"></button></p></div>
+</div>
+<div class="comp" id="c-think"><h3>Think first</h3>
+<p>Let readers guess before you tell them.</p>
+<div class="row"><aside class="side"><small>Think first</small><p class="q">What would you want to see before you trust one average?</p><details><summary>One answer</summary><p>Who was counted, how many, in what unit, and what was left out.</p></details></aside>
+<p>The code ran and no error appeared. To trust the number, you need to trace what was asked, which rules applied and which rows were counted.</p></div>
+</div>
+<div class="comp" id="c-mistake"><h3>Common mistake</h3>
+<p>Use this only where people really do go wrong.</p>
+<div class="row"><aside class="side"><small>Common mistake</small><p class="q">“The code ran, so the number is right.”</p><details><summary>Why not?</summary><p>Software checks that a calculation can be done. It doesn’t check that it answers your question.</p></details></aside>
+<p>Python averaged 267 numbers without complaint, although 21 of them were codes and not wages.</p></div>
+</div>
+<div class="comp" id="c-side"><h3>Side path</h3>
+<p>Extra depth for those who want it. It opens in two steps, and a page has one at most.</p>
+<div class="row"><details class="branch"><summary><small>Side path</small>Is it fine to leave people out?</summary><p>For a first look, yes. But the average now describes only the 246 people who answered, so say that next to the number.</p><details><summary>Go deeper: who is missing?</summary><p>Here 9 of the 57 people with secondary education didn’t report a wage, and none of the 57 postgraduates. What remains leans towards people with more schooling.</p></details></details>
+<p>With the codes left out, the average is $21.09. It describes the 246 people who reported a wage.</p></div>
+</div>
+<div class="comp" id="c-smallchart"><h3>A small chart</h3>
+<p>For a pattern the reader can take in at a glance.</p>
+<div class="row"><aside class="side"><div class="bars mini"><span>Secondary</span><div class="bar1"><i style="--v:15.56"></i><b>$15.56</b></div><span>College</span><div class="bar1"><i style="--v:18.87"></i><b>$18.87</b></div><span>University</span><div class="bar1"><i style="--v:22.67"></i><b>$22.67</b></div><span>Postgrad</span><div class="bar1"><i style="--v:26.70"></i><b>$26.70</b></div></div><p>Average reported wage. Simulated.</p></aside>
+<p>In this survey, people with more schooling report higher wages at every step. The pattern is clear, but it compares different people.</p></div>
+</div>
+<div class="comp" id="c-sectionnote"><h3>A whole section <small class="opt">Optional</small></h3>
+<p>It has a line above it and no number.</p>
+<div class="row"><aside class="side sec"><small>For this section</small><p>Learn to point at the column and say which values count. You can look up the punctuation later.</p></aside>
+<p>Here is the line the assistant suggested. Read it from left to right, and ask at each step which rows are still included.</p></div>
+</div>
+<div class="comp" id="c-practice"><h3>More practice <small class="opt">Optional</small></h3>
+<p>One link to an exercise on the same idea.</p>
+<div class="row"><aside class="side"><small>More practice</small><p><a href="https://econ101.net/python/lessons/02-data/04-missing-types.html">Missing values and data types</a></p></aside>
+<p>You have now found one missing code. Real surveys often use several, such as −97, −98 and −99, each with its own meaning.</p></div>
+</div>
+<div class="comp" id="c-connections"><h3>Connections <small class="opt">Optional</small></h3>
+<p>Names the pages before and after this idea. Each tool has to make sense on its own, so don’t make these sound like requirements.</p>
+<div class="row"><aside class="side"><small>Builds on</small><p class="q">Who is in this average?</p><small>Used again in</small><p class="q">Did the AI compute what I asked?</p></aside><p>The chapter before this one showed how to choose the people who belong in the average.</p></div>
+</div>
+</section>
+<section id="text"><h2>In the text</h2>
+<p>These carry the main line of the lesson.</p>
+<div class="comp" id="c-basics"><h3>Basic text</h3>
+<p>Lists, quotations, keys and small headings need no class names. Wide tables and large images fit the page by themselves.</p>
+<h4>Before you share the file</h4>
+<ul>
+<li>Open it once more and read the first ten rows.</li>
+<li>Press <kbd>Ctrl</kbd> <kbd>S</kbd> to save, or <kbd>⌘</kbd> <kbd>S</kbd> on a Mac.</li>
+</ul>
+<blockquote><p>Report how many people are behind every average.</p></blockquote>
+</div>
+<div class="comp" id="c-definition"><h3>Definition</h3>
+<p>For the one idea the lesson is built on.</p>
+<div class="def"><small>Definition</small><b>Missing value</b><p>An answer you don’t have. The file may show it as a blank cell or as a code such as −99, and the data dictionary tells you which.</p></div>
+</div>
+<div class="comp" id="c-wordcard"><h3>Word card</h3>
+<p>For a word from an earlier lesson. Point at it, tap it or move to it with the keyboard.</p>
+<p>Before you compare groups, check the <span class="gloss"><button type="button" aria-describedby="g1">denominator</button><span class="tip" role="tooltip" id="g1">The number you divide by to get an average.</span></span> behind each average.</p>
+</div>
+<div class="comp" id="c-steps"><h3>Worked example</h3>
+<p>For anything that has to happen in order. The last line gives the answer.</p>
+<div class="steps"><p class="lab">How do you get from 600 people to one average?</p><ol><li>Keep people aged 25 to 55 who work at least 35 hours a week. That leaves 267.</li><li>Set aside the 21 people whose wage is −99. That leaves 246.</li><li>Add up the 246 reported wages. The total is $5,187.54.</li><li>Divide the total by 246.</li></ol><p class="ans">The average is $21.09 an hour, for the 246 people who reported a wage.</p></div>
+</div>
+<div class="comp" id="c-equation"><h3>Numbered equation</h3>
+<p>Give an equation a number when the text comes back to it.</p>
+<div class="eqn"><math display="block"><msub><mtext>wage</mtext><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mtext>education</mtext><mi>i</mi></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub></math><span>(1)</span></div>
+</div>
+<div class="comp" id="c-pinned"><h3>Pinned equation</h3>
+<p>The equation stays beside the text while you read about each part.</p>
+<div class="wide pinrow"><div><p>The bar over the <i>w</i> means “the average of”. You read it as “w bar”.</p><p>The symbol Σ tells you to add things up. Here it adds every reported wage, from the first person to the last. The total is $5,187.54.</p><p>The letter <i>n</i> is how many wages you added. If a −99 slips in, it changes both parts. The total gets smaller, and <i>n</i> gets larger.</p><p>That is why the average falls so far. With all 21 codes included, the total drops to $3,108.54 and <i>n</i> rises to 267.</p></div>
+<aside><div class="pin"><math display="block"><mover><mi>w</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math><dl><dt>w̄</dt><dd>average wage</dd><dt>wᵢ</dt><dd>wage of person i</dd><dt>n</dt><dd>number of reported wages</dd></dl></div></aside></div>
+</div>
+<div class="comp" id="c-warning"><h3>Warning</h3>
+<p>Only where something could really go wrong. One on a page at most.</p>
+<div class="warn"><b>Before you upload this file</b><p>Check whether it contains names, addresses or anything else that could identify a person. If it does, or you aren’t sure, stop and ask whoever is responsible for the data.</p></div>
+</div>
+<div class="comp" id="c-table"><h3>Data table</h3>
+<p>Mark the cell you want readers to notice, and say in the text why.</p>
+<div class="scroll"><table>
+<caption>From Mia’s survey. All three people work full time. Simulated data.</caption>
+<thead><tr><th>person_<wbr>id</th><th>age</th><th>education</th><th class="n">hours_<wbr>per_<wbr>week</th><th class="n">hourly_<wbr>wage</th></tr></thead>
+<tbody><tr><td>12</td><td>37</td><td>college</td><td class="n">40</td><td class="n">15.69</td></tr>
+<tr><td>13</td><td>55</td><td>college</td><td class="n">35</td><td class="n">21.49</td></tr>
+<tr class="odd"><td>14</td><td>25</td><td>secondary</td><td class="n">40</td><td class="n">−99</td></tr></tbody></table></div>
+</div>
+<div class="comp" id="c-remember"><h3>What to remember</h3>
+<p>The one sentence readers should keep. One on a page.</p>
+<p class="remember"><b>What to remember</b>Before you trust an average, look at the smallest and largest values that went into it.</p>
+</div>
+<div class="comp" id="c-oneline"><h3>In one line <small class="opt">Optional</small></h3>
+<p>A summary at the end of a section. Use it on long pages that have no “What to remember”.</p>
+<div class="one"><small>In one line</small>The code ran without a warning, but only the data dictionary could say which values were wages.</div>
+</div>
+<div class="comp" id="c-objectives"><h3>Objectives <small class="opt">Optional</small></h3>
+<p>For a course page or a syllabus. A lesson title that asks a question often does this job already.</p>
+<div class="steps obj"><p class="lab">By the end of this lesson you can</p><ul><li>Find codes that stand for missing answers.</li><li>Leave them out of an average.</li><li>Report how many you left out.</li></ul></div>
+</div>
+<div class="comp" id="c-takeaways"><h3>Key takeaways <small class="opt">Optional</small></h3>
+<p>For the end of a long chapter or a printed handout.</p>
+<div class="steps obj"><p class="lab">Key takeaways</p><ul><li>A code such as −99 is not a wage.</li><li>Python can’t tell the difference.</li><li>Check the smallest and largest values first.</li></ul></div>
+</div>
+</section>
+<section id="try"><h2>To try</h2>
+<p>Readers change one thing and see what happens. Use two of these on a page at most.</p>
+<div class="comp" id="c-slider"><h3>Slider</h3>
+<p>Shows how a result moves as one quantity changes.</p>
+<div class="work" id="slide"><label class="lab" for="slips">How many −99 codes slip into the average? <output id="slipn">0 of 21</output></label>
+<input type="range" id="slips" min="0" max="21" value="0"><div class="ends"><span>none</span><span>all 21</span></div>
+<span class="figure" id="slipm">$21.09</span><span id="slipt">average of 246 numbers, all of them wages</span></div>
+</div>
+<div class="comp" id="c-linked"><h3>Slider with a chart and text</h3>
+<p>The chart and the sentence below it follow the slider.</p>
+<div class="work" id="sixth"><label class="lab" for="w6">Sixth person’s wage <output id="w6o">$20</output></label><input type="range" id="w6" min="0" max="60" value="20">
+<svg viewBox="0 0 600 92" role="img" aria-label="Six wages on a line from 0 to 60 dollars, with the average marked"><line x1="20" y1="58" x2="580" y2="58" stroke="#c5ced6"/><g fill="#8a9baa"><circle cx="169.3" cy="58" r="6"/><circle cx="188" cy="58" r="6"/><circle cx="206.7" cy="58" r="6"/><circle cx="225.3" cy="58" r="6"/><circle cx="244" cy="58" r="6"/></g><circle id="w6d" cx="206.7" cy="58" r="8" fill="#15202b" style="stroke:var(--soft)" stroke-width="2"/><g id="w6m" transform="translate(206.7 0)"><line y1="24" y2="70" stroke="#17558f" stroke-width="2"/><text y="16" text-anchor="middle" id="w6t">average $20.00</text></g><text x="20" y="86">$0</text><text x="580" y="86" text-anchor="end">$60</text></svg></div>
+<p>Five people earn between $16 and $24. If the sixth earns <span class="live" id="w6a">$20</span>, the average of all six is <span class="live" id="w6b">$20.00</span>. (Six made-up wages.)</p>
+</div>
+<div class="comp" id="c-pieces"><h3>Read code piece by piece</h3>
+<p>Works for a LaTeX formula or a prompt too.</p>
+<div class="work" data-walk><p class="lab">Select a piece to see what it does</p><div class="tokens"><button class="token" data-explain="The table of full-time workers aged 25 to 55. It has 267 rows, one for each person.">full_time</button><button class="token" data-explain="Take one column from that table, the hourly wage.">["hourly_wage"]</button><button class="token" data-explain="Add up the numbers and divide by how many there are. The −99 codes are included, because Python sees them as numbers.">.mean()</button></div><p class="explain" aria-live="polite"></p></div>
+</div>
+<div class="comp" id="c-preview"><h3>Write and preview</h3>
+<p>Change the text on one side and watch the other.</p>
+<div class="wide two"><div><label class="lab" for="md">Your Markdown</label><textarea id="md" rows="9" spellcheck="false"># Education and wages
+
+## Rules
+- Full time means **35 hours** a week or more
+- Ages 25 to 55, both included
+- -99 means the wage was not reported</textarea></div><div><p class="lab">Preview</p><div id="mdout" aria-live="polite"><p>The preview needs JavaScript.</p></div></div></div>
+</div>
+<div class="comp" id="c-question"><h3>A question of judgment</h3>
+<p>Every answer gets an explanation. Nothing is scored.</p>
+<fieldset class="quiz"><legend>A report says “average wage $18”. What do you ask first?</legend>
+<div><label><input type="radio" name="quiz"> Which software was used?</label><p><b>Not quite.</b> The tool matters less than who was counted.</p></div>
+<div><label><input type="radio" name="quiz"> Who is in the average, and how many?</label><p class="ok"><b>Yes.</b> The people and the denominator come before the decimals.</p></div>
+<div><label><input type="radio" name="quiz"> Can it show more decimal places?</label><p><b>Not quite.</b> More decimals don’t say whose wages these are.</p></div></fieldset>
+</div>
+<div class="comp" id="c-choice"><h3>Two choices and a number</h3>
+<p>The number and the sentence below it change together. In print, both versions appear.</p>
+<div class="work" id="demo">
+<fieldset class="choice"><legend>How should −99 be read?</legend>
+<label><input type="radio" name="code" value="a" checked> As a wage</label><label><input type="radio" name="code" value="b"> As “not reported”</label></fieldset>
+<div class="result" aria-live="polite"><div class="view a"><span class="figure">$11.64</span><span>average of 267 numbers, 21 of them codes</span></div>
+<div class="view b"><span class="figure">$21.09</span><span>average of 246 reported wages, 21 not reported</span></div></div>
+</div>
+<p class="say a">With the codes read as wages, the average is <span class="live">$11.64</span>. Each code counts as a person earning minus 99 dollars an hour.</p>
+<p class="say b">With the codes left out, the average is <span class="live">$21.09</span>. It describes the 246 people who reported a wage.</p>
+</div>
+</section>
+<section id="compare"><h2>To compare</h2>
+<p>Put two things side by side when the difference is the lesson.</p>
+<div class="comp" id="c-versions"><h3>Two versions</h3>
+<p>Let readers look for the difference before you show it.</p>
+<div class="wide two"><div><p class="lab">Original notes</p><pre>- at least 35 hours a week
+- ages 25 to 55, both included
+<mark class="was">- -99 means wage not reported</mark>- keep the raw file unchanged
+- report how many people</pre></div><div><p class="lab">After an AI tidied them</p><pre>## Sample
+- Full time: at least 35 hours
+- Ages 25 to 55 (inclusive)
+
+## Practice
+- Do not change the raw data
+- Report the number of people</pre></div></div>
+<details class="reveal"><summary>Which rule disappeared?</summary><p>The meaning of −99, now marked in the original. The tidy version looks better and says less.</p></details>
+</div>
+<div class="comp" id="c-change"><h3>A change in a file</h3>
+<p>The colors and signs are the ones readers will meet on GitHub.</p>
+<div class="diff"><div class="codebar"><span>notes.md</span><span>1 line added, 1 line removed</span></div><pre><span class="ln"><b> </b>## Sample</span><span class="ln del"><b>-</b>- Full time: at least 35 hours a week</span><span class="ln add"><b>+</b>- Full time: at least 30 hours a week</span><span class="ln"><b> </b>- Ages 25 to 55 (inclusive)</span></pre></div>
+<p class="cap">The average moves only from $21.09 to $21.05, so the result won’t warn you. The comparison will.</p>
+</div>
+<div class="comp" id="c-places"><h3>Three places</h3>
+<p>Shows how far a change has traveled.</p>
+<div class="wide" id="places"><fieldset class="choice"><legend>What has Mia done so far?</legend><label><input type="radio" name="pl" value="0" checked> Saved the file</label><label><input type="radio" name="pl" value="1"> Committed</label><label><input type="radio" name="pl" value="2"> Pushed</label></fieldset>
+<div class="three" aria-live="polite"><div><b>Her folder</b><span class="st">New line is here</span><p>The file on her computer.</p></div><div><b>GitHub Desktop</b><span class="st">Shown as a change</span><p>The history on her computer.</p></div><div><b>GitHub.com</b><span class="st">Still the old version</span><p>What Sam can see.</p></div></div></div>
+</div>
+<div class="comp" id="c-setup"><h3>Choose your setup</h3>
+<p>Readers see only the instructions that apply to them.</p>
+<div class="tabs"><fieldset><legend class="sr">Where will you run it?</legend><label><input type="radio" name="tab" value="a" checked>Google Colab</label><label><input type="radio" name="tab" value="b">Jupyter</label><label><input type="radio" name="tab" value="c">Just reading</label></fieldset>
+<p class="pa">Click the folder icon on the left, then upload <code>education-wages.csv</code>. Colab removes uploaded files when the session ends, so you will need to upload it again next time.</p><p class="pb">Put <code>education-wages.csv</code> in the same folder as your notebook.</p><p class="pc">You don’t need to install anything. The result is printed under each step.</p></div>
+</div>
+<div class="comp" id="c-approaches"><h3>Two approaches</h3>
+<p>When researchers disagree, show both sides.</p>
+<div class="tabs"><p class="lab">What should you do about the 21 people?</p><fieldset><legend class="sr">Two approaches</legend><label><input type="radio" name="tv" value="a" checked>Leave them out</label><label><input type="radio" name="tv" value="b">Estimate their wages</label></fieldset>
+<p class="pa">It is simple, and anyone can repeat it. The average then describes only the people who answered, so you have to say so.</p><p class="pb">It keeps everyone in the sample. The result then depends on how you made the estimates, so you have to explain the method and show how much it matters.</p></div>
+</div>
+</section>
+<section id="data"><h2>Data and charts</h2>
+<p>Write the values on the chart, so nobody has to read them off an axis.</p>
+<div class="comp" id="c-widechart"><h3>A wide chart</h3>
+<p>It can use the margin as well when it needs the room.</p>
+<figure class="wide"><p class="lab">Average reported hourly wage by education</p><div class="bars"><span>Secondary</span><div class="bar1"><i style="--v:15.56"></i><b>$15.56</b></div><span>College</span><div class="bar1"><i style="--v:18.87"></i><b>$18.87</b></div><span>University</span><div class="bar1"><i style="--v:22.67"></i><b>$22.67</b></div><span>Postgraduate</span><div class="bar1"><i style="--v:26.70"></i><b>$26.70</b></div></div><figcaption>Simulated data, 246 people. The bars compare different people, so they don’t show what more schooling would do for one person.</figcaption></figure>
+</div>
+<div class="comp" id="c-flow"><h3>Who is left in the sample</h3>
+<p>Shows how many people remain after each rule.</p>
+<div class="bars flow"><span>In the survey</span><div class="bar1"><i style="--v:600"></i><b>600</b></div><span>Aged 25 to 55</span><div class="bar1"><i style="--v:392"></i><b>392</b></div><span>At least 35 hours</span><div class="bar1"><i style="--v:267"></i><b>267</b></div><span>Reported a wage</span><div class="bar1"><i style="--v:246"></i><b>246</b></div></div>
+</div>
+<div class="comp" id="c-smalldata"><h3>A few values <small class="opt">Optional</small></h3>
+<p>When there are only a few numbers, show all of them.</p>
+<div class="cells" role="list" aria-label="Six wages"><span role="listitem"><small>01</small>18</span><span role="listitem"><small>02</small>22</span><span role="listitem"><small>03</small>24</span><span role="listitem" class="x"><small>04</small>−99</span><span role="listitem"><small>05</small>16</span><span role="listitem"><small>06</small>20</span></div>
+<p class="cap">Hourly wages in dollars, made up for this example. Person 04 skipped the question.</p>
+</div>
+</section>
+<section id="lookup"><h2>To look up</h2>
+<p>For readers who come back with a problem.</p>
+<div class="comp" id="c-entry"><h3>Reference entry</h3>
+<p>What to do, what you should see, and what to try if it didn’t work.</p>
+<div class="look"><h4>I want to undo a change I already shared</h4><dl><dt>Do this</dt><dd>In GitHub Desktop, open <b>History</b>. Right-click the change, choose <b>Revert changes in commit</b>, then <b>Push origin</b>.</dd><dt>You should see</dt><dd>A new entry that starts with “Revert”. The old text is back.</dd><dt>If not</dt><dd>Check that you are on the right branch.</dd></dl></div>
+</div>
+<div class="comp" id="c-files"><h3>Files</h3>
+<p>Say what is in each file, not only its name.</p>
+<ul class="files"><li><a href="https://econ101.net/course-files/education-wages.csv" download>education-wages.csv</a><span>The survey, 600 people. Simulated.</span></li><li><a href="https://econ101.net/course-files/data-dictionary.md" download>data-dictionary.md</a><span>What each column and code means.</span></li><li><a href="https://econ101.net/course-files/notes-original.md" download>notes-original.md</a><span>Mia’s notes, with every rule.</span></li></ul>
+</div>
+<div class="comp" id="c-code"><h3>Code with the changed step marked</h3>
+<p>The code runs as copied. The marked step is the one the text explains.</p>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="snippet">Copy code</button></div>
+<pre id="snippet">import pandas as pd
+people = pd.read_csv("education-wages.csv")
+
+full_time = people[
+    (people["hours_per_week"] &gt;= 35)
+    &amp; people["age"].between(25, 55)
+]
+print(full_time["hourly_wage"].mean())
+<i># 11.642..., rounds to 11.64</i>
+
+<mark>reported = full_time[
+    full_time["hourly_wage"] != -99
+]
+</mark>print(reported["hourly_wage"].mean())
+<i># 21.087..., rounds to 21.09</i></pre></div>
+</div>
+<div class="comp" id="c-error"><h3>If you get an error</h3>
+<p>Only the errors this code can really cause.</p>
+<details><summary>If you get an error</summary><dl>
+<dt>FileNotFoundError</dt><dd>Python can’t find the file. Check its name, and that it is in the same folder as the notebook. In Colab, upload it first with the folder icon on the left.</dd>
+<dt>KeyError: 'hourly_wage'</dt><dd>The column name doesn’t match. Run <code>print(people.columns)</code> and copy the name exactly.</dd>
+<dt>NameError: name 'people' is not defined</dt><dd>The first lines haven’t run yet. Run the whole cell from the top.</dd></dl></details>
+</div>
+<div class="comp" id="c-commands"><h3>Commands on this page</h3>
+<p>A short list for readers who come back later.</p>
+<div class="scroll"><table><tbody>
+<tr><td>Read a file</td><td><code>pd.read_csv("file.csv")</code></td></tr>
+<tr><td>Keep rows that match</td><td><code>df[df["age"] &gt;= 25]</code></td></tr>
+<tr><td>Leave out a code</td><td><code>df[df["wage"] != -99]</code></td></tr>
+<tr><td>Average, smallest, largest</td><td><code>.mean()</code> <code>.min()</code> <code>.max()</code></td></tr></tbody></table></div>
+</div>
+</section>
+<p class="remember"><b>What to remember</b>If you can’t say what a component helps the reader do, leave it out.</p>
+<nav class="pager" aria-label="Pages"><span><small>Previous</small>A full lesson page</span><span><small>Next</small>The home page</span></nav>
+</main></div>
+<dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
+<input id="query" type="search" placeholder="Try −99 or mean"><div id="results"></div></dialog>
+<dialog id="htmlbox" aria-label="HTML"><form method="dialog"><button>Close</button></form><label for="htmltext">Copy this HTML</label><textarea id="htmltext" rows="12" readonly></textarea></dialog>
+<script>{{js}}</script>
+</body></html>

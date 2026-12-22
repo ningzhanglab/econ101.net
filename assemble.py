@@ -8,6 +8,7 @@ from html import unescape
 
 out = Path("dist")
 shutil.copy("logo.svg", out)
+shutil.copytree("design-system/fonts", out / "design-fonts", dirs_exist_ok=True)
 courses = json.loads(Path("courses.json").read_text())
 from design import font_css, navigation, integrate
 

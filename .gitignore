@@ -4,3 +4,6 @@ dist/
 .courses/
 .sources/
 __pycache__/
+
+# Regenerate the five standalone kit examples locally.
+design-system/Econ101-*.html
