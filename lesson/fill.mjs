@@ -94,26 +94,12 @@ const group = (key, path) => {
         : /^(workflows|reference|glossary|search|about)/.test(path)
           ? "Reference"
           : "Econ101";
-  if (
-    /^(reference|cheatsheet|cheat-sheets|templates|resources|03_Templates|help|walkthroughs|about)/.test(
-      path,
-    )
-  )
-    return "Look it up";
-  return /^(go-deeper|handbooks|deep|projects|02_RA|lessons\/0[45])/.test(path)
-    ? "Advanced"
-    : "Beginner";
+  return "Reference";
 };
-const slugName = (p) =>
-  p
-    .replace(/^\d+[-_]/, "")
-    .replaceAll("-", " ")
-    .replace(/\b\w/, (s) => s.toUpperCase())
-    .replace("Viz", "Charts");
 const namesFor = (key) =>
   key === "hub"
     ? ["Econ101", "Course", "Examples", "Reference"]
-    : ["Beginner", "Advanced", "Look it up"];
+    : ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced", "Examples", "Reference"];
 const inline = new Set(["a", "span", "b", "strong", "button", "label", "small"]);
 // Old layouts kept neighbours apart with styles alone. Give them a visible divider.
 function apart(n, out) {
@@ -150,7 +136,7 @@ const places = (rows) =>
   '<div class="scroll"><table><thead><tr><th>Place</th><th>What you see</th></tr></thead><tbody>' +
   rows.map(([name, cell]) => "<tr><td>" + esc(name) + "</td><td>" + cell + "</td></tr>").join("") +
   "</tbody></table></div>";
-function chapter(key, path, entries, links, title, number) {
+function chapter(key, path, entries, links, title) {
   const current = group(key, path);
   let out =
     '<p class="tool">' +
@@ -160,69 +146,26 @@ function chapter(key, path, entries, links, title, number) {
     "</p>";
   const link = ([p, t]) =>
     '<a class="go" href="' + esc(url(key, p)) + '">' + esc(t) + "</a>";
-  if (number) {
-    out += '<ol class="chapters from-zero">';
-    for (const dir of [
-      ...new Set(
-        entries
-          .filter(([p]) => /^lessons\/\d+-.+\//.test(p))
-          .map(([p]) => p.split("/")[1]),
-      ),
-    ].sort()) {
-      const part = entries.filter(([p]) =>
-        p.startsWith("lessons/" + dir + "/"),
-      );
-      const name = slugName(dir);
-      out +=
-        dir === path.split("/")[1]
-          ? '<li class="now"><b>' +
-            name +
-            '</b><ol class="lessons">' +
-            part
-              .map(([p, t]) => {
-                const no =
-                  t.match(/^\d+\.\d+/)?.[0] ||
-                  p
-                    .split("/")
-                    .slice(1)
-                    .map((s) => parseInt(s))
-                    .join(".");
-                const clean = t.replace(/^\d+\.\d+\s*/, "");
-                return (
-                  "<li" +
-                  (p === path ? ' class="now"' : "") +
-                  '><span class="no">' +
-                  no +
-                  "</span>" +
-                  (p === path
-                    ? "<b>" + esc(clean) + "</b>" + links
-                    : link([p, clean])) +
-                  "</li>"
-                );
-              })
-              .join("") +
-            "</ol></li>"
-          : "<li>" + link([part[0][0], name]) + "</li>";
-    }
-    return out + "</ol>";
-  }
-  // As in the kit, group names are plain labels and only the current group is listed.
-  // The site header already leads to the hub's other groups.
   for (const name of namesFor(key)) {
     const rows = entries.filter(([p]) => group(key, p) === name);
     if (!rows.length || (key === "hub" && name !== current)) continue;
-    if (name !== names[key]) out += '<p class="group">' + name + "</p>";
-    if (name === current)
-      out +=
-        '<ol class="chapters">' +
-        rows
-          .map(([p, t]) =>
-            p === path
-              ? '<li class="now"><b>' + esc(title) + "</b>" + links + "</li>"
-              : "<li>" + link([p, t.replace(/^\d+\.\d+\s+/, "")]) + "</li>",
-          )
-          .join("") +
-        "</ol>";
+    if (name !== names[key]) {
+      const label = name === current ? name : link([rows[0][0], name]);
+      out += '<p class="group">' + label + "</p>";
+    }
+    if (name !== current) continue;
+    const numberedRows = key === "python" && rows.some(([p]) => /^lessons\/\d/.test(p));
+    out += numberedRows ? '<ol class="chapters lessons">' : '<ol class="chapters">';
+    for (const [p, t] of rows) {
+      const match = numberedRows && p.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
+      const prefix = match ? '<span class="no">' + Number(match[1]) + "." + Number(match[2]) + "</span>" : "";
+      const label = t === "Learn" ? "Learning paths" : p === path ? title : t;
+      const clean = match ? label.replace(/^\d+\.\d+\s+/, "") : label;
+      out += p === path
+        ? '<li class="now">' + prefix + "<b>" + esc(clean) + "</b>" + links + "</li>"
+        : "<li>" + prefix + link([p, clean]) + "</li>";
+    }
+    out += "</ol>";
   }
   return out;
 }
@@ -885,7 +828,13 @@ function fill(key, path, entries, pos) {
         "</section>",
     )
     .join("\n");
+  // Examples and Reference are independent of the guided sequence.
+  const sequence = (p) => {
+    const name = group(key, p);
+    return key !== "hub" && ["Examples", "Reference"].includes(name) ? name : "course";
+  };
   const pager = [entries[pos - 1], entries[pos + 1]]
+    .map((item) => item && sequence(item[0]) === sequence(path) ? item : null)
     .map((item, i) =>
       item
         ? "<span><small>" +
@@ -901,7 +850,7 @@ function fill(key, path, entries, pos) {
   const crumb = [
     ...new Set([
       names[key],
-      number ? "Part " + number.split(".")[0] : group(key, path),
+      group(key, path),
     ]),
   ].join(" / ");
   const headingText = number
@@ -944,7 +893,7 @@ function fill(key, path, entries, pos) {
   const suffix = source.slice(source.indexOf("</nav>\n</main>"));
   let page =
     prefix +
-    chapter(key, path, entries, links, title, number) +
+    chapter(key, path, entries, links, title) +
     '\n</nav></aside>\n<main id="lesson">\n<header class="intro">\n<p class="crumbs">' +
     esc(crumb) +
     "</p>\n<h1>" +

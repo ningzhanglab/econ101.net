@@ -74,46 +74,88 @@ def catalogue(key, folder):
 
 
 def course_order(key, folder, pages):
-    """Order and group pages by the learning paths in the course's own catalog."""
-    file = folder / "econ101.catalog.json"
-    if key == "hub" or not file.is_file():
+    """A page has one sidebar home even if several learning paths use it."""
+    if key == "hub":
         return pages
-    data = json.loads(file.read_text(encoding="utf-8"))
+    file = folder / "econ101.catalog.json"
+    data = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    groups = ("Overview", "Quick Start", "Beginner", "Intermediate",
+              "Advanced", "Examples", "Reference")
+    homes = {}
+
+    def assign(group, paths):
+        for path in paths:
+            homes.setdefault(path, (group, len(homes)))
 
     def page(path):
         path = path.split("#")[0]
         return path + "index.html" if path.endswith("/") else path
 
-    known = {item["id"]: page(item["path"]) for item in data["items"]}
-    listed = list(known.values())
-    maps = ["index.html", "00_Start_Here/index.html", "00_Start_Here/Learn.html", "learn.html", "learn/index.html", "lessons/index.html"]
-    begin = maps + [known[i] for name in ("quick", "beginner") for i in data["paths"][name]]
-    deeper = [known[i] for name in ("intermediate", "advanced") for i in data["paths"][name]]
-    more = re.compile(r"(go-deeper|deep|handbooks|projects|learn/|01_Setup_Guides|02_RA_Workflows)")
-    last = re.compile(r"(about|license|changelog|downloads|resources)")
+    # Explicit landing pages and exceptions take precedence over reused exercises.
+    assign("Overview", ["index.html"])
+    if key == "python":
+        assign("Quick Start", ["lessons/index.html"])
+        # Keep numbered chapters together, including lessons used in multiple paths.
+        for part, group in enumerate(("Quick Start", "Beginner", "Intermediate",
+                                      "Intermediate", "Advanced", "Advanced")):
+            assign(group, sorted(p for p, _ in pages if p.startswith(f"lessons/{part:02}-")))
+        assign("Examples", ["projects/index.html"])
+        assign("Reference", ["reference/index.html", "reference/cheat-sheet.html",
+                             "reference/errors.html", "topics/index.html"])
+    elif key == "github":
+        assign("Quick Start", ["course.html"])
+        assign("Beginner", ["learn.html"])
+        assign("Examples", ["examples.html", "lessons/practice.html"])
+        assign("Reference", ["help.html", "topics.html", "lessons/ai-prompts.html"])
+    elif key == "ai":
+        assign("Quick Start", ["00_Start_Here/index.html", "00_Start_Here/Quick_Start.html",
+                               "00_Start_Here/First_Task_In_15_Minutes.html"])
+        assign("Beginner", ["00_Start_Here/Learn.html"])
+        assign("Intermediate", ["01_Setup_Guides/index.html", "01_Setup_Guides/Choose_Your_Tools.html",
+                                "01_Setup_Guides/Privacy_And_Data.html", "02_RA_Workflows/index.html"])
+        assign("Examples", ["03_Templates/Examples.html", "walkthroughs/worked-example.html"])
+        assign("Reference", ["03_Templates/Reference.html", "03_Templates/Cheat_Sheet.html",
+                             "00_Start_Here/Troubleshooting.html", "03_Templates/Prompt_Library.html",
+                             "00_Start_Here/Glossary.html", "00_Start_Here/Topics.html"])
+    elif key == "markdown":
+        assign("Beginner", ["learn/index.html"])
+        assign("Advanced", ["deep/index.html"])
+        assign("Examples", ["examples/index.html", "start-here/exercises/index.html"])
+        assign("Reference", ["reference/index.html", "cheat-sheets/simple/index.html",
+                             "cheat-sheets/advanced/index.html", "start-here/troubleshooting/index.html",
+                             "start-here/glossary/index.html", "topics/index.html"])
+    elif key == "latex":
+        assign("Quick Start", ["first-document/index.html", "setup/index.html"])
+        assign("Beginner", ["learn/index.html", "learn/path/index.html"])
+        assign("Advanced", ["go-deeper/index.html"])
+        assign("Examples", ["examples/index.html"])
+        assign("Reference", ["cheatsheet/index.html", "learn/troubleshooting/index.html",
+                             "reference/commands/index.html", "reference/glossary/index.html"])
 
-    def place(entry):
-        rel = entry[0]
-        if rel in begin:
-            group, rank = "Beginner", begin.index(rel)
-        elif rel in deeper:
-            group, rank = "Advanced", deeper.index(rel)
-        elif rel.startswith(("00_Start_Here/", "lessons/0")) and not re.search("Topics|Glossary|Troubleshooting", rel):
-            group, rank = "Beginner", len(begin)
-        elif more.match(rel):
-            group, rank = "Advanced", len(deeper)
-        else:
-            group, rank = "Look it up", listed.index(rel) if rel in listed else len(listed)
-            if last.match(rel):
-                rank += len(listed) + 1
-        # Numbered lessons read 0.1, 0.2 and so on, as their contents list shows.
-        if key == "python" and re.match(r"lessons/\d", rel):
-            return group, (0, len(maps), rel)
-        return group, (["Beginner", "Advanced", "Look it up"].index(group), rank, "")
-
-    placed = [(entry, *place(entry)) for entry in pages]
-    placed.sort(key=lambda x: x[2])  # stable: equal ranks keep the earlier order
-    return [[*entry, group] for entry, group, _ in placed]
+    items = data.get("items", [])
+    known = {item["id"]: page(item["path"]) for item in items}
+    assign("Examples", sorted(p for p, _ in pages if p.startswith(
+        ("examples/", "projects/", "03_Templates/Example_"))))
+    for group, name in zip(groups[1:5], ("quick", "beginner", "intermediate", "advanced")):
+        assign(group, (known[i] for i in data.get("paths", {}).get(name, [])))
+    if key == "ai":
+        for group, slugs in [
+            ("Beginner", "start first-hour asking-well checking ground-rules mistakes"),
+            ("Intermediate", "choose-tools privacy chat-project sources literature-review writing"),
+            ("Advanced", "coding-agent data-and-code replication"),
+        ]:
+            assign(group, (f"walkthroughs/{slug}.html" for slug in slugs.split()))
+    for item in items:
+        level = item.get("level", "").title()
+        kind = item["kind"]
+        if kind == "example":
+            assign("Examples", [known[item["id"]]])
+        elif level in groups[2:5] and (kind in ("lesson", "topic") or item["path"].startswith(("learn/part-", "handbooks/"))):
+            assign(level, [known[item["id"]]])
+    # Unlisted supporting pages still remain reachable.
+    assign("Reference", (p for p, _ in pages))
+    ordered = sorted(pages, key=lambda row: (groups.index(homes[row[0]][0]), homes[row[0]][1]))
+    return [[p, title, homes[p][0]] for p, title in ordered]
 
 
 def native_order(folder):
@@ -136,7 +178,7 @@ def native_order(folder):
 def local_index(key, folder):
     """Titles and headings for a standalone edition, which has no server index."""
     out = []
-    for rel, _ in catalogue(key, folder):
+    for rel, *_ in catalogue(key, folder):
         for r in records(key, rel, (folder / rel).read_text(), rel):
             if r["h"]:
                 out.append({**r, "x": ""})
