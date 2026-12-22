@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is one of these people being paid? · Econ101</title>
+<script>document.documentElement.classList.add("js")</script>
+<style>{{css}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#lesson">Skip to text</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar"><div class="in">
+<a class="brand" href="https://econ101.net/">econ<span>101</span></a>
+<nav class="site" aria-label="Site"><a href="https://econ101.net/start/">Story</a><a href="https://econ101.net/guides/" aria-current="true">Tools</a><a href="https://econ101.net/course/">Course</a><a href="https://econ101.net/reference/">Reference</a></nav>
+<div class="tools">
+<button id="menu" >{{list}}<span>Menu</span></button>
+<button id="search" aria-label="Search this page">{{search}}<span>Search this page</span></button>
+<button id="focus" aria-label="Focus mode" aria-pressed="false">{{focus}}<span>Focus</span></button>
+<button id="print" aria-label="Print">{{print}}<span>Print</span></button>
+</div></div></header>
+<div class="page">
+<aside id="rail"><nav aria-label="Contents">
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p>
+<p class="group">Beginner</p>
+<ol class="chapters">
+<li>How did the computer get this number?</li>
+<li>Who is in this average?</li>
+<li class="now"><b>What is one of these people being paid?</b><div id="links">{{contents}}</div></li>
+<li>Do people with more education earn more here?</li>
+<li>Can someone else read my chart?</li>
+<li>Did the AI compute what I asked?</li>
+<li>Does this mean education raises wages?</li>
+</ol>
+<p class="group">Advanced</p><p class="group">Look it up</p>
+</nav></aside>
+<main id="lesson">
+<header class="intro">
+<p class="crumbs"><a href="https://econ101.net/python/">Python</a> / Beginner / Chapter 3</p>
+<h1>What is one of these people being paid?</h1>
+<p class="lede">An assistant says full-time workers aged 25 to 55 earn $11.64 an hour on average. Find out why it is wrong, and fix it.</p>
+<p class="need"><a href="https://econ101.net/course-files/education-wages.csv" download>Download the data</a><a href="https://econ101.net/course-files/data-dictionary.md" download>Data dictionary</a><a href="#code">Skip to the code</a></p>
+</header>
+
+<section id="rows" data-aliases="-99 missing code data dictionary not reported">
+<h2>Look at three rows</h2>
+<div class="scroll"><table>
+<caption>From Mia’s survey. All three people work full time. Simulated data.</caption>
+<thead><tr><th>person_<wbr>id</th><th>age</th><th>education</th><th class="n">hours_<wbr>per_<wbr>week</th><th class="n">hourly_<wbr>wage</th></tr></thead>
+<tbody><tr><td>12</td><td>37</td><td>college</td><td class="n">40</td><td class="n">15.69</td></tr>
+<tr><td>13</td><td>55</td><td>college</td><td class="n">35</td><td class="n">21.49</td></tr>
+<tr class="odd"><td>14</td><td>25</td><td>secondary</td><td class="n">40</td><td class="n">−99</td></tr></tbody></table></div>
+<p>Look at person 14. Nobody earns minus 99 dollars an hour. Before you read on, what do you think happened?</p>
+<details><summary>What happened</summary><p>The survey asked everyone about their wage, and person 14 didn’t answer. Whoever built the file had to put something in that cell, so they typed −99.</p></details>
+<div class="row">
+<aside class="note" data-key="dict"><button>Data dictionary</button>The note that says what each column and each code means. Look for it before you look at the numbers.</aside>
+<p>A person who reads the <button class="anchor" data-key="dict">data dictionary</button> knows that −99 means “not reported”. Python doesn’t read the note. It sees a number, and it averages numbers.</p>
+</div>
+</section>
+
+<section id="average" data-aliases="mean filter exclude 11.64 21.09">
+<h2>Change one thing</h2>
+<p>There are 267 people in this average, and 21 of them have a wage of −99. Leave those codes out and watch the result.</p>
+<div class="work" id="demo">
+<fieldset class="choice"><legend>How should −99 be read?</legend>
+<label><input type="radio" name="code" value="a" checked> As a wage</label><label><input type="radio" name="code" value="b"> As “not reported”</label></fieldset>
+<div class="result" aria-live="polite"><div class="view a"><span class="figure">$11.64</span><span>average of 267 numbers, 21 of them codes</span></div>
+<div class="view b"><span class="figure">$21.09</span><span>average of 246 reported wages, 21 not reported</span></div></div>
+</div>
+<div class="row">
+<details class="branch"><summary><small>Side path</small>Is it fine to leave people out?</summary>
+<p>For a first look, yes. But the average now describes only the 246 people who answered, so say that next to the number.</p>
+<details><summary>Go deeper: who is missing?</summary><p>Count the missing wages in each group. Here 9 of the 57 people with secondary education didn’t report one, and none of the 57 postgraduates. What remains leans towards people with more schooling.</p></details></details>
+<div aria-live="polite"><p class="say a">With the codes read as wages, the average is <span class="live">$11.64</span>. Each code counts as a person earning minus 99 dollars an hour.</p>
+<p class="say b">With the codes left out, the average is <span class="live">$21.09</span>. It describes the 246 people who reported a wage.</p>
+<p>Same data, same question, and almost ten dollars apart. Neither version gives an error.</p></div>
+</div>
+</section>
+
+<section id="code" data-aliases="python pandas between mean code">
+<h2>See it in the code</h2>
+<p>Put <code>education-wages.csv</code> in the same folder as your notebook, then run this in one cell. You can also read it here without running it.</p>
+<div class="row">
+<aside class="note" data-key="neq"><button>!= means “is not equal to”</button>This step keeps the rows whose wage is anything other than −99. The original table stays as it was.</aside>
+<p>The first part picks out the full-time workers and gives the wrong average. The fix is the marked step, which <button class="anchor" data-key="neq">keeps only reported wages</button>.</p>
+</div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="snippet">Copy code</button></div>
+<pre id="snippet">import pandas as pd
+people = pd.read_csv("education-wages.csv")
+
+full_time = people[
+    (people["hours_per_week"] &gt;= 35)
+    &amp; people["age"].between(25, 55)
+]
+print(full_time["hourly_wage"].mean())
+<i># 11.642..., rounds to 11.64</i>
+
+<mark>reported = full_time[
+    full_time["hourly_wage"] != -99
+]
+</mark>print(reported["hourly_wage"].mean())
+<i># 21.087..., rounds to 21.09</i></pre></div>
+<details><summary>If you get an error</summary><dl>
+<dt>FileNotFoundError</dt><dd>Python can’t find the file. Check its name, and that it is in the same folder as the notebook. In Colab, upload it first with the folder icon on the left.</dd>
+<dt>KeyError: 'hourly_wage'</dt><dd>The column name doesn’t match. Run <code>print(people.columns)</code> and copy the name exactly.</dd>
+<dt>NameError: name 'people' is not defined</dt><dd>The first lines haven’t run yet. Run the whole cell from the top.</dd></dl></details>
+<p class="remember"><b>What to remember</b>Before you trust an average, look at the smallest and largest values that went into it.</p>
+</section>
+
+<section id="try" data-aliases="min max practice exercise">
+<h2>Try it</h2>
+<p>Use <code>.min()</code>, for example <code>full_time["hourly_wage"].min()</code>, before and after the fix. What would have warned you?</p>
+<details><summary>Compare your answer</summary><p>The smallest value is −99 before the fix and 9.90 after it. A negative wage is the warning. The largest value, 31.62, is the same both times, so checking only the top of the range would have missed the problem.</p></details>
+</section>
+<section id="commands" data-aliases="cheat sheet reference commands"><h2>Commands on this page</h2>
+<div class="scroll"><table><tbody>
+<tr><td>Read a file</td><td><code>pd.read_csv("file.csv")</code></td></tr>
+<tr><td>Keep rows that match</td><td><code>df[df["age"] &gt;= 25]</code></td></tr>
+<tr><td>Leave out a code</td><td><code>df[df["wage"] != -99]</code></td></tr>
+<tr><td>Average, smallest, largest</td><td><code>.mean()</code> <code>.min()</code> <code>.max()</code></td></tr></tbody></table></div>
+<p class="ui"><a href="https://econ101.net/python/reference/pandas.html">All pandas commands</a></p></section>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small>Who is in this average?</span><span><small>Next</small>Do people with more education earn more here?</span></nav>
+</main></div>
+<dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
+<input id="query" type="search" placeholder="Try −99 or mean"><div id="results"></div></dialog>
+<script>{{js}}</script>
+</body></html>

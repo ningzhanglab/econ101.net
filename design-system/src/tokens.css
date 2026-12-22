@@ -1,0 +1,10 @@
+/* The only place colors, type sizes, widths and spacing are defined. */
+/* --soft is the panel background. Default: neutral gray. Other tested choices: warm gray #f5f4f0, cool gray #f3f6f8. */
+:root{
+--paper:#fdfdfd;--surface:#fff;--ink:#15202b;--body:#2a3540;--muted:#586572;--rule:#dfe4e8;--field:#7b8894;
+--blue:#17558f;--pale:#e9f1f8;--soft:#f4f4f4;--alert:#9c420c;--alert-bg:#fcefe3;--good:#1b6650;--good-bg:#e4f2ec;
+--book:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",monospace;
+--t-h1:42px;--t-h2:26px;--t-lede:21px;--t-body:19px;--t-ui:15px;--t-small:13px;--t-figure:56px;
+--outline:230px;--column:660px;--gap:56px;--side:236px;
+--s1:8px;--s2:16px;--s3:24px;--s4:60px;--radius:8px}
+@media(max-width:859px){:root{--s4:46px;--t-h1:32px;--t-h2:24px;--t-lede:19px;--t-body:18px;--t-figure:46px}}

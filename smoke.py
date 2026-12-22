@@ -53,6 +53,7 @@ def results(page):
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     for width in (320, 390, 768, 1024, 1150, 1440):
+        print("Checking width", width, flush=True)
         page = browser.new_page(viewport={"width": width, "height": 920}, reduced_motion="reduce")
         page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -63,11 +64,17 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth") <= width, (name, width)
             assert page.locator("econ-reader .topbar").is_visible()
             assert page.locator("econ-reader #opening h1").is_visible()
+            if name:
+                assert page.locator('econ-reader[data-design="2.4"]').evaluate("e=>e.shadowRoot.querySelectorAll('#progress').length") == 1, (name,width)
+                assert page.locator("econ-reader .prog").count() == 0
+                assert page.locator("econ-reader .topbar").evaluate("e=>getComputedStyle(e).position") == "sticky"
+            else:
+                assert page.locator("econ-reader[data-design]").count() == 0
             text = page.locator("econ-reader #opening").inner_text()
             assert "min read" not in text and "By the end" not in text, name
             assert page.locator("econ-reader .topnav a").all_inner_texts() == ["Story", "Tools", "Course", "Reference"]
             page.locator("#focusBtn").click()
-            assert page.locator("econ-reader[focused]").count() == 1
+            assert page.locator("econ-reader[focused]").count() == 1, (name,width)
             page.locator("#focusBtn").click()
             if width < 1300:
                 page.locator("[data-open-outline]").click()
@@ -93,6 +100,17 @@ with sync_playwright() as pw:
         note = page.locator(".x-side").first.bounding_box()
         text = page.locator("#step-1 > p").first.bounding_box()
         assert (note["x"] >= text["x"] + text["width"]) == (width >= 1100), (width, note, text)
+        # Approved term notes are paired on desktop and opt-in on phones.
+        term = page.locator('button[data-key="dictionary"]')
+        definition = page.locator('aside[data-key="dictionary"]')
+        assert definition.is_visible() == (width >= 1100)
+        term.click()
+        assert definition.is_visible() and term.get_attribute("aria-pressed") == "true"
+        if width >= 1100:
+            paragraph = term.locator("..").bounding_box()
+            assert definition.bounding_box()["x"] >= paragraph["x"] + paragraph["width"] - 1
+        page.keyboard.press("Escape")
+        assert definition.is_visible() == (width >= 1100)
         # The slider swaps precomputed averages.
         slider = page.locator(".x-people input")
         slider.fill(str(FACTS["missing"]))
@@ -120,7 +138,7 @@ with sync_playwright() as pw:
             page.locator(".chart select").select_option("2002")
             assert page.locator('g[data-year="2002"] circle:visible').count() == 142
         for anchor in ("part1", "part3", "review"):
-            assert page.locator("#" + anchor).count() == 1
+            assert page.locator("#" + anchor).count() == 1, (name,width)
         page.goto(base + "workflows/#task-7")
         assert page.locator("#task-7").is_visible()
         # Keyboard: skip link, radio arrows and search results.
@@ -132,12 +150,14 @@ with sync_playwright() as pw:
         page.locator("econ-reader .skip").focus()
         page.keyboard.press("Enter")
         assert page.evaluate("document.querySelector('econ-reader').shadowRoot.activeElement?.tagName") == "H1"
+        page.locator("econ-reader #search").click()
         page.locator("econ-reader #q").fill("citation undefined")
         page.wait_for_selector("econ-reader .results a:not(.all)")
         page.keyboard.press("Enter")
         page.wait_for_url("**/latex/learn/troubleshooting/#bibliography")
         # Top-bar search.
         page.goto(base + "guides/")
+        page.locator("econ-reader #search").click()
         lookup = page.locator("econ-reader #q")
         for query, want in QUERIES.items():
             lookup.fill(query)

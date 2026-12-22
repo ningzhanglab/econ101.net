@@ -1,0 +1,215 @@
+# Econ101 Design Specification
+
+Version 2.4, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+
+This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
+
+## 1. Principles
+
+The site should feel simple, confident and restrained. Usefulness comes first.
+
+1. **Help the reader get something done.** Every element should help readers find, do or check something. If you can't say which, remove it.
+2. **Keep common tools in plain sight.** Don't move them into a menu to make a page look cleaner.
+3. **Remove what isn't useful.** Simplicity is not a reason to remove what is.
+
+An earlier draft built the home page around one huge number and a lot of empty space. The owner rejected it because it put style ahead of use. Don't return to that direction.
+
+## 2. Who the pages are for
+
+Readers are social science students and researchers with no technical background. Experienced users come back to look things up. Page text is in plain American English.
+
+## 3. Page types in this kit
+
+| File | Use |
+|---|---|
+| `Econ101-Starter.html` | Blank lesson page. Start here. |
+| `Econ101-Lesson.html` | Beginner lesson, sections not numbered |
+| `Econ101-Lesson-Numbered.html` | Advanced lesson, sections numbered 4.1.1, 4.1.2 |
+| `Econ101-Home.html` | Home page |
+| `Econ101-Library.html` | All 40 components, each with a Copy HTML button |
+
+### Home page
+
+On a desktop, readers can start without scrolling.
+
+1. Title and one sentence.
+2. Site search, with real examples as the placeholder.
+3. Beside the search, a way in for newcomers: "$11.64. Would you publish it?" The number stays black, so the color doesn't give away the answer.
+4. **Choose a tool.** One row for each tool, with its use and two links, Start and Look it up.
+5. **Fix a problem.** Six common problems and a link to the rest.
+6. The course and the finished examples.
+
+### Lesson page
+
+- The title is no wider than the text (660px). A long title wraps onto two lines of similar length. Don't shorten a good title to fit one line.
+- Links to the files the lesson needs come right after the introduction, with a link that skips to the code.
+- **Code must run exactly as copied**, including imports and loading the data. Results in comments match the text.
+- "If you get an error" follows the code. List only the errors this code can cause.
+- "Commands on this page" closes the lesson for readers who return.
+- Every lesson has previous and next links.
+
+## 4. Headings and numbering
+
+| Level | Example | Treatment |
+|---|---|---|
+| Part | 4 Regression | One item in the contents list. Only the current part is expanded. Other parts link to their first lesson. |
+| Lesson | 4.1 | Its own page. A light gray number comes before the title. |
+| Section | 4.1.1 | `<section>` with an `<h2>`. The number is generated. |
+| Smaller heading | none | `<h3>`. Not numbered, not in the contents list. |
+
+- The contents list has no arrows and nothing to fold. Beginner and advanced pages use the same style.
+- Beginner chapters are numbered 1, 2, 3 in the contents list, and their sections have no numbers. Use 4.1.x for advanced courses and handbooks, which readers cite and search.
+- Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
+- Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
+- To refer to a section in the text, write `{{no:section-id}}`. The build fills in the number.
+- Links use the section's `id`, so they still work after sections are renumbered.
+- Search accepts a section number such as 4.1.3.
+
+## 5. Typography
+
+| Use | Typeface and weight | Desktop | Phone |
+|---|---|---|---|
+| Page title | Source Serif 4, 620 | 42px | 32px |
+| Section heading (`h2`) | Source Serif 4, 640 | 26px | 24px |
+| Smaller heading (`h3`) | Source Serif 4, 640 | 21px | 21px |
+| Smallest heading (`h4`) | Inter, 600 | 17px | 17px |
+| Introduction | Source Serif 4, 400 | 21px | 19px |
+| Body text | Source Serif 4, 400, line height 1.65 | 19px | 18px |
+| What to remember | Source Serif 4, 400 | 24px | 21px |
+| Key number | Source Serif 4, 500 | 56px | 46px |
+| Interface, tables, panels | Inter, 400 | 15px | 15px |
+| Margin notes | Inter, 400 | 14px | 14px |
+| Contents list | Inter, 400 | 14px | 15px in the menu |
+| Breadcrumbs, small labels | Inter, 400 | 13px | 13px |
+| Code | JetBrains Mono, 400 | 15px | 13px |
+
+- All three typefaces ship with the site. Pages make no outside font requests.
+- Ligatures are off in code, so `!=` looks the way readers must type it.
+- The introduction is upright, not italic. When italics are needed, load the real italic font. Don't let the browser slant the regular one.
+- Don't use small labels in all capitals.
+
+## 6. Color
+
+Each color has one meaning.
+
+| Color | Meaning | Value | Light version |
+|---|---|---|---|
+| Blue | You can select this, or you are here | `#17558f` | `#e9f1f8` |
+| Rust | Something is wrong here | `#9c420c` | `#fcefe3` |
+| Green | This has been corrected | `#1b6650` | `#e4f2ec` |
+
+| Neutral | Value |
+|---|---|
+| Page | `#fdfdfd` |
+| Panels and code | `#f4f4f4` |
+| Headings | `#15202b` |
+| Body text | `#2a3540` |
+| Secondary text | `#586572` |
+| Dividing lines | `#dfe4e8` |
+| Control borders | `#7b8894` |
+| Chart bars | `#4d6679` |
+
+- Color never carries meaning alone. Words say the same thing.
+- Don't use rust or green before a question is answered. They give the answer away.
+- A selected option has a dark border. It doesn't use blue, rust or green.
+- Charts use gray-blue. Blue is kept for things readers can select.
+- **One exception:** a file comparison uses GitHub's red and green with plus and minus signs, because readers will see the same thing on GitHub.
+- The five tools don't get colors of their own.
+- Neutral gray is the owner's choice for panels. `src/tokens.css` lists two tested alternatives.
+
+## 7. Layout
+
+| Element | Size |
+|---|---|
+| Contents list | 230px |
+| Text | 660px |
+| Margin | 236px |
+| Between text and margin | 56px |
+| Between sections | 60px, or 46px on phones |
+| Right column on the home page | 340px |
+
+| Screen width | Layout |
+|---|---|
+| 1300px and up | Contents, text and margin |
+| 1100 to 1299px | Contents move into the menu |
+| 860 to 1099px | Margin items move into the text |
+| Under 860px | Phone layout |
+
+- The header stays at the top of the screen.
+- The phone menu holds Story, Tools, Course, Reference and the contents of the current course.
+- Panels are separated by a light gray background, with no border and no shadow.
+- When the contents list is longer than the screen, it scrolls to keep the current section in view.
+
+## 8. Components
+
+The library groups them by purpose. New components go into one of these groups.
+
+| Group | Components |
+|---|---|
+| In the margin | A term, A whole paragraph, Think first, Common mistake, Side path, A small chart, *A whole section, More practice, Connections* |
+| In the text | Basic text, Definition, Word card, Worked example, Numbered equation, Pinned equation, Warning, Data table, What to remember, *In one line, Objectives, Key takeaways* |
+| To try | Slider, Slider with a chart and text, Read code piece by piece, Write and preview, A question of judgment, Two choices and a number |
+| To compare | Two versions, A change in a file, Three places, Choose your setup, Two approaches |
+| Data and charts | A wide chart, Who is left in the sample, *A few values* |
+| To look up | Reference entry, Files, Code with the changed step marked, If you get an error, Commands on this page |
+
+The seven components in italics are optional. A regular lesson usually doesn't need them.
+
+### Limits
+
+- Two components from "To try" on a page at most.
+- One margin item in a section at most. Use either Think first or Common mistake on a page, not both.
+- One of each on a page at most: Side path, Warning, Definition, What to remember.
+- Anything readers need to get the right answer belongs in the text, not in the margin.
+
+### Behavior
+
+- **Notes.** Selecting a term or its note keeps the pair highlighted. Escape releases it. On narrow screens the note opens below its paragraph.
+- **Choices.** Options sit in one joined row, on phones too. The sentence below changes with the choice.
+- **Folds.** Everything that opens and closes in the text uses the same small triangle.
+- **Code.** Mark only the step the text explains. Don't add full syntax coloring. Sample code should fit a 390px screen without sideways scrolling.
+- **Tables.** Horizontal lines only. Keep the column that matters visible on a phone. Wide tables scroll inside their own box.
+- **Images.** Large images shrink to the text width. Every image needs alternative text, or an empty `alt` if it is decorative.
+- **Charts.** Write the values on the chart, beside the bars.
+- **Questions.** Every answer gets an explanation. Nothing is scored.
+- **Data.** Label simulated data next to the data. Every number must be reproducible.
+
+### Not used
+
+Reading times, completion rates, a key number repeated in the margin, decorative illustrations, gradients, shadows on panels, and decorative animation. Short transitions and smooth scrolling turn off when a reader's system asks for reduced motion.
+
+## 9. Accessibility and resilience
+
+- Everything works with a keyboard, and focus is always visible.
+- Text contrast is at least 4.5 to 1. Control borders are at least 3 to 1.
+- Main controls are about 44px high on phones.
+- Without JavaScript, the text, notes, contents list and both results of a choice remain readable, and buttons that would do nothing are hidden.
+- In print, folds open, notes follow the paragraph they explain, both results appear, and navigation is left out.
+- In scripts, attach focus events with `addEventListener("focusin", …)`. Assigning `element.onfocusin` doesn't work in Chrome.
+
+## 10. Before you accept a change
+
+- [ ] `python3 build.py` runs without an error.
+- [ ] `python3 tests/check.py` passes. It checks every page at eight widths from 320 to 1440px, pastes each component into the starter page, and tries long content, no JavaScript and section numbers.
+- [ ] On a desktop, a first-time visitor can find the right tool without scrolling.
+- [ ] A visitor with a problem can reach an answer in two clicks.
+- [ ] Every code sample runs as the page describes and gives the result shown.
+- [ ] You have looked at the page on a phone and in print preview.
+
+The checks above don't replace readers. The kit has not been tried with students yet.
+
+## 11. Moving the kit into econ101.net
+
+These problems were found in the site at commit `f2a40ba`. Check each one again before you fix it.
+
+1. The $11.64 on the home page should be 26px, but the lesson shell reduces it to 19px.
+2. Introductions appear in a slanted regular font, because `font_css()` in `design.py` loads no italic.
+3. On phones, course pages have no link to Story, Course or Reference.
+4. At 390px, 15 of the 24 code blocks in Python 2.4 need sideways scrolling.
+5. The header scrolls away. On a phone the GitHub guide is about 49 screens long, so search is out of reach.
+6. Python pages still have green links and buttons.
+
+Two decisions are still open. The recommendation comes first.
+
+- **Color scheme.** Offer light mode only for now and remove the switch on the Markdown and LaTeX pages, or support dark mode in all five courses.
+- **Where the kit lives.** Keep it in the main site as `design-system/`, or in a separate repository.

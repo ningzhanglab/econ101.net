@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Page title] · Econ101</title>
+<script>document.documentElement.classList.add("js")</script>
+<style>{{css}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#lesson">Skip to text</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="bar"><div class="in">
+<a class="brand" href="https://econ101.net/">econ<span>101</span></a>
+<nav class="site" aria-label="Site"><a href="https://econ101.net/start/">Story</a><a href="https://econ101.net/guides/" aria-current="true">Tools</a><a href="https://econ101.net/course/">Course</a><a href="https://econ101.net/reference/">Reference</a></nav>
+<div class="tools">
+<button id="menu" >{{list}}<span>Menu</span></button>
+<button id="search" aria-label="Search this page">{{search}}<span>Search this page</span></button>
+<button id="focus" aria-label="Focus mode" aria-pressed="false">{{focus}}<span>Focus</span></button>
+<button id="print" aria-label="Print">{{print}}<span>Print</span></button>
+</div></div></header>
+<div class="page">
+<aside id="rail"><nav aria-label="Contents">
+<p class="tool">[Tool]</p><p class="toolq">[The question this tool answers]</p>
+<p class="group">Beginner</p>
+<ol class="chapters">
+<li class="now"><b>[This page]</b><div id="links">{{contents}}</div></li>
+<li>[Next page]</li>
+</ol>
+<p class="group">Advanced</p><p class="group">Look it up</p>
+</nav></aside>
+<main id="lesson">
+<header class="intro">
+<p class="crumbs">[Tool] / Beginner / Chapter 1</p>
+<h1>[A question your reader would ask?]</h1>
+<p class="lede">[One or two sentences. What went wrong, and what will the reader find out?]</p>
+</header>
+
+<!-- One <section> for each step. Give it an id and an <h2>. The contents list and search use them. -->
+<section id="look">
+<h2>[Look at something real]</h2>
+<p>[Start with one row, one note or one number.]</p>
+<!-- Paste a component from Econ101-Library.html here. -->
+</section>
+<section id="change">
+<h2>[Change one thing]</h2>
+<p>[Say what to change, and what to watch.]</p>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<p>[One task that asks for a decision.]</p>
+<details><summary>Compare your answer</summary><p>[The answer, and the reason for it.]</p></details>
+<p class="remember"><b>What to remember</b>[One sentence.]</p>
+</section>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small>[Title]</span><span><small>Next</small>[Title]</span></nav>
+</main></div>
+<dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
+<input id="query" type="search" placeholder="Try −99 or mean"><div id="results"></div></dialog>
+<script>{{js}}</script>
+</body></html>

@@ -3,7 +3,7 @@
 The build uses the supplied template's CSS and toolbar, then builds course navigation from actual HTML titles. The example lesson, placeholder numbers and demo economics exercise are excluded.
 
 - Edit the shared behavior in reader.js. It is compiled with its tokens in build.py.
-- Edit shell.css for the isolated layout and native.css for the existing editors and lesson text.
+- The hub homepage alone keeps the original template.html and shell.css. Other readers use design-system/src through kit.py. kit.css and kit-content.css bridge the shadow root and legacy content. native.css retains compatibility with editors. Changes to shared design require owner approval.
 - search-engine.js ranks results. The integrated site loads /search-index.json; a standalone snapshot embeds its own titles, headings and catalog aliases.
 - The shell shows breadcrumbs, the page title and one lead sentence. It adds no reading times, objectives or margin cards; a page's own content stays where it is.
 - All original article nodes stay in light DOM so original listeners, formulas, exercises, copy controls and links can keep working. Without JavaScript, the original course remains readable.
