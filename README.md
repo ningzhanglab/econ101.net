@@ -54,7 +54,7 @@ A push to main or a manual main build runs all checks. Only after success, a sep
 
 In Pages select deploy as the production branch, enable automatic production deployments, leave the root directory and build command blank and serve the repository root (/). The legacy main homepage remains a fallback. Check /start/, /course/, /reference/, /ai/ and /search/ after switching. To refresh the deployment, run Integrated textbook on main. To roll back, restore the previous working deployment in Pages, then revert the source change on main.
 
-## Approved reading design (2.8.2)
+## Approved reading design (2.8.3)
 
 The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 40 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
 

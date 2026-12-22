@@ -60,15 +60,60 @@ def catalogue(key, folder):
         doc = f.read_text()
         title = html.unescape(re.search("<title>(.*?)</title>", doc, re.S)[1]).strip()
         title = re.split(
-            " [–—|] | - Markdown for Research Notes| - LaTeX for Academic Writing",
+            " [–—|] | · GitHub for Research| - Markdown for Research Notes| - LaTeX for Academic Writing",
             title,
         )[0]
+        if key == "github" and rel == "course.html":
+            title = "Practice simulator"
         pages.append([rel, title])
     pages.sort(key=lambda p: (p[0] != "index.html", p[0]))
     if key == "ai":
         order = native_order(folder)
         pages.sort(key=lambda p: order.get(p[0], len(order)))
-    return pages
+    return course_order(key, folder, pages)
+
+
+def course_order(key, folder, pages):
+    """Order and group pages by the learning paths in the course's own catalog."""
+    file = folder / "econ101.catalog.json"
+    if key == "hub" or not file.is_file():
+        return pages
+    data = json.loads(file.read_text(encoding="utf-8"))
+
+    def page(path):
+        path = path.split("#")[0]
+        return path + "index.html" if path.endswith("/") else path
+
+    known = {item["id"]: page(item["path"]) for item in data["items"]}
+    listed = list(known.values())
+    maps = ["index.html", "00_Start_Here/index.html", "00_Start_Here/Learn.html", "learn.html", "learn/index.html", "lessons/index.html"]
+    begin = maps + [known[i] for name in ("quick", "beginner") for i in data["paths"][name]]
+    deeper = [known[i] for name in ("intermediate", "advanced") for i in data["paths"][name]]
+    more = re.compile(r"(go-deeper|deep|handbooks|projects|learn/|01_Setup_Guides|02_RA_Workflows)")
+    last = re.compile(r"(about|license|changelog|downloads|resources)")
+
+    def place(entry):
+        rel = entry[0]
+        if rel in begin:
+            group, rank = "Beginner", begin.index(rel)
+        elif rel in deeper:
+            group, rank = "Advanced", deeper.index(rel)
+        elif rel.startswith(("00_Start_Here/", "lessons/0")) and not re.search("Topics|Glossary|Troubleshooting", rel):
+            group, rank = "Beginner", len(begin)
+        elif more.match(rel):
+            group, rank = "Advanced", len(deeper)
+        else:
+            group, rank = "Look it up", listed.index(rel) if rel in listed else len(listed)
+            if last.match(rel):
+                rank += len(listed) + 1
+        # Numbered lessons read 0.1, 0.2 and so on, as their contents list shows.
+        if key == "python" and re.match(r"lessons/\d", rel):
+            return group, (0, len(maps), rel)
+        return group, (["Beginner", "Advanced", "Look it up"].index(group), rank, "")
+
+    placed = [(entry, *place(entry)) for entry in pages]
+    placed.sort(key=lambda x: x[2])  # stable: equal ranks keep the earlier order
+    return [[*entry, group] for entry, group, _ in placed]
 
 
 def native_order(folder):

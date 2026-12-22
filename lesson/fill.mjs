@@ -17,6 +17,8 @@ const find = (n, tag) => nodes(n, (x) => x.tagName === tag)[0];
 const byClass = (n, c) => nodes(n, (x) => has(x, c))[0];
 const text = (n) => n?.value ?? kids(n).map(text).join("");
 const label = (n) => text(n).replace(/¶/g, "").replace(/\s+/g, " ").trim();
+// A heading without the number box that some old layouts put in front of it.
+const headline = (n) => label({ childNodes: kids(n).filter((c) => !has(c, "num")) });
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -80,7 +82,10 @@ const skipClasses =
   "finder topbar code-bar headerlink anchorjs-link sidebar pager foot toc quarto-title-meta title-block-header md-content__button md-code__nav md-clipboard code-copy-button done-row kicker top-links x-filter search crumb eyebrow md-path series".split(
     " ",
   );
+// Set from the course catalog. The patterns below serve pages without one.
+const placed = new Map();
 const group = (key, path) => {
+  if (placed.has(key + "/" + path)) return placed.get(key + "/" + path);
   if (key === "hub")
     return path.startsWith("course/")
       ? "Course"
@@ -109,6 +114,42 @@ const namesFor = (key) =>
   key === "hub"
     ? ["Econ101", "Course", "Examples", "Reference"]
     : ["Beginner", "Advanced", "Look it up"];
+const inline = new Set(["a", "span", "b", "strong", "button", "label", "small"]);
+// Old layouts kept neighbours apart with styles alone. Give them a visible divider.
+function apart(n, out) {
+  if (n.tagName === "p") {
+    // A row of links and nothing else.
+    const links = kids(n).map((c, i) => [c, out[i]]).filter(([c]) => c.tagName && label(c));
+    const words = kids(n).filter((c) => !c.tagName).map(text).join("").replace(/[·\s]/g, "");
+    if (words || links.length < 2 || !links.every(([c]) => c.tagName === "a")) return null;
+    return "<p>" + links.map(([, t]) => t.trim()).join(" · ") + "</p>";
+  }
+  if (!["div", "nav", "section"].includes(n.tagName)) return null;
+  const parts = kids(n).map((c, i) => [c, out[i]]).filter(([c, t]) => c.nodeName !== "#comment" && (c.tagName || text(c).trim()) && t.trim());
+  if (parts.length < 2 || !parts.every(([c]) => inline.has(c.tagName))) return null;
+  return "<p>" + parts.map(([, t]) => t.trim()).join(" · ") + "</p>";
+}
+// One row of a screen picture for each thing the reader would see.
+function seen(n) {
+  if (!n.tagName) return text(n).trim() ? [esc(text(n).trim())] : [];
+  if (["svg", "button", "style"].includes(n.tagName) || has(n, "doc-name")) return [];
+  if (has(n, "files")) return ["Files: " + kids(n).map(label).filter(Boolean).map(esc).join(", ")];
+  if (has(n, "history")) return ["History: " + kids(n).map(label).filter(Boolean).map(esc).join("; ")];
+  if (has(n, "tabs")) return nodes(n, (e) => has(e, "on")).map((e) => "Open tab: " + esc(label(e)));
+  if (has(n, "seg")) return [kids(n).map(label).filter(Boolean).map(esc).join(": ")].filter(Boolean);
+  if (n.tagName === "pre") {
+    const lines = nodes(n, (e) => has(e, "ln"));
+    return (lines.length ? lines.map(text) : text(n).split("\n")).filter((t) => t.trim()).map((t) => "<code>" + esc(t.trim()) + "</code>");
+  }
+  if (nodes(n, (e) => ["div", "p", "pre", "ul", "ol", "li", "figure"].includes(e.tagName)).length)
+    return kids(n).flatMap(seen);
+  const parts = kids(n).map(label).filter(Boolean);
+  return parts.length ? [parts.map(esc).join(kids(n).every((c) => c.tagName || !text(c).trim()) ? " · " : " ")] : [];
+}
+const places = (rows) =>
+  '<div class="scroll"><table><thead><tr><th>Place</th><th>What you see</th></tr></thead><tbody>' +
+  rows.map(([name, cell]) => "<tr><td>" + esc(name) + "</td><td>" + cell + "</td></tr>").join("") +
+  "</tbody></table></div>";
 function chapter(key, path, entries, links, title, number) {
   const current = group(key, path);
   let out =
@@ -178,7 +219,7 @@ function chapter(key, path, entries, links, title, number) {
           .map(([p, t]) =>
             p === path
               ? '<li class="now"><b>' + esc(title) + "</b>" + links + "</li>"
-              : "<li>" + link([p, t]) + "</li>",
+              : "<li>" + link([p, t.replace(/^\d+\.\d+\s+/, "")]) + "</li>",
           )
           .join("") +
         "</ol>";
@@ -221,9 +262,25 @@ function fill(key, path, entries, pos) {
     return s;
   };
   const anchor = (s) => (claim(s) ? '<span id="' + esc(s) + '"></span>' : "");
+  const anchorOf = (s) => (s ? '<span id="' + esc(s) + '"></span>' : "");
   const code = (v) => "<pre>" + esc(v) + "</pre>";
   const sim = key === "github" && path === "course.html";
   const convertOptional = (n) => (n ? convert(n) : "");
+  // Notes become kit components. SPEC.md allows one Definition, one Warning and one
+  // Think first or Common mistake on a page; later ones read as ordinary text.
+  const spent = new Set();
+  const once = (name) => !spent.has(name) && spent.add(name);
+  const inside = (list) => list.map(convert).join("").trim();
+  const block = (html) => (/^<(p|ul|ol|div|pre|table|details)\b/.test(html) ? html : "<p>" + html + "</p>");
+  const plainNote = (title, html) => "<p><b>" + title + "</b></p>" + block(html);
+  const definition = (title, html) =>
+    once("definition") ? '<div class="def"><small>Definition</small><b>' + title + "</b>" + block(html) + "</div>" : "<p><b>" + title + ".</b> " + html + "</p>";
+  const aside = (name, question, prompt, html) => {
+    const fold = "<details><summary>" + prompt + "</summary>" + block(html) + "</details>";
+    return once("side")
+      ? '<div class="row"><aside class="side"><small>' + name + '</small><p class="q">' + question + "</p>" + fold + "</aside></div>"
+      : "<p><b>" + name + ".</b> " + question + "</p>" + fold;
+  };
   function convert(n) {
     const tag = n.nodeName;
     if (
@@ -235,6 +292,8 @@ function fill(key, path, entries, pos) {
       tag === "p" &&
       (/^(Next|Previous) ·/.test(label(n)) ||
         / \/ \d+ of \d+$/.test(label(n)) ||
+        /^LaTeX for Academic Writing \/ /.test(label(n)) ||
+        / \/ .*· (Beginner|Intermediate|Advanced) \d+ of \d+$/.test(label(n)) ||
         (key === "latex" && label(n).endsWith(" →") && kids(n).length === 1))
     )
       return "";
@@ -428,7 +487,10 @@ function fill(key, path, entries, pos) {
       const fragment = serializeOuter(n);
       if (/<(?:style|script|nav|footer|header)\b|\son\w+=/i.test(fragment))
         throw Error("Unexpected widget markup: " + file);
-      return fragment.replace(/ style="[^"]*"/g, "");
+      return fragment
+        .replace(/ style="[^"]*"/g, "")
+        .replace(/<span class="[a-z]{1,2}\d?">([^<]*)<\/span>/g, "$1")
+        .replace(/(<\/(?:button|span|label)>)\s*(?=<(?:button|span|label)\b)/g, "$1 · ");
     }
     if (tag === "input" && attr(n, "type") === "checkbox")
       return serializeOuter(n);
@@ -482,22 +544,75 @@ function fill(key, path, entries, pos) {
       );
     }
     if (key === "github" && has(n, "board"))
-      return (
-        "<details><summary>What changed in each place?</summary>" +
-        nodes(n, (e) => has(e, "pane"))
-          .map(
-            (e) =>
-              "<p><strong>" +
-              esc(label(find(e, "figcaption"))) +
-              "</strong></p>" +
-              kids(e)
-                .filter((c) => c.tagName !== "figcaption")
-                .map(convert)
-                .join(""),
-          )
-          .join("") +
-        "</details>"
+      return places(
+        nodes(n, (e) => has(e, "pane")).map((e) => {
+          const head = find(e, "figcaption");
+          const chips = nodes(head, (c) => c.tagName === "span").map(label);
+          const here = chips.includes("This step");
+          const rows = kids(e).filter((c) => c !== head).flatMap(seen);
+          const notes = chips.slice(1).filter((c) => c && c !== "This step");
+          return [chips[0] + (here ? " (you act here)" : ""), [...notes.map((c) => (c === "Out of date" ? c : "Branch: " + esc(c))), ...rows].join("<br>")];
+        }),
       );
+    if (has(n, "page-margin")) {
+      const title = esc(attr(n, "data-title")), kind = attr(n, "data-kind"), html = inside(kids(n));
+      if (kind === "term") return definition(title, html);
+      if (kind === "myth") return aside("Common mistake", title, "Why not?", html);
+      return "<p><b>" + title + ".</b> " + html + "</p>";
+    }
+    if (key === "github" && has(n, "note") && has(n, "term")) {
+      const word = find(n, "b");
+      const rest = kids(n).filter((c) => c !== word && !has(c, "lbl"));
+      return definition(esc(label(word)), inside(rest).replace(/^:\s*/, ""));
+    }
+    if (key === "github" && has(n, "m-myth"))
+      return aside("Common mistake", "“" + esc(label(byClass(n, "claim"))) + "”", "Why not?", inside(kids(byClass(n, "body"))));
+    if (key === "github" && has(n, "m-question"))
+      return aside("Think first", esc(label(find(n, "p"))), "One answer", inside(kids(find(find(n, "details"), "div"))));
+    if (key === "github" && has(n, "m-connect")) return "";
+    if (key === "github" && has(n, "outlined") && label(byClass(n, "lbl")).startsWith("By the end"))
+      return '<div class="steps obj"><p class="lab">' + esc(label(byClass(n, "lbl"))) + "</p><ul>" + inside(kids(find(n, "ol") || find(n, "ul"))) + "</ul></div>";
+    if (has(n, "admonition") || (key === "ai" && has(n, "callout"))) {
+      const head = byClass(n, "admonition-title") || byClass(n, "callout-label");
+      if (head) {
+        const html = inside(kids(n).filter((c) => c !== head)), title = esc(label(head));
+        if ((has(n, "warning") || has(n, "warn")) && once("warning"))
+          return anchor(id(n)) + '<div class="warn"><b>' + title + "</b>" + block(html) + "</div>";
+        return anchor(id(n)) + plainNote(title, html);
+      }
+    }
+    if (key === "github" && has(n, "state-row"))
+      return places(
+        kids(n).filter((e) => e.tagName).map((e) => [
+          label(find(e, "strong")),
+          esc(label({ childNodes: kids(e).filter((c) => c.tagName !== "strong") })),
+        ]),
+      );
+    if (key === "github" && has(n, "oneline"))
+      return (
+        '<div class="one"><small>In one line</small>' +
+        kids(n).filter((c) => c.tagName !== "b" || label(c) !== "In one line").map(convert).join("") +
+        "</div>"
+      );
+    if (key === "github" && has(n, "check") && find(n, "fieldset")) {
+      const answer = nodes(find(n, "details"), (e) => e.tagName === "p").map(convert).join(" ").replace(/<\/?p[^>]*>/g, "");
+      return (
+        '<p><b>Quick check</b></p><fieldset class="quiz"><legend>' + esc(label(find(n, "legend"))) + "</legend>" +
+        nodes(n, (e) => e.tagName === "label")
+          .map((l) => {
+            const input = find(l, "input"),
+              ok = attr(input, "value") === attr(n, "data-answer");
+            return (
+              '<div><label><input type="radio" name="' + esc(attr(input, "name")) + '"> ' + esc(label(l)) + "</label><p" +
+              (ok ? ' class="ok"><b>Yes.</b> ' : "><b>Not quite.</b> ") + answer + "</p></div>"
+            );
+          })
+          .join("") +
+        "</fieldset>"
+      );
+    }
+    if (key === "github" && has(n, "places") && byClass(n, "place"))
+      return places(nodes(n, (e) => has(e, "place")).map((e) => [label(find(e, "b")), esc(label(nodes(e, (c) => c.tagName === "span")[0]))]));
     if (key === "github" && has(n, "launch-panel")) return "";
     if (key === "github" && has(n, "chapter"))
       return anchor(id(n)) + kids(n).map(convert).join("");
@@ -581,6 +696,10 @@ function fill(key, path, entries, pos) {
     }
     const parts = kids(n).map(convert);
     let inner = parts.join("");
+    if (key !== "hub") {
+      const divided = apart(n, parts);
+      if (divided) return anchorOf(ident) + divided;
+    }
     // Keep the heading inside the Quarto anchor for the exercise loader.
     // Only top-level lesson sections belong to the kit's contents list.
     if (key === "python" && tag === "section" && ident)
@@ -592,6 +711,8 @@ function fill(key, path, entries, pos) {
       return (
         '<div class="scroll"><table' + mark + ">" + inner + "</table></div>"
       );
+    // A link that a script used to fill has nothing to show.
+    if (tag === "a" && !inner.trim()) return anchorOf(ident);
     if (
       tag === "a" &&
       attr(n, "href") &&
@@ -622,7 +743,7 @@ function fill(key, path, entries, pos) {
         : "";
       return "<" + tag + mark + span + ">" + inner + "</" + tag + ">";
     }
-    const block = [
+    const block_ = [
       "section",
       "div",
       "article",
@@ -631,11 +752,14 @@ function fill(key, path, entries, pos) {
       "aside",
       "form",
     ].includes(tag);
+    const loose = block_ && key !== "hub" && kids(n).some((c) => (c.tagName ? inline.has(c.tagName) || c.tagName === "code" || c.tagName === "em" : text(c).trim()));
+    if (loose && inner.trim() && !/<(p|div|ul|ol|dl|pre|table|details|h[1-6]|blockquote|fieldset|figure|aside|form|section|label|input|textarea|select|button)\b/.test(inner))
+      inner = "<p>" + inner.trim() + "</p>";
     return (
       (ident ? "<span" + mark + "></span>" : "") +
-      (block ? "\n" : "") +
+      (block_ ? "\n" : "") +
       inner +
-      (block ? "\n" : "")
+      (block_ ? "\n" : "")
     );
   }
   const blocks = [];
@@ -681,8 +805,11 @@ function fill(key, path, entries, pos) {
     const step = key === "github" && has(n, "step") && find(n, "h3");
     if (n.tagName === "section" && (direct || step) && !has(n, "versions")) {
       const h = direct || step;
-      blocks.push({ heading: h, slug: id(n) || id(h) });
-      for (const c of kids(n))
+      // What comes before the heading belongs to the section above it.
+      const before = direct && key === "github" ? kids(n).slice(0, kids(n).indexOf(h)) : [];
+      blocks.push(...before);
+      blocks.push({ heading: h, slug: id(n) || id(h), step: step && attr(n, "data-step") });
+      for (const c of kids(n).slice(before.length))
         if (c !== h && !(step && has(c, "step-text"))) blocks.push(c);
         else if (step && has(c, "step-text"))
           blocks.push(...kids(c).filter((e) => !has(e, "step-head")));
@@ -702,13 +829,21 @@ function fill(key, path, entries, pos) {
         ...kids(byClass(n, "hero")).filter((e) => e.tagName === "p"),
         ...kids(n).filter((e) => !has(e, "hero")),
       );
+    } else if (
+      key === "github" &&
+      ["div", "section", "article"].includes(n.tagName) &&
+      !attr(n, "data-widget") &&
+      find(n, "h2")
+    ) {
+      blocks.push({ raw: anchor(id(n)) });
+      kids(n).forEach(split);
     } else blocks.push(n);
   }
   kids(article).forEach(split);
   let intro = "";
   for (const b of blocks) {
     if (b.heading) {
-      const name = label(b.heading) || title;
+      const name = (b.step ? "Step " + b.step + ": " : "") + (headline(b.heading) || title);
       const target = claim(b.slug) || claim("topic-" + ++seq);
       sections.push({ target, name, html: anchor(id(b.heading)) });
       continue;
@@ -731,7 +866,7 @@ function fill(key, path, entries, pos) {
       });
   }
   if (key === "github" && path === "index.html")
-    sections[0].html += component("places");
+    (sections.find((s) => s.target === "start") || sections[0]).html += component("places");
   const links =
     '<div id="links">' +
     sections
@@ -944,6 +1079,7 @@ for (const [key, items] of Object.entries(books)) {
   const entries = items.filter(
     ([p]) => p !== "workflows.html" || key !== "github",
   );
+  for (const [p, , g] of entries) if (g) placed.set(key + "/" + p, g);
   entries.forEach(([p], i) => {
     if (key !== "hub" || p !== "index.html") fill(key, p, entries, i);
   });
