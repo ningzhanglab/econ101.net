@@ -5,7 +5,7 @@ import hashlib, json, sys, zipfile
 def package(out):
     out.mkdir(parents=True, exist_ok=True)
     files = [Path(p) for p in (
-        'lesson/fill.mjs', 'lesson/standalone.py',
+        'lesson/fill.mjs', 'lesson/standalone.py', 'lesson/strict.py',
         'public/exercises.js', 'design-system/build.py', 'design-system/VERSION',
         'design-system/README.md','design-system/SPEC.md','design-system/AGENTS.md')]
     for folder in ['src', 'fonts', 'logo']:
@@ -16,7 +16,7 @@ def package(out):
         functions=source[source.index('def catalogue('):source.index('def local_index(')]
         info=zipfile.ZipInfo('lesson/build.py')
         info.create_system=3
-        bundle.writestr(info,'import os, re, html\n'+functions)
+        bundle.writestr(info,'import json, os, re, html\n'+functions)
         for p in files:
             if p.is_file():
                 info = zipfile.ZipInfo(p.as_posix())

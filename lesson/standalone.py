@@ -3,6 +3,7 @@ from pathlib import Path
 import json, re, shutil, subprocess, sys
 from urllib.parse import urlsplit, unquote
 from build import catalogue
+from strict import Kit
 
 key, source, output = sys.argv[1:]
 source, output = Path(source), Path(output)
@@ -19,6 +20,11 @@ if key == 'github':
             shutil.copy2(source/name,dest/name)
 else:
     shutil.copytree(source,dest)
+# MkDocs builds do not copy the catalog, which sets the page order.
+for place in (source, source.parent, source.parent.parent):
+    if (place/'econ101.catalog.json').is_file():
+        shutil.copy2(place/'econ101.catalog.json',dest/'econ101.catalog.json')
+        break
 if not (dest/'index.html').is_file():
     sys.exit('Run the native course build first')
 subprocess.run([sys.executable,'design-system/build.py'],check=True)
@@ -29,6 +35,7 @@ shutil.copytree('design-system/fonts',dest/'design-fonts',dirs_exist_ok=True)
 def template(s):
     return re.findall(r'<(?:style|script)>.*?</(?:style|script)>',s,re.S)
 approved = [template(Path('design-system/Econ101-'+name+'.html').read_text()) for name in ('Starter','Lesson-Numbered')]
+kit = Kit()
 for f in dest.rglob('*.html'):
     if 'downloads' in f.relative_to(dest).parts and f!=dest/'downloads/index.html': continue
     s=f.read_text()
@@ -48,6 +55,8 @@ for f in dest.rglob('*.html'):
     s=re.sub(r'((?:href|src)=")(/[^"]*)"',link,s)
     if template(s) not in approved or s.count('<nav class="pager"')!=1 or re.search(r'<footer|<link[^>]*stylesheet|data-local-reader|<econ-reader',s):
         raise ValueError(f'Unexpected page design: {f}')
+    if kit.problems(s):
+        raise ValueError(f'Not in the template: {f}: '+', '.join(kit.problems(s)))
     for src in re.findall(r'<script[^>]+src="([^"]+)"',s):
         if not urlsplit(src).scheme and not (f.parent/unquote(urlsplit(src).path)).is_file():
             raise ValueError(f'{f}: missing activity script {src}')

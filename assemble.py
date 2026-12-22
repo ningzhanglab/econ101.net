@@ -110,15 +110,19 @@ for name, data in catalogs.items():
 # Install the shell only on reading pages, never inside student downloads.
 books = {key: catalogue(key, out / key) for key in courses}
 books["hub"] = catalogue("hub", out)
-# Course units read in teaching order, not alphabetically.
-taught = [
-    slug + "/index.html"
-    for round_ in ("check", "analyze", "own")
-    for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
-]
-books["hub"].sort(
-    key=lambda p: taught.index(p[0].removeprefix("course/units/")) if p[0].startswith("course/units/") else -1
-)
+# The hub reads in teaching order, not alphabetically.
+taught = ["index.html", "start/index.html", "guides/index.html", "course/index.html"]
+for round_ in ("check", "analyze", "own"):
+    taught.append("course/" + round_ + "/index.html")
+    taught += [
+        "course/units/" + slug + "/index.html"
+        for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
+    ]
+taught += [p + "/index.html" for p in ("course/teach", "examples", "examples/income-life", "conversation", "read", "reference", "workflows", "glossary", "search", "about")]
+unplaced = [p[0] for p in books["hub"] if p[0] not in taught]
+if unplaced:
+    raise SystemExit("Give these hub pages a place in the reading order: " + ", ".join(unplaced))
+books["hub"].sort(key=lambda p: taught.index(p[0]))
 # Keep the stable URL for cached HTML. Fresh documents must always load
 # the matching reader, even when a browser still has an older script.
 reader = bundle("hub", books).encode("utf-8")
@@ -136,6 +140,20 @@ for part in (r"<title>.*?</title>", main):
     assert count == 1, part
 home.write_text(page.replace('href="https://econ101.net/', 'href="/'))
 subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
+
+# Nothing that the template does not have may reach a reader.
+from lesson.strict import Kit
+
+kit = Kit()
+foreign = []
+for f in sorted(out.rglob("*.html")):
+    rel = f.relative_to(out)
+    if ("downloads" in rel.parts and f.name != "index.html") or rel.as_posix() == "github/workflows.html":
+        continue
+    foreign += [f"{rel}: {problem}" for problem in kit.problems(f.read_text())]
+if foreign:
+    raise SystemExit("Not in the template:\n" + "\n".join(foreign))
+
 
 class Links(HTMLParser):
     def __init__(self):
