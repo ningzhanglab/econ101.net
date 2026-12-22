@@ -1,6 +1,6 @@
 # Econ101 design ownership
 
-The owner approved design-system/ version 2.4 for reading pages. The root homepage has its own approved layout. Do not replace it with the kit's Home example.
+The owner approved design-system/ version 2.8 for reading pages. The root homepage has its own approved layout. Do not replace it with the kit's Home example.
 
 For content work, keep the approved design fixed. Select and combine components from the library, supply content and use documented options. Do not edit shared CSS, scripts, tokens, icons, typography, layouts or navigation, add overrides or create competing widgets. Request missing functionality from the hub maintainer. Only perform a design change with explicit owner authorization. These rules apply to course snapshots as well.
 

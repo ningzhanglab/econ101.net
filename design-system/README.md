@@ -1,4 +1,4 @@
-# Econ101 Template Kit 2.4
+# Econ101 Template Kit 2.8
 
 Double-click any of the five HTML files to open it. You don't need to install anything or be online.
 
@@ -52,6 +52,10 @@ Lists, quotations, smaller headings and keys (`<kbd>`) are standard HTML and nee
 - A page can have several numbered notes, but each pair needs its own `data-key`.
 - If a page has several sets of options (A question of judgment, Choose your setup, Two approaches), give each set its own `name`. If it has several code samples, give each its own `id` and point `data-copy` to it.
 - To use your own data in a slider, change the numbers in `src/components.js` too.
+
+## Logo
+
+The header logo and the browser tab icon come from `logo/`. Replace `econ101-logo.svg` or `favicon.svg` and run `build.py` to change them on every page. The folder also has white and black versions and app icons.
 
 ## Change the style
 
