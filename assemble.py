@@ -3,14 +3,14 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
-import json, re, shutil
+import hashlib, json, re, shutil, subprocess, sys
 from html import unescape
 
 out = Path("dist")
 shutil.copy("logo.svg", out)
 shutil.copytree("design-system/fonts", out / "design-fonts", dirs_exist_ok=True)
 courses = json.loads(Path("courses.json").read_text())
-from design import font_css, navigation, integrate
+from design import font_css, navigation
 
 (out / "reader.css").write_text(font_css(out) + Path("src/reader.css").read_text())
 for page in out.rglob("*.html"):
@@ -44,7 +44,7 @@ for name in courses:
             # which also appears in its inline search configuration.
             html = re.sub(rf'(["\'])/{re.escape(courses[name]["repo"])}(?=[/"\'])', rf"\1/{name}", html)
             html = re.sub(r'(href|src)="/(assets|stylesheets|javascripts)/', rf'\1="/{name}/\2/', html)
-        html = integrate(html, name, f == root / "index.html")
+
         f.write_text(html)
     sitemap = root / "sitemap.xml"
     if sitemap.exists():
@@ -119,16 +119,18 @@ taught = [
 books["hub"].sort(
     key=lambda p: taught.index(p[0].removeprefix("course/units/")) if p[0].startswith("course/units/") else -1
 )
-(out / "textbook.js").write_text(bundle("hub", books))
-for page in out.rglob("*.html"):
-    if "downloads" in page.parts and "python" in page.parts:
-        continue
-    if page.name == "404.html":
-        continue
-    doc = page.read_text().replace(
-        "</head>", '<script defer data-textbook src="/textbook.js"></script></head>', 1
-    )
-    page.write_text(doc)
+# Keep the stable URL for cached HTML. Fresh documents must always load
+# the matching reader, even when a browser still has an older script.
+reader = bundle("hub", books).encode("utf-8")
+script = "textbook-" + hashlib.sha256(reader).hexdigest()[:16] + ".js"
+(out / script).write_bytes(reader)
+(out / "textbook.js").write_bytes(reader)
+home = out / "index.html"
+home.write_text(home.read_text().replace("</head>", f'<script defer data-textbook src="/{script}"></script></head>', 1))
+
+# Only the homepage uses the old reader. Fill exact compiled kit pages elsewhere.
+subprocess.run([sys.executable, "design-system/build.py"], check=True)
+subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
 
 class Links(HTMLParser):
     def __init__(self):
@@ -168,7 +170,7 @@ for record in index:
     if not target.is_file():
         errors.add(f"search index: missing {record['u']}")
 for f, p in pages.items():
-    if f.name == "404.html" or "downloads" in f.relative_to(out).parts:
+    if f.name in ("404.html",) or "downloads" in f.relative_to(out).parts:
         continue
     for ref in p.refs:
         url = urlsplit(urljoin("/" + f.relative_to(out).as_posix(), ref))
