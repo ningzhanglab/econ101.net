@@ -574,7 +574,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Overview</a></p><p class="group"><a class="go" href="/python/lessons/">Quick Start</a></p><p class="group"><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group"><a class="go" href="/python/projects/">Examples</a></p><p class="group">Reference</p><ol class="chapters"><li><a class="go" href="/python/reference/">Reference</a></li><li class="now"><b>Python cheat sheet</b><div id="links"><a href="#overview">Overview</a><a href="#cheat-python">Python</a><a href="#load">Open and look</a><a href="#select">Select</a><a href="#clean">Clean</a><a href="#summarize">Summarize</a><a href="#join">Join and reshape</a><a href="#chart">Chart and save</a><a href="#errors">When it fails</a></div></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group">Overview</p><p class="group">Quick Start</p><p class="group">Beginner</p><p class="group">Intermediate</p><p class="group">Advanced</p><p class="group">Examples</p><p class="group">Reference</p><ol class="chapters"><li><a class="go" href="/python/reference/">Reference</a></li><li class="now"><b>Python cheat sheet</b><div id="links"><a href="#overview">Overview</a><a href="#cheat-python">Python</a><a href="#load">Open and look</a><a href="#select">Select</a><a href="#clean">Clean</a><a href="#summarize">Summarize</a><a href="#join">Join and reshape</a><a href="#chart">Chart and save</a><a href="#errors">When it fails</a></div></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -605,7 +605,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>Short reminders with their imports. Replace <code>d</code>, the column names and the file name with yours. Print it with your browser’s print command; the printed version fits on one or two A4 pages.</p>
-<span id="0fa32f09"></span>
+<span id="02e5870c"></span>
 
 
 <span id="cb1"></span>
@@ -618,7 +618,7 @@ d = pd.DataFrame({&quot;group&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;b&quot
 </section>
 <section id="cheat-python"><h2>Python</h2>
 
-<span id="764b107f"></span>
+<span id="7c6a18c2"></span>
 
 
 <span id="cb2"></span>
@@ -646,7 +646,7 @@ big: 3</pre></div>
 <section id="load"><h2>Open and look</h2>
 
 <p><code>pd.read_csv(&quot;data/file.csv&quot;)</code>, <code>pd.read_excel(...)</code>, <code>pd.read_stata(...)</code>.</p>
-<span id="b87e01d5"></span>
+<span id="72c3a965"></span>
 
 
 <span id="cb4"></span>
@@ -673,7 +673,7 @@ dtype: object
 </section>
 <section id="select"><h2>Select</h2>
 
-<span id="d238dd0b"></span>
+<span id="0afec491"></span>
 
 
 <span id="cb6"></span>
@@ -688,7 +688,7 @@ both = d[(d[&quot;year&quot;] == 2007) &amp; (d[&quot;group&quot;] == &quot;b&qu
 </section>
 <section id="clean"><h2>Clean</h2>
 
-<span id="0c891809"></span>
+<span id="f04b9f85"></span>
 
 
 <span id="cb7"></span>
@@ -707,7 +707,7 @@ print(d[&quot;clean&quot;].isna().sum(), d[&quot;clean&quot;].mean())</pre></div
 </section>
 <section id="summarize"><h2>Summarize</h2>
 
-<span id="864bbe01"></span>
+<span id="5818bc38"></span>
 
 
 <span id="cb9"></span>
@@ -728,7 +728,7 @@ b         2      1   3.0</pre></div>
 </section>
 <section id="join"><h2>Join and reshape</h2>
 
-<span id="60d66b6c"></span>
+<span id="1f1b95a0"></span>
 
 
 <span id="cb11"></span>
@@ -744,7 +744,7 @@ long = wide.reset_index().melt(id_vars=&quot;group&quot;, var_name=&quot;year&qu
 </section>
 <section id="chart"><h2>Chart and save</h2>
 
-<span id="9795d82f"></span>
+<span id="15d4934a"></span>
 
 
 <span id="cb12"></span>
