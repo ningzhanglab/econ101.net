@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Choose what to do with if, and repeat a step for every item with a for loop.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/03-decisions-repetition.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/03-decisions-repetition.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/01-basics/02-lists-dictionaries.html">1.2 Lists and dictionaries</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/02-lists-dictionaries.html">1.2 Lists and dictionaries</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="choose-between-two-messages"></span>
-
+<div id="choose-between-two-messages">
 <h3>Choose between two messages</h3>
 <p>A <strong>condition</strong> is a test that evaluates to True or False. <code>if</code> runs its indented block when the test is True; <code>else</code> runs the other block. A block is a group of lines belonging together. The colon begins the block, and four leading spaces indent each line inside it.</p>
 <span id="cell-004"></span>
@@ -644,10 +645,8 @@ else:
 
 
 <p>The output selects “At least 70 years.” <code>&gt;=</code> includes equality. Change the value to 70 and then to 69 to test the boundary; restore the cell before running the remaining worked examples.</p>
-
-
-<span id="repeat-one-operation"></span>
-
+</div>
+<div id="repeat-one-operation">
 <h3>Repeat one operation</h3>
 <p>A <strong>loop</strong> repeats instructions. <code>for</code> takes each item in a list in order, gives it a temporary name, and runs the indented block. Here each invented life expectancy receives a gap from 80 years. The line after the loop is not indented, so it runs once.</p>
 <span id="cell-007"></span>
@@ -671,10 +670,8 @@ Finished all three values</pre></div>
 
 
 <p>The gaps are 12.0, 6.5 and 2.0 years, followed by one final message. The loop name <code>value</code> takes a different number on each repetition. It is a name, not a special Python keyword.</p>
-
-
-<span id="accumulate-a-total"></span>
-
+</div>
+<div id="accumulate-a-total">
 <h3>Accumulate a total</h3>
 <p>Initialize a total before the loop. On each repetition, add the next value and store the updated total. Divide by the count to obtain a simple average.</p>
 <span id="cell-010"></span>
@@ -696,10 +693,8 @@ print(round(fictional_mean, 2))</pre></div>
 
 
 <p>The average is 73.17 years after rounding. Resetting <code>total</code> inside the loop would erase earlier additions. This is the arithmetic mean of three invented numbers, not a population-weighted result.</p>
-
-
-<span id="repeat-on-the-running-example"></span>
-
+</div>
+<div id="repeat-on-the-running-example">
 <h3>Repeat on the running example</h3>
 <p>Canada’s life expectancies in 2002 and 2007 are 79.770 and 80.653 in the historical extract. Repeat the threshold comparison for these two real observations. Both refer to Canada, not two different countries.</p>
 <span id="cell-013"></span>
@@ -720,15 +715,13 @@ True</pre></div>
 
 
 <p>The results are False and True. Canada crosses the illustrative threshold between these observations. This describes a comparison; it does not explain what caused the change.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="test-a-boundary"></span>
-
+<div id="test-a-boundary">
 <h3>1. Test a boundary</h3>
 <p>Set an invented life expectancy to exactly 70. Print whether it is at least 70 using <code>if</code> and <code>else</code>.</p>
 <details>
@@ -756,10 +749,8 @@ else:
 
 <p>Equality belongs in the first branch because the comparison uses &gt;=.</p>
 </details>
-
-
-<span id="repeat-a-change"></span>
-
+</div>
+<div id="repeat-a-change">
 <h3>2. Repeat a change</h3>
 <p>For each value in <code>fictional_life_exp</code>, print the result of adding one year. Leave the original list unchanged.</p>
 <details>
@@ -786,10 +777,8 @@ Solution 2
 
 <p>The outputs are 69.0, 74.5 and 79.0. The calculations display new values; they do not assign replacements into the list.</p>
 </details>
-
-
-<span id="average-the-historical-observations"></span>
-
+</div>
+<div id="average-the-historical-observations">
 <h3>3. Average the historical observations</h3>
 <p>Compute the arithmetic mean of the two Canadian life expectancies with a running total. Print three decimals.</p>
 <details>
@@ -817,15 +806,13 @@ print(round(canada_mean, 3))</pre></div>
 
 <p>The mean is 80.212 years when rounded to three decimals. It summarizes two selected dates, not Canada’s life expectancy in a new year.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-line-is-not-indented"></span>
-
+<div id="a-line-is-not-indented">
 <h3>A line is not indented</h3>
 <p>The next prepared example stores intentionally broken code as text. <code>exec</code> asks Python to read that text as instructions; the wrapper catches the resulting indentation error. This is only for demonstrating a mistake, not a recommended way to run ordinary code.</p>
 <span id="cell-027"></span>
@@ -846,10 +833,8 @@ except IndentationError as error:
 
 
 <p>The line after the colon must be indented. Use four spaces consistently; do not mix tabs and spaces. Compare with the correctly indented worked example.</p>
-
-
-<span id="the-colon-is-missing"></span>
-
+</div>
+<div id="the-colon-is-missing">
 <h3>The colon is missing</h3>
 <p>This prepared example again reads a short broken command from text.</p>
 <span id="cell-030"></span>
@@ -870,12 +855,12 @@ except SyntaxError as error:
 
 
 <p>SyntaxError means Python cannot read the command structure. A for or if header needs a colon at the end. Fix the header before changing the data.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
 
+<p><strong>Go further:</strong> <a href="../../topics/loops-while.html">while loops</a> · <a href="../../topics/comprehensions-strings.html">Comprehensions</a>.</p>
 <ul>
 <li>Use conditions to choose branches and loops to repeat steps.</li>
 <li>Colons and indentation express structure.</li>
@@ -1185,4 +1170,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Indentation","text":"The spaces that show which lines belong inside if or for."},{"type":"think","title":"Which numbers does range(3) give?","text":"0, 1 and 2. The stop value is not included."},{"type":"link","title":"Repeat until something changes","href":"topics/loops-while.html","text":"while loops"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

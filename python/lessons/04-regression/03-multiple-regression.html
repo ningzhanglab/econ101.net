@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Add predictors, categories and an interaction, and read adjusted coefficients.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/03-multiple-regression.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/03-multiple-regression.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/02-correlation-ols.html">4.2 Correlation and simple OLS</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/02-correlation-ols.html">4.2 Correlation and simple OLS</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
 <span id="cell-004"></span>
@@ -664,10 +665,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
-
-
-<span id="treat-group-labels-as-categories"></span>
-
+</div>
+<div id="treat-group-labels-as-categories">
 <h3>Treat group labels as categories</h3>
 <p><code>C(region)</code> tells the formula to treat region as a category, not a numeric scale. With an intercept and two groups, one group is the <strong>reference category</strong> and the other gets an indicator coefficient. This toy table uses made-up country-year values and invented broad groups; only its commands are being illustrated.</p>
 <span id="cell-007"></span>
@@ -700,14 +699,14 @@ dtype: float64</pre></div>
 
 
 <p>The group coefficient is an intercept difference relative to the reference group, at the same fitted GDP level. It is not a new country observation or a causal region effect. Arbitrary numeric region codes such as 1 and 2 would imply a numerical spacing unless treated as categories.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -732,6 +731,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -740,10 +740,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="define-one-common-analysis-sample"></span>
-
+</div>
+<div id="define-one-common-analysis-sample">
 <h3>Define one common analysis sample</h3>
 <p>Keep the 2007 country cross-section and the predictors needed by all models in this lesson. Explicit complete-case preparation means the comparison will not accidentally change sample size when region is added. All these measurements are available in this teaching extract.</p>
 <span id="cell-013"></span>
@@ -774,10 +772,8 @@ Name: count, dtype: int64</pre></div>
 
 
 <p>There are 142 equally weighted country observations. Regions have unequal sample sizes, including only two countries in Oceania. A common slope with group intercepts is a modelling choice; it does not claim that each regional relationship is actually parallel.</p>
-
-
-<span id="add-region-intercept-differences"></span>
-
+</div>
+<div id="add-region-intercept-differences">
 <h3>Add region intercept differences</h3>
 <p>Choose Africa as the reference explicitly with <code>Treatment(reference=&quot;Africa&quot;)</code>. This makes the meaning stable if row order changes. Fit a simple and a region-adjusted formula on the same observations, using the same HC1 uncertainty convention.</p>
 <span id="cell-016"></span>
@@ -808,10 +804,8 @@ Region-adjusted income slope: 4.631</pre></div>
 
 
 <p>The income slope changes from about 7.203 to 4.631 years per log unit. The adjusted coefficient is the common within-region fitted slope under this additive specification, not a within-country time effect. Region coefficients compare fitted levels with Africa at a given income; they do not explain why those differences exist. Changing coefficients when adding region is evidence of sensitivity to specification, not proof that the adjusted coefficient is causal.</p>
-
-
-<span id="let-a-slope-differ-between-two-groups"></span>
-
+</div>
+<div id="let-a-slope-differ-between-two-groups">
 <h3>Let a slope differ between two groups</h3>
 <p>An <strong>interaction</strong> allows one predictor’s association to depend on another. <code>x * group</code> expands to x, group and x:group. Here the indicator <code>in_americas</code> distinguishes the source’s Americas group from all other regions combined. Centre log income at 10000 source dollars: <code>log(gdp_pc / 10000)</code> is zero there, making the group intercept difference refer to a stated income level.</p>
 <span id="cell-019"></span>
@@ -842,15 +836,13 @@ Americas fitted slope: 4.494</pre></div>
 
 
 <p>The main log-income coefficient is the slope when the indicator is 0. Add the interaction coefficient for the slope when it is 1. The group coefficient is a level difference at 10000 dollars, not a slope difference. “Other regions” combines heterogeneous countries, so this particular split is illustrative. An interaction’s uncertainty requires the covariance between coefficients; adding their separate confidence-interval endpoints is not valid.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="change-the-reference-category"></span>
-
+<div id="change-the-reference-category">
 <h3>1. Change the reference category</h3>
 <p>Refit the region-adjusted model with Europe as reference. Compare its income coefficient with the Africa-reference fit.</p>
 <details>
@@ -869,18 +861,16 @@ print(adjusted.params[&quot;log_gdp_pc&quot;])</pre></div>
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">4.630775270483476
-4.630775270483443</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">4.63077527048347
+4.630775270483442</pre></div>
 
 
 
 
 <p>The income slopes agree up to numerical rounding. Changing a reference category re-expresses the same additive model; it changes intercept/indicator labels, not the fitted values or substantive comparison.</p>
 </details>
-
-
-<span id="translate-an-adjusted-doubling"></span>
-
+</div>
+<div id="translate-an-adjusted-doubling">
 <h3>2. Translate an adjusted doubling</h3>
 <p>Use the region-adjusted common slope to express a doubling of GDP per person as a fitted life-expectancy difference.</p>
 <details>
@@ -905,10 +895,8 @@ print(round(adjusted_doubling, 3))</pre></div>
 
 <p>The difference is about 3.210 years under the additive region specification. This is conditional model association, not the effect of an income intervention.</p>
 </details>
-
-
-<span id="read-an-interaction-at-its-centre"></span>
-
+</div>
+<div id="read-an-interaction-at-its-centre">
 <h3>3. Read an interaction at its centre</h3>
 <p>Predict for two otherwise identical inputs at 10000 dollars, one outside and one inside the Americas. Compare their fitted difference with the group coefficient.</p>
 <details>
@@ -929,23 +917,21 @@ print(interaction.params[&quot;in_americas&quot;])</pre></div>
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">3.972016611163383
-3.972016611163382</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">3.972016611163369
+3.972016611163375</pre></div>
 
 
 
 
 <p>The two displayed differences agree. At the centre the log-income term and interaction product are both zero, so the group intercept coefficient is exactly this model comparison.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-new-prediction-category-was-never-fitted"></span>
-
+<div id="a-new-prediction-category-was-never-fitted">
 <h3>A new prediction category was never fitted</h3>
 <p>A categorical predictor needs one of the fitted levels unless the modelling approach explicitly supports a new level.</p>
 <span id="cell-033"></span>
@@ -973,10 +959,8 @@ The original error message returned by patsy is:
 
 
 <p>The error identifies an unexpected category. Check source coding and spelling; do not relabel a genuinely new group as the reference just to force a prediction.</p>
-
-
-<span id="a-formula-ends-with-an-incomplete-addition"></span>
-
+</div>
+<div id="a-formula-ends-with-an-incomplete-addition">
 <h3>A formula ends with an incomplete addition</h3>
 <p>The formula grammar needs a term after each plus sign.</p>
 <span id="cell-036"></span>
@@ -999,8 +983,7 @@ except PatsyError as error:
 
 
 <p>Complete or remove the unfinished term. Formula symbols have their own meaning: * expands main terms and an interaction, while : requests only the interaction term.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1318,4 +1301,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Reference category","text":"The group left out; other group coefficients are differences from it."},{"type":"myth","title":"Adding controls makes an estimate causal.","text":"It compares rows with the same values of those controls. Other differences remain."},{"type":"think","title":"A country has one missing control. Is it in the model?","text":"No: statsmodels formulas drop such rows. Compare the sample sizes."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

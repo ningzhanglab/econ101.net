@@ -568,7 +568,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/markdown/">Markdown for Research Notes</a></li><li><a class="go" href="/markdown/start-here/exercises/">Exercises</a></li><li><a class="go" href="/markdown/start-here/first-note/">Original note</a></li><li><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><a class="go" href="/markdown/start-here/instructions/">Read research instructions</a></li><li><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li class="now"><b>Edit a reading note</b><div id="links"><a href="#overview">Overview</a><a href="#three-files-you-may-meet-in-research">Three files you may meet in research</a><a href="#read-the-note">Read the note</a><a href="#try-it-yourself">Try it yourself</a><a href="#if-the-title-still-shows-a-hash">If the title still shows a hash</a></div></li><li><a class="go" href="/markdown/start-here/save/">Save and reopen</a></li><li><a class="go" href="/markdown/start-here/troubleshooting/">Troubleshooting</a></li></ol><p class="group"><a class="go" href="/markdown/deep/">Advanced</a></p><p class="group"><a class="go" href="/markdown/cheat-sheets/advanced/">Look it up</a></p>
+<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/markdown/">Markdown for Research Notes</a></li><li><a class="go" href="/markdown/examples/ai-instructions/">AI project instructions</a></li><li><a class="go" href="/markdown/examples/analysis-plan/">Analysis plan</a></li><li><a class="go" href="/markdown/examples/data-dictionary/">Data dictionary example</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li><a class="go" href="/markdown/examples/interview-record/">Interview record</a></li><li><a class="go" href="/markdown/examples/project-readme/">Project README example</a></li><li><a class="go" href="/markdown/examples/reading-card/">Reading card</a></li><li><a class="go" href="/markdown/examples/research-log/">Research log example</a></li><li><a class="go" href="/markdown/learn/code-and-tables/">Show a command and a small table</a></li><li><a class="go" href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><a class="go" href="/markdown/learn/finish-a-readme/">Write a README on your own</a></li><li><a class="go" href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><a class="go" href="/markdown/learn/">Learn</a></li><li><a class="go" href="/markdown/learn/links-and-images/">Point to a file or a figure</a></li><li><a class="go" href="/markdown/learn/lists/">Turn a paragraph into a checklist</a></li><li><a class="go" href="/markdown/learn/reading-notes/">Reading notes and research log</a></li><li><a class="go" href="/markdown/learn/research-folder/">Notes across several files</a></li><li><a class="go" href="/markdown/start-here/exercises/">Practice exercises</a></li><li><a class="go" href="/markdown/start-here/first-note/">Your first note</a></li><li><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><a class="go" href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li class="now"><b>Edit a reading note</b><div id="links"><a href="#overview">Overview</a><a href="#three-files-you-may-meet-in-research">Three files you may meet in research</a><a href="#read-the-note">Read the note</a><a href="#try-it-yourself">Try it yourself</a><a href="#if-the-title-still-shows-a-hash">If the title still shows a hash</a></div></li><li><a class="go" href="/markdown/start-here/save/">Save and reopen your note</a></li><li><a class="go" href="/markdown/start-here/troubleshooting/">Common errors</a></li><li><a class="go" href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><a class="go" href="/markdown/topics/code/">Inline code and code blocks</a></li><li><a class="go" href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><a class="go" href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><a class="go" href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><a class="go" href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><a class="go" href="/markdown/topics/headings/">Headings</a></li><li><a class="go" href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><a class="go" href="/markdown/topics/">Topics</a></li><li><a class="go" href="/markdown/topics/links/">Links</a></li><li><a class="go" href="/markdown/topics/lists/">Lists and task boxes</a></li><li><a class="go" href="/markdown/topics/math/">Math</a></li><li><a class="go" href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><a class="go" href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><a class="go" href="/markdown/topics/tables/">Tables</a></li></ol><p class="group"><a class="go" href="/markdown/deep/">Advanced</a></p><p class="group"><a class="go" href="/markdown/cheat-sheets/advanced/">Look it up</a></p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -589,8 +589,6 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <span id="edit-a-reading-note"></span>
-<div hidden="hidden" id="examples"><label for="starter">Try another example</label><select id="starter"></select></div>
-<p id="example-guide" role="status"></p>
 <p><strong>Reading note exercise.</strong> You have a seminar tomorrow. Change <strong>Reading note</strong> to <strong>Seminar note</strong> on the first line. Keep the <code>#</code> and the space. Only the title should change.</p>
 <div class="wide two" id="practice"><div><label class="lab" for="source">Your Markdown</label><textarea id="source" rows="10" spellcheck="false"># Reading note
 
@@ -613,9 +611,13 @@ Do people live longer in richer countries?
 <div hidden="hidden" id="tools">
 <button type="button" id="copy">Copy my Markdown</button>
 <button type="button" id="save">Save a .md file</button>
+<button type="button" id="reset">Reset example</button>
 </div>
 <p id="message" role="status">Select the source to copy it manually. The example above is readable without scripts.</p>
+<div hidden="hidden" id="examples"><label for="starter">Try another example</label><select id="starter"></select></div>
+<p id="example-guide" role="status"></p>
 <p>Copying only puts text on your clipboard. For the reading note, save it as <code>notes.md</code> in a new folder before leaving. <strong>This page does not save drafts.</strong> Use the teaching example here and keep confidential notes on your computer.</p>
+<p>The preview handles headings, lists, task boxes, links, code, tables, strikethrough and math. It does not show images, footnotes, front matter, HTML or diagrams.</p>
 <p><a href="../save/">How to save on Mac or Windows (opens a new tab)</a> · <a href="../first-note/">Open the original note</a></p>
 </section>
 <section id="three-files-you-may-meet-in-research"><h2>Three files you may meet in research</h2>
@@ -725,7 +727,7 @@ Do people live longer in richer countries?
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/start-here/organize/">Organize your notes</a></span><span><small>Next</small><a href="/markdown/start-here/save/">Save and reopen</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/start-here/organize/">Organize your notes</a></span><span><small>Next</small><a href="/markdown/start-here/save/">Save and reopen your note</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1022,4 +1024,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-<script defer src="/markdown/assets/javascripts/practice.js"></script></body></html>
+<script defer src="/markdown/assets/javascripts/practice.js"></script><script defer src="/markdown/activities.js"></script></body></html>

@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Work through an example, rerun in order and ask for help with a small example.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/00-start/03-how-to-learn.ipynb">Open in Colab</a> <a href="/python/downloads/00-start/03-how-to-learn.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 25 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/00-start/02-first-notebook.html">0.2 Your first notebook, in the browser</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/00-start/02-first-notebook.html">0.2 Your first notebook, in the browser</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -622,8 +624,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="predict-run-explain"></span>
-
+<div id="predict-run-explain">
 <h3>Predict, run, explain</h3>
 <p>These are made-up numbers for Northland. Before running, predict the change from 69 to 73 years. Assigning with <code>=</code> gives a value a name; <code>print</code> displays a value.</p>
 <span id="cell-004"></span>
@@ -644,10 +645,8 @@ print(gain)</pre></div>
 
 
 <p>You should see 4.0 years. Say the result in a sentence: “Life expectancy rose by four years in this invented scenario.” If the output differs from your prediction, look at the inputs before changing the formula.</p>
-
-
-<span id="editing-is-not-rerunning"></span>
-
+</div>
+<div id="editing-is-not-rerunning">
 <h3>Editing is not rerunning</h3>
 <p>A notebook runtime remembers values from cells you ran. Editing the earlier cell does not rerun later calculations automatically. This cell changes <code>later</code> but initially prints the previously stored <code>gain</code>.</p>
 <span id="cell-007"></span>
@@ -669,10 +668,8 @@ print(gain)</pre></div>
 
 
 <p>The first output is still 4.0; only after recalculation does it become 5.0. Use <strong>Runtime → Restart session and run all</strong> in Colab (wording may vary) when checking a finished notebook. Save your copy in Drive first if you want to keep edits. A saved notebook and a live runtime are different things.</p>
-
-
-<span id="make-a-claim-checkable"></span>
-
+</div>
+<div id="make-a-claim-checkable">
 <h3>Make a claim checkable</h3>
 <p>Here is a small, real calculation from the running example. Canada’s life expectancy was 79.770 years in 2002 and 80.653 in 2007 in the historical extract. Store the change and round only the displayed result. <code>round(value, 3)</code> shows three decimal places of precision in this case.</p>
 <span id="cell-010"></span>
@@ -691,15 +688,13 @@ print(round(canada_gain, 3))</pre></div>
 
 
 <p>The increase is 0.883 years over five years. The input values, date range and subtraction together let someone check your statement. Rounding a display is different from changing your source data. Exact source values are in <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">the data documentation</a>.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="rebuild-from-inputs"></span>
-
+<div id="rebuild-from-inputs">
 <h3>1. Rebuild from inputs</h3>
 <p>Set Northland’s starting value to 70 and ending value to 75. Print the newly calculated difference.</p>
 <details>
@@ -725,10 +720,8 @@ print(end - start)</pre></div>
 
 <p>The answer is five years. Recreate the inputs rather than relying on values left over from another attempt.</p>
 </details>
-
-
-<span id="report-the-real-time-span"></span>
-
+</div>
+<div id="report-the-real-time-span">
 <h3>2. Report the real time span</h3>
 <p>Print a sentence identifying the country, period and units for <code>canada_gain</code>. Then print the change rounded to three decimals.</p>
 <details>
@@ -754,10 +747,8 @@ print(round(canada_gain, 3))</pre></div>
 
 <p>The statement describes a five-year difference, not a one-year growth rate or a causal effect.</p>
 </details>
-
-
-<span id="practise-asking-for-help"></span>
-
+</div>
+<div id="practise-asking-for-help">
 <h3>3. Practise asking for help</h3>
 <p>Write a short help request as text in a <code>print</code> command. Include the lesson, expected output, actual behaviour and a small invented example. Exclude private information.</p>
 <details>
@@ -781,15 +772,13 @@ Solution 3
 
 <p>This request is specific enough to diagnose a stale value. When posting to GitHub Issues, include code and the complete error message if there is one. Replace confidential rows with invented examples and remove names, IDs, local personal paths and credentials.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-cell-uses-a-name-you-have-not-defined"></span>
-
+<div id="a-cell-uses-a-name-you-have-not-defined">
 <h3>A cell uses a name you have not defined</h3>
 <p>This misspelling is deliberate. Look at the final line of the displayed error.</p>
 <span id="cell-024"></span>
@@ -810,10 +799,8 @@ except NameError as error:
 
 
 <p>The message identifies <code>canada_gaim</code>; the defined name is <code>canada_gain</code>. Rerun the defining cell after correcting the name. If many names are missing after a disconnect, restart at the top.</p>
-
-
-<span id="a-pasted-number-contains-text"></span>
-
+</div>
+<div id="a-pasted-number-contains-text">
 <h3>A pasted number contains text</h3>
 <p>A copied spreadsheet value may look numeric while still being text. This demonstration uses quoted text in a subtraction.</p>
 <span id="cell-027"></span>
@@ -834,8 +821,7 @@ except TypeError as error:
 
 
 <p>Keep the number numeric in this small example. Later, lesson 2.4 teaches careful conversion of a whole column, including values that cannot be converted.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1153,4 +1139,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Minimal example","text":"The shortest code and fictional data that still show your problem."},{"type":"think","title":"Before asking for help, what should you copy?","text":"The smallest code that fails, the last line of the error, and what you expected."},{"type":"myth","title":"If it ran once, it will run again.","text":"A notebook can depend on cells you ran earlier and later deleted. Restart and run from the top."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

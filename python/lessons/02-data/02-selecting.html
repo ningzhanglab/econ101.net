@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Keep the rows and columns you need and check which observations remain.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/02-selecting.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/02-selecting.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/01-loading-data.html">2.1 Loading data and looking at it</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/01-loading-data.html">2.1 Loading data and looking at it</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -621,8 +623,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="choose-columns"></span>
-
+<div id="choose-columns">
 <h3>Choose columns</h3>
 <p>Import pandas and create a table you can check by hand. Every row is one fictional country-year. A single column name inside brackets selects a <strong>Series</strong>, pandas’ one-column structure. A list of names inside brackets selects a DataFrame, even for a single selected column.</p>
 <span id="cell-004"></span>
@@ -684,10 +685,8 @@ small[[&quot;country&quot;, &quot;life_exp&quot;]]</pre></div>
 
 
 <p>The result has four rows and two columns. The inner list names what to keep; the outer brackets apply that selection to <code>small</code>. The original table still has its year and GDP columns.</p>
-
-
-<span id="test-each-row"></span>
-
+</div>
+<div id="test-each-row">
 <h3>Test each row</h3>
 <p>Compare the year column with 2007 using <code>==</code>. This creates a <strong>Boolean mask</strong>, a series of True/False choices aligned with the rows. Use the mask with <code>.loc[rows, columns]</code> to select both observations and fields.</p>
 <span id="cell-007"></span>
@@ -742,10 +741,8 @@ small.loc[is_2007, [&quot;country&quot;, &quot;year&quot;, &quot;life_exp&quot;]
 
 
 <p>The choices are False, True, False, True. The displayed result contains the two 2007 observations. The original row labels remain 1 and 3; filtering does not renumber them automatically.</p>
-
-
-<span id="combine-conditions-explicitly"></span>
-
+</div>
+<div id="combine-conditions-explicitly">
 <h3>Combine conditions explicitly</h3>
 <p><code>&amp;</code> means both conditions must be True when comparing pandas columns. Put each comparison in parentheses. Here you want 2007 observations with life expectancy above 75 years, using an illustrative threshold.</p>
 <span id="cell-010"></span>
@@ -786,14 +783,14 @@ selected</pre></div>
 
 
 <p>Only fictional Eastria remains. Use <code>|</code> for either condition and <code>~</code> to reverse a Boolean mask. For one ordinary Python Boolean, <code>and</code> is appropriate; for whole pandas columns, use <code>&amp;</code> with parentheses.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-013"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -818,6 +815,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -826,10 +824,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="select-a-cross-section-from-the-panel"></span>
-
+</div>
+<div id="select-a-cross-section-from-the-panel">
 <h3>Select a cross-section from the panel</h3>
 <p>A <strong>cross-section</strong> contains observations from one time period. Load the panel, select 2007, and use <code>.copy()</code> to create a separate table for later changes. Sort life expectancy from largest to smallest and display five observations.</p>
 <span id="cell-016"></span>
@@ -904,10 +900,8 @@ ranked[[&quot;country&quot;, &quot;year&quot;, &quot;life_exp&quot;]].head()</pr
 
 
 <p>There are 142 rows. Japan appears first by life expectancy in this extract for 2007. <code>ascending=False</code> requests descending order. A ranking describes these observations; it does not establish why countries differ. Equal values can tie, so a table’s first row is not always a uniquely highest observation.</p>
-
-
-<span id="select-multiple-countries-by-membership"></span>
-
+</div>
+<div id="select-multiple-countries-by-membership">
 <h3>Select multiple countries by membership</h3>
 <p><code>.isin(...)</code> checks whether a value belongs to a supplied list. Here select Canada and Japan within the already filtered year.</p>
 <span id="cell-019"></span>
@@ -956,15 +950,34 @@ comparison</pre></div>
 
 
 <p>You see two country observations, with GDP per person and life expectancy measured in different units. You can compare levels, but not subtract GDP from life expectancy. Keep the source and units in your written interpretation.</p>
+</div>
+<div id="by-name-or-by-position">
+<h3>By name or by position</h3>
+<p><code>.loc</code> selects by labels and conditions. <code>.iloc</code> selects by position, counting from 0. These are made-up numbers.</p>
+<span id="v4-039-b"></span>
 
 
+<span id="cb10"></span>
+<span id="cb10-1"></span><span id="cb10-2"></span><span id="cb10-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">import pandas as pd
+demo_scores = pd.DataFrame({&quot;name&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;score&quot;: [7, 9, 8]}).sort_values(&quot;score&quot;)
+print(demo_scores.iloc[0][&quot;name&quot;], demo_scores.loc[0, &quot;name&quot;])</pre></div>
+
+
+
+
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">a a</pre></div>
+
+
+
+
+<p>You should see <code>a a</code>: after sorting, <code>a</code> is first by position and still has label 0. Sort by <code>score</code> descending and the two answers differ. State whether you mean a position or a label.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="select-another-year"></span>
-
+<div id="select-another-year">
 <h3>1. Select another year</h3>
 <p>Create <code>year_2002</code> with all columns for 2002. Print the number of rows.</p>
 <details>
@@ -975,24 +988,22 @@ Solution 1
 <span id="cell-023"></span>
 
 
-<span id="cb10"></span>
-<span id="cb10-1"></span><span id="cb10-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">year_2002 = countries.loc[countries[&quot;year&quot;] == 2002].copy()
+<span id="cb12"></span>
+<span id="cb12-1"></span><span id="cb12-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">year_2002 = countries.loc[countries[&quot;year&quot;] == 2002].copy()
 print(len(year_2002))</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">142</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">142</pre></div>
 
 
 
 
 <p>There are 142 rows. A year filter selects observations rather than arbitrary table positions.</p>
 </details>
-
-
-<span id="combine-year-and-region"></span>
-
+</div>
+<div id="combine-year-and-region">
 <h3>2. Combine year and region</h3>
 <p>Select 2007 observations in Europe with .loc. Keep country, life expectancy and GDP per person. Store the result as <code>europe_2007</code>.</p>
 <details>
@@ -1003,15 +1014,15 @@ Solution 2
 <span id="cell-026"></span>
 
 
-<span id="cb12"></span>
-<span id="cb12-1"></span><span id="cb12-2"></span><span id="cb12-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">europe_2007 = countries.loc[(countries[&quot;year&quot;] == 2007) &amp; (countries[&quot;region&quot;] == &quot;Europe&quot;), [&quot;country&quot;, &quot;life_exp&quot;, &quot;gdp_pc&quot;]].copy()
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">europe_2007 = countries.loc[(countries[&quot;year&quot;] == 2007) &amp; (countries[&quot;region&quot;] == &quot;Europe&quot;), [&quot;country&quot;, &quot;life_exp&quot;, &quot;gdp_pc&quot;]].copy()
 print(europe_2007.shape)
 europe_2007.head()</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">(30, 3)</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">(30, 3)</pre></div>
 
 
 
@@ -1071,10 +1082,8 @@ europe_2007.head()</pre></div>
 
 <p>There are 30 countries in this extract’s Europe group. This is a source-specific grouping, not a new geopolitical definition.</p>
 </details>
-
-
-<span id="inspect-the-lowest-values"></span>
-
+</div>
+<div id="inspect-the-lowest-values">
 <h3>3. Inspect the lowest values</h3>
 <p>Sort the 2007 cross-section by life expectancy in ascending order and show three rows. What can the result establish?</p>
 <details>
@@ -1085,8 +1094,8 @@ Solution 3
 <span id="cell-029"></span>
 
 
-<span id="cb14"></span>
-<span id="cb14-1"></span><span id="cb14-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">lowest = year_2007.sort_values(&quot;life_exp&quot;)[[&quot;country&quot;, &quot;life_exp&quot;]].head(3)
+<span id="cb16"></span>
+<span id="cb16-1"></span><span id="cb16-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">lowest = year_2007.sort_values(&quot;life_exp&quot;)[[&quot;country&quot;, &quot;life_exp&quot;]].head(3)
 lowest</pre></div>
 
 
@@ -1131,22 +1140,20 @@ lowest</pre></div>
 
 <p>Swaziland, Mozambique and Zambia have the lowest values in this historical extract for that year. Country names follow the old source. The ranking can motivate questions, but cannot diagnose causes or describe present conditions.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-column-has-the-wrong-capitalization"></span>
-
+<div id="a-column-has-the-wrong-capitalization">
 <h3>A column has the wrong capitalization</h3>
 <p>This intentionally asks for a missing column.</p>
 <span id="cell-033"></span>
 
 
-<span id="cb15"></span>
-<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><span id="cb15-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">try:
+<span id="cb17"></span>
+<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
     countries[&quot;Life_Exp&quot;]
 except KeyError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -1154,23 +1161,21 @@ except KeyError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">KeyError: 'Life_Exp'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">KeyError: 'Life_Exp'</pre></div>
 
 
 
 
 <p>Inspect <code>countries.columns</code>. The exact name is <code>life_exp</code>. Case and underscores matter.</p>
-
-
-<span id="python-and-is-used-on-whole-columns"></span>
-
+</div>
+<div id="python-and-is-used-on-whole-columns">
 <h3>Python and is used on whole columns</h3>
 <p>Python tries to interpret each complete Series as one True/False answer. That is ambiguous.</p>
 <span id="cell-036"></span>
 
 
-<span id="cb17"></span>
-<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
+<span id="cb19"></span>
+<span id="cb19-1"></span><span id="cb19-2"></span><span id="cb19-3"></span><span id="cb19-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">try:
     countries[(countries[&quot;year&quot;] == 2007) and (countries[&quot;region&quot;] == &quot;Europe&quot;)]
 except ValueError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -1178,14 +1183,13 @@ except ValueError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().</pre></div>
 
 
 
 
 <p>The message says the truth value of a Series is ambiguous. For these column comparisons use <code>(condition_one) &amp; (condition_two)</code>, then select rows with .loc.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1503,4 +1507,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Filter","text":"A condition that selects the rows you keep."},{"type":"think","title":"Both years have 142 rows. Does the count prove you chose 2007?","text":"No. Print the years in the result and check them."},{"type":"myth","title":"loc and iloc do the same thing.","text":"loc uses labels and includes both ends of a slice. iloc uses positions and stops before the end."}],"widgets":[["filter","test-each-row"]]}</script><script defer src="/python/notes.js"></script></body></html>

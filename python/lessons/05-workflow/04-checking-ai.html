@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Turn a request into checks you can run before trusting suggested code.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/05-workflow/04-checking-ai.ipynb">Open in Colab</a> <a href="/python/downloads/05-workflow/04-checking-ai.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If the GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. Each notebook starts afresh.</p>
-<p><strong>Time:</strong> about 35–40 minutes, including practice. <strong>Before you begin:</strong> Complete <a href="../../lessons/05-workflow/03-public-data.html">5.3 Public data by code</a>. No AI account is needed for this lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/05-workflow/03-public-data.html">5.3 Public data by code</a>. No AI account is needed for this lesson.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -621,8 +623,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell before importing analysis packages. It uses the course dependency pins and installs only if required. If it asks for a restart, restart the notebook session and run from the top. Installation needs internet; no paid software is needed.</p>
 <span id="cell-005"></span>
@@ -665,10 +666,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. These packages run inside the notebook session; this does not install Python on your laptop.</p>
-
-
-<span id="write-a-known-answer-before-accepting-a-function"></span>
-
+</div>
+<div id="write-a-known-answer-before-accepting-a-function">
 <h3>Write a known answer before accepting a function</h3>
 <p>Suppose fictional Northland income rises from 100 to 150 made-up dollars. A growth rate compares the change with the starting level, so the known answer is 50%. This candidate function incorrectly divides by the ending level.</p>
 <span id="cell-008"></span>
@@ -692,10 +691,8 @@ Expected result: 50.0</pre></div>
 
 
 <p>The output is about 33.33%, even though the code runs without an error. A small example with a known answer can reveal a substantive mistake that a syntax check cannot find.</p>
-
-
-<span id="make-the-disagreement-explicit"></span>
-
+</div>
+<div id="make-the-disagreement-explicit">
 <h3>Make the disagreement explicit</h3>
 <p>An assertion states a condition that must hold. This demonstration catches only the expected failed assertion for the deliberately wrong candidate.</p>
 <span id="cell-011"></span>
@@ -717,10 +714,8 @@ except AssertionError as error:
 
 
 <p>Copying a candidate calculation into its own test would repeat the mistake. The expected value came from the definition and mental arithmetic, independently of the candidate implementation.</p>
-
-
-<span id="repair-the-definition-and-test-more-than-one-case"></span>
-
+</div>
+<div id="repair-the-definition-and-test-more-than-one-case">
 <h3>Repair the definition and test more than one case</h3>
 <p>Require a positive starting level and divide the change by it. A valid error for zero is part of the function contract; an arbitrary zero-denominator fallback would hide an undefined rate.</p>
 <span id="cell-014"></span>
@@ -746,22 +741,20 @@ print(growth_rate(100, 80))</pre></div>
 
 
 <p>The results are 50%, 0% and -20%. These cases check increase, no change and decrease. More tests may be needed for a research application; passing three examples is evidence about those cases, not a universal guarantee.</p>
-
-
-<span id="ask-for-an-inspectable-analysis"></span>
-
+</div>
+<div id="ask-for-an-inspectable-analysis">
 <h3>Ask for an inspectable analysis</h3>
 <p>A useful request names the <strong>question, unit, fields, sample, transformation and outputs</strong>. For example: “Using the documented historical CSV, select complete 2007 country observations. Regress life expectancy in years on the natural log of positive GDP per person, with an intercept and HC1 t-based approximate intervals. Report N and units, then explain what this association cannot identify.” Ask the assistant to state assumptions and cite the official API documentation.</p>
 <p>Before running a suggestion, read it for writes, downloads, uploads, package installations and any step that changes inputs. Use a copy or temporary output folder. Never paste private student records, personal identifiers, passwords or restricted research data into an assistant because a code example asks for them. Provide column names and fictional records when those are sufficient. Whether a tool is permitted for a real dataset depends on the data owner’s rules and the institution’s approved services.</p>
 <p>Prefer an explanation you can check over a long opaque script. Divide the task into loading, sample preparation, transformations, estimation and export. Require checks at each boundary. An invented citation or method name is not evidence; inspect the official source. Human responsibility for the research question, rights and interpretation remains even when the computation was assisted.</p>
-
-
-<span id="prepare-the-historical-country-panel"></span>
-
+</div>
+<div id="prepare-the-historical-country-panel">
 <h3>Prepare the historical country panel</h3>
 <p>This prepared cell uses the local course CSV or downloads its checksum-verified public source in a fresh browser session. A checksum identifies exact file contents; changed bytes stop the preparation.</p>
 <span id="cell-018"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb9"></span>
 <span id="cb9-1"></span><span id="cb9-2"></span><span id="cb9-3"></span><span id="cb9-4"></span><span id="cb9-5"></span><span id="cb9-6"></span><span id="cb9-7"></span><span id="cb9-8"></span><span id="cb9-9"></span><span id="cb9-10"></span><span id="cb9-11"></span><span id="cb9-12"></span><span id="cb9-13"></span><span id="cb9-14"></span><span id="cb9-15"></span><span id="cb9-16"></span><span id="cb9-17"></span><span id="cb9-18"></span><span id="cb9-19"></span><span id="cb9-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -786,6 +779,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">Course data ready: data/gapminder.csv</pre></div>
@@ -794,10 +788,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. This is a historical teaching extract: 142 countries, twelve five-year observations from 1952 to 2007. Its GDP measure is inflation-adjusted source dollars with no documented base year. It is not current statistics.</p>
-
-
-<span id="audit-the-actual-sample-before-fitting"></span>
-
+</div>
+<div id="audit-the-actual-sample-before-fitting">
 <h3>Audit the actual sample before fitting</h3>
 <p>Spell out the 2007 sample, required columns, complete-case rule, positive-income condition and unique-country check. Here the source contains no missing values in these fields, so all 142 countries remain.</p>
 <span id="cell-021"></span>
@@ -831,10 +823,8 @@ Final countries: 142</pre></div>
 
 
 <p>These checks protect the unit and transformation, not just the final row count. A join could duplicate one country while dropping another and still leave 142 rows; inspect keys and sample decisions together.</p>
-
-
-<span id="inspect-the-fitted-object-and-interpretation"></span>
-
+</div>
+<div id="inspect-the-fitted-object-and-interpretation">
 <h3>Inspect the fitted object and interpretation</h3>
 <p>Fit the model and read the formula, uncertainty setting and sample size back from the result rather than trusting a surrounding description.</p>
 <span id="cell-024"></span>
@@ -854,29 +844,64 @@ print(&quot;Fitted doubling difference, years:&quot;, model.params[&quot;log_gdp
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">Formula: life_exp ~ log_gdp_pc
 Covariance: HC1
 N: 142
-Log-income coefficient: 7.202801571010749
-Fitted doubling difference, years: 4.992601601078845</pre></div>
+Log-income coefficient: 7.20280157101075
+Fitted doubling difference, years: 4.992601601078846</pre></div>
 
 
 
 
 <p>Expect HC1, N=142 and about 4.993 years for the fitted doubling comparison. These are country-level associations. A statement such as “doubling a person’s income adds five years of life” would change both the unit and the causal claim. Correct syntax and a verified coefficient do not justify that statement.</p>
-
-
-<span id="keep-a-compact-useful-handoff"></span>
-
+</div>
+<div id="keep-a-compact-useful-handoff">
 <h3>Keep a compact, useful handoff</h3>
 <p>Record the input version and rights, sample rules, package versions, rerun command, actual checks, and remaining limits. Use Git commits for exact changes and a concise README for another person; do not publish a transcript containing private prompts or data. Clearly distinguish <strong>passed</strong>, <strong>failed</strong> and <strong>not run</strong>. If an assistant says it tested a script, ask for the command and inspect the result you can reproduce.</p>
 <p>For a notebook, restart and run all cells. For a script, run it in a fresh process from documented inputs, as in lesson 5.2. Compare key results with a simpler calculation or an independent implementation when that addresses a real risk. A result that changes after a legitimate data revision or specification change needs explanation, not an instruction to force it back to a preferred answer.</p>
+</div>
+<div id="a-request-you-can-check">
+<h3>A request you can check</h3>
+<p>Give an assistant five things, and keep them in your notes:</p>
+<div class="scroll"><table>
 
 
+
+
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>The columns <code>country</code>, <code>year</code>, <code>life_exp</code> of the course panel</td>
+</tr>
+<tr>
+<td>Allowed change</td>
+<td>Add code that selects 2007 and summarizes</td>
+</tr>
+<tr>
+<td>Not allowed</td>
+<td>Editing the data file, dropping rows silently, filling missing values</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>The code, the number of rows used and the mean</td>
+</tr>
+<tr>
+<td>How you will check</td>
+<td>142 countries, one row each; one country’s value read from the table</td>
+</tr>
+</tbody>
+</table></div>
+<p>A plausible wrong answer selects 2002 and keeps a 2007 title. The row count is 142 either way, so check the year itself.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own copy. Add a cell for each task and attempt it before reading a solution.</p>
-<span id="check-an-increase-using-a-second-known-answer."></span>
-
+<div id="check-an-increase-using-a-second-known-answer.">
 <h3>1. Check an increase using a second known answer.</h3>
 <details>
 <summary>
@@ -900,10 +925,8 @@ print(&quot;Known 10% increase passed.&quot;)</pre></div>
 
 <p>The expected 10% comes from 20/200, not from copying the candidate function. A tolerance avoids treating harmless floating-point representation as a different result.</p>
 </details>
-
-
-<span id="verify-the-model-contract-in-the-fitted-object."></span>
-
+</div>
+<div id="verify-the-model-contract-in-the-fitted-object.">
 <h3>2. Verify the model contract in the fitted object.</h3>
 <details>
 <summary>
@@ -929,10 +952,8 @@ print(&quot;Sample, covariance and formula match the stated request.&quot;)</pre
 
 <p>These checks confirm selected properties of this run. They do not independently prove that the model is appropriate or that cross-country errors are independent.</p>
 </details>
-
-
-<span id="check-the-formula-against-a-simpler-independent-slope-calculation."></span>
-
+</div>
+<div id="check-the-formula-against-a-simpler-independent-slope-calculation.">
 <h3>3. Check the formula against a simpler independent slope calculation.</h3>
 <details>
 <summary>
@@ -960,15 +981,13 @@ True</pre></div>
 
 <p>The point estimates agree for a simple OLS model with an intercept. This check does not validate the HC1 covariance formula, the source measurements or any causal interpretation.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>These demonstrations catch a specific intended error so the notebook continues. Unexpected errors elsewhere should still stop execution.</p>
-<span id="a-zero-baseline-makes-the-requested-rate-undefined"></span>
-
+<div id="a-zero-baseline-makes-the-requested-rate-undefined">
 <h3>A zero baseline makes the requested rate undefined</h3>
 <p>Test that the repaired function refuses it.</p>
 <span id="cell-039"></span>
@@ -989,10 +1008,8 @@ except ValueError as error:
 
 
 <p>Specify what invalid inputs mean before asking a tool to handle them. Returning 0% would be a new substantive convention, not a neutral fix.</p>
-
-
-<span id="a-plausible-attribute-is-invented"></span>
-
+</div>
+<div id="a-plausible-attribute-is-invented">
 <h3>A plausible attribute is invented</h3>
 <p>This result object does not provide an attribute with the guessed name.</p>
 <span id="cell-042"></span>
@@ -1013,12 +1030,12 @@ except AttributeError as error:
 
 
 <p>The documented statsmodels attribute is bse. Other packages use different names. Verify official documentation instead of installing extra libraries to make a fabricated API name seem real.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
 
+<p><strong>Go further:</strong> <a href="../../topics/data-checks.html">Data checks that stop a run</a>.</p>
 <ul>
 <li>Write the question and observable checks before accepting suggested code.</li>
 <li>Use known small answers, edge cases and explicit sample/key checks.</li>
@@ -1031,7 +1048,7 @@ except AttributeError as error:
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/lessons/05-workflow/03-public-data.html">5.3 Getting public data by code</a></span><span><small>Next</small><a href="/python/lessons/">Go Deeper</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/lessons/05-workflow/03-public-data.html">5.3 Getting public data by code</a></span><span><small>Next</small><a href="/python/lessons/">Learn</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1328,4 +1345,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Known answer","text":"A tiny input whose correct result you worked out by hand."},{"type":"myth","title":"Code that runs is correct.","text":"It can use the wrong rows, units or definition. Test it on a known answer."},{"type":"think","title":"What should a request to an assistant state?","text":"Column names, units, what a row is, the rule for missing values and the check you will run."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

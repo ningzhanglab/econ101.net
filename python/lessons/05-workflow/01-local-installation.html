@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Optionally install Python locally and check which interpreter is running.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/05-workflow/01-local-installation.ipynb">Open in Colab</a> <a href="/python/downloads/05-workflow/01-local-installation.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If the GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. Each notebook starts afresh.</p>
-<p><strong>Time:</strong> about 35–40 minutes, including practice. <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/06-regression-tables.html">4.6 Regression tables</a>. The browser path remains available.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/06-regression-tables.html">4.6 Regression tables</a>. The browser path remains available.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="inspect-the-session-you-already-have"></span>
-
+<div id="inspect-the-session-you-already-have">
 <h3>Inspect the session you already have</h3>
 <p>A terminal is a window for commands to the operating system. This code cell is Python, not a terminal command. Print the interpreter path and Python version before installing or debugging anything. The path is local to your session and will differ across computers; remove private folder names from a public bug report.</p>
 <span id="cell-005"></span>
@@ -639,16 +640,14 @@ print(&quot;Working folder:&quot;, Path.cwd().name)</pre></div>
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2">Python: 3.12.16
 Interpreter: /home/runner/work/econ101.net/econ101.net/.sources/python/venv/bin/python
-Working folder: python-course-build-zo4c7hby</pre></div>
+Working folder: python-course-build-u5pzvrgp</pre></div>
 
 
 
 
 <p>Python 3.12 is the course target. A file named python can belong to several environments; the complete sys.executable path identifies the one actually running. A working folder is the starting point for relative file paths. In Colab it is a temporary server folder, not your laptop’s Downloads folder.</p>
-
-
-<span id="choose-whether-to-install"></span>
-
+</div>
+<div id="choose-whether-to-install">
 <h3>Choose whether to install</h3>
 <p>Stay in Colab if installation is blocked, you share a computer, or you simply prefer the browser. Download your edited notebooks and generated results before resetting the session. Local setup is optional, and a university-managed laptop may require its administrator’s approved installation path.</p>
 <p>For a local path we use <strong>uv</strong>, a free tool that can obtain Python and create a project environment, plus <strong>VS Code</strong> as a notebook editor. No paid software is required. The environment commands and portable analysis have been checked on macOS and an automated Windows runner. The uv/VS Code installation screens and notebook kernel selection still need a person to check them on their computer. Browser lessons remain the alternative if a step does not work.</p>
@@ -665,10 +664,8 @@ Working folder: python-course-build-zo4c7hby</pre></div>
 
 
 <p>Use only the official source and your institution’s approved method. Close and reopen the terminal after installation so it sees the newly installed command. Check it with <code>uv --version</code>. Do not copy an operating-system command into a Python notebook cell.</p>
-
-
-<span id="get-one-project-folder-and-the-shared-requirements"></span>
-
+</div>
+<div id="get-one-project-folder-and-the-shared-requirements">
 <h3>Get one project folder and the shared requirements</h3>
 <p>Download the repository ZIP from its GitHub <strong>Code → Download ZIP</strong> menu and extract it. The repository is public; no GitHub account is needed to download this ZIP. The extracted folder should contain <code>requirements.txt</code>, <code>lessons/</code> and <code>data/</code>. You can also get the <a href="/python/downloads/requirements.txt">exact dependency file</a> from the website; do not retype package versions from a screenshot. A portable analysis ZIP is provided in lesson 5.2 if you want a smaller example.</p>
 <p>Open a terminal <strong>in that extracted folder</strong>. In VS Code, <strong>File → Open Folder</strong>, then <strong>Terminal → New Terminal</strong> does this without typing an absolute path. Both systems use:</p>
@@ -694,17 +691,13 @@ uv pip check</pre></div>
 
 
 <p><code>uv pip check</code> reports incompatible installed package requirements; it does not evaluate your analysis. Using the environment’s Python explicitly avoids relying on whichever <code>python</code> command your terminal happens to find.</p>
-
-
-<span id="connect-the-notebook-editor"></span>
-
+</div>
+<div id="connect-the-notebook-editor">
 <h3>Connect the notebook editor</h3>
 <p>Install <a href="https://code.visualstudio.com/">VS Code</a> and Microsoft’s <strong>Python</strong> and <strong>Jupyter</strong> extensions. Open the extracted project folder, then an existing <code>.ipynb</code> lesson. Use <strong>Select Kernel → Python Environments</strong> and choose this folder’s <code>.venv</code>. Run the interpreter-inspection cell above again. The reported path should point inside this project’s <code>.venv</code>, not a different environment. Follow the <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">official notebook guide</a> if the current menu differs.</p>
 <p>Keep the environment and notebook next to the project inputs; <code>.venv</code> is an installed tool folder, not a dataset to share. For a different project create a different environment. If a notebook requests trust, inspect its code and source before running it; a successful installation does not establish that arbitrary downloaded code is appropriate.</p>
-
-
-<span id="check-a-package-and-a-tiny-calculation"></span>
-
+</div>
+<div id="check-a-package-and-a-tiny-calculation">
 <h3>Check a package and a tiny calculation</h3>
 <p>Import pandas in the current kernel and summarize made-up Northland measurements. The result checks that this kernel can use the package; it does not prove every terminal uses the same Python.</p>
 <span id="cell-009"></span>
@@ -728,14 +721,14 @@ Made-up mean, years: 71.0</pre></div>
 
 
 <p>The mean is 71 years. An installed package version and a plausible calculation are useful checks together. If you see ModuleNotFoundError, first confirm the selected kernel and the environment where installation ran.</p>
-
-
-<span id="prepare-the-historical-country-panel"></span>
-
+</div>
+<div id="prepare-the-historical-country-panel">
 <h3>Prepare the historical country panel</h3>
 <p>This prepared cell uses the local course CSV or downloads its checksum-verified public source in a fresh browser session. A checksum identifies exact file contents; changed bytes stop the preparation.</p>
 <span id="cell-012"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb10"></span>
 <span id="cb10-1"></span><span id="cb10-2"></span><span id="cb10-3"></span><span id="cb10-4"></span><span id="cb10-5"></span><span id="cb10-6"></span><span id="cb10-7"></span><span id="cb10-8"></span><span id="cb10-9"></span><span id="cb10-10"></span><span id="cb10-11"></span><span id="cb10-12"></span><span id="cb10-13"></span><span id="cb10-14"></span><span id="cb10-15"></span><span id="cb10-16"></span><span id="cb10-17"></span><span id="cb10-18"></span><span id="cb10-19"></span><span id="cb10-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -760,6 +753,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">Course data ready: data/gapminder.csv</pre></div>
@@ -768,10 +762,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. This is a historical teaching extract: 142 countries, twelve five-year observations from 1952 to 2007. Its GDP measure is inflation-adjusted source dollars with no documented base year. It is not current statistics.</p>
-
-
-<span id="check-a-real-input-after-choosing-the-kernel"></span>
-
+</div>
+<div id="check-a-real-input-after-choosing-the-kernel">
 <h3>Check a real input after choosing the kernel</h3>
 <p>Read the country panel relative to the current working folder, filter 2007 and check its size. This is a data-location check as well as a package check.</p>
 <span id="cell-015"></span>
@@ -793,15 +785,13 @@ Columns: ['country', 'region', 'year', 'life_exp', 'population', 'gdp_pc']</pre>
 
 
 <p>Expect 142 countries and the six documented source columns. If that fails, fixing a path is different from reinstalling pandas. The prepared setup makes this cell work in the browser too; no installation step is run by this notebook.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own copy. Add a cell for each task and attempt it before reading a solution.</p>
-<span id="identify-the-current-interpreter.-store-its-path-in-interpreter_path-and-explain-why-its-location-matters."></span>
-
+<div id="identify-the-current-interpreter.-store-its-path-in-interpreter_path-and-explain-why-its-location-matters.">
 <h3>1. Identify the current interpreter. Store its path in interpreter_path and explain why its location matters.</h3>
 <details>
 <summary>
@@ -827,10 +817,8 @@ Environment folder: bin</pre></div>
 
 <p>The full path distinguishes environments even when their executable names match. Compare it locally with the .venv kernel you selected; a browser runtime will report a server environment instead.</p>
 </details>
-
-
-<span id="check-one-dependency-version-without-assuming-it-is-current."></span>
-
+</div>
+<div id="check-one-dependency-version-without-assuming-it-is-current.">
 <h3>2. Check one dependency version without assuming it is current.</h3>
 <details>
 <summary>
@@ -854,10 +842,8 @@ print(pandas_version)</pre></div>
 
 <p>A version is an observed property of this environment. Compare the contributor environment with requirements.txt; do not silently substitute arbitrary versions to get past an error.</p>
 </details>
-
-
-<span id="confirm-the-same-country-sample-can-be-read-again."></span>
-
+</div>
+<div id="confirm-the-same-country-sample-can-be-read-again.">
 <h3>3. Confirm the same country sample can be read again.</h3>
 <details>
 <summary>
@@ -881,15 +867,13 @@ print(len(check_sample), check_sample[&quot;country&quot;].nunique())</pre></div
 
 <p>Both counts are 142. A successful rerun uses an explicit input rather than a variable remembered from a previous notebook.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>These demonstrations catch a specific intended error so the notebook continues. Unexpected errors elsewhere should still stop execution.</p>
-<span id="a-package-name-is-misspelled"></span>
-
+<div id="a-package-name-is-misspelled">
 <h3>A package name is misspelled</h3>
 <p>This is deliberately not a real dependency.</p>
 <span id="cell-029"></span>
@@ -910,10 +894,8 @@ except ModuleNotFoundError as error:
 
 
 <p>Check spelling, the declared requirements and the selected kernel. An instruction to install an unfamiliar lookalike package is not a sensible first response to a typo.</p>
-
-
-<span id="a-path-from-another-computer-is-reused"></span>
-
+</div>
+<div id="a-path-from-another-computer-is-reused">
 <h3>A path from another computer is reused</h3>
 <p>The example points to an intentionally absent project input.</p>
 <span id="cell-032"></span>
@@ -934,8 +916,7 @@ except FileNotFoundError as error:
 
 
 <p>Inspect Path.cwd() and the project layout. Use the correct relative path from the working folder rather than embedding another person’s absolute folder name.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1249,4 +1230,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Kernel","text":"The Python process behind a notebook. It decides which packages you can import."},{"type":"think","title":"A package is installed but import fails. Why?","text":"The notebook may use a different Python. Print sys.executable."},{"type":"myth","title":"You must install Python to take this course.","text":"A browser notebook is enough. Local setup is optional."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

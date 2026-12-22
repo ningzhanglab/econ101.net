@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>See what a short, rerunnable analysis looks like and why association is not causation.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/00-start/01-what-python-is-for.ipynb">Open in Colab</a> <a href="/python/downloads/00-start/01-what-python-is-for.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 20 minutes, including exercises · <strong>Before you begin:</strong> No programming experience needed.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Nothing is needed before this page:</strong> no programming experience.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -622,8 +624,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="start-with-a-question-then-a-calculation"></span>
-
+<div id="start-with-a-question-then-a-calculation">
 <h3>Start with a question, then a calculation</h3>
 <p>Our running question is <strong>Do people live longer in richer countries?</strong> It leads to measurable quantities: life expectancy at birth (years) and GDP per person (average economic production per person). Before drawing a chart, practise a subtraction. In fictional Northland, life expectancy changes from 68 to 74 years. In Colab, click the run triangle beside this code cell; on the website, read its tested output.</p>
 <span id="cell-004"></span>
@@ -641,10 +642,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>The output is 6: an increase of six <strong>years</strong>, not six percent. The computer follows your instructions exactly; it cannot infer units from the numbers. A <strong>code cell</strong> is one block of instructions. <strong>Output</strong> is the result shown beneath it.</p>
-
-
-<span id="know-what-a-number-refers-to"></span>
-
+</div>
+<div id="know-what-a-number-refers-to">
 <h3>Know what a number refers to</h3>
 <p>A measurement needs a place, a date and a definition. The next prepared cell prints one real observation from our historical country panel. <code>print</code> is an instruction to display what is inside its parentheses. Quotation marks enclose text; the decimal number is a measurement.</p>
 <span id="cell-007"></span>
@@ -664,10 +663,8 @@ print(80.653)</pre></div>
 
 
 <p>Notice the country, year and units together. These values are from the Gapminder teaching extract, not today’s statistics. It covers 142 countries every five years from 1952 to 2007. A country average does not describe each person’s experience. Later lessons load the source instead of typing individual values.</p>
-
-
-<span id="see-a-simple-comparison"></span>
-
+</div>
+<div id="see-a-simple-comparison">
 <h3>See a simple comparison</h3>
 <p>Fictional Eastria has GDP per person of 30,000 dollars and fictional Northland has 15,000. Divide to compare their levels. These are made-up numbers.</p>
 <span id="cell-010"></span>
@@ -685,15 +682,13 @@ print(80.653)</pre></div>
 
 
 <p>The ratio is 2.0: Eastria’s level is twice Northland’s. That comparison does not establish why the countries differ in income or life expectancy. It is a descriptive calculation, meaning a description of the observed numbers.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="calculate-a-change"></span>
-
+<div id="calculate-a-change">
 <h3>1. Calculate a change</h3>
 <p>Fictional Southport rises from 60 to 65 years of life expectancy. Print the gain. State its units.</p>
 <details>
@@ -717,10 +712,8 @@ Solution 1
 
 <p>The gain is five years. The number alone does not say which place, period or measurement it describes.</p>
 </details>
-
-
-<span id="keep-real-observations-labelled"></span>
-
+</div>
+<div id="keep-real-observations-labelled">
 <h3>2. Keep real observations labelled</h3>
 <p>Print a short label for Canada in 2007, followed by its real GDP-per-person value from this extract: 36,319.23501. Do not type commas into the numeric value.</p>
 <details>
@@ -746,10 +739,8 @@ print(36319.23501)</pre></div>
 
 <p>The label makes the historical scope and units visible. This is average production, not a household wage. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Data definitions</a> accompany the full dataset.</p>
 </details>
-
-
-<span id="choose-a-cautious-conclusion"></span>
-
+</div>
+<div id="choose-a-cautious-conclusion">
 <h3>3. Choose a cautious conclusion</h3>
 <p>Imagine a chart slopes upward between income and life expectancy. Write and print a sentence describing what this supports without claiming causation.</p>
 <details>
@@ -773,15 +764,13 @@ Solution 3
 
 <p>An association means measurements vary together. Causation means a change in one produces a change in the other. Other differences, such as public health or education, can influence both.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="numbers-and-text-are-different"></span>
-
+<div id="numbers-and-text-are-different">
 <h3>Numbers and text are different</h3>
 <p>Quotation marks turn digits into text. This deliberately attempts subtraction using text where a number is needed.</p>
 <span id="cell-024"></span>
@@ -802,8 +791,7 @@ except TypeError as error:
 
 
 <p>A TypeError says the kinds of inputs do not fit the operation. The numeric calculation uses 68 without quotation marks. Lesson 1.1 develops this distinction.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1117,4 +1105,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Rerunnable analysis","text":"Code that produces the result again from the same input, so anyone can check each step."},{"type":"think","title":"Two countries differ in income and in life expectancy. What can you say?","text":"That they differ in both. The comparison alone does not say why."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

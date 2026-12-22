@@ -568,7 +568,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><p class="group"><a class="go" href="/ai/">Beginner</a></p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li class="now"><b>Data Cleaning</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#step-1-describe-the-data-without-uploading-what-you-shouldnt">Step 1: Describe the data without uploading what you shouldn't</a><a href="#step-2-ask-for-a-script-not-a-cleaned-file">Step 2: Ask for a script, not a cleaned file</a><a href="#step-3-run-it-yourself-and-read-the-log">Step 3: Run it yourself and read the log</a><a href="#step-4-add-checks-that-fail-loudly">Step 4: Add checks that fail loudly</a><a href="#step-5-document-it">Step 5: Document it</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><a class="go" href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></li><li><a class="go" href="/ai/02_RA_Workflows/04_Coding_Stata_R_Python.html">Coding in Stata, R and Python</a></li><li><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li></ol><p class="group"><a class="go" href="/ai/03_Templates/">Look it up</a></p>
+<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><p class="group"><a class="go" href="/ai/">Beginner</a></p><p class="group">Advanced</p><ol class="chapters"><li><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li class="now"><b>Data Cleaning</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#step-1-describe-the-data-without-uploading-what-you-shouldnt">Step 1: Describe the data without uploading what you shouldn't</a><a href="#step-2-ask-for-a-script-not-a-cleaned-file">Step 2: Ask for a script, not a cleaned file</a><a href="#step-3-run-it-yourself-and-read-the-log">Step 3: Run it yourself and read the log</a><a href="#step-4-add-checks-that-fail-loudly">Step 4: Add checks that fail loudly</a><a href="#step-5-document-it">Step 5: Document it</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><a class="go" href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></li><li><a class="go" href="/ai/02_RA_Workflows/04_Coding_Stata_R_Python.html">Coding in Stata, R and Python</a></li><li><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><a class="go" href="/ai/02_RA_Workflows/06_Multiple_Files.html">Work With Several Files</a></li><li><a class="go" href="/ai/02_RA_Workflows/07_Conflicting_Sources.html">Two Passages Disagree</a></li><li><a class="go" href="/ai/02_RA_Workflows/08_Screening_And_Batch_Checks.html">Screen Many Items and Check a Sample</a></li><li><a class="go" href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">Recover a Task That Drifted</a></li></ol><p class="group"><a class="go" href="/ai/03_Templates/Reference.html">Look it up</a></p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -586,7 +586,9 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
       
       
-<p><strong>Before sharing</strong> · Use invented examples or confirm that the specific service and settings are permitted. Check papers, codebooks, comments and logs too. Remove identifying details and secrets. If unsure, keep the material offline.</p>
+      
+<p><strong>Before you share</strong> · Check that you are allowed to share the material with this service. <a href="../01_Setup_Guides/Privacy_And_Data.html">May I share this?</a></p>
+<p><strong>Which language?</strong> Mia knows some Stata. This page shows R. The <a href="../walkthroughs/data-and-code.html">step-by-step page</a> shows the same work in Stata. Use the one you can run.</p>
 <p><strong>Mia's goal:</strong> one clean county-year panel (2010 to 2019) built from three raw public files: county employment counts, state minimum wage histories, and county population. Every step scripted, every dropped row explained.</p>
 </section>
 <section id="hand-over-keep"><h2>Hand over / keep</h2>
@@ -634,6 +636,7 @@ missing values). Ask me questions about anything ambiguous.
 </pre></div>
 
 <p>Answer its questions. Record the answers in <code>decisions.md</code>.</p>
+<p><strong>Practice files</strong> (fictional, tiny): <a href="examples/qcew_county.csv" download>county employment</a>, <a href="examples/state_minwage.csv" download>state minimum wage</a> and <a href="examples/county_pop.csv" download>county population</a>. One county code has lost its leading zero. Find it before you merge: 3 counties over 2 years should give 6 rows, and a careless merge gives 4.</p>
 </section>
 <section id="step-2-ask-for-a-script-not-a-cleaned-file"><h2>Step 2: Ask for a script, not a cleaned file</h2>
 
@@ -652,7 +655,7 @@ Comment each step in plain English. Don't impute missing values; flag them.
 <section id="step-3-run-it-yourself-and-read-the-log"><h2>Step 3: Run it yourself and read the log</h2>
 <p>Run the script from a fresh session. Paste the printed row counts back if something looks off:</p>
 
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">After the merge with state_minwage, rows went from 31,420 to 30,980.
+<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">After the merge with state_minwage, rows went from 18,200 to 17,760.
 Which 440 rows were lost, and why? Write code to list them.
 </pre></div>
 
@@ -676,16 +679,16 @@ every sample restriction with the number of rows it removed.
 Use only what the script and codebook say.
 </pre></div>
 
-<p><strong>Read the result</strong> · In this fictional example 31,420 rows go into a merge and 30,980 come out. The difference is 440. Check unmatched keys and duplicates before interpreting that difference as 440 lost observations. In <em>Reading Python for Research</em>, compare the selected year with the chart title. Matching row counts alone cannot confirm the year.</p>
+<p><strong>Read the result</strong> · In this fictional example 18,200 rows go into a merge and 17,760 come out. The difference is 440. Check unmatched keys and duplicates before interpreting that difference as 440 lost observations. In <em>Reading Python for Research</em>, compare the selected year with the chart title. Matching row counts alone cannot confirm the year.</p>
 </section>
 <section id="check"><h2>Check</h2>
 <ul>
-<li class="task"><label><input type="checkbox"> Raw files unchanged (check file dates or Git)</label></li>
-<li class="task"><label><input type="checkbox"> Script runs start to finish on your computer</label></li>
-<li class="task"><label><input type="checkbox"> Row counts at each step make sense; unmatched keys explained</label></li>
-<li class="task"><label><input type="checkbox"> Spot-check 3 county-years by hand against the raw files</label></li>
-<li class="task"><label><input type="checkbox"> Summary statistics (means, min, max by year) look plausible</label></li>
-<li class="task"><label><input type="checkbox"> Data dictionary definitions match the official codebook</label></li>
+<li class="task"><label><input type="checkbox" data-key="raw-files-unchanged-check-file-dates-or-git" data-old="0"> Raw files unchanged (check file dates or Git)</label></li>
+<li class="task"><label><input type="checkbox" data-key="script-runs-start-to-finish-on-your-computer" data-old="1"> Script runs start to finish on your computer</label></li>
+<li class="task"><label><input type="checkbox" data-key="row-counts-at-each-step-make-sense-unmatched-keys-explained" data-old="2"> Row counts at each step make sense; unmatched keys explained</label></li>
+<li class="task"><label><input type="checkbox" data-key="spot-check-3-county-years-by-hand-against-the-raw-files" data-old="3"> Spot-check 3 county-years by hand against the raw files</label></li>
+<li class="task"><label><input type="checkbox" data-key="summary-statistics-means-min-max-by-year-look-plausible" data-old="4"> Summary statistics (means, min, max by year) look plausible</label></li>
+<li class="task"><label><input type="checkbox" data-key="data-dictionary-definitions-match-the-official-codebook" data-old="5"> Data dictionary definitions match the official codebook</label></li>
 </ul>
 </section>
 <section id="watch-out"><h2>Watch out</h2>
@@ -995,4 +998,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-<script defer src="/ai/tasks.js"></script></body></html>
+<script defer src="/ai/tasks.js"></script><script defer src="/ai/activities.js"></script></body></html>

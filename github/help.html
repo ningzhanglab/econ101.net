@@ -568,16 +568,19 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group"><a class="go" href="/github/">Beginner</a></p><p class="group">Look it up</p><ol class="chapters"><li class="now"><b>Find a quick answer</b><div id="links"><a href="#overview">Overview</a><a href="#wrong">Something looks different</a><a href="#want">I want to…</a><a href="#words">Words</a><a href="#mixups">Three things people mix up</a></div></li></ol>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group"><a class="go" href="/github/">Beginner</a></p><p class="group"><a class="go" href="/github/lessons/04-save-and-sync.html">Advanced</a></p><p class="group">Look it up</p><ol class="chapters"><li class="now"><b>Find a quick answer</b><div id="links"><a href="#overview">In this guide</a></div></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Look it up</p>
 <h1>Find a quick answer</h1>
 </header>
-<section id="overview"><h2>Overview</h2>
+<section id="overview"><h2>In this guide</h2>
+
+
   
-  <p>Use Search this page or scroll. Each answer says what you’re probably seeing and which button to click. New to GitHub? <a href="index.html">Start with the guide</a>.</p>
+
+  <p>Type a word, a button name or what you see, or scroll. New to GitHub? <a href="learn.html">Choose a learning path</a>.</p>
 
   
 
@@ -586,36 +589,69 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
   
 
   <span id="answers"></span>
-  </section>
-<section id="wrong"><h2>Something looks different</h2>
+
+  <span id="old-version"></span>
+
+  <h3>My coauthor sees the old version</h3>
+  <p>You changed a note, but the person you work with still sees yesterday’s text. Find where the new sentence stopped. Looking changes nothing.</p>
+  <ol>
+    <li><b>Open the file from the project folder.</b> In GitHub Desktop choose <b>Repository → Show in Finder</b> (Mac) or <b>Show in Explorer</b> (Windows). Is the new sentence there? <em>No:</em> your editor has not saved it here. Look for an unsaved marker or a second copy in Downloads. <em>Yes:</em> go on.</li>
+    <li><b>Look at Changes.</b> <em>Listed:</em> it is saved but not recorded. Read the diff, keep only the files you mean to share, write a Summary and click <b>Commit to</b> your branch. <em>Not listed:</em> open <b>History</b> and find the commit that contains it.</li>
+    <li><b>Look at the top bar.</b> <em>Push origin or Publish branch is showing:</em> your commit is still only on your computer. Click it if you are allowed to share it. <em>Neither:</em> go on.</li>
+    <li><b>Compare branches.</b> On GitHub.com check the branch menu. If you pushed to <code>add-table</code> and your coauthor reads <code>main</code>, the sentence is online but not accepted yet. Open or merge a pull request.</li>
+    <li><b>Ask where your coauthor is reading.</b> A clone needs <b>Fetch origin</b>, then <b>Pull origin</b>. A ZIP download or an emailed file never updates.</li>
+  </ol>
+  <p><b>You are done when</b> your coauthor sees the sentence in the same project and branch.</p>
+  <p><a href="#push-rejected">Push was rejected</a> · <a href="#push-denied">No permission</a> · <a href="topics.html#commit-vs-push">Why commit is not push</a></p>
+
+
+  <span id="recovery"></span>
+
+  <h3>Which recovery do I need?</h3>
+  <p>Choose by how far the mistake has travelled.</p>
+  <div class="box widget" data-widget="recover">
+<div class="lbl">Try it: how far has the mistake travelled?</div>
+<label class="range">Move the slider<input type="range" min="0" max="3" step="1" value="0" aria-valuetext="Only in my file"></label>
+<div class="stops" aria-hidden="true"><span>Only in my file</span><span>Committed, not pushed</span><span>Pushed or merged</span><span>A secret is in it</span></div>
+<ol class="cases"><li data-i="0"><b>Only in my file.</b> Copy what you want to keep, then Changes → right-click → Discard changes. <em>The edit leaves your folder.</em></li><li data-i="1"><b>Committed, not pushed.</b> Click Undo at the bottom of the Changes tab. <em>Your edits come back so you can fix them.</em></li><li data-i="2"><b>Pushed or merged.</b> History → right-click → Revert changes in commit, then Push origin. <em>A new commit cancels the old one. Both stay visible.</em></li><li data-i="3"><b>A secret is in it.</b> Cancel the password or key first, then tell the project owner. <em>A revert leaves the old commit readable.</em></li></ol>
+</div>
+  <p>Full steps: <a href="lessons/08-fix-mistakes.html#step-2-an-unwanted-edit-you-havent-committed">not committed</a> · <a href="#unpushed-mistake">not pushed</a> · <a href="#pushed-mistake">pushed or merged</a> · <a href="lessons/10-keep-things-out.html#act-on-the-secret-first">a secret</a> · <a href="lessons/09-resolve-a-conflict.html">Desktop shows a conflict</a></p>
+
+
+  <span id="wrong"></span>
+
+    <h3>Something looks different</h3>
     
-    
-<div class="scroll"><table><thead><tr><th></th><th>What you see</th><th>Usually means</th><th>Do this</th></tr></thead><tbody><tr><td></td><td><b>Where did my file go? Missing notes.md</b></td><td>It may be in another folder or saved as notes.md.txt.</td><td>Check <b>Current Repository</b> and <b>Current Branch</b>, then <b>Show in Finder</b> or <b>Show in Explorer</b>. Check the full name and <b>History</b> before creating another copy. <a href="index.html#step-2">See step 2</a></td></tr><tr><td></td><td><b>GitHub.com shows the old file</b></td><td>You committed but didn’t push, or you’re viewing another branch.</td><td>Check both branch names and <b>History</b> first. Use <b>Push origin</b> only if you intend to share those commits. <a href="index.html#step-5">See step 5</a></td></tr><tr><td></td><td><b>Your folder shows the old file</b></td><td>Someone changed it online.</td><td><b>Fetch origin</b>, then <b>Pull origin</b>, on the right branch. <a href="index.html#step-7">See step 7</a></td></tr><tr><td></td><td><b>Files “disappeared” after switching branches</b></td><td>That branch has a different version.</td><td>Switch back with <b>Current Branch</b>. Check it before anything else. <a href="index.html#step-8">See step 8</a></td></tr><tr><td></td><td><b>An AI says it finished, but nothing changed</b></td><td>Chat alone changes no files. The assistant may have committed already or worked elsewhere.</td><td>Check the project and branch, then <b>Changes</b> and <b>History</b>. For a remote proposal open <b>Files changed</b> on the actual pull request. <a href="index.html#step-13">See step 13</a></td></tr><tr><td></td><td><b>Desktop doesn’t know about your folder</b></td><td>It’s a ZIP download, not a clone.</td><td><b>File → Clone repository…</b> once, then work there.</td></tr><tr><td></td><td><b>Desktop lists conflicted files (a merge conflict)</b></td><td>Two people changed the same lines.</td><td>Click <b>Open in</b> <em>your editor</em>. Keep the right text, delete the marker lines (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), save, then click <b>Continue merge</b>. Don’t assume your version (or the AI’s) should win; ask the person who wrote the other one.</td></tr><tr><td></td><td><b>Push was rejected: permission denied</b></td><td>You may be signed into the wrong account, or you may not have write access.</td><td>Check <b>Accounts</b> in Desktop settings. If you have no write access, ask the owner, or open a pull request instead.</td></tr><tr><td></td><td><b>Push was rejected: the online branch has newer commits</b></td><td>Someone pushed since you last pulled.</td><td>Click <b>Fetch origin</b>, then <b>Pull origin</b>, then push again.</td></tr><tr><td></td><td><b>Push was rejected: file too large</b></td><td>A very large file can be refused.</td><td>Keep big datasets outside the repository.</td></tr><tr><td></td><td><b>I just committed something wrong, and haven’t pushed</b></td><td>The checkpoint is only on your computer.</td><td>Click <b>Undo</b> below the commit box. Your edits come back to <b>Changes</b>. Only undo checkpoints you haven’t pushed. <a href="index.html#step-16">See step 16</a></td></tr><tr><td></td><td><b>A mistake is already pushed or merged</b></td><td>Other people may already have it.</td><td>In <b>History</b>, right-click the commit and choose <b>Revert changes in commit</b>. Then click <b>Push origin</b>. Never force-push or delete shared branches to hide a mistake. <a href="index.html#step-16">See step 16</a></td></tr><tr><td></td><td><b>An unwanted edit I haven’t committed</b></td><td>It’s only in your folder.</td><td>In <b>Changes</b>, click the file and read what would be lost. Copy anything you want to keep. Then right-click the file and choose <b>Discard changes…</b> This is hard to undo, so copy the folder first if unsure.</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th></th><th>What you see</th><th>Usually means</th><th>Do this</th></tr></thead><tbody><tr id="changes-missing"><td></td><td><b>Where did my file go? Missing notes.md</b></td><td>It may be in another folder or saved as notes.md.txt.</td><td>Check <b>Current Repository</b> and <b>Current Branch</b>, then <b>Show in Finder</b> or <b>Show in Explorer</b>. Check the full name and <b>History</b> before creating another copy. <a href="index.html#step-2">See step 2</a></td></tr><tr id="online-old"><td></td><td><b>GitHub.com shows the old file</b></td><td>You committed but didn’t push, or you’re viewing another branch.</td><td>Check both branch names and <b>History</b> first. Use <b>Push origin</b> only if you intend to share those commits. <a href="index.html#step-5">See step 5</a></td></tr><tr id="folder-old"><td></td><td><b>Your folder shows the old file</b></td><td>Someone changed it online.</td><td><b>Fetch origin</b>, then <b>Pull origin</b>, on the right branch. <a href="index.html#step-7">See step 7</a></td></tr><tr id="files-gone"><td></td><td><b>Files “disappeared” after switching branches</b></td><td>That branch has a different version.</td><td>Switch back with <b>Current Branch</b>. Check it before anything else. <a href="index.html#step-8">See step 8</a></td></tr><tr id="ai-nothing"><td></td><td><b>An AI says it finished, but nothing changed</b></td><td>Chat alone changes no files. The assistant may have committed already or worked elsewhere.</td><td>Check the project and branch, then <b>Changes</b> and <b>History</b>. For a remote proposal open <b>Files changed</b> on the actual pull request. <a href="index.html#step-13">See step 13</a></td></tr><tr id="zip"><td></td><td><b>Desktop doesn’t know about your folder</b></td><td>It’s a ZIP download, not a clone.</td><td><b>File → Clone repository…</b> once, then work there.</td></tr><tr id="conflicted"><td></td><td><b>Desktop lists conflicted files (a merge conflict)</b></td><td>Two people changed the same lines.</td><td>Click <b>Open in</b> <em>your editor</em>. Keep the right text, delete the marker lines (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), save, then click <b>Continue merge</b>. Don’t assume your version (or the AI’s) should win; ask the person who wrote the other one.</td></tr><tr id="push-denied"><td></td><td><b>Push was rejected: permission denied</b></td><td>You may be signed into the wrong account, or you may not have write access.</td><td>Check <b>Accounts</b> in Desktop settings. If you have no write access, ask the owner, or open a pull request instead.</td></tr><tr id="push-rejected"><td></td><td><b>Push was rejected: the online branch has newer commits</b></td><td>Someone pushed since you last pulled.</td><td>Click <b>Fetch origin</b>, then <b>Pull origin</b>, then push again.</td></tr><tr id="too-large"><td></td><td><b>Push was rejected: file too large</b></td><td>A very large file can be refused.</td><td>Keep big datasets outside the repository.</td></tr><tr id="pushed-mistake"><td></td><td><b>A mistake is already pushed or merged</b></td><td>Other people may already have it.</td><td>In <b>History</b>, right-click the commit and choose <b>Revert changes in commit</b>. Then click <b>Push origin</b>. This works on a merge commit too. A revert keeps the old version in history: for a leaked password or private data, read Lesson 10. <a href="index.html#step-16">See step 16</a></td></tr><tr id="unpushed-mistake"><td></td><td><b>I just committed something wrong, and haven’t pushed</b></td><td>The checkpoint is only on your computer.</td><td>Click <b>Undo</b> below the commit box. Your edits come back to <b>Changes</b>. Only undo checkpoints you haven’t pushed. <a href="index.html#step-16">See step 16</a></td></tr><tr id="discard"><td></td><td><b>An unwanted edit I haven’t committed</b></td><td>It’s only in your folder.</td><td>In <b>Changes</b>, click the file and read what would be lost. Copy anything you want to keep. Then right-click the file and choose <b>Discard changes…</b> This is hard to undo, so copy the folder first if unsure.</td></tr></tbody></table></div>
 
   
 
-  </section>
-<section id="want"><h2>I want to…</h2>
-    
+
+  <span id="want"></span>
+
+    <h3>I want to…</h3>
     
 <div class="scroll"><table><thead><tr><th></th><th>I want to…</th><th>Click</th></tr></thead><tbody><tr><td></td><td><b>Start a new project</b></td><td><b>File → New repository…</b></td></tr><tr><td></td><td><b>Get someone’s project onto my computer</b></td><td><b>File → Clone repository…</b></td></tr><tr><td></td><td><b>Find my project’s folder</b></td><td><b>Repository → Show in Finder</b> (Mac) or <b>Show in Explorer</b> (Windows)</td></tr><tr><td></td><td><b>Edit files</b></td><td><b>Repository → Open in</b> <em>your editor</em>, then save</td></tr><tr><td></td><td><b>See what I changed</b></td><td><b>Changes</b> tab</td></tr><tr><td></td><td><b>Save a checkpoint</b></td><td>Type a Summary, then <b>Commit to</b> <em>branch</em></td></tr><tr><td></td><td><b>Put a new project or branch online</b></td><td><b>Publish repository</b> or <b>Publish branch</b></td></tr><tr><td></td><td><b>Upload my checkpoints</b></td><td><b>Push origin</b></td></tr><tr><td></td><td><b>Check for online changes</b></td><td><b>Fetch origin</b></td></tr><tr><td></td><td><b>Download online changes</b></td><td><b>Pull origin</b></td></tr><tr><td></td><td><b>See older versions</b></td><td><b>History</b> tab</td></tr><tr><td></td><td><b>Try something safely</b></td><td><b>Current Branch → New branch</b></td></tr><tr><td></td><td><b>Ask for a review</b></td><td><b>Preview Pull Request → Create pull request</b></td></tr><tr><td></td><td><b>Read proposed changes</b></td><td>Pull request → <b>Files changed</b></td></tr><tr><td></td><td><b>Accept a pull request</b></td><td><b>Merge pull request → Confirm merge</b></td></tr><tr><td></td><td><b>Write down a task</b></td><td><b>Issues → New issue</b></td></tr><tr><td></td><td><b>Undo the commit I just made</b></td><td><b>Undo</b> (below the commit box)</td></tr><tr><td></td><td><b>Cancel a pushed commit</b></td><td><b>History</b> → right-click → <b>Revert changes in commit</b></td></tr><tr><td></td><td><b>Throw away an uncommitted edit</b></td><td><b>Changes</b> → right-click → <b>Discard changes…</b></td></tr></tbody></table></div>
 
   
 
-  </section>
-<section id="words"><h2>Words</h2>
+
+  <span id="words"></span>
+
+    <h3>Words</h3>
     
-    
-<div class="scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Repository (repo)</b></td><td>A project folder that remembers its history</td></tr><tr><td><b>Local</b></td><td>On your computer</td></tr><tr><td><b>Remote / origin</b></td><td>The online copy on GitHub.com</td></tr><tr><td><b>Clone</b></td><td>A connected copy of an online project on your computer</td></tr><tr><td><b>Changes</b></td><td>What’s different since your last checkpoint</td></tr><tr><td><b>Diff</b></td><td>The view showing added (green) and removed (red) lines</td></tr><tr><td><b>Commit</b></td><td>A named checkpoint, saved on your computer</td></tr><tr><td><b>Publish</b></td><td>Put a new project or branch on GitHub.com for the first time</td></tr><tr><td><b>Push</b></td><td>Upload your checkpoints to GitHub.com</td></tr><tr><td><b>Fetch</b></td><td>Check GitHub.com for anything new, without changing your files</td></tr><tr><td><b>Pull</b></td><td>Bring new checkpoints from GitHub.com into your folder</td></tr><tr><td><b>History</b></td><td>The list of all checkpoints</td></tr><tr><td><b>Branch</b></td><td>A separate working version of the project</td></tr><tr><td><b>main</b></td><td>The usual name of the accepted, official branch</td></tr><tr><td><b>Pull request (PR)</b></td><td>A review page proposing to bring one branch’s changes into another</td></tr><tr><td><b>Base / compare</b></td><td>In a pull request: the branch to change (base) and the branch with the proposal (compare)</td></tr><tr><td><b>Draft pull request</b></td><td>A pull request marked “not ready yet”</td></tr><tr><td><b>Review</b></td><td>Reading a pull request and commenting, approving or asking for changes</td></tr><tr><td><b>Checks</b></td><td>Automatic tests some projects run on pull requests; many beginner projects have none</td></tr><tr><td><b>Merge</b></td><td>Accept a pull request, so its changes join the other branch</td></tr><tr><td><b>Issue</b></td><td>A written task or question on GitHub.com</td></tr><tr><td><b>Collaborator</b></td><td>Someone the owner has allowed to upload to a project</td></tr><tr><td><b>Fork</b></td><td>Your own online copy of someone else’s project, used when you can’t upload to theirs</td></tr><tr><td><b>Agent / AI assistant</b></td><td>AI software that may suggest, edit, or open pull requests, if allowed</td></tr><tr><td><b>Undo</b></td><td>Turn the commit you just made back into editable changes</td></tr><tr><td><b>Revert</b></td><td>A new checkpoint that cancels an earlier one</td></tr><tr><td><b>Discard</b></td><td>Throw away uncommitted edits (hard to undo)</td></tr><tr><td><b>Conflict</b></td><td>Two edits to the same lines that GitHub can’t combine by itself</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Repository (repo)</b></td><td>A project folder that remembers its history</td></tr><tr><td><b>Local</b></td><td>On your computer</td></tr><tr><td><b>Remote / origin</b></td><td>The online copy on GitHub.com</td></tr><tr><td><b>Clone</b></td><td>A connected copy of an online project on your computer</td></tr><tr><td><b>Changes</b></td><td>What’s different since your last checkpoint</td></tr><tr><td><b>Diff</b></td><td>The view showing added (green) and removed (red) lines</td></tr><tr><td><b>Commit</b></td><td>A named checkpoint. Made in Desktop, it stays on your computer until you push; made on GitHub.com, it is already online</td></tr><tr><td><b>Publish</b></td><td>Put a new project or branch on GitHub.com for the first time</td></tr><tr><td><b>Push</b></td><td>Upload your checkpoints to GitHub.com</td></tr><tr><td><b>Fetch</b></td><td>Check GitHub.com for anything new, without changing your files</td></tr><tr><td><b>Pull</b></td><td>Bring new checkpoints from GitHub.com into your folder</td></tr><tr><td><b>History</b></td><td>The list of all checkpoints</td></tr><tr><td><b>Branch</b></td><td>A separate working version of the project</td></tr><tr><td><b>main</b></td><td>The usual name of the accepted, official branch</td></tr><tr><td><b>Pull request (PR)</b></td><td>A review page proposing to bring one branch’s changes into another</td></tr><tr><td><b>Base / compare</b></td><td>In a pull request: the branch to change (base) and the branch with the proposal (compare)</td></tr><tr><td><b>Draft pull request</b></td><td>A pull request marked “not ready yet”</td></tr><tr><td><b>Review</b></td><td>Reading a pull request and commenting, approving or asking for changes</td></tr><tr><td><b>Checks</b></td><td>Automatic tests some projects run on pull requests; many beginner projects have none</td></tr><tr><td><b>Merge</b></td><td>Accept a pull request, so its changes join the other branch</td></tr><tr><td><b>Issue</b></td><td>A written task or question on GitHub.com</td></tr><tr><td><b>Collaborator</b></td><td>Someone the owner has allowed to upload to a project</td></tr><tr><td><b>Fork</b></td><td>Your own online copy of someone else’s project, used when you can’t upload to theirs</td></tr><tr><td><b>Agent / AI assistant</b></td><td>AI software that may suggest, edit, or open pull requests, if allowed</td></tr><tr><td><b>Undo</b></td><td>Turn the commit you just made back into editable changes</td></tr><tr><td><b>Revert</b></td><td>A new checkpoint that cancels an earlier one</td></tr><tr><td><b>Discard</b></td><td>Throw away uncommitted edits (hard to undo)</td></tr><tr><td><b>Conflict</b></td><td>Two edits to the same lines that GitHub can’t combine by itself</td></tr><tr><td><b>Stash</b></td><td>Uncommitted edits that Desktop has set aside on your computer, to restore later</td></tr><tr><td><b>Tag</b></td><td>A permanent name for one commit, such as the version you submitted</td></tr><tr><td><b>Ignore (.gitignore)</b></td><td>A list of files that Desktop should leave out of future commits</td></tr><tr><td><b>Working folder</b></td><td>The ordinary folder on your computer where you open and edit the files</td></tr><tr><td><b>Secret</b></td><td>A password, key or token that gives access to something; never commit one</td></tr></tbody></table></div>
 
   
-  
 
   
 
-  </section>
-<section id="mixups"><h2>Three things people mix up</h2>
-    
+
+  
+
+  <span id="mixups"></span>
+
+    <h3>Three things people mix up</h3>
     
 
 <p><b>Commit ≠ Push.</b> Commit saves on your computer. Push puts it online.</p>
@@ -627,9 +663,12 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
   
 
+
   
+
+
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/course.html">GitHub for Research</a></span><span></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/examples.html">Examples and starting files · GitHub for Research</a></span><span><small>Next</small><a href="/github/learn.html">Learning paths · GitHub for Research</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -926,4 +965,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script defer src="/github/activities.js"></script></body></html>

@@ -568,31 +568,57 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li class="now"><b>GitHub for Research</b><div id="links"><a href="#start">One file, three places</a><a href="#part-1">Part 1: On your own</a><a href="#step-1">Create a project</a><a href="#step-2">Write a note</a><a href="#step-3">Commit: save a checkpoint</a><a href="#step-4">Publish a private copy (optional)</a><a href="#step-5">Why is the wage line missing online?</a><a href="#part-2">Part 2: With a coauthor</a><a href="#step-6">A coauthor changes the online copy</a><a href="#step-7">Fetch and pull: bring the changes home</a><a href="#step-8">Make a branch to try something</a><a href="#step-9">Add the table, commit, publish the branch</a><a href="#step-10">Open a pull request</a><a href="#step-11">Review and merge</a><a href="#step-12">Switch back to main and pull</a><a href="#part-3">Part 3: With an AI assistant</a><a href="#step-13">Give an AI assistant a small task</a><a href="#step-14">Review the AI’s work, and catch a mistake</a><a href="#step-15">Fixed, merged, pulled</a><a href="#part-4">Part 4: When something goes wrong</a><a href="#step-16">Undo a mistake that was already pushed</a><a href="#recap">The whole story on one table</a><a href="#rules">Four things people mix up</a><a href="#help">If something looks wrong</a><a href="#research-review">From a paper to a safer edit</a><a href="#more">Go Deeper</a><a href="#goals">Or jump to what you need</a></div></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li></ol><p class="group"><a class="go" href="/github/help.html">Look it up</a></p>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><p class="group">Beginner</p><ol class="chapters"><li class="now"><b>GitHub for Research</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/github/course.html">GitHub for Research</a></li><li><a class="go" href="/github/examples.html">Examples and starting files · GitHub for Research</a></li><li><a class="go" href="/github/learn.html">Learning paths · GitHub for Research</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it? · GitHub for Research</a></li><li><a class="go" href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up · GitHub for Research</a></li><li><a class="go" href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people · GitHub for Research</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant · GitHub for Research</a></li><li><a class="go" href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes · GitHub for Research</a></li><li><a class="go" href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict · GitHub for Research</a></li><li><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project · GitHub for Research</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package · GitHub for Research</a></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library · GitHub for Research</a></li><li><a class="go" href="/github/lessons/practice.html">Practise everything · GitHub for Research</a></li><li><a class="go" href="/github/topics.html">Topics · GitHub for Research</a></li></ol><p class="group"><a class="go" href="/github/lessons/04-save-and-sync.html">Advanced</a></p><p class="group"><a class="go" href="/github/help.html">Look it up</a></p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Beginner</p>
 <h1>GitHub for Research</h1>
 </header>
-<section id="start"><h2>One file, three places</h2>
-  
-  
+<section id="overview"><h2>In this guide</h2>
+
+
+
+
+
+
+
+
+<p>Your coauthor sees a different draft. How do you find out which changes were saved and shared?</p>
+
+<b>16</b> stepsLevel: <b>Introductory</b>Stop after any step
+
+
+
+
+
   
 
 <h3>Where did the wage result go?</h3>
   <p>Mia added a line to her research notes. Switch to GitHub.com to see what her coauthor Sam can read.</p>
   <p><a id="startBtn" href="#step-1">Follow a file through three places</a></p>
+  <p><a href="learn.html">Start learning</a><a href="learn.html#quick">Quick start</a><a href="topics.html">Browse topics</a><a href="help.html#want">Cheat sheet</a></p>
   <p>A fictional study. No account or installation needed.</p>
 
   
-<div class="tabs"><fieldset><legend>Which copy are you reading?</legend><label><input type="radio" name="copy" value="a" checked>Mia’s computer</label><label><input type="radio" name="copy" value="b">GitHub.com</label></fieldset><div class="pa"><pre>  # Wage study notes
+<span id="compare"></span><div class="tabs"><fieldset><legend>Which copy are you reading?</legend><label><input type="radio" name="copy" value="a" checked>Mia’s computer</label><label><input type="radio" name="copy" value="b">GitHub.com</label></fieldset><div class="pa"><pre>  # Wage study notes
   Unemployment fell from 5.0% to 4.5%.
 + Wages rose from $25 to $26 (+4%).</pre><p>Mia saved the wage result on her computer.</p></div><div class="pb"><pre>  # Wage study notes
   Unemployment fell from 5.0% to 4.5%.</pre><p>Sam sees two lines. Mia still needs to push her change.</p></div></div>
 
 
+  <p><b>Stuck?</b> <a href="help.html#old-version">My coauthor sees the old version</a> · <a href="help.html#changes-missing">I can’t see my changes</a> · <a href="help.html#pushed-mistake">Undo something I shared</a> · <a href="lessons/07-work-with-ai.html">Check an AI edit</a></p>
   
+
+
+By the end you can
+<ol><li>Say what is in your folder, in Desktop and on GitHub.com</li><li>Save, commit and push a change</li><li>Catch an unwanted edit and undo a shared one</li></ol>
+
+
+  <details><summary id="goals">Jump to what you need</summary>
+<a href="#step-2"><b>Where did my file go?</b>Check the project, folder and name</a><a href="#step-14"><b>See what AI changed</b>Read the two proposed edits</a><a href="#step-1"><b>Keep my first local version</b>Steps 1 to 3</a><a href="#step-5"><b>Save my work, every day</b>Edit, commit, push</a><a href="#step-7"><b>Get a coauthor’s changes</b>Fetch and pull</a><a href="#step-8"><b>Try something without risking my files</b>Make a branch</a><a href="#step-10"><b>Get my changes reviewed</b>Open a pull request</a><a href="#step-13"><b>Let an AI assistant help</b>And check its work</a><a href="#step-16"><b>Undo a mistake</b>Safely, even after pushing</a><a href="help.html#wrong"><b>Something looks different</b>Find your symptom</a>
+</details>
+  <h3 id="start">One file, three places</h3>
   <p>Follow <code>notes.md</code> through steps 1–5. You can then <a href="#step-14">review an AI edit</a> or continue with Sam. The <a href="course.html">practice simulator</a> lets you try the buttons without changing your files.</p>
   
 
@@ -628,20 +654,28 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
     <p>You never need to type commands. Everything is buttons.</p></details>
 
 
+
 <span id="story"></span>
-<div class="wide" id="places"><fieldset class="choice"><legend>What has Mia done so far?</legend><label><input type="radio" name="pl" value="0" checked=""> Saved the file</label><label><input type="radio" name="pl" value="1"> Committed</label><label><input type="radio" name="pl" value="2"> Pushed</label></fieldset>
-<div class="three" aria-live="polite"><div><b>Her folder</b><span class="st">New line is here</span><p>The file on her computer.</p></div><div><b>GitHub Desktop</b><span class="st">Shown as a change</span><p>The history on her computer.</p></div><div><b>GitHub.com</b><span class="st">Still the old version</span><p>What Sam can see.</p></div></div></div></section>
-<section id="part-1"><h2>Part 1: On your own</h2><p>Keep a local version in steps 1–3. Watch how optional sharing works in steps 4–5.</p>
-</section>
-<section id="step-1"><h2>Create a project</h2><span id="step-1-title"></span>
+
+<span id="part-1"></span>
+<h3>Part 1: On your own</h3><p>Keep a local version in steps 1–3. Watch how optional sharing works in steps 4–5.</p>
+
+<span id="step-1"></span>
+
+
 
   
+
+<h3 id="step-1-title">Create a project</h3>
+
+
 
   <p>Mia starts a project called <code>wage-study</code>. GitHub calls a project a <b>repository</b>: a folder that remembers its history.</p>
   
 <p> Do this · GitHub Desktop</p><ol><li>In GitHub Desktop choose <b>File → New repository…</b></li><li>Name: <code>wage-study</code></li><li>Tick <b>Initialize this repository with a README</b></li><li>Click <b>Create repository</b></li></ol>
 
   <p><b>What changed:</b> A new folder appears on her computer. Nothing is online yet.</p>
+
 
 
 
@@ -671,16 +705,23 @@ github.com
 
 
 
-</section>
-<section id="step-2"><h2>Write a note</h2><span id="step-2-title"></span>
+
+<span id="step-2"></span>
+
+
 
   
+
+<h3 id="step-2-title">Write a note</h3>
+
+
 
   <p>Mia writes her first finding in a new file, <code>notes.md</code>, using her usual text editor.</p>
   
 <p> Do this · Desktop → folder</p><ol><li>In Desktop choose <b>Repository → Show in Finder</b> (Mac) or <b>Show in Explorer</b> (Windows)</li><li>Save the two lines shown below as plain text in <code>wage-study/notes.md</code>. Leave any existing file untouched and use a fresh practice folder if needed</li></ol>
 
   <p><b>What changed:</b> GitHub Desktop notices the saved file by itself and lists it under <b>Changes</b>, with a + beside each new line. If it is missing, check the selected project, folder and full filename (including a possible .txt ending).</p>
+
 
 
 
@@ -718,10 +759,16 @@ github.com
 
 
 
-</section>
-<section id="step-3"><h2>Commit: save a checkpoint</h2><span id="step-3-title"></span>
+
+<span id="step-3"></span>
+
+
 
   
+
+<h3 id="step-3-title">Commit: save a checkpoint</h3>
+
+
 
   <p>Mia saves a named checkpoint, called a commit, so she can always come back to this version.</p>
   
@@ -729,6 +776,7 @@ github.com
 
   <p><b>What changed:</b> The checkpoint appears in <b>History</b>. It is saved on her computer only: GitHub.com still has nothing.</p>
   <p> <b>Watch out:</b> You can stop here. Changes is empty because both lines are recorded. Look for Add first note in History. Nothing has been sent to GitHub.com.</p>
+
 
 
 <details><summary>What changed in each place?</summary><p><strong>Your foldermain</strong></p>
@@ -761,16 +809,23 @@ github.com
 
 
 
-</section>
-<section id="step-4"><h2>Publish a private copy (optional)</h2><span id="step-4-title"></span>
+
+<span id="step-4"></span>
+
+
 
   
+
+<h3 id="step-4-title">Publish a private copy (optional)</h3>
+
+
 
   <p>Mia chooses to upload her fictional notes. Following along for real requires an account, internet access and permission to share the material.</p>
   
 <p> Do this · GitHub Desktop</p><ol><li>Click <b>Publish repository</b> in the top bar</li><li>Keep <b>Keep this code private</b> ticked</li><li>Click <b>Publish repository</b></li></ol>
 
   <p><b>What changed:</b> GitHub.com now has the same files and checkpoints. Sam has not been invited yet. The Desktop button changes to <b>Fetch origin</b>.</p>
+
 
 
 
@@ -816,10 +871,16 @@ notes.md
 
 
 
-</section>
-<section id="step-5"><h2>Why is the wage line missing online?</h2><span id="step-5-title"></span>
+
+<span id="step-5"></span>
+
+
 
   
+
+<h3 id="step-5-title">Why is the wage line missing online?</h3>
+
+
 
   <p>Yesterday Mia published her first note. Today she adds one line: <code>Wages rose from $25 to $26 (+4%).</code> Follow it across the three places.</p>
   
@@ -855,7 +916,8 @@ notes.md
 
   <p><b>What changed:</b> The online note now includes the wage line. Once Sam has access, he can see it there. An older copy on his computer still needs updating.</p>
 
-  <p>You can stop here. <a href="#step-14">Preview Mia’s AI review</a> or continue with Sam below. In <a href="/python/#read">Reading Python for Research (online)</a>, use the same comparison to check whether the year stayed at 2007.</p>
+  <p>You can stop here. <a href="#step-14">Preview Mia’s AI review</a> or continue with Sam below.</p>
+
 
 <details><summary>What changed in each place?</summary><p><strong>Your foldermain</strong></p>
 README.mdnotes.md
@@ -898,18 +960,34 @@ notes.md
 </details>
 
 
-</section>
-<section id="part-2"><h2>Part 2: With a coauthor</h2><p>Get someone else’s changes, and propose your own for review.</p>
-</section>
-<section id="step-6"><h2>A coauthor changes the online copy</h2><span id="step-6-title"></span>
+
+<p><b>In one line</b>A commit records on your computer; a push shares it.</p>
+
+
+Quick check
+
+Mia committed but did not push. What can Sam read?<label> The new line</label><label> The older online version</label><label> Nothing at all</label>
+<p></p><details><summary>Show answer</summary><p>GitHub.com changes only after a push.</p></details>
+
+<span id="part-2"></span>
+<h3>Part 2: With a coauthor</h3><p>Get someone else’s changes, and propose your own for review.</p>
+
+<span id="step-6"></span>
+
+
 
   
+
+<h3 id="step-6-title">A coauthor changes the online copy</h3>
+
+
   Sam does this
   <p>Mia invites Sam (<b>Settings → Collaborators → Add people</b> on GitHub.com). Sam notices that 5.0% to 4.5% is a fall of 0.5 <b>percentage points</b>, and fixes the line directly on GitHub.com.</p>
   
 <p> Watch Sam · GitHub.com</p><ol><li>Nothing for Mia to do yet. Sam edits and commits on the website</li></ol>
 
   <p><b>What changed:</b> GitHub.com now has Sam’s fix, but Mia’s folder still has the old line. Her computer does not update by itself.</p>
+
 
 
 
@@ -955,16 +1033,23 @@ notes.md
 
 
 
-</section>
-<section id="step-7"><h2>Fetch and pull: bring the changes home</h2><span id="step-7-title"></span>
+
+<span id="step-7"></span>
+
+
 
   
+
+<h3 id="step-7-title">Fetch and pull: bring the changes home</h3>
+
+
 
   <p>Mia brings Sam’s fix down to her computer.</p>
   
 <p> Do this · GitHub Desktop</p><ol><li>Click <b>Fetch origin</b> to check for news</li><li>It turns into <b>Pull origin</b>. Click it</li></ol>
 
   <p><b>What changed:</b> <b>Fetch</b> only looks; <b>Pull</b> actually updates her folder. Everything matches again.</p>
+
 
 
 
@@ -1010,16 +1095,23 @@ notes.md
 
 
 
-</section>
-<section id="step-8"><h2>Make a branch to try something</h2><span id="step-8-title"></span>
+
+<span id="step-8"></span>
+
+
 
   
+
+<h3 id="step-8-title">Make a branch to try something</h3>
+
+
 
   <p>Mia wants to add a summary table, but she wants Sam to check it first. She works on a <b>branch</b>: a separate working version, so <code>main</code> stays untouched.</p>
   
 <p> Do this · GitHub Desktop</p><ol><li>Click <b>Current Branch → New branch</b></li><li>Name it <code>add-table</code></li><li>Click <b>Create branch</b></li></ol>
 
   <p><b>What changed:</b> Same folder, same files. Only the branch name changed. Anything she commits now goes to <code>add-table</code>, not <code>main</code>.</p>
+
 
 
 
@@ -1065,16 +1157,23 @@ notes.md
 
 
 
-</section>
-<section id="step-9"><h2>Add the table, commit, publish the branch</h2><span id="step-9-title"></span>
+
+<span id="step-9"></span>
+
+
 
   
+
+<h3 id="step-9-title">Add the table, commit, publish the branch</h3>
+
+
 
   <p>Mia adds the table to <code>notes.md</code>, commits it to her branch, and publishes the branch.</p>
   
 <p> Do this · Folder → Desktop</p><ol><li>Edit <code>notes.md</code> and <b>save</b></li><li>Commit with Summary <code>Add summary table</code>: the button now says <b>Commit to add-table</b></li><li>Click <b>Publish branch</b></li></ol>
 
   <p><b>What changed:</b> The branch is on GitHub.com too, but <code>main</code> there is still the version without the table.</p>
+
 
 
 
@@ -1120,16 +1219,23 @@ notes.md
 
 
 
-</section>
-<section id="step-10"><h2>Open a pull request</h2><span id="step-10-title"></span>
+
+<span id="step-10"></span>
+
+
 
   
+
+<h3 id="step-10-title">Open a pull request</h3>
+
+
 
   <p>Mia asks Sam to review the table. A <b>pull request</b> is a review page that shows exactly what the branch would change.</p>
   
 <p> Do this · Desktop → GitHub.com</p><ol><li>In Desktop, click <b>Preview Pull Request</b>, then <b>Create pull request</b></li><li>In the browser check <b>base: main</b> and <b>compare: add-table</b></li><li>Add a title and click <b>Create pull request</b></li></ol>
 
   <p><b>What changed:</b> Nothing in <code>main</code> has changed yet. A pull request is only a proposal.</p>
+
 
 
 
@@ -1173,16 +1279,23 @@ notes.md
 
 
 
-</section>
-<section id="step-11"><h2>Review and merge</h2><span id="step-11-title"></span>
+
+<span id="step-11"></span>
+
+
 
   
+
+<h3 id="step-11-title">Review and merge</h3>
+
+
   Sam does this
   <p>Sam reads <b>Files changed</b>, checks the numbers, and accepts the proposal by <b>merging</b> it.</p>
   
 <p> Watch Sam · GitHub.com</p><ol><li>Sam opens the <b>Files changed</b> tab and reads every line</li><li>He clicks <b>Merge pull request</b>, then <b>Confirm merge</b></li></ol>
 
   <p><b>What changed:</b> Now <code>main</code> on GitHub.com includes the table. Merging is the moment a change is accepted.</p>
+
 
 
 
@@ -1228,16 +1341,23 @@ notes.md
 
 
 
-</section>
-<section id="step-12"><h2>Switch back to main and pull</h2><span id="step-12-title"></span>
+
+<span id="step-12"></span>
+
+
 
   
+
+<h3 id="step-12-title">Switch back to main and pull</h3>
+
+
 
   <p>Mia updates her own <code>main</code> so it has the accepted table.</p>
   
 <p> Do this · GitHub Desktop</p><ol><li>Click <b>Current Branch → main</b></li><li>Click <b>Fetch origin</b>, then <b>Pull origin</b></li></ol>
 
   <p><b>What changed:</b> Her folder’s <code>main</code> now matches the accepted version on GitHub.com.</p>
+
 
 
 
@@ -1282,18 +1402,34 @@ notes.md
 </details>
 
 
-</section>
-<section id="part-3"><h2>Part 3: With an AI assistant</h2><p>Let AI help, and check its work before you accept it.</p>
-</section>
-<section id="step-13"><h2>Give an AI assistant a small task</h2><span id="step-13-title"></span>
+
+<p><b>In one line</b>Pull before you start; propose on a branch; merge after review.</p>
+
+
+Quick check
+
+Sam edited the online copy. What updates Mia’s folder?<label> Opening GitHub Desktop</label><label> Fetch, then Pull</label><label> Push</label>
+<p></p><details><summary>Show answer</summary><p>Fetch checks, Pull brings the change into the folder.</p></details>
+
+<span id="part-3"></span>
+<h3>Part 3: With an AI assistant</h3><p>Let AI help, and check its work before you accept it.</p>
+
+<span id="step-13"></span>
+
+
 
   
+
+<h3 id="step-13-title">Give an AI assistant a small task</h3>
+
+
 
   <p>In this simulation a connected assistant can open a pull request. Actual access depends on the tool, plan and permissions. Mia asks for one file explaining variables and units.</p>
   
 <p> Do this · GitHub.com</p><ol><li>Write the task as an <b>Issue</b> (<b>Issues → New issue</b>)</li><li>Tell the AI: <em>only add <code>dictionary.md</code>; don’t change <code>notes.md</code>; work on a new branch; don’t merge</em></li></ol>
 
   <p><b>What changed:</b> The AI works on its own branch, <code>agent/dictionary</code>, and proposes changes to <code>main</code>. Mia checks the actual branch and proposal. Instructions alone cannot enforce permissions.</p>
+
 
 
 
@@ -1343,10 +1479,16 @@ notes.md
 
 
 
-</section>
-<section id="step-14"><h2>Review the AI’s work, and catch a mistake</h2><span id="step-14-title"></span>
+
+<span id="step-14"></span>
+
+
 
   
+
+<h3 id="step-14-title">Review the AI’s work, and catch a mistake</h3>
+
+
 
   <p>Mia asked for <code>dictionary.md</code> only. The pull request (a proposal for review) lists two files. Compare the 2025 unemployment rate in her original table with the proposed row in <code>notes.md</code>.</p>
   
@@ -1354,6 +1496,7 @@ notes.md
 
   <p><b>What changed:</b> The original table says 4.5%. Changing it to 4.6% turns a fall of 0.5 percentage points into 0.4. The change is outside the task and contradicts the source. Keep 4.5%.</p>
   <p> <b>Watch out:</b> A review comment does not fix the file. Reopen Files changed after the revision.</p>
+
 
 
 <details><summary>What changed in each place?</summary><p><strong>Your foldermain</strong></p>
@@ -1401,19 +1544,26 @@ notes.md
 
 
 </details>
-<p><a href="#step-5">Return to step 5</a> · <a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/07-work-with-ai.md#review-a-research-claim">Review a paper sentence in Lesson 7 (online)</a></p>
+<p><a href="#step-5">Return to step 5</a> · <a href="lessons/07-work-with-ai.html#review-a-research-claim">Review a paper sentence in Lesson 7</a></p>
 
 
-</section>
-<section id="step-15"><h2>Fixed, merged, pulled</h2><span id="step-15-title"></span>
+
+<span id="step-15"></span>
+
+
 
   
+
+<h3 id="step-15-title">Fixed, merged, pulled</h3>
+
+
 
   <p>The AI undoes its change to <code>notes.md</code>. Now only the new dictionary is in the pull request, so Mia merges it and pulls.</p>
   
 <p> Do this · GitHub.com → Desktop</p><ol><li>On GitHub.com check <b>Files changed</b> again: only <code>dictionary.md</code>. Verify the definitions and units before accepting</li><li>Click <b>Merge pull request → Confirm merge</b></li><li>In Desktop on <code>main</code>: <b>Fetch origin</b>, then <b>Pull origin</b> if offered</li></ol>
 
   <p><b>What changed:</b> The dictionary is in her folder, and her numbers are untouched.</p>
+
 
 
 
@@ -1460,12 +1610,27 @@ dictionary.md (new)
 </details>
 
 
-</section>
-<section id="part-4"><h2>Part 4: When something goes wrong</h2><p>Undo a mistake safely.</p>
-</section>
-<section id="step-16"><h2>Undo a mistake that was already pushed</h2><span id="step-16-title"></span>
+
+<p><b>In one line</b>Read every change an assistant makes before you accept it.</p>
+
+
+Quick check
+
+The AI added the file you asked for and also edited a number. What now?<label> Merge, the file is there</label><label> Ask for the number to be restored before merging</label><label> Delete the repository</label>
+<p></p><details><summary>Show answer</summary><p>A correct file does not excuse an unrequested change.</p></details>
+
+<span id="part-4"></span>
+<h3>Part 4: When something goes wrong</h3><p>Undo a mistake safely.</p>
+
+<span id="step-16"></span>
+
+
 
   
+
+<h3 id="step-16-title">Undo a mistake that was already pushed</h3>
+
+
 
   <p>While tidying up, Mia accidentally deletes the wage line, commits <code>Tidy notes</code>, and pushes. Sam already has it. She needs a safe undo.</p>
   
@@ -1473,6 +1638,7 @@ dictionary.md (new)
 
   <p><b>What changed:</b> Revert adds a new checkpoint that cancels the bad one. The line is back, and the history honestly shows what happened.</p>
   <p> <b>Watch out:</b> Not pushed yet? Right after committing, the <b>Undo</b> button is simpler. Never &quot;force push&quot; to hide a shared mistake.</p>
+
 
 
 <details><summary>What changed in each place?</summary><p><strong>Your foldermain</strong></p>
@@ -1517,20 +1683,31 @@ notes.md
 
 
 
+<p><b>In one line</b>Revert shared mistakes so the record stays honest.</p>
 
 
-</section>
-<section id="recap"><h2>The whole story on one table</h2>
-  
+Quick check
+
+A shared commit is wrong. Which is safest?<label> Revert it and push</label><label> Force push</label><label> Discard changes</label>
+<p></p><details><summary>Show answer</summary><p>Revert adds a new commit and keeps the history.</p></details>
+
+
+
+
+
+<span id="recap"></span>
+
+  <h3>The whole story on one table</h3>
   <p>Come back to this whenever you forget which button to press.</p>
   
 <div class="scroll"><table><thead><tr><th></th><th>Step</th><th>Where</th><th>Key click</th></tr></thead><tbody><tr><td></td><td><a href="#step-1">1. Create a project</a></td><td> GitHub Desktop</td><td>Click <b>Create repository</b></td></tr><tr><td></td><td><a href="#step-2">2. Write a note</a></td><td> Your folder</td><td>Save the two lines shown below as plain text in <code>wage-study/notes.md</code>. Leave any existing file untouched and use a fresh practice folder if needed</td></tr><tr><td></td><td><a href="#step-3">3. Commit: save a checkpoint</a></td><td> GitHub Desktop</td><td>Click <b>Commit to main</b>, then open <b>History</b></td></tr><tr><td></td><td><a href="#step-4">4. Publish a private copy (optional)</a></td><td> GitHub Desktop</td><td>Click <b>Publish repository</b></td></tr><tr><td></td><td><a href="#step-5">5. Why is the wage line missing online?</a></td><td> GitHub Desktop</td><td>In Desktop, click <b>Push origin</b> to upload. Refresh the same branch on GitHub.com</td></tr><tr><td></td><td><a href="#step-6">6. A coauthor changes the online copy</a></td><td> GitHub.com</td><td>Nothing for Mia to do yet. Sam edits and commits on the website</td></tr><tr><td></td><td><a href="#step-7">7. Fetch and pull: bring the changes home</a></td><td> GitHub Desktop</td><td>It turns into <b>Pull origin</b>. Click it</td></tr><tr><td></td><td><a href="#step-8">8. Make a branch to try something</a></td><td> GitHub Desktop</td><td>Click <b>Create branch</b></td></tr><tr><td></td><td><a href="#step-9">9. Add the table, commit, publish the branch</a></td><td> Your folder</td><td>Click <b>Publish branch</b></td></tr><tr><td></td><td><a href="#step-10">10. Open a pull request</a></td><td> GitHub.com</td><td>Add a title and click <b>Create pull request</b></td></tr><tr><td></td><td><a href="#step-11">11. Review and merge</a></td><td> GitHub.com</td><td>He clicks <b>Merge pull request</b>, then <b>Confirm merge</b></td></tr><tr><td></td><td><a href="#step-12">12. Switch back to main and pull</a></td><td> GitHub Desktop</td><td>Click <b>Fetch origin</b>, then <b>Pull origin</b></td></tr><tr><td></td><td><a href="#step-13">13. Give an AI assistant a small task</a></td><td> GitHub.com</td><td>Tell the AI: <em>only add <code>dictionary.md</code>; don’t change <code>notes.md</code>; work on a new branch; don’t merge</em></td></tr><tr><td></td><td><a href="#step-14">14. Review the AI’s work, and catch a mistake</a></td><td> GitHub.com</td><td>Ask for the original row back. Submit <b>Request changes</b> if available, or leave a comment and wait for a correction</td></tr><tr><td></td><td><a href="#step-15">15. Fixed, merged, pulled</a></td><td> GitHub.com</td><td>In Desktop on <code>main</code>: <b>Fetch origin</b>, then <b>Pull origin</b> if offered</td></tr><tr><td></td><td><a href="#step-16">16. Undo a mistake that was already pushed</a></td><td> GitHub Desktop</td><td>Click <b>Push origin</b></td></tr></tbody></table></div>
 
 
 
-</section>
-<section id="rules"><h2>Four things people mix up</h2>
-  
+
+<span id="rules"></span>
+
+  <h3>Four things people mix up</h3>
   
 
     
@@ -1549,47 +1726,47 @@ notes.md
 
 
 
-</section>
-<section id="help"><h2>If something looks wrong</h2>
-  
+
+<span id="help"></span>
+
+  <h3>If something looks wrong</h3>
   
 <div class="scroll"><table><thead><tr><th>What you see</th><th>Usually means</th><th>Do this</th></tr></thead><tbody>
-    <tr><td>Where did my file go? Missing notes.md</td><td>It may be in another folder or saved as notes.md.txt.</td><td>Check <b>Current Repository</b> and <b>Current Branch</b>, then <b>Show in Finder</b> or <b>Show in Explorer</b>. Check the full name and <b>History</b> before creating another copy.</td></tr><tr><td>GitHub.com shows the old file</td><td>You committed but didn’t push, or you’re viewing another branch.</td><td>Check both branch names and <b>History</b> first. Use <b>Push origin</b> only if you intend to share those commits.</td></tr><tr><td>Your folder shows the old file</td><td>Someone changed it online.</td><td><b>Fetch origin</b>, then <b>Pull origin</b>, on the right branch.</td></tr><tr><td>Files “disappeared” after switching branches</td><td>That branch has a different version.</td><td>Switch back with <b>Current Branch</b>. Check it before anything else.</td></tr><tr><td>An AI says it finished, but nothing changed</td><td>Chat alone changes no files. The assistant may have committed already or worked elsewhere.</td><td>Check the project and branch, then <b>Changes</b> and <b>History</b>. For a remote proposal open <b>Files changed</b> on the actual pull request.</td></tr><tr><td>I just committed something wrong, and haven’t pushed</td><td>The checkpoint is only on your computer.</td><td>Click <b>Undo</b> below the commit box. Your edits come back to <b>Changes</b>. Only undo checkpoints you haven’t pushed.</td></tr><tr><td>A mistake is already pushed or merged</td><td>Other people may already have it.</td><td>In <b>History</b>, right-click the commit and choose <b>Revert changes in commit</b>. Then click <b>Push origin</b>. Never force-push or delete shared branches to hide a mistake.</td></tr>
+    <tr><td>Where did my file go? Missing notes.md</td><td>It may be in another folder or saved as notes.md.txt.</td><td>Check <b>Current Repository</b> and <b>Current Branch</b>, then <b>Show in Finder</b> or <b>Show in Explorer</b>. Check the full name and <b>History</b> before creating another copy.</td></tr><tr><td>GitHub.com shows the old file</td><td>You committed but didn’t push, or you’re viewing another branch.</td><td>Check both branch names and <b>History</b> first. Use <b>Push origin</b> only if you intend to share those commits.</td></tr><tr><td>Your folder shows the old file</td><td>Someone changed it online.</td><td><b>Fetch origin</b>, then <b>Pull origin</b>, on the right branch.</td></tr>
   </tbody></table></div>
 
-  <p>Never click <b>Discard changes</b>, delete branches, or &quot;force push&quot; just to make a message go away.</p>
+  <p><a href="help.html#wrong">All problems and fixes</a>. Never click <b>Discard changes</b>, delete branches, or &quot;force push&quot; just to make a message go away.</p>
 
 
-</section>
-<section id="research-review"><h2>From a paper to a safer edit</h2>
+
+<span id="research-review"></span>
+
+  <h3>From a paper to a safer edit</h3>
+  <p>A clearer sentence can still overstate the evidence, for example when “associated with” becomes “causes”. <a href="lessons/07-work-with-ai.html#review-a-research-claim">Compare an original and a revised sentence</a> · <a href="#step-14">Return to Mia’s review</a></p>
+
+
+
+<span id="more"></span>
+
+  <h3>Go Deeper</h3>
+  <p>Lessons 1–4 cover personal work, 5–6 branches and coauthors, 7–11 AI review, recovery and advanced tasks.</p>
   
-  <p>Separate example from the country study. An assistant replaces “associated with” with “causes”. A clearer sentence can still overstate the evidence. Keep the comparison between countries and the year 2007. Rebuild the PDF and read the final wording.</p>
-  <p><a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/07-work-with-ai.md#review-a-research-claim">Compare the original and revised sentences (online)</a> · <a href="#step-14">Return to Mia’s review</a></p>
-  <p>For your next AI task, copy this into a chat with a public example: “Show me the original and proposed sentences side by side. Keep the year and sample unchanged. Flag changes to causal claims.” Check the actual file yourself.</p>
 
-
-</section>
-<section id="more"><h2>Go Deeper</h2>
-  
-  <p>Lessons 1–4 cover personal work. Read 5–6 on branches and coauthors before trying Lesson 7 with AI. Lesson 8 covers recovery. The written lessons open on GitHub. For offline practice download course.html separately.</p>
-  
-
-    <a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/README.md"><b>Detailed lessons</b>The same ideas in eight longer lessons, with optional self-checks</a>
+    <a href="learn.html"><b>Detailed lessons</b>Eleven lessons in four paths</a>
     <a href="course.html"><b>Practice simulator</b>Click through a safe, pretend GitHub Desktop</a>
-    <a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/ai-prompts.md"><b>AI instructions to copy</b>Safe ways to ask an AI assistant for help</a>
-    <a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/dictionary.md"><b>Dictionary</b>Every GitHub word in plain English</a>
+    <a href="lessons/ai-prompts.html"><b>AI instructions to copy</b>Safe ways to ask an AI assistant for help</a>
+    <a href="help.html#words"><b>Dictionary</b>Every GitHub word in plain English</a>
   
 
 
 
-</section>
-<section id="goals"><h2>Or jump to what you need</h2>  
-  
-<a href="#step-2"><b>Where did my file go?</b>Check the project, folder and name</a><a href="#step-14"><b>See what AI changed</b>Read the two proposed edits</a><a href="#step-1"><b>Keep my first local version</b>Steps 1 to 3</a><a href="#step-5"><b>Save my work, every day</b>Edit, commit, push</a><a href="#step-7"><b>Get a coauthor’s changes</b>Fetch and pull</a><a href="#step-8"><b>Try something without risking my files</b>Make a branch</a><a href="#step-10"><b>Get my changes reviewed</b>Open a pull request</a><a href="#step-13"><b>Let an AI assistant help</b>And check its work</a><a href="#step-16"><b>Undo a mistake</b>Safely, even after pushing</a><a href="help.html#wrong"><b>Something looks different</b>Find your symptom</a>
 
-<p><a href="help.html">Resources · Search quick answers</a> (download help.html separately for offline use).</p>
 
-</section>
+
+
+
+<div class="wide" id="places"><fieldset class="choice"><legend>What has Mia done so far?</legend><label><input type="radio" name="pl" value="0" checked=""> Saved the file</label><label><input type="radio" name="pl" value="1"> Committed</label><label><input type="radio" name="pl" value="2"> Pushed</label></fieldset>
+<div class="three" aria-live="polite"><div><b>Her folder</b><span class="st">New line is here</span><p>The file on her computer.</p></div><div><b>GitHub Desktop</b><span class="st">Shown as a change</span><p>The history on her computer.</p></div><div><b>GitHub.com</b><span class="st">Still the old version</span><p>What Sam can see.</p></div></div></div></section>
 <nav class="pager" aria-label="Chapters"><span></span><span><small>Next</small><a href="/github/course.html">GitHub for Research</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>

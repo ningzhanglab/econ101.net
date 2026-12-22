@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Fit a simple regression and read its slope without claiming causation.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/02-correlation-ols.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/02-correlation-ols.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/01-descriptive-statistics.html">4.1 Descriptive statistics and a Table 1</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/01-descriptive-statistics.html">4.1 Descriptive statistics and a Table 1</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
 <span id="cell-004"></span>
@@ -664,10 +665,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
-
-
-<span id="fit-a-small-formula-model"></span>
-
+</div>
+<div id="fit-a-small-formula-model">
 <h3>Fit a small formula model</h3>
 <p>Import the formula interface as <code>smf</code>. In a formula, the variable left of <code>~</code> is the <strong>outcome</strong> being described; terms on the right are <strong>predictors</strong>. <code>smf.ols</code> defines the model and <code>.fit()</code> estimates its coefficients. An intercept (a constant term) is included by default. This small example uses made-up numbers, and its tiny sample is for commands rather than inference.</p>
 <span id="cell-007"></span>
@@ -698,14 +697,14 @@ dtype: float64</pre></div>
 
 
 <p>The slope describes the fitted change in life-expectancy years for 1000 more made-up dollars of GDP per person. The intercept is the fitted outcome at zero of this predictor; it need not describe a meaningful observed country. Correlation would instead be a unitless summary.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -730,6 +729,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -738,10 +738,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="keep-the-sample-and-transformations-explicit"></span>
-
+</div>
+<div id="keep-the-sample-and-transformations-explicit">
 <h3>Keep the sample and transformations explicit</h3>
 <p>Select 2007 and the required columns, count missing values, then keep complete observations for the formula. Verify positive GDP before creating its natural logarithm. <code>.corr()</code> gives the correlation for the two numeric columns.</p>
 <span id="cell-013"></span>
@@ -773,10 +771,8 @@ Correlation: 0.809</pre></div>
 
 
 <p>All 142 observations remain. The correlation is about 0.809. It describes a strong positive linear association with <strong>log</strong> income in this sample; it is not a correlation of individual people’s incomes and lifespans. Missingness rules should be decided and reported rather than left to silent row dropping inside a model.</p>
-
-
-<span id="estimate-a-descriptive-regression"></span>
-
+</div>
+<div id="estimate-a-descriptive-regression">
 <h3>Estimate a descriptive regression</h3>
 <p>Fit life expectancy on log GDP per person. <code>missing=&quot;raise&quot;</code> refuses unexpected missing formula inputs after your explicit sample preparation. <code>cov_type=&quot;HC1&quot;</code> asks for heteroskedasticity-robust uncertainty, explained in lesson 4.4; <code>use_t=True</code> requests t-based approximate inference. These choices do not change the OLS coefficient estimates.</p>
 <span id="cell-016"></span>
@@ -802,10 +798,8 @@ R-squared: 0.654</pre></div>
 
 
 <p>The log-income slope is about 7.203 <strong>years per natural-log unit</strong>. The intercept is about 4.950, the fitted value at GDP per person of one dollar (log 1 = 0), far outside this sample’s observed range. Do not interpret that intercept as life expectancy at zero income. <strong>R-squared</strong> is the fraction of sample outcome variation described by this fitted model with an intercept; a high value is not proof of causation or a correct model.</p>
-
-
-<span id="translate-the-slope-into-a-readable-comparison"></span>
-
+</div>
+<div id="translate-the-slope-into-a-readable-comparison">
 <h3>Translate the slope into a readable comparison</h3>
 <p>A one-percent income increase changes log income by <code>log(1.01)</code>. A doubling changes it by <code>log(2)</code>. Multiply those changes by the fitted slope to express the model’s comparison in years. This is a level-log model: the outcome itself is not logged.</p>
 <span id="cell-019"></span>
@@ -828,10 +822,8 @@ Twice the GDP per person, fitted difference in years: 4.993</pre></div>
 
 
 <p>The fitted differences are about 0.072 years for 1% and 4.993 years for a doubling. They are descriptive model comparisons, not effects of giving a country more income. Omitted differences, reverse causation and measurement issues can influence the association. Extrapolating beyond observed GDP levels adds another unsupported assumption.</p>
-
-
-<span id="read-the-interval-as-an-uncertainty-procedure"></span>
-
+</div>
+<div id="read-the-interval-as-an-uncertainty-procedure">
 <h3>Read the interval as an uncertainty procedure</h3>
 <p>A <strong>standard error</strong> estimates the uncertainty of a coefficient under a sampling/error model. It is not the spread of individual observations. <code>conf_int()</code> returns confidence-interval endpoints using the chosen uncertainty settings. Keep the full-precision values for calculations and round only the display.</p>
 <span id="cell-022"></span>
@@ -846,21 +838,19 @@ print(&quot;Mean residual:&quot;, round(float(model.resid.mean()), 10))</pre></d
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">Approximate 95% interval for the slope: [6.543, 7.863]
-Mean residual: 0.0</pre></div>
+Mean residual: -0.0</pre></div>
 
 
 
 
 <p>The approximate interval is about 6.543 to 7.863 years per log unit. Under its assumptions, the interval procedure aims for 95% coverage across repeated samples; it does not assign a 95% probability to a fixed parameter after seeing this interval. This historical teaching extract is not a designed probability sample of all countries or people, so these are model-based uncertainty calculations, not certified global-population statements. A near-zero average residual is an OLS property with an intercept, not proof that all predictions are accurate.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="compare-raw-and-log-income-correlation"></span>
-
+<div id="compare-raw-and-log-income-correlation">
 <h3>1. Compare raw and log income correlation</h3>
 <p>Compute life expectancy’s correlation with GDP per person in dollars. Compare it with the stored log-income correlation.</p>
 <details>
@@ -887,10 +877,8 @@ Log income: 0.809</pre></div>
 
 <p>The values differ because correlation describes a linear association in the variables actually supplied. A transformation changes that question; select it for substantive and diagnostic reasons rather than to maximize a correlation.</p>
 </details>
-
-
-<span id="translate-a-10-difference"></span>
-
+</div>
+<div id="translate-a-10-difference">
 <h3>2. Translate a 10% difference</h3>
 <p>Use the fitted log-income slope to express 10% higher GDP per person in years of fitted life expectancy. Store the comparison as <code>ten_percent_comparison</code>.</p>
 <details>
@@ -915,10 +903,8 @@ print(round(ten_percent_comparison, 3))</pre></div>
 
 <p>The result is about 0.687 years. This is a fitted difference for the same descriptive model, not a causal or individual-level effect.</p>
 </details>
-
-
-<span id="get-a-fitted-level-in-range"></span>
-
+</div>
+<div id="get-a-fitted-level-in-range">
 <h3>3. Get a fitted level in range</h3>
 <p>Use <code>.predict</code> with a one-row DataFrame to obtain fitted life expectancy at GDP per person of 10000 dollars. Supply the predictor on the formula’s log scale.</p>
 <details>
@@ -943,15 +929,13 @@ print(round(float(prediction.iloc[0]), 2))</pre></div>
 
 <p>The fitted level is about 71.29 years. This is a conditional fitted mean, not a prediction interval for an individual country and not a guarantee about a person.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-formula-term-is-absent"></span>
-
+<div id="a-formula-term-is-absent">
 <h3>A formula term is absent</h3>
 <p>A formula library wraps an undefined predictor in its own informative error. PatsyError is the formula parser’s error type.</p>
 <span id="cell-036"></span>
@@ -975,10 +959,8 @@ except PatsyError as error:
 
 
 <p>Read the formula term and indicated position. Here the intended predictor is log_gdp_pc, not a differently named raw dollar variable.</p>
-
-
-<span id="prediction-inputs-do-not-match-the-formula"></span>
-
+</div>
+<div id="prediction-inputs-do-not-match-the-formula">
 <h3>Prediction inputs do not match the formula</h3>
 <p>A formula fitted with log_gdp_pc needs that named transformed predictor.</p>
 <span id="cell-039"></span>
@@ -1005,8 +987,7 @@ The original error message returned by patsy is:
 
 
 <p>Construct the predictor with its correct name and transformation. Supplying raw dollars in a column labelled log_gdp_pc would run, but would give a meaningless prediction; no error message can substitute for checking units.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1324,4 +1305,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Slope","text":"The difference in the predicted outcome for a one-unit difference in the predictor."},{"type":"myth","title":"A small p-value shows a causal effect.","text":"It concerns sampling uncertainty under the model. It does not rule out other causes."},{"type":"think","title":"The predictor is log GDP per person. What is one unit?","text":"A GDP about 2.7 times as large. Compare a doubling or 10% instead."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

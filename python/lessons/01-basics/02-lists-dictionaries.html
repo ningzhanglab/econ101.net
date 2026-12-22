@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Keep several values in a list and named fields in a dictionary.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/02-lists-dictionaries.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/02-lists-dictionaries.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 30 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/01-basics/01-values-variables.html">1.1 Values and variables</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/01-values-variables.html">1.1 Values and variables</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="a-list-is-an-ordered-collection"></span>
-
+<div id="a-list-is-an-ordered-collection">
 <h3>A list is an ordered collection</h3>
 <p>Square brackets create a list. Commas separate its values. Here the order corresponds to years 2000, 2010 and 2020; keep that meaning in the comment.</p>
 <span id="cell-004"></span>
@@ -643,10 +644,8 @@ print(len(life_exp_values))</pre></div>
 
 
 <p>There are three values. <code>len(...)</code> counts items. A list does not remember the dates by itself; ordering is part of your responsibility.</p>
-
-
-<span id="positions-start-at-zero"></span>
-
+</div>
+<div id="positions-start-at-zero">
 <h3>Positions start at zero</h3>
 <p>An <strong>index</strong> here means a position in the list. Position 0 is the first item, position 1 the second. Retrieve the first and third values, then subtract.</p>
 <span id="cell-007"></span>
@@ -668,10 +667,8 @@ print(life_exp_values[2] - life_exp_values[0])</pre></div>
 
 
 <p>The values are 68.0 and 74.0; the increase is six years. Brackets after a list ask for an item, while brackets around several comma-separated values create a list.</p>
-
-
-<span id="a-dictionary-names-fields"></span>
-
+</div>
+<div id="a-dictionary-names-fields">
 <h3>A dictionary names fields</h3>
 <p>Braces create a dictionary; a colon connects each key to its value. This fictional respondent has an age, years of education and a Boolean employment status. Retrieve education by its key.</p>
 <span id="cell-010"></span>
@@ -692,10 +689,8 @@ True</pre></div>
 
 
 <p>You see 16 and True. Unlike a list position, a key can express the meaning of the measurement. One key identifies one value in a dictionary; repeated keys do not create repeated observations.</p>
-
-
-<span id="store-the-running-example-as-a-record"></span>
-
+</div>
+<div id="store-the-running-example-as-a-record">
 <h3>Store the running example as a record</h3>
 <p><strong>The running example.</strong> The real observations below come from the course’s <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">historical Gapminder teaching extract</a>, not the fictional examples. Canada in 2007 has life expectancy of 80.653 years and GDP per person of 36,319.23501 inflation-adjusted US dollars in this extract. GDP per person measures average economic production, not each person’s earnings. These are historical observations, not today’s statistics or evidence of causation.</p>
 <p>Keep the country, year and two measurements together, then print the life-expectancy field.</p>
@@ -717,15 +712,34 @@ print(canada[&quot;life_exp&quot;])</pre></div>
 
 
 <p>The named record is easier to interpret than a bare list of numbers. Part 2 combines many country-year records into a table.</p>
+</div>
+<div id="add-to-a-list-and-take-a-slice">
+<h3>Add to a list and take a slice</h3>
+<p><code>append</code> adds one item to the end of a list. A <strong>slice</strong> <code>values[start:stop]</code> copies part of it and leaves out the <code>stop</code> position. These numbers are made-up numbers.</p>
+<span id="v4-033-b"></span>
 
 
+<span id="cb9"></span>
+<span id="cb9-1"></span><span id="cb9-2"></span><span id="cb9-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">demo_incomes = [20, 30, 40]
+demo_incomes.append(50)
+print(len(demo_incomes), demo_incomes[1:3], demo_incomes[-1])</pre></div>
+
+
+
+
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">4 [30, 40] 50</pre></div>
+
+
+
+
+<p>You should see <code>4 [30, 40] 50</code>. A position of <code>-1</code> counts from the end.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="find-the-final-value"></span>
-
+<div id="find-the-final-value">
 <h3>1. Find the final value</h3>
 <p>Retrieve the final Northland value using position 2. Store it as <code>final_value</code> and print it.</p>
 <details>
@@ -736,24 +750,22 @@ Solution 1
 <span id="cell-017"></span>
 
 
-<span id="cb9"></span>
-<span id="cb9-1"></span><span id="cb9-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">final_value = life_exp_values[2]
+<span id="cb11"></span>
+<span id="cb11-1"></span><span id="cb11-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">final_value = life_exp_values[2]
 print(final_value)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">74.0</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">74.0</pre></div>
 
 
 
 
 <p>The final value is 74.0 years in 2020 in this fictional example. Counting starts at zero.</p>
 </details>
-
-
-<span id="add-a-field"></span>
-
+</div>
+<div id="add-a-field">
 <h3>2. Add a field</h3>
 <p>Give the fictional respondent a new key, <code>&quot;survey_year&quot;</code>, with value 2020. Print the updated dictionary.</p>
 <details>
@@ -764,24 +776,22 @@ Solution 2
 <span id="cell-020"></span>
 
 
-<span id="cb11"></span>
-<span id="cb11-1"></span><span id="cb11-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">respondent[&quot;survey_year&quot;] = 2020
+<span id="cb13"></span>
+<span id="cb13-1"></span><span id="cb13-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">respondent[&quot;survey_year&quot;] = 2020
 print(respondent)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">{'age': 34, 'education_years': 16, 'employed': True, 'survey_year': 2020}</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">{'age': 34, 'education_years': 16, 'employed': True, 'survey_year': 2020}</pre></div>
 
 
 
 
 <p>Assignment to a new key adds it. Assignment to an existing key replaces that field; it does not add a second respondent.</p>
 </details>
-
-
-<span id="name-the-units"></span>
-
+</div>
+<div id="name-the-units">
 <h3>3. Name the units</h3>
 <p>Retrieve the real Canadian GDP-per-person value from <code>canada</code>, store it as <code>income_measure</code>, and print an appropriate label with it.</p>
 <details>
@@ -792,15 +802,15 @@ Solution 3
 <span id="cell-023"></span>
 
 
-<span id="cb13"></span>
-<span id="cb13-1"></span><span id="cb13-2"></span><span id="cb13-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">income_measure = canada[&quot;gdp_pc&quot;]
+<span id="cb15"></span>
+<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">income_measure = canada[&quot;gdp_pc&quot;]
 print(&quot;Canada, 2007: GDP per person, inflation-adjusted US dollars&quot;)
 print(income_measure)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">Canada, 2007: GDP per person, inflation-adjusted US dollars
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">Canada, 2007: GDP per person, inflation-adjusted US dollars
 36319.23501</pre></div>
 
 
@@ -808,22 +818,20 @@ print(income_measure)</pre></div>
 
 <p>The value is 36319.23501. Keeping dates and units visible protects against interpreting it as a current wage or an individual-level income.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-position-is-outside-the-list"></span>
-
+<div id="a-position-is-outside-the-list">
 <h3>A position is outside the list</h3>
 <p>There are three items, so the valid positions are 0, 1 and 2.</p>
 <span id="cell-027"></span>
 
 
-<span id="cb15"></span>
-<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><span id="cb15-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">try:
+<span id="cb17"></span>
+<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
     print(life_exp_values[3])
 except IndexError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -831,23 +839,21 @@ except IndexError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">IndexError: list index out of range</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">IndexError: list index out of range</pre></div>
 
 
 
 
 <p>IndexError means the requested position is unavailable. Compare the position with <code>len(life_exp_values)</code>. The count is not the final index.</p>
-
-
-<span id="a-dictionary-key-is-absent"></span>
-
+</div>
+<div id="a-dictionary-key-is-absent">
 <h3>A dictionary key is absent</h3>
 <p>This deliberately uses a key that was not defined.</p>
 <span id="cell-030"></span>
 
 
-<span id="cb17"></span>
-<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
+<span id="cb19"></span>
+<span id="cb19-1"></span><span id="cb19-2"></span><span id="cb19-3"></span><span id="cb19-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">try:
     print(canada[&quot;GDP&quot;])
 except KeyError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -855,14 +861,13 @@ except KeyError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">KeyError: 'GDP'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">KeyError: 'GDP'</pre></div>
 
 
 
 
 <p>KeyError identifies the missing key. Use the actual <code>&quot;gdp_pc&quot;</code> key. In Part 2 the same error often means a missing or misspelled table column.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1180,4 +1185,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Index","text":"The position of an item in a list, counted from 0."},{"type":"think","title":"items = [10, 20, 30]. What is items[1:3]?","text":"[20, 30]: the slice starts at position 1 and stops before position 3."},{"type":"myth","title":"new = items.append(4) gives a longer copy.","text":"append changes items itself and returns None."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

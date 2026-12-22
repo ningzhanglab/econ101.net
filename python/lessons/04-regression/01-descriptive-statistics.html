@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Report counts, means and spread with units and explicit denominators.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/01-descriptive-statistics.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/01-descriptive-statistics.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/03-viz/04-saving-figures.html">3.4 Saving figures for a paper or slides</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/03-viz/04-saving-figures.html">3.4 Saving figures for a paper or slides</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="compare-centre-and-spread"></span>
-
+<div id="compare-centre-and-spread">
 <h3>Compare centre and spread</h3>
 <p>These four hourly wages are made-up numbers for fictional Northland respondents. The <strong>mean</strong> divides their sum by the count; the <strong>median</strong> is the middle ordered value (or average of two middle values). The <strong>standard deviation</strong> summarizes spread around the mean. pandas’ std uses the sample convention, dividing squared deviations by n−1 before taking a square root.</p>
 <span id="cell-004"></span>
@@ -648,14 +649,14 @@ Name: hourly_wage, dtype: float64</pre></div>
 
 
 <p>The mean is 34 dollars per hour, while the median is 13. The 100-dollar value pulls the mean upward. A standard deviation describes spread; it is not the standard error of an estimated mean or regression coefficient. Check whether an extreme value is real before choosing a method or deleting it.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb3"></span>
 <span id="cb3-1"></span><span id="cb3-2"></span><span id="cb3-3"></span><span id="cb3-4"></span><span id="cb3-5"></span><span id="cb3-6"></span><span id="cb3-7"></span><span id="cb3-8"></span><span id="cb3-9"></span><span id="cb3-10"></span><span id="cb3-11"></span><span id="cb3-12"></span><span id="cb3-13"></span><span id="cb3-14"></span><span id="cb3-15"></span><span id="cb3-16"></span><span id="cb3-17"></span><span id="cb3-18"></span><span id="cb3-19"></span><span id="cb3-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -680,6 +681,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">Course data ready: data/gapminder.csv</pre></div>
@@ -688,10 +690,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="describe-a-real-cross-section"></span>
-
+</div>
+<div id="describe-a-real-cross-section">
 <h3>Describe a real cross-section</h3>
 <p>Select 2007 before calculating country-level summaries. <code>.describe()</code> reports non-missing count, mean, sample standard deviation, range and quartiles (values marking the lower quarter, middle and upper quarter of the ordered data).</p>
 <span id="cell-010"></span>
@@ -778,10 +778,8 @@ country_description.round(2)</pre></div>
 
 
 <p>All three counts are 142 here. Each country has equal weight. Life expectancy is in years, GDP per person in the extract’s inflation-adjusted dollars and population in people. Combining them in a table does not give them the same units. A country-weighted mean does not describe the average person in the world.</p>
-
-
-<span id="prepare-the-simulated-survey"></span>
-
+</div>
+<div id="prepare-the-simulated-survey">
 <h3>Prepare the simulated survey</h3>
 <p>Run the shared, fixed-seed simulation setup. Its 120 records describe fictional people, not an actual population. The exact generator and missing-value conventions are in the <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data documentation</a>. A codebook is a guide to a dataset’s variable definitions, units and coding rules.</p>
 <span id="cell-013"></span>
@@ -835,10 +833,8 @@ print(&quot;Simulated data ready: 120 fictional people; not evidence about real 
 
 
 <p>The setup produces the same simulated file in a fresh runtime. Blank wages mean non-employment and -99 means an employed person did not report a wage; neither is an observed zero wage. The simulated wage pattern is built into the generator, not empirical evidence.</p>
-
-
-<span id="define-cleaned-survey-fields"></span>
-
+</div>
+<div id="define-cleaned-survey-fields">
 <h3>Define cleaned survey fields</h3>
 <p>Load the simulated records, preserve the raw fields and create cleaned age and wage columns as in lesson 2.4. The displayed counts track conversion failures and unavailable wages before any summary is computed.</p>
 <span id="cell-016"></span>
@@ -863,10 +859,8 @@ Missing clean wages: 33</pre></div>
 
 
 <p>The file has 120 fictional people, nine missing clean ages and 33 unavailable clean wages. Those 33 comprise 19 non-workers and 14 employed non-respondents. Setting them to zero would change the question and distort the wage summary.</p>
-
-
-<span id="build-a-table-1-by-employment-status"></span>
-
+</div>
+<div id="build-a-table-1-by-employment-status">
 <h3>Build a Table 1 by employment status</h3>
 <p>Use <code>.agg</code> to name each summary and include its contributing count. <code>n_people</code> is the group size; age and wage counts may be smaller. The renamed group labels make the coding understandable without relying on 0/1 values alone.</p>
 <span id="cell-019"></span>
@@ -928,15 +922,13 @@ table1.round(2)</pre></div>
 
 
 <p>There are 19 non-workers and 101 workers. Only 87 workers contribute a wage. The non-worker wage mean is missing because no wage is defined for that group in this simulation; it is not a zero-dollar wage estimate. These are simulated, unweighted summaries with no real population or dollar base year.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="describe-the-real-2002-sample"></span>
-
+<div id="describe-the-real-2002-sample">
 <h3>1. Describe the real 2002 sample</h3>
 <p>Create country-level life-expectancy summary statistics for 2002. Compare the count, mean and median with 2007 without claiming a causal time effect.</p>
 <details>
@@ -994,10 +986,8 @@ comparison.round(2)</pre></div>
 
 <p>Both samples contain 142 country observations. The means and medians differ, but a time comparison alone cannot distinguish income, health, composition or other explanations.</p>
 </details>
-
-
-<span id="reconcile-the-table-1-denominators"></span>
-
+</div>
+<div id="reconcile-the-table-1-denominators">
 <h3>2. Reconcile the Table 1 denominators</h3>
 <p>Add the group counts and the available-wage counts. Which totals describe different sets of simulated people?</p>
 <details>
@@ -1023,10 +1013,8 @@ Available wages: 87</pre></div>
 
 <p>The totals are 120 and 87. Each mean must be read with the denominator for its own variable, not automatically with the full group size.</p>
 </details>
-
-
-<span id="report-a-robust-descriptive-centre"></span>
-
+</div>
+<div id="report-a-robust-descriptive-centre">
 <h3>3. Report a robust descriptive centre</h3>
 <p>Calculate the median cleaned wage among simulated workers with a reported wage. Store it as <code>median_worker_wage</code> and print its unit.</p>
 <details>
@@ -1052,15 +1040,13 @@ print(&quot;Simulated dollars per hour:&quot;, round(median_worker_wage, 2))</pr
 
 <p>The median summarizes only the 87 simulated workers with reported wages. “Robust” here means less sensitive to extreme observations; it does not imply representative sampling or a causal wage estimate.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="the-raw-text-is-treated-as-a-numeric-age"></span>
-
+<div id="the-raw-text-is-treated-as-a-numeric-age">
 <h3>The raw text is treated as a numeric age</h3>
 <p>One simulated raw response is the word unknown.</p>
 <span id="cell-033"></span>
@@ -1081,10 +1067,8 @@ except ValueError as error:
 
 
 <p>Use the documented conversion into age_clean, count failures and retain the original responses. A conversion rule cannot establish whether an implausible recorded age is correct.</p>
-
-
-<span id="the-summary-column-name-is-guessed"></span>
-
+</div>
+<div id="the-summary-column-name-is-guessed">
 <h3>The summary column name is guessed</h3>
 <p>A named aggregation creates the names you explicitly chose.</p>
 <span id="cell-036"></span>
@@ -1105,8 +1089,7 @@ except KeyError as error:
 
 
 <p>Inspect table1.columns. The actual field is mean_hourly_wage. Meaningful labels and a codebook are more reliable than guessing a common name.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1420,4 +1403,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Standard deviation","text":"A measure of how far values typically lie from their mean, in the same units."},{"type":"think","title":"The mean is far above the median. What might that mean?","text":"A few large values pull the mean up. Look at the distribution."},{"type":"myth","title":"A Table 1 needs only means.","text":"Give the number of observations behind each one, and how much is missing."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

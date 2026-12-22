@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Fit country and year fixed effects and know which variation they use.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/05-fixed-effects.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/05-fixed-effects.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered standard errors</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered standard errors</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
 <span id="cell-004"></span>
@@ -664,10 +665,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
-
-
-<span id="subtract-a-countrys-own-mean"></span>
-
+</div>
+<div id="subtract-a-countrys-own-mean">
 <h3>Subtract a country’s own mean</h3>
 <p>The small table contains made-up numbers for two fictional countries over three periods. <code>.transform(&quot;mean&quot;)</code> returns each group’s mean aligned with every original row. Subtracting it removes a country-specific constant level. This is the idea of a <strong>within transformation</strong>; it does not yet remove shared time changes.</p>
 <span id="cell-007"></span>
@@ -758,10 +757,8 @@ small[[&quot;country&quot;, &quot;year&quot;, &quot;gdp_within&quot;, &quot;life
 
 
 <p>The deviations average to zero within each country. Northland and Eastria have different original levels but the same pattern of GDP deviations here. These six invented observations cannot justify country-clustered inference from only two clusters.</p>
-
-
-<span id="fit-the-toy-country-fixed-effects-model"></span>
-
+</div>
+<div id="fit-the-toy-country-fixed-effects-model">
 <h3>Fit the toy country fixed-effects model</h3>
 <p>A <strong>MultiIndex</strong> is a row label made from multiple fields. PanelOLS expects the first level to identify the unit and the second to identify time. In its formula, <code>EntityEffects</code> means unit (here country) fixed effects. Write <code>1</code> explicitly for the intercept; linearmodels formula conventions differ from the automatic-intercept convention used by statsmodels. The toy uses unadjusted covariance only to demonstrate a coefficient, not to make an uncertainty claim.</p>
 <span id="cell-010"></span>
@@ -777,21 +774,21 @@ print(&quot;Country-indicator OLS slope:&quot;, toy_dummy.params[&quot;gdp_thous
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">PanelOLS slope: 1.0000000000000033
-Country-indicator OLS slope: 1.0000000000000018</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">PanelOLS slope: 0.9999999999999997
+Country-indicator OLS slope: 0.9999999999999964</pre></div>
 
 
 
 
 <p>The two slopes agree at about one year per additional thousand made-up dollars. Explicit country indicator columns and an equivalent fixed-effects transformation can estimate the same slope. The representation and uncertainty defaults may differ, so agreement on a slope does not establish agreement on standard errors.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-013"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb6"></span>
 <span id="cb6-1"></span><span id="cb6-2"></span><span id="cb6-3"></span><span id="cb6-4"></span><span id="cb6-5"></span><span id="cb6-6"></span><span id="cb6-7"></span><span id="cb6-8"></span><span id="cb6-9"></span><span id="cb6-10"></span><span id="cb6-11"></span><span id="cb6-12"></span><span id="cb6-13"></span><span id="cb6-14"></span><span id="cb6-15"></span><span id="cb6-16"></span><span id="cb6-17"></span><span id="cb6-18"></span><span id="cb6-19"></span><span id="cb6-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -816,6 +813,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">Course data ready: data/gapminder.csv</pre></div>
@@ -824,10 +822,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="check-the-real-panel-keys"></span>
-
+</div>
+<div id="check-the-real-panel-keys">
 <h3>Check the real panel keys</h3>
 <p>Load complete observations, verify positive GDP and create log income. Check country-year uniqueness before making the two-level index. Duplicate country-years should be resolved substantively rather than treated as extra repeated measurements by accident.</p>
 <span id="cell-016"></span>
@@ -857,10 +853,8 @@ Observed years: 12</pre></div>
 
 
 <p>The keys are unique, with 1704 country-years, 142 countries and 12 observed years. This filtered panel is balanced: all countries have the same twelve five-year observations. Balanced data do not establish that countries were sampled representatively.</p>
-
-
-<span id="add-country-and-year-effects"></span>
-
+</div>
+<div id="add-country-and-year-effects">
 <h3>Add country and year effects</h3>
 <p>First estimate country effects only; then add <code>TimeEffects</code> for shared year-level differences. Both fits use country-clustered covariance with a finite-sample adjustment. The clusters are the indexed entities, selected by <code>cluster_entity=True</code>, so their order stays aligned with the model data.</p>
 <span id="cell-019"></span>
@@ -911,10 +905,8 @@ fe_comparison.round(4)</pre></div>
 
 
 <p>With both country and year effects, the income coefficient is about 1.450 years per log unit and its country-clustered standard error about 0.707. The year effects remove shared fitted time changes; they do not remove every country-specific time-varying factor or cross-country correlated error. This slope is not the same estimand (the quantity being estimated) as a single-year cross-country slope. Their differences do not tell you which one is automatically causal.</p>
-
-
-<span id="interpret-a-within-country-ratio-comparison"></span>
-
+</div>
+<div id="interpret-a-within-country-ratio-comparison">
 <h3>Interpret a within-country ratio comparison</h3>
 <p>Multiply the two-way slope by log(1.10) to describe 10% higher GDP per person in the fitted within-country, year-adjusted comparison. Report an interval from the model’s own covariance implementation rather than borrowing a cross-section’s uncertainty.</p>
 <span id="cell-022"></span>
@@ -936,15 +928,13 @@ log_gdp_pc  0.0623  2.8375</pre></div>
 
 
 <p>The fitted comparison is about 0.138 years. A causal interpretation would require additional assumptions: for example, no unobserved time-varying determinants linked to income, and appropriate treatment of reverse causation and dynamics. Fixed effects also cannot separately identify the coefficient of a predictor that never varies within a country once country effects absorb it. Model fit measures reported by different panel packages need not use the same definition as ordinary cross-section R-squared.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="check-the-fixed-effect-settings"></span>
-
+<div id="check-the-fixed-effect-settings">
 <h3>1. Check the fixed-effect settings</h3>
 <p>Print whether the two-way model includes entity and time effects and report its observation count.</p>
 <details>
@@ -972,10 +962,8 @@ True
 
 <p>The settings are True, True and 1704. Confirm the fitted model actually matches the formula you intended before interpreting a result.</p>
 </details>
-
-
-<span id="explain-a-fixed-attribute"></span>
-
+</div>
+<div id="explain-a-fixed-attribute">
 <h3>2. Explain a fixed attribute</h3>
 <p>Count distinct region labels within each country. Can the model distinguish a separate constant-region effect from the country fixed effects?</p>
 <details>
@@ -1002,10 +990,8 @@ Name: count, dtype: int64</pre></div>
 
 <p>All 142 countries have one region label in this extract. A constant region indicator is a combination of country indicators, so it adds no separately identifiable variation after country effects.</p>
 </details>
-
-
-<span id="compare-point-estimates-in-the-toy"></span>
-
+</div>
+<div id="compare-point-estimates-in-the-toy">
 <h3>3. Compare point estimates in the toy</h3>
 <p>Use np.isclose to compare the toy PanelOLS and country-indicator OLS slopes. Explain what this check does and does not establish.</p>
 <details>
@@ -1030,15 +1016,13 @@ print(toy_matches)</pre></div>
 
 <p>The result is True. It checks an algebraic representation on the toy data. It does not validate sampling assumptions, clustered inference from two countries, or the real-world causal interpretation of either model.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-time-invariant-category-is-absorbed"></span>
-
+<div id="a-time-invariant-category-is-absorbed">
 <h3>A time-invariant category is absorbed</h3>
 <p>The package’s AbsorbingEffectError identifies predictors explained entirely by the included effects.</p>
 <span id="cell-036"></span>
@@ -1074,10 +1058,8 @@ Set drop_absorbed=True to automatically drop absorbed variables.
 
 
 <p>Country effects already span the region indicators. Remove an unidentifiable term only after explaining the comparison it cannot estimate; turning off checks or dropping terms blindly is not a research strategy.</p>
-
-
-<span id="a-duplicate-observation-needs-an-explicit-guard"></span>
-
+</div>
+<div id="a-duplicate-observation-needs-an-explicit-guard">
 <h3>A duplicate observation needs an explicit guard</h3>
 <p>Some estimators may accept repeated index labels as additional observations. This deliberately adds one duplicate and uses our own check to reject it.</p>
 <span id="cell-039"></span>
@@ -1100,8 +1082,7 @@ except ValueError as error:
 
 
 <p>Inspect the duplicate source records and intended unit of observation. Do not keep both, average them, or drop one merely to make the key check pass without a substantive reason.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1419,4 +1400,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Fixed effect","text":"A separate intercept for each unit or period that absorbs what never varies within it."},{"type":"think","title":"Can you estimate the effect of a country’s continent with country fixed effects?","text":"No. It does not change over time, so it is absorbed."},{"type":"myth","title":"Fixed effects remove all confounding.","text":"Only differences that are constant within a unit or period."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

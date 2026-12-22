@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Store numbers, text and true or false values under names, and keep their units.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/01-values-variables.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/01-values-variables.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 30 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/00-start/03-how-to-learn.html">0.3 How to use this course and get unstuck</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/00-start/03-how-to-learn.html">0.3 How to use this course and get unstuck</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="numbers-and-units"></span>
-
+<div id="numbers-and-units">
 <h3>Numbers and units</h3>
 <p>Use an equals sign to assign a value. <code>gdp_per_person</code> is a name you choose; underscores join words because Python names cannot contain spaces. <code>#</code> introduces a comment that Python ignores. An underscore inside a number, such as <code>5_500_000</code>, is just a readability aid.</p>
 <span id="cell-004"></span>
@@ -643,10 +644,8 @@ print(gdp)</pre></div>
 
 
 <p>The result is 231000000000 dollars of production in this invented scenario. Multiplying dollars per person by people leaves dollars. Python does not track the units automatically.</p>
-
-
-<span id="text-and-truefalse"></span>
-
+</div>
+<div id="text-and-truefalse">
 <h3>Text and True/False</h3>
 <p>A <strong>string</strong> is text enclosed in quotation marks. A <strong>Boolean</strong> is a True/False value, useful for yes/no questions. <code>type(...)</code> displays a value’s type. <code>int</code> means whole number, <code>float</code> means a number with a decimal representation, <code>str</code> means text and <code>bool</code> means Boolean.</p>
 <span id="cell-007"></span>
@@ -673,10 +672,8 @@ bool</pre></div>
 
 
 <p>Notice <code>int</code>, <code>float</code>, <code>str</code> and <code>bool</code>. The two underscores around <code>__name__</code> are part of this prepared way to display the type’s label; you do not need to use that detail in ordinary calculations. <code>True</code> has a capital T; quoted <code>&quot;True&quot;</code> would be text.</p>
-
-
-<span id="assignment-and-comparison"></span>
-
+</div>
+<div id="assignment-and-comparison">
 <h3>Assignment and comparison</h3>
 <p><code>=</code> assigns; <code>==</code> asks whether values are equal. <code>&gt;</code> asks whether the left value is greater. Both comparisons return a Boolean.</p>
 <span id="cell-010"></span>
@@ -698,10 +695,8 @@ False</pre></div>
 
 
 <p>The first two results are True and the last is False. Text comparisons distinguish capitals. A threshold such as 70 is your analytic choice, not a scientific standard supplied by Python.</p>
-
-
-<span id="apply-the-same-idea-to-a-real-observation"></span>
-
+</div>
+<div id="apply-the-same-idea-to-a-real-observation">
 <h3>Apply the same idea to a real observation</h3>
 <p><strong>The running example.</strong> The real observations below come from the course’s <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">historical Gapminder teaching extract</a>, not the fictional examples. Canada in 2007 has life expectancy of 80.653 years and GDP per person of 36,319.23501 inflation-adjusted US dollars in this extract. GDP per person measures average economic production, not each person’s earnings. These are historical observations, not today’s statistics or evidence of causation.</p>
 <p>Store the two historical measurements, then display them with a label.</p>
@@ -726,15 +721,13 @@ print(canada_life_exp)</pre></div>
 
 
 <p>Notice that the names identify what is measured, while the label gives place and year. <code>gdp_pc</code> is a common abbreviation for GDP per capita: GDP per person. The values alone establish no causal relationship.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="calculate-production"></span>
-
+<div id="calculate-production">
 <h3>1. Calculate production</h3>
 <p>Fictional Eastria has 30,000 dollars of GDP per person and 2,000,000 people. Name the inputs and print total GDP.</p>
 <details>
@@ -761,10 +754,8 @@ print(eastria_gdp)</pre></div>
 
 <p>The result is 60000000000 dollars. These are made-up numbers, not real country estimates.</p>
 </details>
-
-
-<span id="keep-text-distinct"></span>
-
+</div>
+<div id="keep-text-distinct">
 <h3>2. Keep text distinct</h3>
 <p>Store the survey answer <code>&quot;employed&quot;</code> as text and a separate employment indicator as the Boolean True. Print each type.</p>
 <details>
@@ -792,10 +783,8 @@ bool</pre></div>
 
 <p>The types are str and bool. Text labels and yes/no flags can express related information in different forms.</p>
 </details>
-
-
-<span id="compare-a-real-value"></span>
-
+</div>
+<div id="compare-a-real-value">
 <h3>3. Compare a real value</h3>
 <p>Check whether Canada’s 2007 life expectancy in the extract exceeds 80 years. Explain what True means here.</p>
 <details>
@@ -820,15 +809,13 @@ print(canada_above_80)</pre></div>
 
 <p>True means that this stored historical country-level measurement exceeds the chosen threshold. It does not mean every Canadian lived beyond age 80.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="unknown-name"></span>
-
+<div id="unknown-name">
 <h3>Unknown name</h3>
 <p>Variable names must match exactly, including capitals.</p>
 <span id="cell-027"></span>
@@ -849,10 +836,8 @@ except NameError as error:
 
 
 <p>The defined name starts with lowercase <code>canada</code>. Python treats <code>Canada_life_exp</code> as a different name. Descriptive, consistently lowercase names help prevent this.</p>
-
-
-<span id="arithmetic-with-quoted-digits"></span>
-
+</div>
+<div id="arithmetic-with-quoted-digits">
 <h3>Arithmetic with quoted digits</h3>
 <p>This deliberately uses a numeric-looking string in subtraction.</p>
 <span id="cell-030"></span>
@@ -873,8 +858,7 @@ except TypeError as error:
 
 
 <p>Use numeric values for arithmetic. The string-to-number function <code>float(&quot;73.5&quot;)</code> can convert valid numeric text; inspect the source before converting real data.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1188,4 +1172,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Variable","text":"A name attached to a value. Assigning again replaces what the name refers to."},{"type":"myth","title":"= means “is equal to”.","text":"= stores a value under a name. == asks whether two values are equal."},{"type":"think","title":"What is \"34\" + \"1\"?","text":"The text \"341\". Quotation marks make text, and + joins text."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

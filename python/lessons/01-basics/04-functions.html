@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Call functions and write your own with inputs and a return value.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/04-functions.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/04-functions.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/01-basics/03-decisions-repetition.html">1.3 Making decisions and repeating things</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/03-decisions-repetition.html">1.3 Making decisions and repeating things</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="use-functions-python-already-provides"></span>
-
+<div id="use-functions-python-already-provides">
 <h3>Use functions Python already provides</h3>
 <p><code>sum</code> adds a list of numbers, <code>len</code> counts its items, and <code>round</code> rounds a displayed result. These made-up Northland survey incomes are dollars per month. Find their arithmetic mean.</p>
 <span id="cell-004"></span>
@@ -641,10 +642,8 @@ print(round(mean_income, 2))</pre></div>
 
 
 <p>The average is 1500.0 dollars per month. Parentheses call a function. When a function needs more than one input, commas separate them: <code>round(mean_income, 2)</code> supplies the value and number of decimal places.</p>
-
-
-<span id="define-one-operation"></span>
-
+</div>
+<div id="define-one-operation">
 <h3>Define one operation</h3>
 <p><code>def</code> defines a function. A <strong>parameter</strong> is the name used for an input inside the definition. <code>return</code> gives a result back to the caller. Indent the function body by four spaces. Running the definition creates the function; the final line calls it.</p>
 <span id="cell-007"></span>
@@ -665,10 +664,8 @@ print(years_gained(68.0, 74.0))</pre></div>
 
 
 <p>The result is 6.0 years for fictional Northland. The input order matters: earlier first, later second. The parameter names are local to the function, meaning they belong to that calculation rather than replacing unrelated notebook variables.</p>
-
-
-<span id="separate-a-result-from-a-display"></span>
-
+</div>
+<div id="separate-a-result-from-a-display">
 <h3>Separate a result from a display</h3>
 <p>Calling the function returns a value you can store or reuse. The function does not print anything by itself. Use a named argument to make input meanings explicit.</p>
 <span id="cell-010"></span>
@@ -689,10 +686,8 @@ print(northland_gain / 2)</pre></div>
 
 
 <p>The stored gain is six years and half of it is three. A function that only prints a value instead of returning it cannot supply that numeric result to another calculation. Keep the calculation and the display separate when writing a reusable function.</p>
-
-
-<span id="define-percentage-growth"></span>
-
+</div>
+<div id="define-percentage-growth">
 <h3>Define percentage growth</h3>
 <p>For a positive starting level, percentage growth is 100 times the change divided by the starting level. We add a short <strong>docstring</strong>, a sentence inside triple quotation marks describing the function. First test the rule on an invented increase from 100 to 110.</p>
 <span id="cell-013"></span>
@@ -714,10 +709,8 @@ print(growth_percent(100, 110))</pre></div>
 
 
 <p>The answer is 10.0 percent. Dividing by the ending level would answer a different question. A zero starting value makes this formula undefined; negative starting values need a different interpretation. This function expects you to check those assumptions.</p>
-
-
-<span id="apply-it-to-a-real-period"></span>
-
+</div>
+<div id="apply-it-to-a-real-period">
 <h3>Apply it to a real period</h3>
 <p><strong>The running example.</strong> The real observations below come from the course’s <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">historical Gapminder teaching extract</a>, not the fictional examples. Canada in 2007 has life expectancy of 80.653 years and GDP per person of 36,319.23501 inflation-adjusted US dollars in this extract. GDP per person measures average economic production, not each person’s earnings. These are historical observations, not today’s statistics or evidence of causation.</p>
 <p>Canada’s GDP per person was 33,328.96507 in 2002 and 36,319.23501 in 2007. Call the same function with those two inputs.</p>
@@ -737,15 +730,13 @@ print(round(canada_growth, 2))</pre></div>
 
 
 <p>The increase is about 8.97 percent <strong>over five years</strong>. It is not an annual growth rate. Differences in measurement and other country characteristics still matter when comparing this with life expectancy.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="reuse-the-difference-function"></span>
-
+<div id="reuse-the-difference-function">
 <h3>1. Reuse the difference function</h3>
 <p>Use <code>years_gained</code> for fictional Eastria, from 72.0 to 76.5 years. Store and print the result.</p>
 <details>
@@ -770,10 +761,8 @@ print(eastria_gain)</pre></div>
 
 <p>The increase is 4.5 years. The same function can handle different inputs without editing its definition.</p>
 </details>
-
-
-<span id="calculate-historical-life-expectancy-growth"></span>
-
+</div>
+<div id="calculate-historical-life-expectancy-growth">
 <h3>2. Calculate historical life-expectancy growth</h3>
 <p>Call <code>growth_percent</code> for the real Canadian life expectancies 79.770 (2002) and 80.653 (2007). Compare percent growth with the change in years.</p>
 <details>
@@ -800,10 +789,8 @@ print(round(years_gained(79.770, 80.653), 3))</pre></div>
 
 <p>These are about 1.11 percent and 0.883 years. Percent change and change in years have different denominators and units.</p>
 </details>
-
-
-<span id="describe-units-in-a-function"></span>
-
+</div>
+<div id="describe-units-in-a-function">
 <h3>3. Describe units in a function</h3>
 <p>Write <code>dollars_to_thousands(amount)</code> to return a dollar amount divided by 1000. Test it on 42000 made-up dollars.</p>
 <details>
@@ -832,15 +819,13 @@ print(converted)</pre></div>
 
 <p>The result is 42.0 thousand dollars. The function name and docstring help a future reader identify the unit change.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="an-argument-is-missing"></span>
-
+<div id="an-argument-is-missing">
 <h3>An argument is missing</h3>
 <p>The function requires both an earlier and a later value.</p>
 <span id="cell-030"></span>
@@ -861,10 +846,8 @@ except TypeError as error:
 
 
 <p>The error names the missing parameter, <code>later</code>. Supply both inputs in the documented order, or use their parameter names.</p>
-
-
-<span id="a-denominator-is-zero"></span>
-
+</div>
+<div id="a-denominator-is-zero">
 <h3>A denominator is zero</h3>
 <p>The arithmetic formula cannot define percentage growth from a zero starting level.</p>
 <span id="cell-033"></span>
@@ -885,12 +868,12 @@ except ZeroDivisionError as error:
 
 
 <p>Do not replace zero with a tiny number just to suppress this error. Check whether the question should use an absolute change instead, or exclude the case with an explicit justification.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
 
+<p><strong>Go further:</strong> <a href="../../topics/arguments-scope.html">Arguments and scope</a> · <a href="../../topics/modules.html">Your own modules</a>.</p>
 <ul>
 <li>A definition creates a function; a call uses it.</li>
 <li>Parameters name inputs and return gives back a result.</li>
@@ -1200,4 +1183,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Return value","text":"The result a function hands back so you can store or reuse it."},{"type":"myth","title":"Printing a result is the same as returning it.","text":"print shows it on screen. Without return, the function gives back None."},{"type":"link","title":"Arguments and local names","href":"topics/arguments-scope.html","text":"See also"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

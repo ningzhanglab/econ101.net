@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Move between wide and long tables without losing or averaging values.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/07-reshaping.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/07-reshaping.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/06-combining.html">2.6 Combining datasets safely</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/06-combining.html">2.6 Combining datasets safely</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="recognize-a-long-panel"></span>
-
+<div id="recognize-a-long-panel">
 <h3>Recognize a long panel</h3>
 <p>These fictional life expectancies form four country-year observations. The country and year together identify each measurement. <code>.duplicated([keys])</code> tests whether a key pair has already appeared.</p>
 <span id="cell-004"></span>
@@ -693,10 +694,8 @@ small_long</pre></div>
 
 
 <p>No country-year pair repeats. Repeated country names are expected in a panel; repeated country-year keys are a different issue. The unit of observation is the country-year.</p>
-
-
-<span id="pivot-into-a-wide-display"></span>
-
+</div>
+<div id="pivot-into-a-wide-display">
 <h3>Pivot into a wide display</h3>
 <p><code>.pivot</code> uses unique pairs to rearrange a table. <code>index=&quot;country&quot;</code> identifies the rows, <code>columns=&quot;year&quot;</code> the new columns and <code>values=&quot;life_exp&quot;</code> the measurement. It does not average anything.</p>
 <span id="cell-007"></span>
@@ -742,10 +741,8 @@ small_wide</pre></div>
 
 
 <p>There are now two country rows and two year columns. Northland still has 70.0 in 2002 and 74.0 in 2007. A country appears once, but the table contains multiple measurements per row.</p>
-
-
-<span id="melt-back-to-long-form"></span>
-
+</div>
+<div id="melt-back-to-long-form">
 <h3>Melt back to long form</h3>
 <p><code>.reset_index()</code> turns the country row labels into a normal column. <code>.melt</code> gathers the year columns into rows. <code>id_vars</code> names fields that identify the rows; <code>var_name</code> names the gathered column labels, and <code>value_name</code> names their measurements. Convert the gathered years to integers for a clear numeric key.</p>
 <span id="cell-010"></span>
@@ -808,14 +805,14 @@ small_back</pre></div>
 
 
 <p>The same four country-year values return, though their row order may differ. <code>.reset_index(drop=True)</code> discards old row labels after sorting. Compare keys and values rather than demanding the same incidental display order.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-013"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -840,6 +837,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -848,10 +846,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="reshape-a-real-two-year-comparison"></span>
-
+</div>
+<div id="reshape-a-real-two-year-comparison">
 <h3>Reshape a real two-year comparison</h3>
 <p>Load the country panel and select 1952 and 2007. Keep only the fields relevant to this reshape. The full panel is already long, so this is a conversion of the same measurements, not a new data source.</p>
 <span id="cell-016"></span>
@@ -927,10 +923,8 @@ wide.head()</pre></div>
 
 
 <p>The repeated-key count is zero. The new change column is a difference in <strong>years of life expectancy</strong> across 55 calendar years. It is not a percentage change or annual rate. Check integer column labels: after pivot, 2007 is a numeric label, not the string “2007”.</p>
-
-
-<span id="select-measurement-columns-before-melting"></span>
-
+</div>
+<div id="select-measurement-columns-before-melting">
 <h3>Select measurement columns before melting</h3>
 <p>The derived change column is not a third observation year. Select only the two actual years, then melt and restore the numeric year type.</p>
 <span id="cell-019"></span>
@@ -1006,10 +1000,8 @@ Missing life expectancies: 0</pre></div>
 
 
 <p>There are 284 observations and no missing life expectancies in this two-year teaching extract. Including change_years among the year columns would incorrectly turn a derived comparison into an observation. In an unbalanced panel, some countries are missing some dates; a wide display will show those gaps rather than create data.</p>
-
-
-<span id="inspect-panel-coverage"></span>
-
+</div>
+<div id="inspect-panel-coverage">
 <h3>Inspect panel coverage</h3>
 <p>A <strong>balanced panel</strong> has the same observed periods for each unit. Count the number of distinct years for each country in the full panel, then count how many countries have each coverage count.</p>
 <span id="cell-022"></span>
@@ -1030,15 +1022,13 @@ Name: count, dtype: int64</pre></div>
 
 
 <p>All 142 countries have 12 observed years in this filtered extract. Balanced coverage is convenient for teaching, but it does not establish representative sampling, measurement quality or the causal assumptions of a later panel model.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="inspect-one-country"></span>
-
+<div id="inspect-one-country">
 <h3>1. Inspect one country</h3>
 <p>Display Canada’s 1952 and 2007 life expectancies and the derived change from the wide table. State the units.</p>
 <details>
@@ -1086,10 +1076,8 @@ Solution 1
 
 <p>Canada rises from 68.750 to 80.653 years in this extract, a gain of 11.903 years across the full period. This historical comparison does not identify the cause.</p>
 </details>
-
-
-<span id="reshape-a-different-measurement"></span>
-
+</div>
+<div id="reshape-a-different-measurement">
 <h3>2. Reshape a different measurement</h3>
 <p>Use 1952 and 2007 GDP per person to create <code>income_wide</code>. Check its number of countries.</p>
 <details>
@@ -1115,10 +1103,8 @@ print(income_wide.shape)</pre></div>
 
 <p>The result has 142 country rows and two year columns. Its measurement is GDP per person, unlike the life-expectancy table with the same layout.</p>
 </details>
-
-
-<span id="check-the-returned-values"></span>
-
+</div>
+<div id="check-the-returned-values">
 <h3>3. Check the returned values</h3>
 <p>Sort <code>selected</code> and <code>long_again</code> by country and year, reset their row labels, and compare the life-expectancy columns with <code>.equals</code>. Save the True/False result as <code>round_trip_matches</code>.</p>
 <details>
@@ -1145,15 +1131,13 @@ print(round_trip_matches)</pre></div>
 
 <p>The result is True. The build additionally checks country-year keys and numeric values, so an accidental reassignment to the wrong observation is not hidden by matching counts.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="duplicate-keys-make-a-pivot-ambiguous"></span>
-
+<div id="duplicate-keys-make-a-pivot-ambiguous">
 <h3>Duplicate keys make a pivot ambiguous</h3>
 <p>Append a duplicate country-year and ask for an ordinary pivot. There would be two possible values for one output cell.</p>
 <span id="cell-036"></span>
@@ -1175,10 +1159,8 @@ except ValueError as error:
 
 
 <p>Inspect duplicated country-year pairs before choosing a fix. A pivot_table with aggfunc=“mean” would average them, which is an analytic decision, not merely a reshaping fix.</p>
-
-
-<span id="numeric-and-text-column-labels-differ"></span>
-
+</div>
+<div id="numeric-and-text-column-labels-differ">
 <h3>Numeric and text column labels differ</h3>
 <p>The year columns came from integer year values.</p>
 <span id="cell-039"></span>
@@ -1199,8 +1181,7 @@ except KeyError as error:
 
 
 <p>Use the numeric column label 2007 here. Inspect wide.columns before guessing. A spreadsheet export may later convert headers to text, so check the imported labels each time.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1518,4 +1499,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Long and wide","text":"Long: one row per unit and time. Wide: one row per unit, one column per time."},{"type":"think","title":"pivot stops with duplicate entries. What does that tell you?","text":"Two rows claim the same cell. Find out why before combining them."},{"type":"myth","title":"pivot_table is a safe replacement for pivot.","text":"It averages repeated rows without telling you."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

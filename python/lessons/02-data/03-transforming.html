@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Create columns with clear units, indicators and logarithms.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/03-transforming.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/03-transforming.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/02-selecting.html">2.2 Selecting rows and columns</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/02-selecting.html">2.2 Selecting rows and columns</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="change-a-unit"></span>
-
+<div id="change-a-unit">
 <h3>Change a unit</h3>
 <p>A formula involving a pandas column acts on each row. Divide dollars by 1000 to create a new column measured in thousands of dollars. Assignment to a new column name adds it to the table.</p>
 <span id="cell-004"></span>
@@ -675,10 +676,8 @@ small</pre></div>
 
 
 <p>The new values are 15.0 and 30.0 thousand dollars per person. The original dollar column remains available. Names that mention the new unit help prevent mistakes in tables and regression interpretations.</p>
-
-
-<span id="create-a-yesno-indicator"></span>
-
+</div>
+<div id="create-a-yesno-indicator">
 <h3>Create a yes/no indicator</h3>
 <p>An <strong>indicator</strong> records whether a condition holds. A comparison returns Booleans. <code>.astype(int)</code> converts True to 1 and False to 0 here, where every condition has a known value. The threshold is an illustrative teaching choice.</p>
 <span id="cell-007"></span>
@@ -727,10 +726,8 @@ small[[&quot;country&quot;, &quot;life_exp&quot;, &quot;life_exp_at_least_75&quo
 
 
 <p>Northland receives 0 and Eastria 1. Do not treat an unknown original measurement as a known negative answer; the next lesson introduces missing values and nullable types.</p>
-
-
-<span id="change-selected-cells-in-one-step"></span>
-
+</div>
+<div id="change-selected-cells-in-one-step">
 <h3>Change selected cells in one step</h3>
 <p><code>.loc</code> can assign to a named column for the rows meeting a condition. Use a practice copy and explicitly label its two groups.</p>
 <span id="cell-010"></span>
@@ -778,14 +775,14 @@ practice[[&quot;country&quot;, &quot;illustrative_group&quot;]]</pre></div>
 
 
 <p>The labels match the indicator. Use a single <code>.loc[...] = ...</code> assignment rather than selecting a temporary column and then editing it. The separate practice copy makes it clear which table is being changed.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-013"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb4"></span>
 <span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><span id="cb4-5"></span><span id="cb4-6"></span><span id="cb4-7"></span><span id="cb4-8"></span><span id="cb4-9"></span><span id="cb4-10"></span><span id="cb4-11"></span><span id="cb4-12"></span><span id="cb4-13"></span><span id="cb4-14"></span><span id="cb4-15"></span><span id="cb4-16"></span><span id="cb4-17"></span><span id="cb4-18"></span><span id="cb4-19"></span><span id="cb4-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -810,6 +807,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">Course data ready: data/gapminder.csv</pre></div>
@@ -818,10 +816,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="express-total-production-in-billions"></span>
-
+</div>
+<div id="express-total-production-in-billions">
 <h3>Express total production in billions</h3>
 <p>Load a fresh copy of the panel. GDP per person multiplied by population gives an implied total in the source’s inflation-adjusted dollars. Divide by one billion, written as <code>1_000_000_000</code>, for a convenient display unit.</p>
 <span id="cell-016"></span>
@@ -869,10 +865,8 @@ countries.loc[(countries[&quot;country&quot;] == &quot;Canada&quot;) &amp; (coun
 
 
 <p>The implied total for Canada is about 1,212.7 billion of the extract’s inflation-adjusted dollars. It is derived from these two source columns, not an independently retrieved national-accounts series. Do not compare it directly with current-dollar GDP from another source.</p>
-
-
-<span id="take-a-natural-logarithm"></span>
-
+</div>
+<div id="take-a-natural-logarithm">
 <h3>Take a natural logarithm</h3>
 <p>A <strong>natural logarithm</strong> expresses multiplication as addition: doubling a level always adds the same amount to its log. This can help compare countries whose GDP levels differ greatly. NumPy is a library for numerical calculations; its <code>np.log</code> function works on each number in a column. First verify that all GDP-per-person values are positive.</p>
 <span id="cell-019"></span>
@@ -954,15 +948,13 @@ countries[[&quot;country&quot;, &quot;year&quot;, &quot;gdp_pc&quot;, &quot;log_
 
 
 <p>The check is True. A doubling adds about 0.693 to the natural log. The transformed column is not measured in dollars and a one-unit log increase is not a one-dollar increase. Logging GDP does not make an association causal. Zero or negative values require an explicit analytic decision; do not silently add 1 to avoid the problem.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="create-a-population-unit"></span>
-
+<div id="create-a-population-unit">
 <h3>1. Create a population unit</h3>
 <p>Add <code>population_millions</code>, population divided by one million. Display it for Canada in 2007.</p>
 <details>
@@ -988,10 +980,8 @@ print(canada_2007[&quot;population_millions&quot;].iloc[0])</pre></div>
 
 <p>The value is 33.390141 million people. The original population is still stored in people.</p>
 </details>
-
-
-<span id="create-an-illustrative-indicator"></span>
-
+</div>
+<div id="create-an-illustrative-indicator">
 <h3>2. Create an illustrative indicator</h3>
 <p>For the 2007 cross-section, create <code>at_least_80</code> equal to 1 when life expectancy is at least 80 years and 0 otherwise. Show Canada’s result.</p>
 <details>
@@ -1041,10 +1031,8 @@ year_2007.loc[year_2007[&quot;country&quot;] == &quot;Canada&quot;, [&quot;count
 
 <p>Canada receives 1 for its 80.653-year observation. The indicator is a documented threshold decision, not an official classification of a country or person.</p>
 </details>
-
-
-<span id="check-a-log-difference"></span>
-
+</div>
+<div id="check-a-log-difference">
 <h3>3. Check a log difference</h3>
 <p>Using made-up levels 10000 and 20000, subtract their natural logarithms and compare with the log of 2.</p>
 <details>
@@ -1071,15 +1059,13 @@ print(round(float(np.log(2)), 3))</pre></div>
 
 <p>Both displayed values are 0.693. Equal ratios produce equal log differences, even when the dollar difference changes.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-required-column-is-absent"></span>
-
+<div id="a-required-column-is-absent">
 <h3>A required column is absent</h3>
 <p>A formula is only meaningful for the columns actually present.</p>
 <span id="cell-033"></span>
@@ -1100,10 +1086,8 @@ except KeyError as error:
 
 
 <p>The source contains gdp_pc, not total_gdp. Inspect its data dictionary before trying to recreate a measurement that is already per person.</p>
-
-
-<span id="a-logarithm-has-an-invalid-domain"></span>
-
+</div>
+<div id="a-logarithm-has-an-invalid-domain">
 <h3>A logarithm has an invalid domain</h3>
 <p>A function’s domain is the set of inputs for which it is defined. For a real-valued natural log, inputs must be strictly positive. The scalar math function raises an explicit error for zero.</p>
 <span id="cell-036"></span>
@@ -1125,8 +1109,7 @@ except ValueError as error:
 
 
 <p>The message says “math domain error.” NumPy may instead warn and produce an infinite or missing value, so the positive-input check is essential before transforming a column.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1444,4 +1427,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Derived column","text":"A new column calculated from existing ones. Keep the originals."},{"type":"think","title":"Population is in persons. What should a column named pop_millions hold?","text":"Persons divided by 1,000,000. Put the unit in the name and check one row by hand."},{"type":"myth","title":"A logarithm works for any number.","text":"Zero gives minus infinity and negatives give a missing value. Check the range first."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

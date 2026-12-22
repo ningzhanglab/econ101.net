@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Convert text to numbers, decode missing-value codes and count who is left.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/04-missing-types.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/04-missing-types.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/03-transforming.html">2.3 Creating and transforming variables</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/03-transforming.html">2.3 Creating and transforming variables</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -615,13 +617,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="why-it-matters"><h2>Why it matters</h2>
 
+<p><strong>Only need the fix?</strong> <a href="../../topics/missing-values.html">Why did the average become negative?</a></p>
 <p>A spreadsheet can contain <code>&quot;unknown&quot;</code> in an age column, extra spaces in category labels, or -99 to mean “not reported.” Python cannot infer those meanings. A <strong>missing value</strong> means a measurement is absent or unknown, not necessarily zero. Start with made-up numbers, inspect a deliberately altered copy of the historical panel, then clean a clearly labelled simulated survey. No actual respondents or private data are used.</p>
 
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="convert-text-deliberately"></span>
-
+<div id="convert-text-deliberately">
 <h3>Convert text deliberately</h3>
 <p>A <strong>data type</strong> describes the kind of values a column can hold. This fictional example stores ages as text, including one invalid answer. <code>pd.to_numeric</code> converts valid numeric text; <code>errors=&quot;coerce&quot;</code> turns unconvertible values into missing values. Count conversions that failed rather than discarding them silently.</p>
 <span id="cell-004"></span>
@@ -684,14 +686,14 @@ small</pre></div>
 
 
 <p>One age is missing after conversion. <code>.isna()</code> returns a Boolean mask identifying missing values; <code>.sum()</code> counts True entries. Coercion makes a calculation possible, but it does not establish that an invalid answer should be ignored. Preserve the raw response for inspection.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb3"></span>
 <span id="cb3-1"></span><span id="cb3-2"></span><span id="cb3-3"></span><span id="cb3-4"></span><span id="cb3-5"></span><span id="cb3-6"></span><span id="cb3-7"></span><span id="cb3-8"></span><span id="cb3-9"></span><span id="cb3-10"></span><span id="cb3-11"></span><span id="cb3-12"></span><span id="cb3-13"></span><span id="cb3-14"></span><span id="cb3-15"></span><span id="cb3-16"></span><span id="cb3-17"></span><span id="cb3-18"></span><span id="cb3-19"></span><span id="cb3-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -716,6 +718,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">Course data ready: data/gapminder.csv</pre></div>
@@ -724,10 +727,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="teach-gaps-without-changing-the-real-source"></span>
-
+</div>
+<div id="teach-gaps-without-changing-the-real-source">
 <h3>Teach gaps without changing the real source</h3>
 <p>This filtered Gapminder teaching extract has no missing measurements in its six columns. To practise, deliberately blank one life-expectancy value in a separate four-row copy. <code>pd.NA</code> means a missing value. The original file is unchanged.</p>
 <span id="cell-010"></span>
@@ -802,10 +803,8 @@ dtype: int64</pre></div>
 
 
 <p>The original counts are all zero; the practice copy has one missing measurement. This is an invented gap in a real-data copy, not a new finding about Afghanistan. Never overwrite a raw measurement merely to make an exercise convenient.</p>
-
-
-<span id="prepare-simulated-person-level-data"></span>
-
+</div>
+<div id="prepare-simulated-person-level-data">
 <h3>Prepare simulated person-level data</h3>
 <p>The next prepared cell locally generates 120 fictional records with a fixed random seed: the same starting state for the number generator, so you receive the same rows each time. It copies the course’s committed generation function into the notebook to work without access to a private repository. Run it rather than memorizing it. Its numbers are simulated teaching data, not estimates of real wages or employment.</p>
 <span id="cell-013"></span>
@@ -859,10 +858,8 @@ print(&quot;Simulated data ready: 120 fictional people; not evidence about real 
 
 
 <p>Look for <strong>Simulated data ready</strong>. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">The simulation and codebook</a> specify every deliberate problem. Reproducible fake data are useful for learning; a relationship built into their generator is not empirical evidence.</p>
-
-
-<span id="keep-the-raw-response-and-a-cleaned-column"></span>
-
+</div>
+<div id="keep-the-raw-response-and-a-cleaned-column">
 <h3>Keep the raw response and a cleaned column</h3>
 <p>Read the simulated CSV. Its codebook says ages are whole years, the literal text <code>unknown</code> means an unknown age, and employed is coded 1 or 0. Keep the raw age column as text. Convert into a new column of <strong>nullable integers</strong>, whole numbers that can also represent missing values. The type label <code>Int64</code> has a capital I.</p>
 <span id="cell-016"></span>
@@ -996,10 +993,8 @@ people[[&quot;person_id&quot;, &quot;age&quot;, &quot;age_clean&quot;]].head(15)
 
 
 <p>There are nine unknown ages among the 120 simulated records. The raw text remains available for checking. An ordinary integer column cannot hold a missing value; nullable Int64 can. Numeric type alone does not confirm that an age is in a plausible range.</p>
-
-
-<span id="decode-two-kinds-of-absent-wage"></span>
-
+</div>
+<div id="decode-two-kinds-of-absent-wage">
 <h3>Decode two kinds of absent wage</h3>
 <p>The simulated codebook defines a blank wage for a non-worker and -99 for a worker who did not report a wage. Neither should be treated as a real hourly wage. <code>.mask(condition)</code> replaces matching entries with missing values. Keep a separate flag for the special code so its reason is not lost.</p>
 <span id="cell-019"></span>
@@ -1023,17 +1018,66 @@ Available wages: 87</pre></div>
 
 
 <p>The all-missing count includes both non-workers and workers with no reported wage. <code>.notna()</code> identifies available measurements. Do not fill these gaps with zero: that would mix non-employment, non-response and observed zero earnings. pandas’ mean skips missing values, so any reported average must state which people contributed.</p>
+</div>
+<div id="who-was-lost-before-and-after">
+<h3>Who was lost before and after</h3>
+<p>A cleaned column changes who reaches a calculation. Count it, by employment status.</p>
+<span id="v4-042-b"></span>
 
 
-<span id="normalize-and-recode-categories"></span>
+<span id="cb13"></span>
+<span id="cb13-1"></span><span id="cb13-2"></span><span id="cb13-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">lost = people.groupby(&quot;employed&quot;).agg(records=(&quot;person_id&quot;, &quot;size&quot;), wage_available=(&quot;wage_clean&quot;, &quot;count&quot;))
+lost[&quot;not_in_mean&quot;] = lost[&quot;records&quot;] - lost[&quot;wage_available&quot;]
+lost</pre></div>
 
+
+
+
+
+
+
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>employed</th>
+<th>records</th>
+<th>wage_available</th>
+<th>not_in_mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>19</td>
+<td>0</td>
+<td>19</td>
+</tr>
+<tr>
+<th>1</th>
+<td>101</td>
+<td>87</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+
+
+
+
+
+
+
+<p>All non-workers and the workers without a reported wage are outside the mean of <code>wage_clean</code>. Report both counts with the mean; the two groups are missing for different reasons.</p>
+</div>
+<div id="normalize-and-recode-categories">
 <h3>Normalize and recode categories</h3>
 <p>A <strong>category</strong> is a named group. Clean formatting with <code>.str.strip()</code> (remove spaces at the ends) and <code>.str.lower()</code> (lowercase), then map known labels to an explicit code. <code>.map</code> applies a dictionary lookup to each value. Unexpected labels become missing after mapping and need review.</p>
 <span id="cell-022"></span>
 
 
-<span id="cb13"></span>
-<span id="cb13-1"></span><span id="cb13-2"></span><span id="cb13-3"></span><span id="cb13-4"></span><span id="cb13-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">people[&quot;education_clean&quot;] = people[&quot;education&quot;].str.strip().str.lower()
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><span id="cb14-4"></span><span id="cb14-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">people[&quot;education_clean&quot;] = people[&quot;education&quot;].str.strip().str.lower()
 education_codes = {&quot;secondary&quot;: 12, &quot;college&quot;: 14, &quot;university&quot;: 16, &quot;postgraduate&quot;: 18}
 people[&quot;education_years_checked&quot;] = people[&quot;education_clean&quot;].map(education_codes)
 print(people[&quot;education_clean&quot;].value_counts(dropna=False))
@@ -1042,7 +1086,7 @@ print(&quot;Unmapped categories:&quot;, people[&quot;education_years_checked&quo
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">education_clean
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">education_clean
 secondary       32
 postgraduate    32
 college         32
@@ -1054,15 +1098,13 @@ Unmapped categories: 0</pre></div>
 
 
 <p>The cleaned labels collapse case/spacing variants into four documented groups, with no unmapped categories in this simulated file. The mapping uses this simulation’s education-year convention; it is not an international education crosswalk. <code>dropna=False</code> keeps missing values visible in the frequency table.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="count-available-measurements"></span>
-
+<div id="count-available-measurements">
 <h3>1. Count available measurements</h3>
 <p>Count available <code>age_clean</code> values and compare with the total number of simulated records. Store the available count as <code>available_ages</code>.</p>
 <details>
@@ -1073,15 +1115,15 @@ Solution 1
 <span id="cell-026"></span>
 
 
-<span id="cb15"></span>
-<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">available_ages = people[&quot;age_clean&quot;].notna().sum()
+<span id="cb16"></span>
+<span id="cb16-1"></span><span id="cb16-2"></span><span id="cb16-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">available_ages = people[&quot;age_clean&quot;].notna().sum()
 print(&quot;Available ages:&quot;, available_ages)
 print(&quot;All simulated records:&quot;, len(people))</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">Available ages: 111
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">Available ages: 111
 All simulated records: 120</pre></div>
 
 
@@ -1089,10 +1131,8 @@ All simulated records: 120</pre></div>
 
 <p>There are 111 available ages out of 120 simulated records. A denominator of 120 would be inappropriate for calculating a mean from only those 111 ages.</p>
 </details>
-
-
-<span id="make-an-analysis-sample-explicit"></span>
-
+</div>
+<div id="make-an-analysis-sample-explicit">
 <h3>2. Make an analysis sample explicit</h3>
 <p>Create <code>wage_sample</code> containing simulated workers with an available cleaned wage. Print its row count and mean wage. Explain who is excluded.</p>
 <details>
@@ -1103,15 +1143,15 @@ Solution 2
 <span id="cell-029"></span>
 
 
-<span id="cb17"></span>
-<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">wage_sample = people.loc[(people[&quot;employed&quot;] == 1) &amp; people[&quot;wage_clean&quot;].notna()].copy()
+<span id="cb18"></span>
+<span id="cb18-1"></span><span id="cb18-2"></span><span id="cb18-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">wage_sample = people.loc[(people[&quot;employed&quot;] == 1) &amp; people[&quot;wage_clean&quot;].notna()].copy()
 print(len(wage_sample))
 print(round(wage_sample[&quot;wage_clean&quot;].mean(), 2))</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">87
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">87
 24.96</pre></div>
 
 
@@ -1119,10 +1159,8 @@ print(round(wage_sample[&quot;wage_clean&quot;].mean(), 2))</pre></div>
 
 <p>The mean describes simulated employed people who reported a wage. It excludes non-workers and worker non-respondents. It is not the mean of all 120 people, and the simulated dollar unit has no real price year or population interpretation.</p>
 </details>
-
-
-<span id="check-a-recode"></span>
-
+</div>
+<div id="check-a-recode">
 <h3>3. Check a recode</h3>
 <p>Compare <code>education_years_checked</code> with the original simulated <code>education_years</code>. Print whether all records agree.</p>
 <details>
@@ -1133,36 +1171,34 @@ Solution 3
 <span id="cell-032"></span>
 
 
-<span id="cb19"></span>
-<span id="cb19-1"></span><span id="cb19-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">education_agrees = (people[&quot;education_years_checked&quot;] == people[&quot;education_years&quot;]).all()
+<span id="cb20"></span>
+<span id="cb20-1"></span><span id="cb20-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">education_agrees = (people[&quot;education_years_checked&quot;] == people[&quot;education_years&quot;]).all()
 print(education_agrees)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">True</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">True</pre></div>
 
 
 
 
 <p>The result is True. The redundant original field makes this teaching recode checkable. With a real survey, you would need the official codebook and a defensible conversion rather than this simulation-specific map.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="numeric-conversion-is-too-strict-for-a-dirty-value"></span>
-
+<div id="numeric-conversion-is-too-strict-for-a-dirty-value">
 <h3>Numeric conversion is too strict for a dirty value</h3>
 <p>The float function cannot interpret a word as a number.</p>
 <span id="cell-036"></span>
 
 
-<span id="cb21"></span>
-<span id="cb21-1"></span><span id="cb21-2"></span><span id="cb21-3"></span><span id="cb21-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">try:
+<span id="cb22"></span>
+<span id="cb22-1"></span><span id="cb22-2"></span><span id="cb22-3"></span><span id="cb22-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-22">Copy code</button></div><pre id="example-22">try:
     float(&quot;unknown&quot;)
 except ValueError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -1170,23 +1206,21 @@ except ValueError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-22">Copy code</button></div><pre id="example-22">ValueError: could not convert string to float: 'unknown'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-23">Copy code</button></div><pre id="example-23">ValueError: could not convert string to float: 'unknown'</pre></div>
 
 
 
 
 <p>Inspect the raw entry and consult the codebook. For a column, pd.to_numeric with errors=“coerce” is one explicit option, provided you count and review the resulting missing values.</p>
-
-
-<span id="an-unknown-value-is-forced-into-a-yesno-decision"></span>
-
+</div>
+<div id="an-unknown-value-is-forced-into-a-yesno-decision">
 <h3>An unknown value is forced into a yes/no decision</h3>
 <p>The scalar pd.NA does not represent a known True or False.</p>
 <span id="cell-039"></span>
 
 
-<span id="cb23"></span>
-<span id="cb23-1"></span><span id="cb23-2"></span><span id="cb23-3"></span><span id="cb23-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-23">Copy code</button></div><pre id="example-23">try:
+<span id="cb24"></span>
+<span id="cb24-1"></span><span id="cb24-2"></span><span id="cb24-3"></span><span id="cb24-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-24">Copy code</button></div><pre id="example-24">try:
     bool(pd.NA)
 except TypeError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -1194,14 +1228,13 @@ except TypeError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-24">Copy code</button></div><pre id="example-24">TypeError: boolean value of NA is ambiguous</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-25">Copy code</button></div><pre id="example-25">TypeError: boolean value of NA is ambiguous</pre></div>
 
 
 
 
 <p>Missing means unknown. Test missingness with .isna() rather than asking whether pd.NA itself is True. Preserve unknown status when making indicators; do not automatically recode missing as zero.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1519,4 +1552,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Missing-value code","text":"A number such as -99 that stands for “no answer”. The codebook defines it."},{"type":"myth","title":"isna() finds every missing answer.","text":"It finds NaN and pd.NA. A code such as -99 or an empty piece of text is not counted."},{"type":"think","title":"Is NaN equal to NaN?","text":"No. Use isna() rather than ==."},{"type":"link","title":"Quick fix: a negative average","href":"topics/missing-values.html","text":"See also"}],"widgets":[["missing","decode-two-kinds-of-absent-wage"]]}</script><script defer src="/python/notes.js"></script></body></html>

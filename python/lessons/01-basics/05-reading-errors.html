@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Find the error name, the message and the line, then fix and rerun from the top.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/05-reading-errors.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/05-reading-errors.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/01-basics/04-functions.html">1.4 Functions: using them and writing your own</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/04-functions.html">1.4 Functions: using them and writing your own</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -621,8 +623,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="read-the-bottom-line-first"></span>
-
+<div id="read-the-bottom-line-first">
 <h3>Read the bottom line first</h3>
 <p>This first example deliberately misspells a variable. <code>try</code> attempts the indented instruction. <code>except NameError</code> catches only that exception. <code>type(error).__name__</code> displays the exception’s name; the text after it is the message.</p>
 <span id="cell-004"></span>
@@ -644,10 +645,8 @@ except NameError as error:
 
 
 <p>The message names <code>northland_life_expp</code>. Check spelling, capitals and whether the defining cell ran. A caught exception is not a repaired calculation; it just lets the demonstration continue.</p>
-
-
-<span id="repair-the-name-and-inspect-the-result"></span>
-
+</div>
+<div id="repair-the-name-and-inspect-the-result">
 <h3>Repair the name and inspect the result</h3>
 <p>Use the exact defined name.</p>
 <span id="cell-007"></span>
@@ -665,10 +664,8 @@ except NameError as error:
 
 
 <p>The result is 74.0. When troubleshooting a real notebook, changing a name is only a fix if the resulting value has the meaning and units you intended.</p>
-
-
-<span id="look-at-the-kinds-of-inputs"></span>
-
+</div>
+<div id="look-at-the-kinds-of-inputs">
 <h3>Look at the kinds of inputs</h3>
 <p>A copied survey response can look like a number but be text. Inspect the type before converting valid numeric text with <code>float</code> (a decimal-number conversion function).</p>
 <span id="cell-010"></span>
@@ -690,10 +687,8 @@ print(age_number + 1)</pre></div>
 
 
 <p>The original type is str; the corrected calculation gives 35.0. Converting text is appropriate only if it actually represents a numeric measurement. Lesson 2.4 handles invalid and missing column values explicitly.</p>
-
-
-<span id="identify-the-exact-source-line"></span>
-
+</div>
+<div id="identify-the-exact-source-line">
 <h3>Identify the exact source line</h3>
 <p>A <strong>SyntaxError</strong> means Python could not read the command structure. An <strong>IndentationError</strong> is one kind of syntax problem. <code>compile</code> checks code stored as text without running it. The next prepared snippet omits indentation; the exception provides a line number and the offending text.</p>
 <span id="cell-013"></span>
@@ -721,10 +716,8 @@ Message: expected an indented block after 'if' statement on line 1</pre></div>
 
 
 <p>The report identifies line 2, where the print line should be indented. The filename <code>practice</code> is just the label supplied for this example. In a long traceback from a library, look for the notebook line you wrote before editing library internals.</p>
-
-
-<span id="check-a-real-records-keys"></span>
-
+</div>
+<div id="check-a-real-records-keys">
 <h3>Check a real record’s keys</h3>
 <p>The running example stores Canada’s historical life expectancy in a named record. <code>.keys()</code> lists the available fields. Inspect them, then retrieve the actual key.</p>
 <span id="cell-016"></span>
@@ -745,15 +738,22 @@ print(canada[&quot;life_exp&quot;])</pre></div>
 
 
 <p>The record has <code>country</code>, <code>year</code> and <code>life_exp</code>, not a key named <code>life_expectancy</code>. Part 2 uses the same diagnosis for missing table columns. The real measurement is historical and country-level.</p>
-
-
+</div>
+<div id="what-a-real-error-report-looks-like">
+<h3>What a real error report looks like</h3>
+<p>The demonstrations on this page catch each error so the page can continue. In your own notebook an uncaught error looks more like this (paths and line numbers differ):</p>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">Traceback (most recent call last):
+  File &quot;&lt;cell&gt;&quot;, line 2, in &lt;module&gt;
+    print(life_expec_2020)
+NameError: name 'life_expec_2020' is not defined</pre></div>
+<p>Read it from the bottom: the <strong>last line</strong> names the error; the lines above show where Python stopped. <a href="../../reference/errors.html">All common errors</a>.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="repair-a-name"></span>
-
+<div id="repair-a-name">
 <h3>1. Repair a name</h3>
 <p>A cell defined <code>life_exp = 73.5</code> but a later cell used <code>lifeex</code>. Write a complete, corrected two-line example and print the value.</p>
 <details>
@@ -764,24 +764,22 @@ Solution 1
 <span id="cell-020"></span>
 
 
-<span id="cb11"></span>
-<span id="cb11-1"></span><span id="cb11-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">life_exp = 73.5
+<span id="cb12"></span>
+<span id="cb12-1"></span><span id="cb12-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">life_exp = 73.5
 print(life_exp)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">73.5</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">73.5</pre></div>
 
 
 
 
 <p>The corrected output is 73.5. Reproducing both the definition and use makes the example independent of old runtime state.</p>
 </details>
-
-
-<span id="select-an-existing-key"></span>
-
+</div>
+<div id="select-an-existing-key">
 <h3>2. Select an existing key</h3>
 <p>Use <code>canada.keys()</code> and retrieve the real observation year. Print an appropriate label.</p>
 <details>
@@ -792,24 +790,22 @@ Solution 2
 <span id="cell-023"></span>
 
 
-<span id="cb13"></span>
-<span id="cb13-1"></span><span id="cb13-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">observation_year = canada[&quot;year&quot;]
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">observation_year = canada[&quot;year&quot;]
 print(&quot;Historical observation year:&quot;, observation_year)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">Historical observation year: 2007</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">Historical observation year: 2007</pre></div>
 
 
 
 
 <p>The year is 2007. If a request is for a missing year, changing the key alone does not create new data.</p>
 </details>
-
-
-<span id="correct-indentation"></span>
-
+</div>
+<div id="correct-indentation">
 <h3>3. Correct indentation</h3>
 <p>Write a complete if/else statement that prints <code>&quot;Recorded&quot;</code> when the real Canadian life expectancy exceeds zero. Use the dictionary value.</p>
 <details>
@@ -820,8 +816,8 @@ Solution 3
 <span id="cell-026"></span>
 
 
-<span id="cb15"></span>
-<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><span id="cb15-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">if canada[&quot;life_exp&quot;] &gt; 0:
+<span id="cb16"></span>
+<span id="cb16-1"></span><span id="cb16-2"></span><span id="cb16-3"></span><span id="cb16-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">if canada[&quot;life_exp&quot;] &gt; 0:
     print(&quot;Recorded&quot;)
 else:
     print(&quot;Check this value&quot;)</pre></div>
@@ -829,29 +825,27 @@ else:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">Recorded</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">Recorded</pre></div>
 
 
 
 
 <p>The output is “Recorded.” A positive measurement passes this illustrative range check, but it does not establish that the source is accurate.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="keyerror-the-label-is-absent"></span>
-
+<div id="keyerror-the-label-is-absent">
 <h3>KeyError: the label is absent</h3>
 <p>Deliberately request an undefined field.</p>
 <span id="cell-030"></span>
 
 
-<span id="cb17"></span>
-<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
+<span id="cb18"></span>
+<span id="cb18-1"></span><span id="cb18-2"></span><span id="cb18-3"></span><span id="cb18-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">try:
     print(canada[&quot;life_expectancy&quot;])
 except KeyError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -859,23 +853,21 @@ except KeyError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">KeyError: 'life_expectancy'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">KeyError: 'life_expectancy'</pre></div>
 
 
 
 
 <p>The missing label is printed. Check the real keys rather than inventing a replacement measurement. Here the corrected key is <code>life_exp</code>.</p>
-
-
-<span id="filenotfounderror-the-location-is-absent"></span>
-
+</div>
+<div id="filenotfounderror-the-location-is-absent">
 <h3>FileNotFoundError: the location is absent</h3>
 <p><code>Path</code> describes a location; <code>.read_text()</code> reads a text file. <code>TemporaryDirectory</code> supplies an empty disposable folder, so this demonstration cannot accidentally read a real private file. The file will deliberately be missing.</p>
 <span id="cell-033"></span>
 
 
-<span id="cb19"></span>
-<span id="cb19-1"></span><span id="cb19-2"></span><span id="cb19-3"></span><span id="cb19-4"></span><span id="cb19-5"></span><span id="cb19-6"></span><span id="cb19-7"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">try:
+<span id="cb20"></span>
+<span id="cb20-1"></span><span id="cb20-2"></span><span id="cb20-3"></span><span id="cb20-4"></span><span id="cb20-5"></span><span id="cb20-6"></span><span id="cb20-7"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">try:
     from pathlib import Path
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as folder:
@@ -886,14 +878,13 @@ except FileNotFoundError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpad9k50v5/missing-survey.csv'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpjooxbnou/missing-survey.csv'</pre></div>
 
 
 
 
 <p>Check the working folder, spelling, file ending and whether a Colab upload survived a reset. Do not share personal folder paths or confidential file contents when asking for help. Loading tables is introduced in lesson 2.1.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1207,4 +1198,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Traceback","text":"Python’s report of where it stopped. Read the last line first, then find your line."},{"type":"think","title":"A long report appears. Where do you start?","text":"At the bottom: the error name and message. Then the line in your own code."},{"type":"link","title":"Look up an error","href":"reference/errors.html","text":"Common errors"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

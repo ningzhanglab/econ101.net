@@ -16,20 +16,7 @@ var collabs=[
  {label:'THE PROPOSAL',title:'Pull Request: show the exact difference',detail:'The PR adds: “Unemployment rates are reported in percent. A move from 5.0% to 4.5% is a decline of 0.5 percentage points.” A reviewer can read those exact lines before accepting them.',extra:'Pull Request = “Please review my proposed change.” It does not mean the change is already accepted.'},
  {label:'THE ACCEPTANCE',title:'Merge: adopt the reviewed change',detail:'After checking the wording, the team merges the PR into main. To see the accepted version locally, they switch to main in GitHub Desktop, Fetch origin, and Pull origin.',extra:'Merge = combine the approved change into the accepted branch; Pull = update your computer.'}
 ];
-var terms=[
- ['Repository','A project folder with tracked history.'],
- ['README','The file that explains what a project is about.'],
- ['Clone','Make a connected copy of an online project on your computer.'],
- ['Changes','The files or lines edited since the last local checkpoint.'],
- ['Commit','Save a named checkpoint of selected changes locally.'],
- ['Push','Send your local saved commits to GitHub.com.'],
- ['Pull','Bring online updates into your local branch.'],
- ['Branch','A separate line of work; useful for experiments.'],
- ['Issue','A task, problem, or question recorded on GitHub.'],
- ['Pull Request','A proposal for others to review before merging.'],
- ['Merge','Accept one branch’s changes into another branch.'],
- ['History','A record of the checkpoints already saved.']
-];
+var terms=[["Repository (repo)","A project folder that remembers its history"],["Local","On your computer"],["Remote / origin","The online copy on GitHub.com"],["Clone","A connected copy of an online project on your computer"],["Changes","What’s different since your last checkpoint"],["Diff","The view showing added (green) and removed (red) lines"],["Commit","A named checkpoint. Made in Desktop, it stays on your computer until you push; made on GitHub.com, it is already online"],["Publish","Put a new project or branch on GitHub.com for the first time"],["Push","Upload your checkpoints to GitHub.com"],["Fetch","Check GitHub.com for anything new, without changing your files"],["Pull","Bring new checkpoints from GitHub.com into your folder"],["History","The list of all checkpoints"],["Branch","A separate working version of the project"],["main","The usual name of the accepted, official branch"],["Pull request (PR)","A review page proposing to bring one branch’s changes into another"],["Base / compare","In a pull request: the branch to change (base) and the branch with the proposal (compare)"],["Draft pull request","A pull request marked “not ready yet”"],["Review","Reading a pull request and commenting, approving or asking for changes"],["Checks","Automatic tests some projects run on pull requests; many beginner projects have none"],["Merge","Accept a pull request, so its changes join the other branch"],["Issue","A written task or question on GitHub.com"],["Collaborator","Someone the owner has allowed to upload to a project"],["Fork","Your own online copy of someone else’s project, used when you can’t upload to theirs"],["Agent / AI assistant","AI software that may suggest, edit, or open pull requests, if allowed"],["Undo","Turn the commit you just made back into editable changes"],["Revert","A new checkpoint that cancels an earlier one"],["Discard","Throw away uncommitted edits (hard to undo)"],["Conflict","Two edits to the same lines that GitHub can’t combine by itself"],["Stash","Uncommitted edits that Desktop has set aside on your computer, to restore later"],["Tag","A permanent name for one commit, such as the version you submitted"],["Ignore (.gitignore)","A list of files that Desktop should leave out of future commits"],["Working folder","The ordinary folder on your computer where you open and edit the files"],["Secret","A password, key or token that gives access to something; never commit one"]];
 function e(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function $id(id){return document.getElementById(id)}
 function status(id,message){$id(id).textContent=message}
@@ -53,7 +40,8 @@ var practiceHints=[
  'Green means added text; red means removed text. If something is wrong, click Edit again before saving a checkpoint.',
  'Try “Add my research note” as the Summary. A Commit saves a checkpoint locally but does not upload it.',
  'Keep the private checkbox selected for practice. Publishing sends the repository to GitHub.com in the real app.',
- 'Nice! Next time: edit a file → review it → Commit → Push origin. You only Publish the repository the first time.'
+ 'Nice! Next time: edit a file → review it → Commit → Push origin. You only Publish the repository the first time.',
+ 'Compare the two boxes before and after you push.'
 ];
 var simHelps=[
  ['1 · Create a repository','In the actual app, use File → New repository…. Choose a name and initialize it with a README. This is a folder on your computer, not yet online.'],
@@ -61,14 +49,15 @@ var simHelps=[
  ['3 · Review the Changes tab','GitHub Desktop shows added and removed lines. Check unexpected deletions before you save a checkpoint.'],
  ['4 · Commit locally','Write a short Summary and choose Commit to main. A commit saves a labeled checkpoint on your own computer.'],
  ['5 · Publish privately','Click Publish repository. Choose “Keep this code private” for a personal practice project before publishing.'],
- ['Practice complete!','Your simulated project is online only inside this exercise. Repeat in the real app to create an actual GitHub repository.']
+ ['Practice complete!','Your simulated project is online only inside this exercise. Repeat in the real app to create an actual GitHub repository.'],
+ ['Commit, then push','A new commit stays on your computer until you click Push origin.']
 ];
 function updatePracticeHelp(st){
- var menus=platformHelp[platform],menu=st<=4?menus[st]:'Repository → View on GitHub';
+ var menus=platformHelp[platform],menu=st<=4?menus[st]:st===6?'Commit to main, then Push origin':'Repository → View on GitHub';
  $id('simHelp').innerHTML='<div>WHAT TO DO IN THE REAL APP</div><h3>'+e(simHelps[st][0])+'</h3><p>'+e(simHelps[st][1])+'</p><div><div><b>Actual menu or button</b>'+e(menu)+'</div></div><div><button type="button" id="showSimHint" aria-expanded="false">Show me a hint</button> </div><div id="simHintText" hidden>'+e(practiceHints[st])+'</div><p>This is a simulation: it never connects to GitHub.</p>';
  $id('showSimHint').addEventListener('click',function(){var box=$id('simHintText');box.hidden=!box.hidden;this.setAttribute('aria-expanded',String(!box.hidden));this.textContent=box.hidden?'Show me a hint':'Hide hint ↑'});
 }
-function renderSim(){var st=sim.step,b=$id('simBody'),labels=['Create','Edit','Review','Commit','Publish','Done'];
+function renderSim(){var st=sim.step,b=$id('simBody'),labels=['Create','Edit','Review','Commit','Publish','Done'];if(st===6)labels.push('Change again');
   $id('simSteps').innerHTML=labels.map(function(label,i){return '<span>'+(i<st?'✓ ':(i+1)+'. ')+e(label)+'</span> '}).join('');
   updatePracticeHelp(st);
   if(st===0)b.innerHTML='<div>FILE → NEW REPOSITORY…</div><h3>Create a project folder</h3><label for="repoName">Project name</label><input id="repoName" value="'+e(sim.name)+'" maxlength="36"><div>Your computer / Documents / <span id="repoFolderName">'+e(sim.name)+'</span> </div><label><input type="checkbox" checked disabled> Initialize with README (recommended)</label><div><button id="createRepo">Create repository →</button> </div><div id="simError" role="status"></div>';
@@ -76,7 +65,9 @@ function renderSim(){var st=sim.step,b=$id('simBody'),labels=['Create','Edit','R
   if(st===2){var diff=diffLines(SIM_DEFAULT,sim.draft);b.innerHTML='<div>GITHUB DESKTOP → CHANGES</div><h3>Review what you changed</h3><p>Green = new lines. Red = removed lines. Does the change look right?</p><div> <strong>README.md</strong> <span>Modified</span> </div><div>'+diff+'</div><div><button id="editAgain">← Edit again</button> <button id="reviewDone">Looks right →</button> </div>'}
   if(st===3)b.innerHTML='<div>GITHUB DESKTOP → COMMIT</div><h3>Save a checkpoint</h3><p>GitHub Desktop saves your changes to the local project history. This does <strong>not</strong> upload them yet.</p><label for="commitSummary">Summary (what did you change?)</label><input id="commitSummary" value="Update my research notes"><div>Branch: main · File changed: README.md</div><div><button id="commitNow">Commit to main →</button> </div><div id="simError" role="status"></div>';
   if(st===4)b.innerHTML='<div>GITHUB DESKTOP → PUBLISH REPOSITORY</div><h3>Share your project online</h3><p>Your checkpoint was saved locally. Now publish the repository to GitHub.com.</p><div>✓ <strong>'+e(sim.name)+'</strong><span>1 local commit</span> </div><label><input type="checkbox" id="makePrivate" '+(sim.private?'checked':'')+'> Keep this code private</label><p>For your first practice project, private is a good default.</p><div><button id="publishNow">Publish repository →</button> </div><div id="privacyWarning" role="status"></div>';
-  if(st===5)b.innerHTML='<div>CONGRATULATIONS</div><h3>You completed the practice!</h3><div><strong>Simulated GitHub.com project</strong><code>your-account / '+e(sim.name)+' / README.md</code><p>✓ Your README was edited<br>✓ Saved checkpoint: '+e(sim.commit)+'<br>✓ Published '+(sim.private?'privately':'publicly')+' (in simulation only)</p></div><p>You can now repeat the same sequence in the real GitHub Desktop app. For your <strong>second</strong> edit, you will usually click <strong>Commit</strong> and then <strong>Push origin</strong> (not Publish repository again).</p><div><button id="restartSim">Replay exercise ↺</button> <button id="afterSim">Next lesson →</button> </div>';
+  if(st===5)b.innerHTML='<div>CONGRATULATIONS</div><h3>You completed the practice!</h3><div><strong>Simulated GitHub.com project</strong><code>your-account / '+e(sim.name)+' / README.md</code><p>✓ Your README was edited<br>✓ Saved checkpoint: '+e(sim.commit)+'<br>✓ Published '+(sim.private?'privately':'publicly')+' (in simulation only)</p></div><p>You can now repeat the same sequence in the real GitHub Desktop app. For your <strong>second</strong> edit, you will usually click <strong>Commit</strong> and then <strong>Push origin</strong> (not Publish repository again).</p><div><button id="restartSim">Replay exercise ↺</button> <button id="roundTwo">Change it again</button> <button id="afterSim">Next lesson →</button> </div>';
+  if(st===6){var added=sim.draft.trimEnd()+'\n\nSecond note: check the units.';var pushed=sim.round==='pushed',committed=sim.round!=='edit';
+    b.innerHTML='<div>SECOND ROUND · AFTER PUBLISHING</div><h3>'+(sim.round==='edit'?'You saved one more line':pushed?'Now both copies match':'Committed, but not online')+'</h3><div><div><strong>Your computer</strong><pre id="localCopy">'+e(added)+'</pre></div><div><strong>GitHub.com (simulated)</strong><pre id="onlineCopy">'+e(pushed?added:sim.draft)+'</pre></div></div><p>'+(sim.round==='edit'?'Changes shows one added line. Commit it to record it.':pushed?'Push sent the commit. Nothing was really uploaded: this is a simulation.':'History has the new commit. GitHub.com still shows the old text until you push.')+'</p><div>'+(pushed?'<button id="restartSim">Replay exercise ↺</button> <button id="afterSim">Next lesson →</button> ':committed?'<button id="pushNow">Push origin →</button> ':'<button id="commitAgain">Commit to main →</button> ')+'</div>'}
   bindSim(st);
 }
 function diffLines(oldText,newText){var olds=oldText.split('\n'),news=newText.split('\n'),out=[];olds.forEach(function(line){if(!news.includes(line))out.push('<div>− '+e(line||' ')+'</div>')});news.forEach(function(line){out.push('<div>'+(olds.includes(line)?'  ':'+ ')+e(line||' ')+'</div>')});return out.join('')}
@@ -90,7 +81,8 @@ function bindSim(st){
  if(st===2){$id('editAgain').addEventListener('click',function(){sim.step=1;renderSim()});$id('reviewDone').addEventListener('click',function(){sim.step=3;renderSim()})}
  if(st===3)$id('commitNow').addEventListener('click',function(){var s=$id('commitSummary').value.trim();if(!s)return status('simError','Write a short Summary describing your change.');sim.commit=s;sim.step=4;renderSim()});
  if(st===4){$id('makePrivate').addEventListener('change',function(){sim.private=this.checked;status('privacyWarning',sim.private?'':'If you publish publicly, anyone can read the project. For practice, private is safer.')});$id('publishNow').addEventListener('click',function(){sim.step=5;renderSim()})}
- if(st===5){$id('restartSim').addEventListener('click',function(){sim={step:0,name:'my-econ-notes',draft:SIM_DEFAULT,private:true,commit:''};renderSim()});$id('afterSim').addEventListener('click',function(){goto(3)})}
+ if(st===6){if($id('commitAgain'))$id('commitAgain').addEventListener('click',function(){sim.round='committed';renderSim()});if($id('pushNow'))$id('pushNow').addEventListener('click',function(){sim.round='pushed';renderSim()});if($id('restartSim'))$id('restartSim').addEventListener('click',function(){sim={step:0,name:'my-econ-notes',draft:SIM_DEFAULT,private:true,commit:''};renderSim()});if($id('afterSim'))$id('afterSim').addEventListener('click',function(){goto(3)})}
+ if(st===5){$id('roundTwo').addEventListener('click',function(){sim.step=6;sim.round='edit';renderSim()});$id('restartSim').addEventListener('click',function(){sim={step:0,name:'my-econ-notes',draft:SIM_DEFAULT,private:true,commit:''};renderSim()});$id('afterSim').addEventListener('click',function(){goto(3)})}
 }
 function renderMode(){document.querySelectorAll('[data-mode]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-mode')===agentMode)});var msg={
  local:'Local agent: it can edit the folder on your computer if you granted file access. Check GitHub Desktop → Changes (or History if it committed). First confirm the correct folder and branch.',

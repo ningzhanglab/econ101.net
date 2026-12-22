@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Compute group means with their counts and make a pivot-style table.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/05-group-summaries.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/05-group-summaries.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/04-missing-types.html">2.4 Missing values and data types</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/04-missing-types.html">2.4 Missing values and data types</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="split-a-table-into-groups"></span>
-
+<div id="split-a-table-into-groups">
 <h3>Split a table into groups</h3>
 <p><code>.groupby(&quot;region&quot;)</code> organizes rows sharing a region label; selecting <code>&quot;life_exp&quot;</code> chooses a measurement and <code>.mean()</code> computes an average within each group. The small example has one year only. These are made-up numbers.</p>
 <span id="cell-004"></span>
@@ -650,10 +651,8 @@ Name: life_exp, dtype: float64</pre></div>
 
 
 <p>Northern group has a mean of 75.0 years and Southern group 60.0. Each country has equal weight in this mean. Grouping returns a result without collapsing or deleting the source table.</p>
-
-
-<span id="count-the-observations-behind-a-mean"></span>
-
+</div>
+<div id="count-the-observations-behind-a-mean">
 <h3>Count the observations behind a mean</h3>
 <p><code>.agg(...)</code> combines named summaries. A pair such as <code>(&quot;life_exp&quot;, &quot;count&quot;)</code> identifies a column and an operation. <code>.size</code> counts rows; <code>.count</code> counts non-missing values in the selected column. <code>as_index=False</code> keeps region as an ordinary output column.</p>
 <span id="cell-007"></span>
@@ -709,10 +708,8 @@ small_summary</pre></div>
 
 
 <p>The Northern group contains two country rows and the Southern group one. Here all life expectancies are available, so the two counts agree. With missing values they can differ. If a grouping label is missing, groupby drops it by default; use dropna=False when that unknown group needs to remain visible.</p>
-
-
-<span id="compare-two-weighting-rules"></span>
-
+</div>
+<div id="compare-two-weighting-rules">
 <h3>Compare two weighting rules</h3>
 <p>A <strong>weight</strong> determines how much each observation contributes. Multiply life expectancy by population, sum those products, then divide by total population. This produces a population-weighted mean of country life expectancies.</p>
 <span id="cell-010"></span>
@@ -760,14 +757,14 @@ weighted_small[[&quot;population_weighted_life_exp&quot;]]</pre></div>
 
 
 <p>The Northern group is now 77.5 years because Eastria has more people. This is not the same question as an equal-country mean. Even a population-weighted average of country life expectancies is not automatically an official regional life-table estimate; that requires the underlying mortality information.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-013"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -792,6 +789,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -800,10 +798,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="summarize-the-running-example-for-one-year"></span>
-
+</div>
+<div id="summarize-the-running-example-for-one-year">
 <h3>Summarize the running example for one year</h3>
 <p>Load the real panel and choose 2007 before grouping. Keep the mean, median and contributing number of country observations. The <strong>median</strong> is the middle ordered value (or average of the two middle values).</p>
 <span id="cell-016"></span>
@@ -889,10 +885,8 @@ region_summary</pre></div>
 
 
 <p>Each output row is now a region in 2007. The five source groups contain different numbers of countries; Oceania contains only two in this extract. Differences in means can reflect composition, history and measurement. They do not identify an effect of region membership.</p>
-
-
-<span id="make-a-pivot-style-display"></span>
-
+</div>
+<div id="make-a-pivot-style-display">
 <h3>Make a pivot-style display</h3>
 <p><code>.pivot_table</code> summarizes rows into a grid: here years identify rows, regions identify columns and the cell is mean life expectancy. Specify the aggregation function rather than relying on a default.</p>
 <span id="cell-019"></span>
@@ -971,15 +965,13 @@ region_over_time.head()</pre></div>
 
 
 <p>There are five regional means for each observed year. This averages countries equally within each group and year. It does not average all 1,704 rows into one cross-section or create measurements for unobserved years.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="summarize-income"></span>
-
+<div id="summarize-income">
 <h3>1. Summarize income</h3>
 <p>Using the 2007 cross-section, create <code>income_summary</code> with the mean GDP per person and country count for each region.</p>
 <details>
@@ -1054,10 +1046,8 @@ income_summary</pre></div>
 
 <p>The five rows are equal-country means. The mean is GDP per person averaged across countries, not total regional GDP divided by population.</p>
 </details>
-
-
-<span id="reconcile-the-sample"></span>
-
+</div>
+<div id="reconcile-the-sample">
 <h3>2. Reconcile the sample</h3>
 <p>Sum <code>n_countries</code> in <code>region_summary</code>. Compare it with the number of rows in <code>year_2007</code>.</p>
 <details>
@@ -1084,10 +1074,8 @@ print(len(year_2007))</pre></div>
 
 <p>Both counts are 142. This check helps catch dropped grouping labels or an accidental change in sample definition.</p>
 </details>
-
-
-<span id="check-missing-value-denominators"></span>
-
+</div>
+<div id="check-missing-value-denominators">
 <h3>3. Check missing-value denominators</h3>
 <p>Create a practice copy of the small fictional table, blank Northland’s life expectancy, and report both total rows and available life expectancies by group.</p>
 <details>
@@ -1149,15 +1137,13 @@ missing_summary</pre></div>
 
 <p>Northern group still has two rows but only one available life expectancy. Its mean is now 80.0, computed from Eastria alone. A change in missingness can change a reported mean even without a change in the observed remaining value.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="the-grouping-field-does-not-exist"></span>
-
+<div id="the-grouping-field-does-not-exist">
 <h3>The grouping field does not exist</h3>
 <p>This uses a column name from a different dataset.</p>
 <span id="cell-033"></span>
@@ -1178,10 +1164,8 @@ except KeyError as error:
 
 
 <p>The course renamed the upstream continent field to region. Inspect the course data dictionary and columns.</p>
-
-
-<span id="a-mean-is-requested-for-text"></span>
-
+</div>
+<div id="a-mean-is-requested-for-text">
 <h3>A mean is requested for text</h3>
 <p>Countries are labels, not numbers to average.</p>
 <span id="cell-036"></span>
@@ -1202,8 +1186,7 @@ except TypeError as error:
 
 
 <p>Choose a numeric measurement and a meaningful summary. A text field may need a count or frequency table, not conversion into arbitrary numbers.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1521,4 +1504,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Denominator","text":"The number of observations a mean or share is based on. Report it."},{"type":"think","title":"Why can size and count differ within a group?","text":"size counts rows. count skips missing values in that column."},{"type":"myth","title":"The mean of group means equals the overall mean.","text":"Only when groups have the same size. Otherwise weight by the counts."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

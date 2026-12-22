@@ -568,7 +568,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><p class="group">Beginner</p><ol class="chapters"><li class="now"><b>LaTeX for Academic Writing</b><div id="links"><a href="#overview">Overview</a><a href="#resources">Resources</a></div></li><li><a class="go" href="/latex/cite-a-paper/">Cite a paper</a></li><li><a class="go" href="/latex/first-document/">See your first PDF</a></li><li><a class="go" href="/latex/insert-a-figure/">Put a figure in your paper</a></li><li><a class="go" href="/latex/learn/">Handbook contents</a></li><li><a class="go" href="/latex/learn/path/">One-week learning path</a></li><li><a class="go" href="/latex/learn/troubleshooting/">Troubleshooting</a></li><li><a class="go" href="/latex/read-a-table/">Read a research table</a></li><li><a class="go" href="/latex/read-an-equation/">Read an equation</a></li><li><a class="go" href="/latex/review-your-paper/">Review and share your work</a></li><li><a class="go" href="/latex/setup/">Setup</a></li><li><a class="go" href="/latex/write-a-paragraph/">Write a paragraph</a></li></ol><p class="group"><a class="go" href="/latex/go-deeper/">Advanced</a></p><p class="group"><a class="go" href="/latex/about/changelog/">Look it up</a></p>
+<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><p class="group">Beginner</p><ol class="chapters"><li class="now"><b>LaTeX for Academic Writing</b><div id="links"><a href="#overview">Overview</a><a href="#go-deeper">Go Deeper</a><a href="#resources">Resources</a></div></li><li><a class="go" href="/latex/cite-a-paper/">Cite a paper</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/examples/short-report/">Write a short report</a></li><li><a class="go" href="/latex/first-document/">See your first PDF</a></li><li><a class="go" href="/latex/insert-a-figure/">Put a figure in your paper</a></li><li><a class="go" href="/latex/learn/align-equations/">Align equations</a></li><li><a class="go" href="/latex/learn/beamer/">Slides with Beamer</a></li><li><a class="go" href="/latex/learn/biblatex/">Use biblatex and Biber</a></li><li><a class="go" href="/latex/learn/bibliography/">Manage a bibliography</a></li><li><a class="go" href="/latex/learn/cross-references/">Number and refer</a></li><li><a class="go" href="/latex/learn/first-error/">Fix your first error</a></li><li><a class="go" href="/latex/learn/float-placement/">Where figures and tables go</a></li><li><a class="go" href="/latex/learn/">Choose a path</a></li><li><a class="go" href="/latex/learn/journal-formats/">Prepare for a journal</a></li><li><a class="go" href="/latex/learn/long-content/">Long equations and long tables</a></li><li><a class="go" href="/latex/learn/macros/">Define your own commands</a></li><li><a class="go" href="/latex/learn/packages/">Classes, packages and conflicts</a></li><li><a class="go" href="/latex/learn/part-01/">Part 1. Start Here: How LaTeX Works</a></li><li><a class="go" href="/latex/learn/part-02/">Part 2. Text, Punctuation, and Document Structure</a></li><li><a class="go" href="/latex/learn/part-03/">Part 3. Math from Zero: Syntax You Will Reuse</a></li><li><a class="go" href="/latex/learn/part-04/">Part 4. Equations in an Academic Paper</a></li><li><a class="go" href="/latex/learn/part-05/">Part 5. Small Commands and Layout Tricks You Will Use Constantly</a></li><li><a class="go" href="/latex/learn/part-06/">Part 6. Gap Check: More Small Commands Beginners Commonly Miss</a></li><li><a class="go" href="/latex/learn/part-07/">Part 7. Showing Code and Referencing Things in Your Paper</a></li><li><a class="go" href="/latex/learn/part-08/">Part 8. Tables: From First Table to Paper-Ready Table</a></li><li><a class="go" href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></li><li><a class="go" href="/latex/learn/part-10/">Part 10. Cross-References, Footnotes, Links, and Citations</a></li><li><a class="go" href="/latex/learn/part-11/">Part 11. Research Paper-Writing Patterns You Will Actually Reuse</a></li><li><a class="go" href="/latex/learn/part-12/">Part 12. Appendices, Project Organization, and Reuse</a></li><li><a class="go" href="/latex/learn/part-13/">Part 13. Common Mistakes and Debugging</a></li><li><a class="go" href="/latex/learn/part-14/">Part 14. Complete Beginner Templates</a></li><li><a class="go" href="/latex/learn/part-15/">Part 15. Quick Reference for Daily Use</a></li><li><a class="go" href="/latex/learn/path/">One-week plan</a></li><li><a class="go" href="/latex/learn/reproducible-builds/">Reproducible builds</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Two figures side by side</a></li><li><a class="go" href="/latex/learn/split-files/">Split a paper into files</a></li><li><a class="go" href="/latex/learn/tables-from-software/">Tables from a data file</a></li><li><a class="go" href="/latex/learn/troubleshooting/">Common errors</a></li><li><a class="go" href="/latex/read-a-table/">Read a research table</a></li><li><a class="go" href="/latex/read-an-equation/">Read an equation</a></li><li><a class="go" href="/latex/review-your-paper/">Review and share your work</a></li><li><a class="go" href="/latex/setup/">Setup</a></li><li><a class="go" href="/latex/topics/">Topics</a></li><li><a class="go" href="/latex/write-a-paragraph/">Write a paragraph</a></li></ol><p class="group"><a class="go" href="/latex/go-deeper/">Advanced</a></p><p class="group"><a class="go" href="/latex/about/changelog/">Look it up</a></p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -589,16 +589,19 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 <p>Ning Zhang Lab · Research Tools</p>
 <span id="latex-for-academic-writing"></span>
-<p>Put your name on a seminar paper. See how two lines of text become the title and author on the page.</p>
+<p>Read a <code>.tex</code> file beside the page it produces. Change a sentence, add a figure and compile a short report.</p>
 
+<p><a href="first-document/">Quick start</a> · <a href="topics/">Browse topics</a> · <a href="cheatsheet/">Cheat sheet</a></p>
 <p>Read here. No account or installation needed.</p>
 
 
 
 
-<p><strong>Minimal template</strong> · PDF excerpt</p>
-<p><a href="files/03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf"><img alt="My First LaTeX Document, with Your Name underneath" src="assets/course/title.png"></a></p>
-<p>The title comes first. Your name goes directly below it.</p>
+<p><strong>Source and page</strong></p>
+<div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">\section{Sample}
+We invited 80 students. Of these, 52 replied (65\%).</pre></div>
+<p><img alt="The compiled page: a heading numbered 1 Sample above the sentence with 65%" src="assets/examples/first-document.png"></p>
+<p><code>\section{Sample}</code> made the numbered heading. <code>\%</code> printed the percent sign.</p>
 
 
 
@@ -608,23 +611,32 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <h3 id="getting-started">Getting Started</h3>
-<p>Read a paragraph, an equation and a table. Add a figure and check what the paper says about it.</p>
-<p><a href="insert-a-figure/">Coming from Python? Put your figure in the paper</a></p>
+<p>Is LaTeX for you? Use it when a paper, problem set or talk has equations, numbered tables and figures, or many references. You type a plain text file and <strong>compile</strong> it into a PDF.</p>
+<p>You need an editor that can compile: <a href="https://www.overleaf.com/">Overleaf</a> in a browser (account and connection required) or a TeX installation on your computer. Reading this course needs neither.</p>
+<p><a href="setup/">Set up LaTeX</a> · <a href="examples/short-report/">Write your first short report</a></p>
 
 
 
 
-<h3 id="go-deeper">Go Deeper</h3>
-<p>Work through the handbook or jump to a task, from aligning equations to managing a bibliography.</p>
-<p><a href="go-deeper/">Find a chapter</a></p>
+<h3 id="common-problems">Common problems</h3>
+<ul>
+<li><a href="learn/troubleshooting/#undefined-control-sequence">Undefined control sequence</a></li>
+<li><a href="learn/side-by-side-figures/">Two figures side by side</a></li>
+<li><a href="learn/troubleshooting/#citation-undefined">A citation shows <code>?</code></a></li>
+<li><a href="learn/troubleshooting/#missing-text">Part of a sentence disappeared</a></li>
+<li><a href="learn/troubleshooting/#file-not-found">Figure file not found</a></li>
+</ul>
 
 
 
 
 </section>
+<section id="go-deeper"><h2>Go Deeper</h2>
+<p><a href="learn/#intermediate">Intermediate and advanced lessons</a> · <a href="go-deeper/">Work through the handbook</a> · <a href="reference/commands/">Look up a command</a></p>
+</section>
 <section id="resources"><h2>Resources</h2>
-<p><a href="templates/">Templates</a> · <a href="cheatsheet/">Cheat sheet</a> · <a href="learn/troubleshooting/">Fix an error</a> · <a href="setup/">Setup</a> · <a href="downloads/">Downloads</a> · <a href="about/faq/">FAQ</a></p>
-<p>For reading notes, see the <a href="https://github.com/ningzhanglab/Markdown-for-Beginners">Markdown companion</a>.</p>
+<p><a href="examples/">Examples</a> · <a href="templates/">Templates</a> · <a href="cheatsheet/">Cheat sheet</a> · <a href="learn/troubleshooting/">Fix an error</a> · <a href="setup/">Setup</a> · <a href="downloads/">Downloads</a> · <a href="about/faq/">FAQ</a></p>
+<p>Check what an assistant wrote for you: <a href="review-your-paper/">Review and share your work</a>. For reading notes, see the <a href="https://github.com/ningzhanglab/Markdown-for-Beginners">Markdown companion</a>.</p>
 
 
 
@@ -941,4 +953,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script defer src="/latex/activities.js"></script></body></html>

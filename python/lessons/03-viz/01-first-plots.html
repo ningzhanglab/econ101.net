@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Draw line, bar and histogram charts from a table and label them.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/03-viz/01-first-plots.ipynb">Open in Colab</a> <a href="/python/downloads/03-viz/01-first-plots.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/08-dates-time-series.html">2.8 Dates and time series basics</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/08-dates-time-series.html">2.8 Dates and time series basics</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="meet-the-figure-and-axes"></span>
-
+<div id="meet-the-figure-and-axes">
 <h3>Meet the Figure and Axes</h3>
 <p>A <strong>Figure</strong> is the whole image; an <strong>Axes</strong> is a plotting area inside it. <code>plt.subplots</code> creates both. pandas’ <code>.plot</code> can draw onto a supplied Axes, so you can keep table operations separate from labels and layout. This small table contains made-up life expectancies for fictional Northland. A marker shows each actual observed point.</p>
 <span id="cell-fig-fictional-line"></span>
@@ -659,14 +660,14 @@ Figure 1: Made-up numbers for a fictional country.
 
 
 <p>The three points rise steadily. The connecting segments are visual guides; they do not establish values for unobserved years. <code>layout=&quot;constrained&quot;</code> reserves space for labels. <code>legend=False</code> removes an unnecessary one-series legend while the y-axis label states the measurement.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb2"></span>
 <span id="cb2-1"></span><span id="cb2-2"></span><span id="cb2-3"></span><span id="cb2-4"></span><span id="cb2-5"></span><span id="cb2-6"></span><span id="cb2-7"></span><span id="cb2-8"></span><span id="cb2-9"></span><span id="cb2-10"></span><span id="cb2-11"></span><span id="cb2-12"></span><span id="cb2-13"></span><span id="cb2-14"></span><span id="cb2-15"></span><span id="cb2-16"></span><span id="cb2-17"></span><span id="cb2-18"></span><span id="cb2-19"></span><span id="cb2-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -691,6 +692,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">Course data ready: data/gapminder.csv</pre></div>
@@ -699,10 +701,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="plot-a-real-series-in-time-order"></span>
-
+</div>
+<div id="plot-a-real-series-in-time-order">
 <h3>Plot a real series in time order</h3>
 <p>Choose one country and sort by year before drawing a line. These are five-year observations, not annual measurements. Keep a separate name for the figure so later instructions cannot accidentally change a different chart.</p>
 <span id="cell-fig-canada-line"></span>
@@ -738,10 +738,8 @@ Figure 2: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The broad increase describes Canada in this historical extract. The graph does not identify which policy, income change or health improvement caused it. Sorting the full multi-country panel into one connected line would join unrelated countries.</p>
-
-
-<span id="compare-regional-summaries-with-bars"></span>
-
+</div>
+<div id="compare-regional-summaries-with-bars">
 <h3>Compare regional summaries with bars</h3>
 <p>For a group comparison, select one year before calculating equal-country regional means. A bar starts from a common zero baseline so its length represents the displayed quantity. A mean life expectancy is not a count of people or an official regional life table.</p>
 <span id="cell-fig-region-bars"></span>
@@ -777,10 +775,8 @@ Figure 3: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The ordering reflects this sample and year. The unequal number of countries per group matters: Africa has 52 while Oceania has two. Equal-country means differ from population-weighted averages. For a measured quantity, a dot plot can often show differences more compactly; bars are used here to introduce the command.</p>
-
-
-<span id="inspect-the-distribution-with-a-histogram"></span>
-
+</div>
+<div id="inspect-the-distribution-with-a-histogram">
 <h3>Inspect the distribution with a histogram</h3>
 <p>A <strong>histogram</strong> groups a numeric measurement into intervals called bins and counts observations in each interval. Here one observation is one country in 2007. Bins change the display, so show the chosen count and try a second count in the exercise.</p>
 <span id="cell-fig-life-histogram"></span>
@@ -814,15 +810,13 @@ Figure 4: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>Each country contributes one count, regardless of its population. The histogram cannot show which countries are where; use a labelled table for exact identities. pandas omits missing values from a histogram, so inspect missingness before interpreting its count.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="plot-a-second-country"></span>
-
+<div id="plot-a-second-country">
 <h3>1. Plot a second country</h3>
 <p>Select Japan, sort its years and draw a labelled life-expectancy line with point markers.</p>
 <details>
@@ -863,10 +857,8 @@ Figure 5: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 <p>Japan has twelve observations in this extract. Do not interpret the connecting line as evidence of annual measurements.</p>
 </details>
-
-
-<span id="change-histogram-bins"></span>
-
+</div>
+<div id="change-histogram-bins">
 <h3>2. Change histogram bins</h3>
 <p>Make the 2007 life-expectancy histogram with six bins. Which details become less visible?</p>
 <details>
@@ -906,10 +898,8 @@ Figure 6: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 <p>Wider bins smooth away detail without changing the underlying observations. A different bin rule is a different view, not a new dataset.</p>
 </details>
-
-
-<span id="report-group-counts"></span>
-
+</div>
+<div id="report-group-counts">
 <h3>3. Report group counts</h3>
 <p>Print the number of country observations behind each 2007 regional mean. What limitation does this reveal?</p>
 <details>
@@ -940,15 +930,13 @@ Name: country, dtype: int64</pre></div>
 
 <p>The counts are 52, 25, 33, 30 and 2 for Africa, Americas, Asia, Europe and Oceania. Bar height alone does not reveal those sample sizes; include them in a caption or companion table.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-plot-uses-a-missing-column"></span>
-
+<div id="a-plot-uses-a-missing-column">
 <h3>A plot uses a missing column</h3>
 <p>The table’s variable names must match the plot arguments.</p>
 <span id="cell-030"></span>
@@ -969,10 +957,8 @@ except KeyError as error:
 
 
 <p>Use the actual life_exp field. An unfamiliar chart should prompt a check of the selected data and column meanings, not just a change of colour.</p>
-
-
-<span id="a-plotting-keyword-is-misspelled"></span>
-
+</div>
+<div id="a-plotting-keyword-is-misspelled">
 <h3>A plotting keyword is misspelled</h3>
 <p>This intentionally requests an absent Axes method.</p>
 <span id="cell-033"></span>
@@ -993,8 +979,7 @@ except AttributeError as error:
 
 
 <p>The method is set_ylabel, with no underscore between y and label. The Figure and Axes have different operations; keep track of which object you are using.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1308,4 +1293,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Axes","text":"In Matplotlib, one plotting area with its own x and y scales, labels and title."},{"type":"think","title":"Which chart shows the spread of one numeric variable?","text":"A histogram. A bar chart compares values across named groups."},{"type":"link","title":"Finished examples","href":"projects/index.html","text":"See also"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

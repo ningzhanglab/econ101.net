@@ -568,7 +568,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Resources</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li class="now"><b>Stata → Python</b><div id="links"><a href="#overview">Overview</a><a href="#common-operations">Common operations</a><a href="#execute-the-data-steps">Execute the data steps</a><a href="#reshape-and-estimate">Reshape and estimate</a><a href="#missing-values-and-interpretation">Missing values and interpretation</a></div></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li class="now"><b>Stata → Python</b><div id="links"><a href="#overview">Overview</a><a href="#common-operations">Common operations</a><a href="#execute-the-data-steps">Execute the data steps</a><a href="#reshape-and-estimate">Reshape and estimate</a><a href="#missing-values-and-interpretation">Missing values and interpretation</a></div></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Stata commands and the pandas operations that do similar work.</p>
 
 
 
@@ -673,7 +675,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="execute-the-data-steps"><h2>Execute the data steps</h2>
 
 <p>Read the documented historical country panel and inspect the first rows. These are real historical measurements, with the source/units in the <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data dictionary</a>.</p>
-<span id="b93984d6"></span>
+<span id="29ae8ade"></span>
 
 
 <span id="cb1"></span>
@@ -698,7 +700,7 @@ print(d.head())</pre></div>
 
 <p>There are 1704 country-year rows across twelve five-year observations. A displayed first row is not the whole sample definition.</p>
 <p>Select a year, create log income, and calculate regional means without replacing the full table.</p>
-<span id="cce4564e"></span>
+<span id="e874d3a8"></span>
 
 
 <span id="cb3"></span>
@@ -726,7 +728,7 @@ Original rows: 1704 Selected rows: 142</pre></div>
 
 <p>The reduced summary has five region rows; the transformed group-mean column stays aligned with 142 country rows. Oceania includes only two countries in this extract. These are country-weighted means, not the average person’s outcome.</p>
 <p>Join the existing region lookup back onto a practice copy, then check which rows matched.</p>
-<span id="d2c7a8ba"></span>
+<span id="0202f26b"></span>
 
 
 <span id="cb5"></span>
@@ -752,7 +754,7 @@ Name: count, dtype: int64</pre></div>
 <section id="reshape-and-estimate"><h2>Reshape and estimate</h2>
 
 <p>Check the panel key before creating one column per year. A wide table is a different arrangement of the same measurements.</p>
-<span id="2b9c97ca"></span>
+<span id="bbef10c6"></span>
 
 
 <span id="cb7"></span>
@@ -788,7 +790,7 @@ dtype: float64</pre></div>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/r-python.html">R → Python</a></span><span></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/r-python.html">R → Python</a></span><span><small>Next</small><a href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1085,4 +1087,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../","notes":[],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

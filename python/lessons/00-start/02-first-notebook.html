@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Run one cell, change a number, run it again, then save a copy and open it again.</p>
 
 
 
@@ -602,7 +604,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p><strong>No install required.</strong> To run and save in Colab, sign in with a Google account. If the GitHub link cannot open, download the notebook, go to <a href="https://colab.research.google.com/">Colab</a>, choose <strong>File → Upload notebook</strong>, and select the downloaded <code>.ipynb</code> file. A notebook is a document containing text and runnable code.</p>
-<p><strong>Time:</strong> about 30 minutes · <strong>Before you begin:</strong> no programming experience needed.</p>
+<p><strong>Nothing is needed before this page:</strong> no programming experience.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -612,6 +614,23 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <li>Rerun cells in order and repair a simple name error.</li>
 <li>Run a prepared chart of income and life expectancy.</li>
 </ul>
+<p><strong>What you will do:</strong> change one input and watch the result change.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>You change</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>73.5 - 68.0</code> shows <code>5.5</code></td>
+<td><code>73.5</code> to <code>74.0</code></td>
+<td><code>6.0</code></td>
+</tr>
+</tbody>
+</table></div>
 
 </section>
 <section id="why-it-matters"><h2>Why it matters</h2>
@@ -622,15 +641,12 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="open-a-notebook"></span>
-
+<div id="open-a-notebook">
 <h3>1. Open a notebook</h3>
 <p>Choose <strong>Open in Colab</strong> above. A <strong>cell</strong> is one block of text or code. Code cells have a run button on the left; text cells explain what you are doing. If you want to edit a saved copy, choose <strong>File → Save a copy in Drive</strong>. Your changes belong to your copy.</p>
 <p>Click the triangle beside the next code cell, or click inside it and press <strong>Shift + Enter</strong>. Colab may ask to connect to a <strong>runtime</strong>, the computer that carries out your code. Read the code before running it; this cell only calculates a difference.</p>
-
-
-<span id="ask-python-to-calculate"></span>
-
+</div>
+<div id="ask-python-to-calculate">
 <h3>2. Ask Python to calculate</h3>
 <p>Subtract the two fictional life expectancies. The last calculation in a cell is displayed below it.</p>
 <span id="cell-003"></span>
@@ -648,10 +664,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 <p>Notice <code>5.5</code>: an increase of 5.5 years. Output means the result produced by a cell. The inputs above are made-up numbers, not estimates for a real country.</p>
-
-
-<span id="give-a-value-a-name"></span>
-
+</div>
+<div id="give-a-value-a-name">
 <h3>3. Give a value a name</h3>
 <p>A <strong>variable</strong> is a name referring to a value. The equals sign stores the value on its right under the name on its left. Run this cell before the cells that use these names.</p>
 <span id="cell-005"></span>
@@ -691,15 +705,15 @@ print(change)</pre></div>
 
 
 <p>The change is now <code>6.0</code>. A notebook remembers values from cells you already ran. Editing a cell does not change the remembered value until you run it again. For a reliable check, use <strong>Runtime → Restart session and run all</strong> (the wording may vary slightly) and read the outputs from the top.</p>
-
-
-<span id="see-where-you-are-heading"></span>
-
+</div>
+<div id="see-where-you-are-heading">
 <h3>4. See where you are heading</h3>
 <p>Our running question is <strong>“Do people live longer in richer countries?”</strong> Here “richer” means higher GDP per person: the value of economic production divided by population. It is a country average, not a measure of each person’s income.</p>
 <p>Run the prepared setup cell below. It puts the small teaching dataset in this notebook’s working folder. In the course build it uses the committed CSV; in a fresh Colab session it downloads a fixed public source and checks its contents. You do not need to understand each line yet. It contains no paid service, Google Drive connection or private data.</p>
 <span id="cell-009"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb7"></span>
 <span id="cb7-1"></span><span id="cb7-2"></span><span id="cb7-3"></span><span id="cb7-4"></span><span id="cb7-5"></span><span id="cb7-6"></span><span id="cb7-7"></span><span id="cb7-8"></span><span id="cb7-9"></span><span id="cb7-10"></span><span id="cb7-11"></span><span id="cb7-12"></span><span id="cb7-13"></span><span id="cb7-14"></span><span id="cb7-15"></span><span id="cb7-16"></span><span id="cb7-17"></span><span id="cb7-18"></span><span id="cb7-19"></span><span id="cb7-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -724,6 +738,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-8">Copy code</button></div><pre id="example-8">Course data ready: data/gapminder.csv</pre></div>
@@ -775,15 +790,25 @@ Figure 1: Historical teaching data: Gapminder via Jennifer Bryan (CC0), 2007. E
 
 <p>Notice the broad upward pattern and the spread around it. The horizontal axis uses a <strong>log scale</strong>: equal steps represent equal ratios (such as doubling), rather than equal dollar increases. No colour key is needed; all countries use the same marker.</p>
 <p>This picture shows an <strong>association</strong>, a pattern in which two measurements vary together. It does not show that making a country richer causes people to live longer. Public health, education and many other differences could matter. These are 142 countries in an historical extract, not all countries or today’s values. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and data dictionary</a>.</p>
-
-
+</div>
+<div id="keep-your-work-and-open-it-again">
+<h3>5. Keep your work and open it again</h3>
+<p>A notebook you only view is not your copy. Save one, close it and check that it comes back.</p>
+<ol>
+<li>In Colab choose <strong>File → Save a copy in Drive</strong>. The copy’s name appears at the top; rename it, for example <code>first-notebook</code>.</li>
+<li>In your copy change <code>73.5 - 68.0</code> to <code>74.0 - 68.0</code> and run it. You should see <code>6.0</code>.</li>
+<li>Choose <strong>File → Save</strong>, then close the browser tab.</li>
+<li>Open <a href="https://colab.research.google.com/">Colab</a>, choose <strong>File → Open notebook</strong> and pick your copy from Drive.</li>
+</ol>
+<p><strong>You should see</strong> your <code>74.0</code> in the cell. The saved file keeps your text and code. It does not keep the running session, so run the cells again from the top before relying on a result.</p>
+<p><strong>Without a Google account:</strong> choose <strong>Download notebook</strong> above. The <code>.ipynb</code> file opens in a local editor after <a href="../../lessons/05-workflow/01-local-installation.html">local setup</a>. You can read every page without running anything.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own copy. Add a code cell with <strong>+ Code</strong> for each task. Attempt the question before opening its solution.</p>
-<span id="calculate-a-difference"></span>
-
+<div id="calculate-a-difference">
 <h3>1. Calculate a difference</h3>
 <p>In another made-up Northland scenario, life expectancy rises from 70.0 to 76.5 years. Calculate the increase. What are the units?</p>
 <details>
@@ -807,10 +832,8 @@ Solution 1
 
 <p>The result is 6.5 <strong>years</strong>, not 6.5 percent.</p>
 </details>
-
-
-<span id="name-your-inputs"></span>
-
+</div>
+<div id="name-your-inputs">
 <h3>2. Name your inputs</h3>
 <p>For fictional Eastria, set <code>earlier_life_exp</code> to 72.0 and <code>later_life_exp</code> to 75.0. Store their difference as <code>years_gained</code>, then print it.</p>
 <details>
@@ -837,10 +860,8 @@ print(years_gained)</pre></div>
 
 <p>You should see 3.0 years. These are made-up inputs.</p>
 </details>
-
-
-<span id="inspect-a-value-from-the-running-example"></span>
-
+</div>
+<div id="inspect-a-value-from-the-running-example">
 <h3>3. Inspect a value from the running example</h3>
 <p>The prepared cell below names a real observation: Afghanistan’s life expectancy in 2007. Run it, then add a cell that prints <code>first_country_life_exp</code>. Read the output and say its units. You will learn the table-selection command in Part 2.</p>
 <p>This cell selects the Afghanistan row for 2007, takes its life expectancy and displays it.</p>
@@ -883,16 +904,14 @@ Solution 3
 
 <p>The result is 43.828, measured in years of life expectancy at birth. Naming a value does not change its units.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
-<span id="nameerror-name-is-not-defined"></span>
-
+<div id="nameerror-name-is-not-defined">
 <h3>“NameError: name … is not defined”</h3>
-<p>A <strong>NameError</strong> means Python does not know the name you used. Perhaps it is misspelled, or the cell that defines it has not run. The following demonstration deliberately uses a misspelling. The <code>try</code>/<code>except</code> wrapper catches the expected error so the rest of the lesson can run; you will learn that wrapper later.</p>
+<p>A <strong>NameError</strong> means Python does not know the name you used. Perhaps it is misspelled, or the cell that defines it has not run. The following demonstration deliberately uses a misspelling. The <code>try</code>/<code>except</code> wrapper catches the expected error so the rest of the lesson can run; <a href="../../topics/exceptions.html">try and except</a> explains it when you need it.</p>
 <span id="cell-021"></span>
 
 
@@ -926,10 +945,8 @@ except NameError as error:
 
 
 <p>In an unedited run you should see 74.0. If you changed the input earlier, your output may differ.</p>
-
-
-<span id="typeerror-when-mixing-text-and-numbers"></span>
-
+</div>
+<div id="typeerror-when-mixing-text-and-numbers">
 <h3>“TypeError” when mixing text and numbers</h3>
 <p>A <strong>type</strong> is the kind of value, such as number or text. Quotation marks create text. This deliberately tries to subtract text from a number and prints the expected error.</p>
 <span id="cell-025"></span>
@@ -951,8 +968,7 @@ except TypeError as error:
 
 <p>The values need compatible types for subtraction. Use the numeric value <code>68.0</code> without quotation marks, as in the first example.</p>
 <p>If Colab disconnects or reports that <code>countries</code> is undefined, reconnect and run the notebook from the beginning. Saving a notebook saves its cells; it does not keep a runtime alive forever.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1270,4 +1286,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Cell","text":"One block in a notebook. A code cell runs on its own and shows its output below."},{"type":"think","title":"You change a number but the output stays the same. Why?","text":"Editing is not running. Run the cell again, then the cells that use it."},{"type":"myth","title":"A saved notebook remembers its variables.","text":"It keeps the code and old output. After reopening, run the cells from the top."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Request public data by code and record its version, coverage and rights.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/05-workflow/03-public-data.ipynb">Open in Colab</a> <a href="/python/downloads/05-workflow/03-public-data.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If the GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. Each notebook starts afresh.</p>
-<p><strong>Time:</strong> about 35–40 minutes, including practice. <strong>Before you begin:</strong> Complete <a href="../../lessons/05-workflow/02-folders-paths-scripts.html">5.2 Folders, paths, notebooks and scripts</a>.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/05-workflow/02-folders-paths-scripts.html">5.2 Folders, paths, notebooks and scripts</a>.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="inspect-a-tiny-response-before-making-a-table"></span>
-
+<div id="inspect-a-tiny-response-before-making-a-table">
 <h3>Inspect a tiny response before making a table</h3>
 <p>This text represents a made-up API response for fictional economies. JSON uses null for an absent value; Python converts it to None. Parse the text before selecting its records.</p>
 <span id="cell-005"></span>
@@ -644,10 +645,8 @@ print(fictional[&quot;records&quot;])</pre></div>
 
 
 <p>One value is missing, not zero. A key such as records is defined by this fictional service; real APIs can have different structures. Read the provider’s documentation rather than guessing a table layout.</p>
-
-
-<span id="prepare-the-pinned-public-data-snapshot"></span>
-
+</div>
+<div id="prepare-the-pinned-public-data-snapshot">
 <h3>Prepare the pinned public-data snapshot</h3>
 <p>Run this prepared setup. It uses the course files locally or recreates the exact frozen public-data snapshot bundled in this notebook. It verifies each checksum. The source observations are from 2019; the snapshot was retrieved on 2026-11-11. No account, key or private records are needed.</p>
 <span id="cell-008"></span>
@@ -688,10 +687,8 @@ print('Verified project data:', ', '.join(data_paths))</pre></div>
 
 
 <p>Look for <strong>Verified project data</strong>. The <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data dictionary</a> records raw API URLs, licenses, transformations and limitations. A frozen snapshot makes the exercise reproducible; it does not make the observations current.</p>
-
-
-<span id="describe-the-request-explicitly"></span>
-
+</div>
+<div id="describe-the-request-explicitly">
 <h3>Describe the request explicitly</h3>
 <p>Build the World Bank URL from the indicator code and query parameters. urlencode handles query punctuation. This URL describes the original API request; we read the frozen response below so a normal rerun does not silently switch to a revised dataset.</p>
 <span id="cell-011"></span>
@@ -714,10 +711,8 @@ print(request_url)</pre></div>
 
 
 <p>date selects the observation year, format requests JSON and per_page requests up to 1000 records. A server can still paginate; always inspect its returned metadata. No API key appears in this request. Other services may require credentials; never put a private key in a shared notebook or URL.</p>
-
-
-<span id="inspect-the-actual-response-and-pagination"></span>
-
+</div>
+<div id="inspect-the-actual-response-and-pagination">
 <h3>Inspect the actual response and pagination</h3>
 <p>Load the pinned JSON bytes. This API uses a two-element list: a metadata dictionary followed by observations. We explicitly refuse an incomplete multi-page response rather than treating its first page as the world.</p>
 <span id="cell-014"></span>
@@ -741,10 +736,8 @@ API records: 266</pre></div>
 
 
 <p>The snapshot has 266 records and one page. Its lastupdated field is 2026-11-11, while each observation is for 2019. Retrieval date, database update date and observation year answer different questions. The API can revise older estimates, so the URL alone is not a complete version identifier.</p>
-
-
-<span id="flatten-only-the-fields-you-need"></span>
-
+</div>
+<div id="flatten-only-the-fields-you-need">
 <h3>Flatten only the fields you need</h3>
 <p>A loop creates one simple record per observation. countryiso3code is the source economy code, while country.value is its display name. We preserve missing indicator values.</p>
 <span id="cell-017"></span>
@@ -774,10 +767,8 @@ Blank codes: 5</pre></div>
 
 
 <p>Five income aggregates have blank three-character codes in this response. Other aggregates have nonblank codes. Dropping blank codes alone would still leave regional totals mixed with individual economies, and could double-count observations.</p>
-
-
-<span id="use-geography-metadata-to-exclude-aggregates"></span>
-
+</div>
+<div id="use-geography-metadata-to-exclude-aggregates">
 <h3>Use geography metadata to exclude aggregates</h3>
 <p>The pinned country metadata classifies aggregates with region.id equal to NA. Build a lookup of individual economies and join it to the API records. The metadata were retrieved in 2026; these labels are not a reconstructed 2019 classification.</p>
 <span id="cell-020"></span>
@@ -805,23 +796,19 @@ Missing internet-use values: 28</pre></div>
 
 
 <p>Now there are 217 economy observations and 28 missing internet-use estimates. An economy may be a country or territory; these labels are not a claim about sovereignty. Excluding aggregates and deciding how to handle missing indicators are separate operations.</p>
-
-
-<span id="record-rights-and-version-before-using-results"></span>
-
+</div>
+<div id="record-rights-and-version-before-using-results">
 <h3>Record rights and version before using results</h3>
-<p>The World Bank metadata for <a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IT.NET.USER.ZS">internet use</a> explicitly identifies <strong>CC BY 4.0</strong> and asks users to cite the <strong>International Telecommunication Union</strong>. The <a href="https://datacatalog.worldbank.org/public-licenses">World Bank data terms</a> include additional conditions. Publicly accessible does not mean every input has the same license. Document provider, exact request, retrieval date, observation year, source license, transformations and exclusions. The course’s original material still has no selected license.</p>
+<p>The World Bank metadata for <a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IT.NET.USER.ZS">internet use</a> explicitly identifies <strong>CC BY 4.0</strong> and asks users to cite the <strong>International Telecommunication Union</strong>. The <a href="https://datacatalog.worldbank.org/public-licenses">World Bank data terms</a> include additional conditions. Publicly accessible does not mean every input has the same license. Document provider, exact request, retrieval date, observation year, source license, transformations and exclusions. The course’s original material is MIT-licensed; that does not cover the data.</p>
 <p>The committed raw response is retained unchanged, and a SHA-256 checksum identifies its bytes. A checksum is a fingerprint, not evidence that a provider’s definition or measurements are correct. If a live download changes, keep the earlier input and investigate the revision. Do not simply replace the expected checksum to make an analysis pass.</p>
 <p>The prepared setup cell recreates this notebook’s bundled public-data snapshot when local inputs are absent and verifies its bytes. Bundling the small, licensed snapshot keeps the browser exercise independent of repository access and prevents a live API revision from changing an old exercise. This separates reproducible learning from a live API update. For real research, plan an explicit refresh step, review new metadata and preserve the old version with the results that used it. Check rate limits and reuse terms before automating repeated requests.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own copy. Add a cell for each task and attempt it before reading a solution.</p>
-<span id="reconcile-the-missingness-with-the-prepared-project-csv."></span>
-
+<div id="reconcile-the-missingness-with-the-prepared-project-csv.">
 <h3>1. Reconcile the missingness with the prepared project CSV.</h3>
 <details>
 <summary>
@@ -849,10 +836,8 @@ Values and missingness agree.</pre></div>
 
 <p>The CSV retains all 217 economies, including 28 missing internet-use values. A missing value should survive a faithful transformation rather than being turned into a zero or silently removed.</p>
 </details>
-
-
-<span id="identify-a-changed-file-using-its-fingerprint."></span>
-
+</div>
+<div id="identify-a-changed-file-using-its-fingerprint.">
 <h3>2. Identify a changed file using its fingerprint.</h3>
 <details>
 <summary>
@@ -879,10 +864,8 @@ print(&quot;Same bytes:&quot;, original_hash == changed_hash)</pre></div>
 
 <p>Even adding whitespace changes the byte fingerprint, although parsed values might agree. A checksum failure requires inspecting both the version and the substantive content; it is not automatically evidence of changed statistics.</p>
 </details>
-
-
-<span id="state-the-sample-available-for-the-next-project."></span>
-
+</div>
+<div id="state-the-sample-available-for-the-next-project.">
 <h3>3. State the sample available for the next project.</h3>
 <details>
 <summary>
@@ -908,15 +891,13 @@ Observation years: [2019]</pre></div>
 
 <p>There are 189 complete pairs for 2019. These observations are not a random sample of all people, and economies with missing estimates may differ systematically from those retained.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>These demonstrations catch a specific intended error so the notebook continues. Unexpected errors elsewhere should still stop execution.</p>
-<span id="the-response-structure-is-guessed"></span>
-
+<div id="the-response-structure-is-guessed">
 <h3>The response structure is guessed</h3>
 <p>Our fictional response did not use the key data.</p>
 <span id="cell-035"></span>
@@ -937,10 +918,8 @@ except KeyError as error:
 
 
 <p>Inspect the JSON type, actual keys and official API documentation. A successful HTTP response can even be an HTML notice rather than the JSON data you expected.</p>
-
-
-<span id="a-changed-input-is-accepted-without-review"></span>
-
+</div>
+<div id="a-changed-input-is-accepted-without-review">
 <h3>A changed input is accepted without review</h3>
 <p>This explicit guard rejects different bytes, rather than changing the original file.</p>
 <span id="cell-038"></span>
@@ -962,8 +941,7 @@ except ValueError as error:
 
 
 <p>Do not catch every error and continue with whatever old or partial data happen to be present. Make failed downloads, incomplete pages and changed versions visible.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1277,4 +1255,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Data version","text":"The dated or numbered release you used. Sources get revised."},{"type":"myth","title":"A successful request returned the data you wanted.","text":"Check the content, the number of rows and whether totals such as “World” are mixed with countries."},{"type":"link","title":"Stop on broken data","href":"topics/data-checks.html","text":"See also"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

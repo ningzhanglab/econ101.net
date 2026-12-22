@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Save a figure as PNG and PDF together with its caption and source.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/03-viz/04-saving-figures.ipynb">Open in Colab</a> <a href="/python/downloads/03-viz/04-saving-figures.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 35 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/03-viz/03-groups-small-multiples.html">3.3 Comparing groups and small multiples</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/03-viz/03-groups-small-multiples.html">3.3 Comparing groups and small multiples</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="keep-the-figure-handle"></span>
-
+<div id="keep-the-figure-handle">
 <h3>Keep the figure handle</h3>
 <p>Create a small fictional line chart and retain its Figure as <code>practice_fig</code>. A named handle identifies exactly which figure you will save; it avoids relying on whichever figure happens to be current. The numbers are made-up Northland values.</p>
 <span id="cell-fig-saving-practice"></span>
@@ -665,14 +666,14 @@ Figure 1: Made-up numbers for a fictional country.
 
 
 <p>The physical size is six by four inches. <strong>DPI</strong> means dots per inch: for a PNG saved at 300 DPI, that nominal canvas has 1800 × 1200 pixels. Increasing DPI does not fix labels that are too small for the final displayed size.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb3"></span>
 <span id="cb3-1"></span><span id="cb3-2"></span><span id="cb3-3"></span><span id="cb3-4"></span><span id="cb3-5"></span><span id="cb3-6"></span><span id="cb3-7"></span><span id="cb3-8"></span><span id="cb3-9"></span><span id="cb3-10"></span><span id="cb3-11"></span><span id="cb3-12"></span><span id="cb3-13"></span><span id="cb3-14"></span><span id="cb3-15"></span><span id="cb3-16"></span><span id="cb3-17"></span><span id="cb3-18"></span><span id="cb3-19"></span><span id="cb3-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -697,6 +698,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">Course data ready: data/gapminder.csv</pre></div>
@@ -705,10 +707,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="build-the-figure-you-intend-to-deliver"></span>
-
+</div>
+<div id="build-the-figure-you-intend-to-deliver">
 <h3>Build the figure you intend to deliver</h3>
 <p>Recreate the real 2007 log-income scatter at the desired final size. Set an explicit white figure background for use in a paper and include the measurement units. Keep a caption separately; a PNG file does not automatically carry the web page’s alt text or source note.</p>
 <span id="cell-fig-export-ready"></span>
@@ -746,10 +746,8 @@ Figure 2: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The figure is the same descriptive cross-section you built earlier. It does not acquire stronger causal meaning when exported. Saving from the retained Figure works even after display; using a generic save command after creating another figure can save the wrong image.</p>
-
-
-<span id="save-png-and-pdf-from-the-same-object"></span>
-
+</div>
+<div id="save-png-and-pdf-from-the-same-object">
 <h3>Save PNG and PDF from the same object</h3>
 <p><code>Path</code> joins folder and file names. The generated download folder is temporary and ignored by Git. <code>savefig</code> chooses a format from the file ending. Save the same six-by-four-inch Figure as a 300-DPI PNG and a vector PDF. The PDF timestamp fields are omitted to avoid unnecessary date differences between builds.</p>
 <span id="cell-013"></span>
@@ -775,10 +773,8 @@ downloads/outputs/income-life-2007.pdf 21087 bytes</pre></div>
 
 
 <p>Both files should exist and have nonzero sizes. Bytes measure file size, not visual quality. On this website download the <a href="/python/downloads/outputs/income-life-2007.png">300-DPI PNG</a> or <a href="/python/downloads/outputs/income-life-2007.pdf">PDF</a>. In Colab, use the left Files panel, open downloads → outputs, and download the generated files; these website links do not refer to Colab’s temporary filesystem.</p>
-
-
-<span id="save-the-explanation-too"></span>
-
+</div>
+<div id="save-the-explanation-too">
 <h3>Save the explanation too</h3>
 <p>Store a caption and a plain-language image description alongside the files. A caption documents source, sample and units. <strong>Alt text</strong> communicates essential visual information to a reader who cannot see an image. Add appropriate alt text in the document or slides where the image will actually be used; a separate text file is a useful handoff, not automatic accessibility compliance.</p>
 <span id="cell-016"></span>
@@ -804,15 +800,13 @@ Alt text: A country scatter shows life expectancy generally rising with income p
 
 <p>The <a href="/python/downloads/outputs/income-life-2007-notes.txt">notes file</a> travels with the image. Original course figures still have undecided licensing; attributing the CC0 underlying data does not itself select a license for the course’s original presentation. Verify rights before reusing material beyond the permissions granted.</p>
 <p><a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/docs/insert-a-figure.md">Take this figure into a LaTeX paper</a>. Save <code>income-life-2007.pdf</code> and <code>income-life-2007-notes.txt</code> together. Open both and check the year, 142 countries, units and log axis. In a copy of the LaTeX Paper template, compile the original example first. Add your PDF under <code>figures/</code> and change the image path to <code>figures/income-life-2007.pdf</code>. Transfer the caption, source and image description separately. Reopen the compiled PDF. If the image is missing, check spelling, case and folder. If the notes are missing or the year differs, go back to the paired exports. Without the files, keep the template image and its own caption.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="export-a-smaller-png"></span>
-
+<div id="export-a-smaller-png">
 <h3>1. Export a smaller PNG</h3>
 <p>Save the same figure at 150 DPI under a new filename. State the expected pixel dimensions.</p>
 <details>
@@ -838,10 +832,8 @@ print(&quot;Expected pixels:&quot;, 6 * 150, &quot;by&quot;, 4 * 150)</pre></div
 
 <p>The nominal canvas is 900 × 600 pixels. The website also offers <a href="/python/downloads/outputs/income-life-2007-150dpi.png">the smaller PNG</a>. Check legibility at the size where you will place it; resizing a low-resolution image upward cannot recover missing detail.</p>
 </details>
-
-
-<span id="check-what-was-saved"></span>
-
+</div>
+<div id="check-what-was-saved">
 <h3>2. Check what was saved</h3>
 <p>Read the first eight bytes of the PNG and the first five bytes of the PDF. Then print whether the captions file exists.</p>
 <details>
@@ -869,10 +861,8 @@ True</pre></div>
 
 <p>The headers identify a PNG and a PDF, and the notes file exists. A header check alone does not establish that labels are readable or the intended observations were plotted; the course also checks image size and inspects the rendered chart.</p>
 </details>
-
-
-<span id="preserve-the-source-sample"></span>
-
+</div>
+<div id="preserve-the-source-sample">
 <h3>3. Preserve the source sample</h3>
 <p>Count the plotted 2007 rows and verify that the raw panel still has its six source columns. Did saving modify the CSV?</p>
 <details>
@@ -900,15 +890,13 @@ log</pre></div>
 
 <p>The results are 142, (1704, 6) and log. Exporting the Figure changes no raw measurements; preserving the original file is a separate workflow responsibility.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="an-output-folder-does-not-exist"></span>
-
+<div id="an-output-folder-does-not-exist">
 <h3>An output folder does not exist</h3>
 <p>An empty temporary directory makes the missing location predictable without touching another project’s files.</p>
 <span id="cell-030"></span>
@@ -925,16 +913,14 @@ except FileNotFoundError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1pmknyb0/absent-folder/chart.png'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp7bivfv_v/absent-folder/chart.png'</pre></div>
 
 
 
 
 <p>Create the intended parent folder first with mkdir(parents=True, exist_ok=True). Do not scatter outputs into arbitrary personal folders while troubleshooting.</p>
-
-
-<span id="an-unsupported-file-ending-is-used"></span>
-
+</div>
+<div id="an-unsupported-file-ending-is-used">
 <h3>An unsupported file ending is used</h3>
 <p>The file ending is how savefig normally chooses a format.</p>
 <span id="cell-033"></span>
@@ -955,8 +941,7 @@ except ValueError as error:
 
 
 <p>Choose a supported format such as .png or .pdf, or an explicit supported format argument. Renaming a file ending after saving does not convert its contents.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1270,4 +1255,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Resolution (dpi)","text":"Dots per inch of a PNG. PDF lines stay sharp at any size."},{"type":"myth","title":"Saving after show() always works.","text":"It can save an empty image. Save from the figure object."},{"type":"think","title":"What travels with a saved figure?","text":"A caption with the sample, period, units and source."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

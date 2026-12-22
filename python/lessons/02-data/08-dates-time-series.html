@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Read dates in a stated format and compute changes over time.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/08-dates-time-series.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/08-dates-time-series.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/07-reshaping.html">2.7 Wide and long data; panel structure</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/07-reshaping.html">2.7 Wide and long data; panel structure</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="read-a-date-format-explicitly"></span>
-
+<div id="read-a-date-format-explicitly">
 <h3>Read a date format explicitly</h3>
 <p>These fictional survey records use year-month-day text. <code>pd.to_datetime</code> converts it into pandas dates. <code>%Y</code> means a four-digit year, <code>%m</code> month and <code>%d</code> day. <code>.dt</code> gives access to date components such as the year.</p>
 <span id="cell-004"></span>
@@ -687,10 +688,8 @@ small.sort_values(&quot;date&quot;)</pre></div>
 
 
 <p>The rows sort January, February, March. The counts are made-up numbers and the dates are invented examples. The format avoids ambiguity: text like 03/04/2020 could mean March 4 or April 3 depending on the source. Confirm the source convention rather than guessing.</p>
-
-
-<span id="inspect-invalid-dates"></span>
-
+</div>
+<div id="inspect-invalid-dates">
 <h3>Inspect invalid dates</h3>
 <p>An impossible date should not silently become a plausible one. With <code>errors=&quot;coerce&quot;</code>, invalid dates become <strong>NaT</strong>, pandas’ missing-date marker. Count and retain the original strings.</p>
 <span id="cell-007"></span>
@@ -714,14 +713,14 @@ Invalid dates: 1</pre></div>
 
 
 <p>February 29 is valid in leap-year 2020; February 30 becomes NaT. One conversion failed. Coercion reports missingness; it is not a correction of the source or permission to drop the record without explanation.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb4"></span>
 <span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><span id="cb4-5"></span><span id="cb4-6"></span><span id="cb4-7"></span><span id="cb4-8"></span><span id="cb4-9"></span><span id="cb4-10"></span><span id="cb4-11"></span><span id="cb4-12"></span><span id="cb4-13"></span><span id="cb4-14"></span><span id="cb4-15"></span><span id="cb4-16"></span><span id="cb4-17"></span><span id="cb4-18"></span><span id="cb4-19"></span><span id="cb4-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -746,6 +745,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">Course data ready: data/gapminder.csv</pre></div>
@@ -754,10 +754,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="choose-one-country-and-an-honest-date-label"></span>
-
+</div>
+<div id="choose-one-country-and-an-honest-date-label">
 <h3>Choose one country and an honest date label</h3>
 <p>The panel records calendar years, not interview days. Select Canada and sort the year column. We create January 1 labels as a convention for representing those years as dates. They do <strong>not</strong> identify the actual day on which GDP or life expectancy was measured.</p>
 <span id="cell-013"></span>
@@ -840,10 +838,8 @@ Year gaps: [5.0]</pre></div>
 
 
 <p>No year repeats; all observed gaps are five years. <code>.diff()</code> subtracts the preceding value in order; the first result is missing because there is no earlier row. This is a 12-observation historical series, not annual measurements from 1952 to 2007.</p>
-
-
-<span id="compute-changes-between-observed-dates"></span>
-
+</div>
+<div id="compute-changes-between-observed-dates">
 <h3>Compute changes between observed dates</h3>
 <p>Use <code>.set_index(&quot;date&quot;)</code> to make date labels the row index. Select the two measurements. <code>.pct_change(fill_method=None)</code> returns a fractional change from the preceding observation without filling gaps; multiply by 100 for percent. <code>.diff()</code> on life expectancy gives a difference in years.</p>
 <span id="cell-016"></span>
@@ -918,10 +914,8 @@ series.tail()</pre></div>
 
 
 <p>The final row compares 2007 with 2002: the life-expectancy gain is 0.883 years and GDP per person rises about 8.97 percent across five years. Sorting the entire multi-country panel and applying diff would mix units at country boundaries, so select one country or group by country first.</p>
-
-
-<span id="convert-to-an-annualized-growth-rate"></span>
-
+</div>
+<div id="convert-to-an-annualized-growth-rate">
 <h3>Convert to an annualized growth rate</h3>
 <p>An <strong>annualized rate</strong> is the constant yearly rate that would reproduce the observed multi-year ratio under compounding. For a verified five-year gap, take the fifth root of the GDP ratio and subtract one. Python uses <code>**</code> for a power; the exponent <code>1 / 5</code> takes the fifth root. <code>.shift(1)</code> lines up each row with the preceding observed value.</p>
 <span id="cell-019"></span>
@@ -967,10 +961,8 @@ series[[&quot;gdp_growth_5y_pct&quot;, &quot;annualized_gdp_growth_pct&quot;]].t
 
 
 <p>The final annualized rate is about 1.73 percent. It is a summary rate, not five newly observed annual growth rates. Dividing a five-year percentage by five is only an approximation; compounding uses the ratio formula. If gaps differ, the exponent must use each verified gap, not an assumed constant.</p>
-
-
-<span id="group-time-into-wider-bins"></span>
-
+</div>
+<div id="group-time-into-wider-bins">
 <h3>Group time into wider bins</h3>
 <p><code>.resample</code> groups a date-indexed series into time bins. <code>10YS</code> requests ten-year bins starting at a calendar-year boundary. Count the observed points in each bin as well as their mean. This operation summarizes the measurements available in a bin; it does not interpolate missing annual observations.</p>
 <span id="cell-022"></span>
@@ -1036,15 +1028,13 @@ decade_bins</pre></div>
 
 
 <p>Read the bin labels and counts together. Here each bin contains two five-year observations; it is not a mean of ten annual life-expectancy measurements. Keep the original series and state the bin convention whenever you report a time aggregation.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="choose-an-unambiguous-format"></span>
-
+<div id="choose-an-unambiguous-format">
 <h3>1. Choose an unambiguous format</h3>
 <p>The text <code>&quot;31/12/2020&quot;</code> is explicitly day/month/year. Parse it with format <code>%d/%m/%Y</code> and print its year.</p>
 <details>
@@ -1069,10 +1059,8 @@ print(day_month_date.year)</pre></div>
 
 <p>The year is 2020. The format came from the stated convention, not from a guess based on a different locale.</p>
 </details>
-
-
-<span id="select-a-date-interval"></span>
-
+</div>
+<div id="select-a-date-interval">
 <h3>2. Select a date interval</h3>
 <p>Select Canadian observations from January 1, 1990 onward using the date index and .loc. Save them as <code>recent_canada</code> and count them.</p>
 <details>
@@ -1140,10 +1128,8 @@ recent_canada[[&quot;life_exp&quot;, &quot;gdp_pc&quot;]]</pre></div>
 
 <p>There are four observations: 1992, 1997, 2002 and 2007. No observations for 1990 or 1991 have been invented. “Recent” is only a variable name within this historical series.</p>
 </details>
-
-
-<span id="check-the-last-change"></span>
-
+</div>
+<div id="check-the-last-change">
 <h3>3. Check the last change</h3>
 <p>Retrieve the GDP and life-expectancy changes at the 2007 label. Describe the period and units for each.</p>
 <details>
@@ -1171,15 +1157,13 @@ Name: 2007-01-01 00:00:00, dtype: float64</pre></div>
 
 <p>The life change is 0.883 years; GDP growth is about 8.972 percent across 2002–2007, or about 1.73 percent as an annualized compound rate. The January label represents the observation year, not an actual measurement day.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="an-impossible-date-is-treated-as-valid"></span>
-
+<div id="an-impossible-date-is-treated-as-valid">
 <h3>An impossible date is treated as valid</h3>
 <p>Without coercion, an invalid calendar date raises an error.</p>
 <span id="cell-036"></span>
@@ -1203,10 +1187,8 @@ except ValueError as error:
 
 
 <p>Check the raw text and source convention. If you use errors=“coerce”, count and review the NaT results; do not silently replace them with arbitrary dates.</p>
-
-
-<span id="text-is-mistaken-for-dates"></span>
-
+</div>
+<div id="text-is-mistaken-for-dates">
 <h3>Text is mistaken for dates</h3>
 <p>The .dt accessor requires date-like values, not an unconverted text column.</p>
 <span id="cell-039"></span>
@@ -1227,8 +1209,7 @@ except AttributeError as error:
 
 
 <p>Convert with pd.to_datetime first. Formatting text to look like a date does not change its underlying type.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1546,4 +1527,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Date format","text":"The stated order of year, month and day used to read a text date."},{"type":"think","title":"Is 03/04/2020 in March or April?","text":"It depends on the source. State the format instead of letting software guess."},{"type":"myth","title":"Change between rows is change per year.","text":"Only if the rows are one year apart. This panel has gaps of five years."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

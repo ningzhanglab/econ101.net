@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Join two tables on a key, validate it and audit the rows that do not match.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/06-combining.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/06-combining.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/02-data/05-group-summaries.html">2.5 Group summaries: the pivot table lesson</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/02-data/05-group-summaries.html">2.5 Group summaries: the pivot table lesson</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="start-with-known-matches"></span>
-
+<div id="start-with-known-matches">
 <h3>Start with known matches</h3>
 <p>These made-up numbers describe fictional Northland and Eastria. The second table supplies one region label per country. A <strong>left join</strong> keeps every row from the table on the left and attaches matching fields from the right. <code>on</code> identifies the shared key.</p>
 <span id="cell-004"></span>
@@ -687,10 +688,8 @@ small_joined</pre></div>
 
 
 <p>The result still has three observations. <code>many_to_one</code> means many left rows may share a country, but the right table must have only one row per country. <code>indicator=True</code> adds <code>_merge</code>, an audit column showing which rows matched.</p>
-
-
-<span id="make-a-non-match-visible"></span>
-
+</div>
+<div id="make-a-non-match-visible">
 <h3>Make a non-match visible</h3>
 <p>An <strong>inner join</strong> keeps only rows with a match on both sides. Compare it with a left join using a deliberately incomplete lookup that contains only Northland.</p>
 <span id="cell-007"></span>
@@ -719,14 +718,14 @@ Inner rows: 2</pre></div>
 
 
 <p>The left join keeps all three rows and marks Eastria as left_only; the inner join has only two rows. Losing an unmatched country can silently change your sample. Choose the join to fit the question and inspect non-matches before accepting it.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb4"></span>
 <span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><span id="cb4-5"></span><span id="cb4-6"></span><span id="cb4-7"></span><span id="cb4-8"></span><span id="cb4-9"></span><span id="cb4-10"></span><span id="cb4-11"></span><span id="cb4-12"></span><span id="cb4-13"></span><span id="cb4-14"></span><span id="cb4-15"></span><span id="cb4-16"></span><span id="cb4-17"></span><span id="cb4-18"></span><span id="cb4-19"></span><span id="cb4-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -751,6 +750,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">Course data ready: data/gapminder.csv</pre></div>
@@ -759,10 +759,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="prepare-the-real-lookup"></span>
-
+</div>
+<div id="prepare-the-real-lookup">
 <h3>Prepare the real lookup</h3>
 <p>The course separates the extract’s existing region labels into <code>country_regions.csv</code>. It is not a new dataset or an independent classification; it is the same country/region information stored as a lookup for practice. In a fresh Colab session, the cell rebuilds that identical lookup from the loaded panel. <code>.drop_duplicates()</code> keeps each distinct country/region pair once.</p>
 <span id="cell-013"></span>
@@ -835,10 +833,8 @@ Repeated country keys: 0</pre></div>
 
 
 <p>The lookup has 142 rows, two columns and no repeated country key. A repeated key with conflicting labels needs investigation, not an automatic drop of whichever row comes second. The <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">data documentation</a> describes the deterministic derivation.</p>
-
-
-<span id="join-and-verify-the-panel"></span>
-
+</div>
+<div id="join-and-verify-the-panel">
 <h3>Join and verify the panel</h3>
 <p>Remove the existing region field in a practice table, then join it back from the lookup. <code>.drop(columns=...)</code> removes named fields from the returned table. Use a left join so no country-years are silently dropped; validate the key relationship and count the match statuses.</p>
 <span id="cell-016"></span>
@@ -866,10 +862,8 @@ Name: count, dtype: int64</pre></div>
 
 
 <p>All 1,704 country-years remain and all are matched. This is expected because both tables came from the same extract. With an independent source, spelling changes, missing keys or historical borders can create non-matches even when the merge command is correct.</p>
-
-
-<span id="inspect-the-audit-before-analysis"></span>
-
+</div>
+<div id="inspect-the-audit-before-analysis">
 <h3>Inspect the audit before analysis</h3>
 <p>Select any left-only observations and display their distinct country names. A zero-row result is a useful finding here. Keep the audit information until you have checked it.</p>
 <span id="cell-019"></span>
@@ -890,15 +884,36 @@ print(unmatched[&quot;country&quot;].unique().tolist())</pre></div>
 
 
 <p>The count is zero and the list is empty. Many-to-one validation checks uniqueness on the right; it does not guarantee that every key matched or that the labels are substantively correct. Those are separate checks. In pandas, null keys can match other null keys, so inspect missing key values before a real merge.</p>
+</div>
+<div id="when-both-problems-happen-at-once">
+<h3>When both problems happen at once</h3>
+<p>This lookup repeats one region and lacks another. These are made-up numbers.</p>
+<span id="v4-039-b"></span>
 
 
+<span id="cb12"></span>
+<span id="cb12-1"></span><span id="cb12-2"></span><span id="cb12-3"></span><span id="cb12-4"></span><span id="cb12-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">import pandas as pd
+demo_workers = pd.DataFrame({&quot;id&quot;: [1, 2, 3], &quot;region&quot;: [&quot;N&quot;, &quot;S&quot;, &quot;W&quot;]})
+demo_rates = pd.DataFrame({&quot;region&quot;: [&quot;N&quot;, &quot;S&quot;, &quot;S&quot;], &quot;rate&quot;: [10, 12, 13]})
+demo_joined = demo_workers.merge(demo_rates, on=&quot;region&quot;, how=&quot;left&quot;, indicator=True)
+print(len(demo_workers), len(demo_joined), demo_joined[&quot;id&quot;].nunique(), (demo_joined[&quot;_merge&quot;] == &quot;left_only&quot;).sum())</pre></div>
+
+
+
+
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">3 4 3 1</pre></div>
+
+
+
+
+<p>You should see <code>3 4 3 1</code>: four rows, three people, one unmatched. See <a href="../../topics/duplicate-keys.html">Why did my merge add rows?</a> for finding and fixing the repeated key.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="match-one-year-one-to-one"></span>
-
+<div id="match-one-year-one-to-one">
 <h3>1. Match one year one to one</h3>
 <p>Filter the country panel to 2007, remove region, and merge the lookup using <code>validate=&quot;one_to_one&quot;</code>. Print the result size.</p>
 <details>
@@ -909,25 +924,23 @@ Solution 1
 <span id="cell-023"></span>
 
 
-<span id="cb12"></span>
-<span id="cb12-1"></span><span id="cb12-2"></span><span id="cb12-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">cross_section = countries.loc[countries[&quot;year&quot;] == 2007].drop(columns=&quot;region&quot;)
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">cross_section = countries.loc[countries[&quot;year&quot;] == 2007].drop(columns=&quot;region&quot;)
 joined_2007 = cross_section.merge(country_regions, on=&quot;country&quot;, how=&quot;left&quot;, validate=&quot;one_to_one&quot;, indicator=True)
 print(joined_2007.shape)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">(142, 7)</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">(142, 7)</pre></div>
 
 
 
 
 <p>There are 142 observations and seven columns including the audit field. One-to-one is appropriate after selecting one year because each country now appears once on both sides.</p>
 </details>
-
-
-<span id="diagnose-an-incomplete-lookup"></span>
-
+</div>
+<div id="diagnose-an-incomplete-lookup">
 <h3>2. Diagnose an incomplete lookup</h3>
 <p>Use <code>left_practice</code> from the fictional example to list unmatched countries. Do not drop them silently.</p>
 <details>
@@ -938,24 +951,22 @@ Solution 2
 <span id="cell-026"></span>
 
 
-<span id="cb14"></span>
-<span id="cb14-1"></span><span id="cb14-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">unmatched_fictional = left_practice.loc[left_practice[&quot;_merge&quot;] == &quot;left_only&quot;, &quot;country&quot;].tolist()
+<span id="cb16"></span>
+<span id="cb16-1"></span><span id="cb16-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">unmatched_fictional = left_practice.loc[left_practice[&quot;_merge&quot;] == &quot;left_only&quot;, &quot;country&quot;].tolist()
 print(unmatched_fictional)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">['Eastria']</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">['Eastria']</pre></div>
 
 
 
 
 <p>The list contains Eastria. Decide whether its absent region is a spelling error, missing lookup information, or an intended limitation before changing the sample.</p>
 </details>
-
-
-<span id="use-a-compound-key"></span>
-
+</div>
+<div id="use-a-compound-key">
 <h3>3. Use a compound key</h3>
 <p>Create a second real-data practice table with country, year and population. Merge it with country, year and life expectancy using both country and year as the key. Validate one-to-one and print its row count.</p>
 <details>
@@ -966,8 +977,8 @@ Solution 3
 <span id="cell-029"></span>
 
 
-<span id="cb16"></span>
-<span id="cb16-1"></span><span id="cb16-2"></span><span id="cb16-3"></span><span id="cb16-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">life_table = countries[[&quot;country&quot;, &quot;year&quot;, &quot;life_exp&quot;]]
+<span id="cb18"></span>
+<span id="cb18-1"></span><span id="cb18-2"></span><span id="cb18-3"></span><span id="cb18-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">life_table = countries[[&quot;country&quot;, &quot;year&quot;, &quot;life_exp&quot;]]
 population_table = countries[[&quot;country&quot;, &quot;year&quot;, &quot;population&quot;]]
 compound_join = life_table.merge(population_table, on=[&quot;country&quot;, &quot;year&quot;], how=&quot;left&quot;, validate=&quot;one_to_one&quot;)
 print(len(compound_join))</pre></div>
@@ -975,29 +986,27 @@ print(len(compound_join))</pre></div>
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">1704</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">1704</pre></div>
 
 
 
 
 <p>The 1,704 country-year pairs match one-to-one. Country alone would not identify an observation on either side of these two panel tables.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="the-lookup-has-duplicate-keys"></span>
-
+<div id="the-lookup-has-duplicate-keys">
 <h3>The lookup has duplicate keys</h3>
 <p>Deliberately append the first fictional lookup row a second time, then request a many-to-one merge. <code>pd.concat</code> places tables beneath one another; it does not match their keys.</p>
 <span id="cell-033"></span>
 
 
-<span id="cb18"></span>
-<span id="cb18-1"></span><span id="cb18-2"></span><span id="cb18-3"></span><span id="cb18-4"></span><span id="cb18-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">try:
+<span id="cb20"></span>
+<span id="cb20-1"></span><span id="cb20-2"></span><span id="cb20-3"></span><span id="cb20-4"></span><span id="cb20-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">try:
     duplicate_lookup = pd.concat([lookup, lookup.iloc[[0]]], ignore_index=True)
     small.merge(duplicate_lookup, on=&quot;country&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
 except pd.errors.MergeError as error:
@@ -1006,7 +1015,7 @@ except pd.errors.MergeError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
 
 Duplicates in right:
    country
@@ -1016,17 +1025,15 @@ Northland ...</pre></div>
 
 
 <p>The merge rejects non-unique right keys. Without validation, both Northland observations would be copied for each matching lookup row. Investigate whether duplication is accidental or the key needs more fields.</p>
-
-
-<span id="a-one-to-one-claim-is-wrong-for-a-panel"></span>
-
+</div>
+<div id="a-one-to-one-claim-is-wrong-for-a-panel">
 <h3>A one-to-one claim is wrong for a panel</h3>
 <p>Here the right keys are unique, but the left country key repeats across years.</p>
 <span id="cell-036"></span>
 
 
-<span id="cb20"></span>
-<span id="cb20-1"></span><span id="cb20-2"></span><span id="cb20-3"></span><span id="cb20-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">try:
+<span id="cb22"></span>
+<span id="cb22-1"></span><span id="cb22-2"></span><span id="cb22-3"></span><span id="cb22-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-22">Copy code</button></div><pre id="example-22">try:
     panel_without_region.merge(country_regions, on=&quot;country&quot;, validate=&quot;one_to_one&quot;)
 except pd.errors.MergeError as error:
     print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
@@ -1034,7 +1041,7 @@ except pd.errors.MergeError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">MergeError: Merge keys are not unique in left dataset; not a one-to-one merge
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-23">Copy code</button></div><pre id="example-23">MergeError: Merge keys are not unique in left dataset; not a one-to-one merge
 Duplicates in left:
      country
 Afghanistan
@@ -1047,8 +1054,7 @@ Afghanistan ...</pre></div>
 
 
 <p>Use many_to_one for this lookup, or include year on both sides when joining two panel datasets. Do not weaken validation to many_to_many merely to make an error disappear.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1366,4 +1372,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Key","text":"The column or columns that identify which rows belong together."},{"type":"myth","title":"A left join cannot change the number of rows.","text":"It can add rows when the key repeats in the table you are adding."},{"type":"think","title":"After a merge, what two things do you count?","text":"Rows before and after, and rows that found no match."},{"type":"link","title":"Quick fix: added rows","href":"topics/duplicate-keys.html","text":"See also"}],"widgets":[["merge","when-both-problems-happen-at-once"]]}</script><script defer src="/python/notes.js"></script></body></html>

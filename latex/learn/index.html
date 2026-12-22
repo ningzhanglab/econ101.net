@@ -568,288 +568,325 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/latex/">LaTeX for Academic Writing</a></li><li><a class="go" href="/latex/cite-a-paper/">Cite a paper</a></li><li><a class="go" href="/latex/first-document/">See your first PDF</a></li><li><a class="go" href="/latex/insert-a-figure/">Put a figure in your paper</a></li><li class="now"><b>Learn LaTeX</b><div id="links"><a href="#overview">In this guide</a></div></li><li><a class="go" href="/latex/learn/path/">One-week learning path</a></li><li><a class="go" href="/latex/learn/troubleshooting/">Troubleshooting</a></li><li><a class="go" href="/latex/read-a-table/">Read a research table</a></li><li><a class="go" href="/latex/read-an-equation/">Read an equation</a></li><li><a class="go" href="/latex/review-your-paper/">Review and share your work</a></li><li><a class="go" href="/latex/setup/">Setup</a></li><li><a class="go" href="/latex/write-a-paragraph/">Write a paragraph</a></li></ol><p class="group"><a class="go" href="/latex/go-deeper/">Advanced</a></p><p class="group"><a class="go" href="/latex/about/changelog/">Look it up</a></p>
+<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><p class="group">Beginner</p><ol class="chapters"><li><a class="go" href="/latex/">LaTeX for Academic Writing</a></li><li><a class="go" href="/latex/cite-a-paper/">Cite a paper</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/examples/short-report/">Write a short report</a></li><li><a class="go" href="/latex/first-document/">See your first PDF</a></li><li><a class="go" href="/latex/insert-a-figure/">Put a figure in your paper</a></li><li><a class="go" href="/latex/learn/align-equations/">Align equations</a></li><li><a class="go" href="/latex/learn/beamer/">Slides with Beamer</a></li><li><a class="go" href="/latex/learn/biblatex/">Use biblatex and Biber</a></li><li><a class="go" href="/latex/learn/bibliography/">Manage a bibliography</a></li><li><a class="go" href="/latex/learn/cross-references/">Number and refer</a></li><li><a class="go" href="/latex/learn/first-error/">Fix your first error</a></li><li><a class="go" href="/latex/learn/float-placement/">Where figures and tables go</a></li><li class="now"><b>Learn LaTeX</b><div id="links"><a href="#overview">Overview</a><a href="#quick-start">Quick start</a><a href="#beginner">Beginner</a><a href="#intermediate">Intermediate</a><a href="#advanced">Advanced</a><a href="#handbook">Handbook</a></div></li><li><a class="go" href="/latex/learn/journal-formats/">Prepare for a journal</a></li><li><a class="go" href="/latex/learn/long-content/">Long equations and long tables</a></li><li><a class="go" href="/latex/learn/macros/">Define your own commands</a></li><li><a class="go" href="/latex/learn/packages/">Classes, packages and conflicts</a></li><li><a class="go" href="/latex/learn/part-01/">Part 1. Start Here: How LaTeX Works</a></li><li><a class="go" href="/latex/learn/part-02/">Part 2. Text, Punctuation, and Document Structure</a></li><li><a class="go" href="/latex/learn/part-03/">Part 3. Math from Zero: Syntax You Will Reuse</a></li><li><a class="go" href="/latex/learn/part-04/">Part 4. Equations in an Academic Paper</a></li><li><a class="go" href="/latex/learn/part-05/">Part 5. Small Commands and Layout Tricks You Will Use Constantly</a></li><li><a class="go" href="/latex/learn/part-06/">Part 6. Gap Check: More Small Commands Beginners Commonly Miss</a></li><li><a class="go" href="/latex/learn/part-07/">Part 7. Showing Code and Referencing Things in Your Paper</a></li><li><a class="go" href="/latex/learn/part-08/">Part 8. Tables: From First Table to Paper-Ready Table</a></li><li><a class="go" href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></li><li><a class="go" href="/latex/learn/part-10/">Part 10. Cross-References, Footnotes, Links, and Citations</a></li><li><a class="go" href="/latex/learn/part-11/">Part 11. Research Paper-Writing Patterns You Will Actually Reuse</a></li><li><a class="go" href="/latex/learn/part-12/">Part 12. Appendices, Project Organization, and Reuse</a></li><li><a class="go" href="/latex/learn/part-13/">Part 13. Common Mistakes and Debugging</a></li><li><a class="go" href="/latex/learn/part-14/">Part 14. Complete Beginner Templates</a></li><li><a class="go" href="/latex/learn/part-15/">Part 15. Quick Reference for Daily Use</a></li><li><a class="go" href="/latex/learn/path/">One-week plan</a></li><li><a class="go" href="/latex/learn/reproducible-builds/">Reproducible builds</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Two figures side by side</a></li><li><a class="go" href="/latex/learn/split-files/">Split a paper into files</a></li><li><a class="go" href="/latex/learn/tables-from-software/">Tables from a data file</a></li><li><a class="go" href="/latex/learn/troubleshooting/">Common errors</a></li><li><a class="go" href="/latex/read-a-table/">Read a research table</a></li><li><a class="go" href="/latex/read-an-equation/">Read an equation</a></li><li><a class="go" href="/latex/review-your-paper/">Review and share your work</a></li><li><a class="go" href="/latex/setup/">Setup</a></li><li><a class="go" href="/latex/topics/">Topics</a></li><li><a class="go" href="/latex/write-a-paragraph/">Write a paragraph</a></li></ol><p class="group"><a class="go" href="/latex/go-deeper/">Advanced</a></p><p class="group"><a class="go" href="/latex/about/changelog/">Look it up</a></p>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">LaTeX / Beginner</p>
 <h1>Learn LaTeX</h1>
 </header>
-<section id="overview"><h2>In this guide</h2>
+<section id="overview"><h2>Overview</h2>
                 
                   
 
 
 
 <span id="learn-latex"></span>
-<p>The <strong>Beginner Handbook</strong> teaches LaTeX from zero. Most examples show the source code and the compiled result side by side.</p>
-
-
-<p><a href="../files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf"> Read the handbook (PDF)</a>
-<a href="path/"> One-week learning path</a>
-<a href="troubleshooting/"> Troubleshooting</a></p>
-
-
-<p>The handbook has <strong>15 parts</strong> and <strong>171 short sections</strong>. Use the list below to see what each part covers, then search the PDF (Ctrl/Cmd+F) for the section name. For configuring packages, fonts, and bibliography, see the <a href="../files/01_LaTeX_Handbooks/LaTeX_Preamble_and_Setup_Guide.pdf">Preamble &amp; Setup Guide (PDF)</a>.</p>
+<p>Choose where to start. You can enter any lesson directly; none is locked.</p>
+</section>
+<section id="quick-start"><h2>Quick start</h2>
+<p><strong>Start:</strong> nothing. <strong>Need:</strong> a browser, or LaTeX installed. <strong>End:</strong> you changed a file and read the new PDF. → <a href="../first-document/">See your first PDF</a></p>
+</section>
+<section id="beginner"><h2>Beginner</h2>
+<p><strong>Start:</strong> the quick start. <strong>End:</strong> your own short report with a table, a figure and a citation.</p>
+<ol>
+<li><a href="../first-document/">See your first PDF</a></li>
+<li><a href="../write-a-paragraph/">Write a paragraph</a></li>
+<li><a href="first-error/">Fix your first error</a></li>
+<li><a href="../read-an-equation/">Read an equation</a></li>
+<li><a href="../read-a-table/">Read a research table</a></li>
+<li><a href="../insert-a-figure/">Put a figure in your paper</a></li>
+<li><a href="cross-references/">Number and refer</a></li>
+<li><a href="../cite-a-paper/">Cite a paper</a></li>
+<li><a href="../review-your-paper/">Review and share your work</a></li>
+</ol>
+<p>Then make the <a href="../examples/short-report/">short report</a> with new numbers.</p>
+</section>
+<section id="intermediate"><h2>Intermediate</h2>
+<p><strong>Start:</strong> you can compile a document with a figure and a table. <strong>End:</strong> you can combine them in a paper and explain a failure.</p>
+<ol>
+<li><a href="side-by-side-figures/">Two figures side by side</a></li>
+<li><a href="float-placement/">Where figures and tables go</a></li>
+<li><a href="align-equations/">Align equations</a></li>
+<li><a href="tables-from-software/">Tables from a data file</a></li>
+<li><a href="bibliography/">Manage a bibliography</a></li>
+<li><a href="split-files/">Split a paper into files</a></li>
+</ol>
+</section>
+<section id="advanced"><h2>Advanced</h2>
+<p><strong>Start:</strong> a working multi-section paper. <strong>End:</strong> you can adapt it to a venue and rebuild it elsewhere.</p>
+<ol>
+<li><a href="packages/">Classes, packages and conflicts</a></li>
+<li><a href="macros/">Define your own commands</a></li>
+<li><a href="long-content/">Long equations and tables</a></li>
+<li><a href="biblatex/">Use biblatex and Biber</a></li>
+<li><a href="beamer/">Slides with Beamer</a></li>
+<li><a href="journal-formats/">Prepare for a journal</a></li>
+<li><a href="reproducible-builds/">Reproducible builds</a></li>
+</ol>
+<p>For a systematic route through everything, follow <a href="../go-deeper/">Go Deeper</a> and the handbook below. There is also an optional <a href="path/">one-week plan</a>.</p>
+</section>
+<section id="handbook"><h2>Handbook</h2>
+<p>The <strong>Beginner Handbook</strong> has <strong>15 parts</strong> and <strong>171 short sections</strong>. Read each part on the web, where the text can be searched, or as one <a href="../files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf">PDF</a>. For packages, fonts and bibliography setup see the <a href="../files/01_LaTeX_Handbooks/LaTeX_Preamble_and_Setup_Guide.pdf">Preamble &amp; Setup Guide (PDF)</a>.</p>
 <details>
 <summary>Part 1. Start Here: How LaTeX Works</summary>
-<p><em>What LaTeX is, what compiling means, and the anatomy of a command, environment and package.</em></p>
+<p><em>What LaTeX is, what compiling means, and the anatomy of a command, environment and package.</em> <a href="part-01/">Read Part 1</a></p>
 <ul>
-<li>The One-Minute Mental Model</li>
-<li>Your First File: The Smallest Working Document</li>
-<li>What Does “Compile” Mean?</li>
-<li>Commands, Arguments, Options, and Environments</li>
-<li>Packages: Adding Features</li>
+<li><a href="part-01/#the-one-minute-mental-model">1. The One-Minute Mental Model</a></li>
+<li><a href="part-01/#your-first-file-the-smallest-working-document">2. Your First File: The Smallest Working Document</a></li>
+<li><a href="part-01/#what-does-compile-mean">3. What Does “Compile” Mean?</a></li>
+<li><a href="part-01/#commands-arguments-options-and-environments">4. Commands, Arguments, Options, and Environments</a></li>
+<li><a href="part-01/#packages-adding-features">5. Packages: Adding Features</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 2. Text, Punctuation, and Document Structure</summary>
-<p><em>Paragraphs, bold and italic, special characters, quotes and dashes, titles and abstracts, sections.</em></p>
+<p><em>Paragraphs, bold and italic, special characters, quotes and dashes, titles and abstracts, sections.</em> <a href="part-02/">Read Part 2</a></p>
 <ul>
-<li>Plain Text, Paragraphs, and Line Breaks</li>
-<li>Bold, Italic, Emphasis, and Typewriter Text</li>
-<li>Reserved Characters: Characters LaTeX Treats Specially</li>
-<li>Comments: Notes That Do Not Print</li>
-<li>Quotation Marks, Dashes, and Small Typography Habits</li>
-<li>Titles, Authors, Dates, and Abstracts</li>
-<li>Sections and Subsections</li>
-<li>A Beginner-Friendly Research Paper Structure</li>
+<li><a href="part-02/#plain-text-paragraphs-and-line-breaks">6. Plain Text, Paragraphs, and Line Breaks</a></li>
+<li><a href="part-02/#bold-italic-emphasis-and-typewriter-text">7. Bold, Italic, Emphasis, and Typewriter Text</a></li>
+<li><a href="part-02/#reserved-characters-characters-latex-treats-specially">8. Reserved Characters: Characters LaTeX Treats Specially</a></li>
+<li><a href="part-02/#comments-notes-that-do-not-print">9. Comments: Notes That Do Not Print</a></li>
+<li><a href="part-02/#quotation-marks-dashes-and-small-typography-habits">10. Quotation Marks, Dashes, and Small Typography Habits</a></li>
+<li><a href="part-02/#titles-authors-dates-and-abstracts">11. Titles, Authors, Dates, and Abstracts</a></li>
+<li><a href="part-02/#sections-and-subsections">12. Sections and Subsections</a></li>
+<li><a href="part-02/#a-beginner-friendly-research-paper-structure">13. A Beginner-Friendly Research Paper Structure</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 3. Math from Zero: Syntax You Will Reuse</summary>
-<p><em>Inline and display math, subscripts, Greek letters, fractions, sums, derivatives, matrices.</em></p>
+<p><em>Inline and display math, subscripts, Greek letters, fractions, sums, derivatives, matrices.</em> <a href="part-03/">Read Part 3</a></p>
 <ul>
-<li>Math Mode: The Most Important Distinction</li>
-<li>Subscripts and Superscripts</li>
-<li>Greek Letters</li>
-<li>Fractions, Roots, Parentheses, and Brackets</li>
-<li>Common Mathematical Symbols</li>
-<li>Sums, Products, Integrals, and Limits</li>
-<li>Derivatives and Partial Derivatives</li>
-<li>Math Operators: Use Commands Instead of Italic Letters</li>
-<li>Expectations, Probability, Variance, and Covariance</li>
-<li>Hats, Bars, Tildes, Stars, and Bold Symbols</li>
-<li>Matrices and Vectors</li>
-<li>Cases and Text Inside Math</li>
+<li><a href="part-03/#math-mode-the-most-important-distinction">14. Math Mode: The Most Important Distinction</a></li>
+<li><a href="part-03/#subscripts-and-superscripts">15. Subscripts and Superscripts</a></li>
+<li><a href="part-03/#greek-letters">16. Greek Letters</a></li>
+<li><a href="part-03/#fractions-roots-parentheses-and-brackets">17. Fractions, Roots, Parentheses, and Brackets</a></li>
+<li><a href="part-03/#common-mathematical-symbols">18. Common Mathematical Symbols</a></li>
+<li><a href="part-03/#sums-products-integrals-and-limits">19. Sums, Products, Integrals, and Limits</a></li>
+<li><a href="part-03/#derivatives-and-partial-derivatives">20. Derivatives and Partial Derivatives</a></li>
+<li><a href="part-03/#math-operators-use-commands-instead-of-italic-letters">21. Math Operators: Use Commands Instead of Italic Letters</a></li>
+<li><a href="part-03/#expectations-probability-variance-and-covariance">22. Expectations, Probability, Variance, and Covariance</a></li>
+<li><a href="part-03/#hats-bars-tildes-stars-and-bold-symbols">23. Hats, Bars, Tildes, Stars, and Bold Symbols</a></li>
+<li><a href="part-03/#matrices-and-vectors">24. Matrices and Vectors</a></li>
+<li><a href="part-03/#cases-and-text-inside-math">25. Cases and Text Inside Math</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 4. Equations in an Academic Paper</summary>
-<p><em>Numbered and unnumbered equations, aligned derivations, long equations, and how to punctuate them.</em></p>
+<p><em>Numbered and unnumbered equations, aligned derivations, long equations, and how to punctuate them.</em> <a href="part-04/">Read Part 4</a></p>
 <ul>
-<li>Unnumbered vs. Numbered Equations</li>
-<li>Multi-Line Equations with align</li>
-<li>Long Equations: split and aligned</li>
-<li>Equation Punctuation: Equations Are Part of Sentences</li>
-<li>Explain Notation After an Equation</li>
-<li>Useful Spacing Commands in Math</li>
+<li><a href="part-04/#unnumbered-vs-numbered-equations">26. Unnumbered vs. Numbered Equations</a></li>
+<li><a href="part-04/#multi-line-equations-with-align">27. Multi-Line Equations with align</a></li>
+<li><a href="part-04/#long-equations-split-and-aligned">28. Long Equations: split and aligned</a></li>
+<li><a href="part-04/#equation-punctuation-equations-are-part-of-sentences">29. Equation Punctuation: Equations Are Part of Sentences</a></li>
+<li><a href="part-04/#explain-notation-after-an-equation">30. Explain Notation After an Equation</a></li>
+<li><a href="part-04/#useful-spacing-commands-in-math">31. Useful Spacing Commands in Math</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 5. Small Commands and Layout Tricks You Will Use Constantly</summary>
-<p><em>The tiny commands you will use constantly: spacing, nonbreaking spaces, alignment, delimiters, custom commands.</em></p>
+<p><em>The small commands you will use constantly: spacing, nonbreaking spaces, alignment, delimiters, custom commands.</em> <a href="part-05/">Read Part 5</a></p>
 <ul>
-<li>Why These “Tiny” Commands Matter</li>
-<li>Horizontal Spacing in Math: From Tiny to Large</li>
-<li>Fixed and Flexible Horizontal Space in Text</li>
-<li>Nonbreaking Spaces: The Tiny Tilde You Will Use Everywhere</li>
-<li>Vertical Spacing: smallskip, medskip, bigskip, and vspace</li>
-<li>Paragraphs, Indentation, and Local Alignment</li>
-<li>Alignment Inside Equations: Ampersands, Line Breaks, notag, and intertext</li>
-<li>Invisible Space: phantom, hphantom, and vphantom</li>
-<li>Text Inside Math: text, mathrm, operatorname, and Friends</li>
-<li>Math Alphabets: bold, blackboard, calligraphic, and Bold Greek</li>
-<li>Delimiter Size: left/right and Manual Alternatives</li>
-<li>Useful Annotation Commands: underbrace, overbrace, overset, and underset</li>
-<li>substack: Put Multiple Conditions Under a Sum, Max, or Limit</li>
-<li>Dots: ldots, cdots, vdots, and ddots</li>
-<li>Relations and Definitions You Will See Often</li>
-<li>Reference Shortcuts Beyond ref and eqref</li>
-<li>Links, Email Addresses, URLs, and Literal Paths</li>
-<li>Font Size Commands and Local Scope</li>
-<li>Line and Page Control: Know the Difference</li>
-<li>Footnote Tricks: footnotemark and footnotetext</li>
-<li>Input, Include, and Includeonly</li>
-<li>newcommand and ensuremath: Make Your Own Shortcuts</li>
-<li>A Few Useful Source-Code Controls</li>
-<li>Small Commands Worth Recognizing but Not Overusing</li>
-<li>Fast Lookup: “I Need to...”</li>
+<li><a href="part-05/#why-these-tiny-commands-matter">32. Why These “Tiny” Commands Matter</a></li>
+<li><a href="part-05/#horizontal-spacing-in-math-from-tiny-to-large">33. Horizontal Spacing in Math: From Tiny to Large</a></li>
+<li><a href="part-05/#fixed-and-flexible-horizontal-space-in-text">34. Fixed and Flexible Horizontal Space in Text</a></li>
+<li><a href="part-05/#nonbreaking-spaces-the-tiny-tilde-you-will-use-everywhere">35. Nonbreaking Spaces: The Tiny Tilde You Will Use Everywhere</a></li>
+<li><a href="part-05/#vertical-spacing-smallskip-medskip-bigskip-and-vspace">36. Vertical Spacing: smallskip, medskip, bigskip, and vspace</a></li>
+<li><a href="part-05/#paragraphs-indentation-and-local-alignment">37. Paragraphs, Indentation, and Local Alignment</a></li>
+<li><a href="part-05/#alignment-inside-equations-ampersands-line-breaks-notag-and-intertext">38. Alignment Inside Equations: Ampersands, Line Breaks, notag, and intertext</a></li>
+<li><a href="part-05/#invisible-space-phantom-hphantom-and-vphantom">39. Invisible Space: phantom, hphantom, and vphantom</a></li>
+<li><a href="part-05/#text-inside-math-text-mathrm-operatorname-and-friends">40. Text Inside Math: text, mathrm, operatorname, and Friends</a></li>
+<li><a href="part-05/#math-alphabets-bold-blackboard-calligraphic-and-bold-greek">41. Math Alphabets: bold, blackboard, calligraphic, and Bold Greek</a></li>
+<li><a href="part-05/#delimiter-size-left-right-and-manual-alternatives">42. Delimiter Size: left/right and Manual Alternatives</a></li>
+<li><a href="part-05/#useful-annotation-commands-underbrace-overbrace-overset-and-underset">43. Useful Annotation Commands: underbrace, overbrace, overset, and underset</a></li>
+<li><a href="part-05/#substack-put-multiple-conditions-under-a-sum-max-or-limit">44. substack: Put Multiple Conditions Under a Sum, Max, or Limit</a></li>
+<li><a href="part-05/#dots-ldots-cdots-vdots-and-ddots">45. Dots: ldots, cdots, vdots, and ddots</a></li>
+<li><a href="part-05/#relations-and-definitions-you-will-see-often">46. Relations and Definitions You Will See Often</a></li>
+<li><a href="part-05/#reference-shortcuts-beyond-ref-and-eqref">47. Reference Shortcuts Beyond ref and eqref</a></li>
+<li><a href="part-05/#links-email-addresses-urls-and-literal-paths">48. Links, Email Addresses, URLs, and Literal Paths</a></li>
+<li><a href="part-05/#font-size-commands-and-local-scope">49. Font Size Commands and Local Scope</a></li>
+<li><a href="part-05/#line-and-page-control-know-the-difference">50. Line and Page Control: Know the Difference</a></li>
+<li><a href="part-05/#footnote-tricks-footnotemark-and-footnotetext">51. Footnote Tricks: footnotemark and footnotetext</a></li>
+<li><a href="part-05/#input-include-and-includeonly">52. Input, Include, and Includeonly</a></li>
+<li><a href="part-05/#newcommand-and-ensuremath-make-your-own-shortcuts">53. newcommand and ensuremath: Make Your Own Shortcuts</a></li>
+<li><a href="part-05/#a-few-useful-source-code-controls">54. A Few Useful Source-Code Controls</a></li>
+<li><a href="part-05/#small-commands-worth-recognizing-but-not-overusing">55. Small Commands Worth Recognizing but Not Overusing</a></li>
+<li><a href="part-05/#fast-lookup-i-need-to">56. Fast Lookup: “I Need to...”</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 6. Gap Check: More Small Commands Beginners Commonly Miss</summary>
-<p><em>More small commands beginners miss: lists, fraction sizes, absolute values, accents, dots.</em></p>
+<p><em>More small commands beginners miss: lists, fraction sizes, absolute values, accents, dots.</em> <a href="part-06/">Read Part 6</a></p>
 <ul>
-<li>A Command Name Can Eat the Space After It</li>
-<li>More Spacing Tools: enspace, hspace*, and vfill</li>
-<li>Lists: itemize, enumerate, and description</li>
-<li>Fraction Size: frac, dfrac, tfrac, and displaystyle</li>
-<li>Absolute Values, Norms, Angles, and Conditional Bars</li>
-<li>Binomial Coefficients, Boxes, and Wider Accents</li>
-<li>Two More Equation Environments: gather and multline</li>
-<li>Allowing a Break in a Long Mathematical Expression</li>
-<li>textwidth, linewidth, and columnwidth: Which Width Should You Use?</li>
-<li>graphicspath: Stop Repeating the Figures Folder</li>
-<li>Four Table Controls That Save a Lot of Frustration</li>
-<li>minipage and parbox: Small Independent Text Blocks</li>
-<li>More natbib Citation Commands Worth Knowing</li>
-<li>Page Numbering and Page Style Commands</li>
-<li>Unnumbered Sections That Still Appear in the Contents</li>
-<li>Line Breaking and Hyphenation: Small Rescue Tools</li>
-<li>One More Useful Distinction: center vs. centering</li>
-<li>A Second Fast Lookup: Commands Added After the Gap Check</li>
+<li><a href="part-06/#a-command-name-can-eat-the-space-after-it">57. A Command Name Can Eat the Space After It</a></li>
+<li><a href="part-06/#more-spacing-tools-enspace-hspace-and-vfill">58. More Spacing Tools: enspace, hspace*, and vfill</a></li>
+<li><a href="part-06/#lists-itemize-enumerate-and-description">59. Lists: itemize, enumerate, and description</a></li>
+<li><a href="part-06/#fraction-size-frac-dfrac-tfrac-and-displaystyle">60. Fraction Size: frac, dfrac, tfrac, and displaystyle</a></li>
+<li><a href="part-06/#absolute-values-norms-angles-and-conditional-bars">61. Absolute Values, Norms, Angles, and Conditional Bars</a></li>
+<li><a href="part-06/#binomial-coefficients-boxes-and-wider-accents">62. Binomial Coefficients, Boxes, and Wider Accents</a></li>
+<li><a href="part-06/#two-more-equation-environments-gather-and-multline">63. Two More Equation Environments: gather and multline</a></li>
+<li><a href="part-06/#allowing-a-break-in-a-long-mathematical-expression">64. Allowing a Break in a Long Mathematical Expression</a></li>
+<li><a href="part-06/#textwidth-linewidth-and-columnwidth-which-width-should-you-use">65. textwidth, linewidth, and columnwidth: Which Width Should You Use?</a></li>
+<li><a href="part-06/#graphicspath-stop-repeating-the-figures-folder">66. graphicspath: Stop Repeating the Figures Folder</a></li>
+<li><a href="part-06/#four-table-controls-that-save-a-lot-of-frustration">67. Four Table Controls That Save a Lot of Frustration</a></li>
+<li><a href="part-06/#minipage-and-parbox-small-independent-text-blocks">68. minipage and parbox: Small Independent Text Blocks</a></li>
+<li><a href="part-06/#more-natbib-citation-commands-worth-knowing">69. More natbib Citation Commands Worth Knowing</a></li>
+<li><a href="part-06/#page-numbering-and-page-style-commands">70. Page Numbering and Page Style Commands</a></li>
+<li><a href="part-06/#unnumbered-sections-that-still-appear-in-the-contents">71. Unnumbered Sections That Still Appear in the Contents</a></li>
+<li><a href="part-06/#line-breaking-and-hyphenation-small-rescue-tools">72. Line Breaking and Hyphenation: Small Rescue Tools</a></li>
+<li><a href="part-06/#one-more-useful-distinction-center-vs-centering">73. One More Useful Distinction: center vs. centering</a></li>
+<li><a href="part-06/#a-second-fast-lookup-commands-added-after-the-gap-check">74. A Second Fast Lookup: Commands Added After the Gap Check</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 7. Showing Code and Referencing Things in Your Paper</summary>
-<p><em>Showing code in your document, and referencing figures, tables and equations.</em></p>
+<p><em>Showing code in your document, and referencing figures, tables and equations.</em> <a href="part-07/">Read Part 7</a></p>
 <ul>
-<li>Three Different Jobs: Inline Code, Code Blocks, and References</li>
-<li>Inline Code: Showing a LaTeX Command Literally</li>
-<li>Code Blocks: verbatim vs. lstlisting</li>
-<li>Useful listings Options</li>
-<li>Include Code from an External File</li>
-<li>The Basic Figure Reference Workflow</li>
-<li>ref, eqref, autoref, cref, and Cref</li>
-<li>Referencing Several Objects at Once with cleveref</li>
-<li>Panel References in Multi-Panel Figures</li>
-<li>The Same Reference System Works for Tables, Equations, and Sections</li>
-<li>A Label-Naming Habit That Scales to a Dissertation</li>
-<li>Common Reference Mistakes</li>
-<li>Fast Lookup: Code and References</li>
+<li><a href="part-07/#three-different-jobs-inline-code-code-blocks-and-references">75. Three Different Jobs: Inline Code, Code Blocks, and References</a></li>
+<li><a href="part-07/#inline-code-showing-a-latex-command-literally">76. Inline Code: Showing a LaTeX Command Literally</a></li>
+<li><a href="part-07/#code-blocks-verbatim-vs-lstlisting">77. Code Blocks: verbatim vs. lstlisting</a></li>
+<li><a href="part-07/#useful-listings-options">78. Useful listings Options</a></li>
+<li><a href="part-07/#include-code-from-an-external-file">79. Include Code from an External File</a></li>
+<li><a href="part-07/#the-basic-figure-reference-workflow">80. The Basic Figure Reference Workflow</a></li>
+<li><a href="part-07/#ref-eqref-autoref-cref-and-cref">81. ref, eqref, autoref, cref, and Cref</a></li>
+<li><a href="part-07/#referencing-several-objects-at-once-with-cleveref">82. Referencing Several Objects at Once with cleveref</a></li>
+<li><a href="part-07/#panel-references-in-multi-panel-figures">83. Panel References in Multi-Panel Figures</a></li>
+<li><a href="part-07/#the-same-reference-system-works-for-tables-equations-and-sections">84. The Same Reference System Works for Tables, Equations, and Sections</a></li>
+<li><a href="part-07/#a-label-naming-habit-that-scales-to-a-dissertation">85. A Label-Naming Habit That Scales to a Dissertation</a></li>
+<li><a href="part-07/#common-reference-mistakes">86. Common Reference Mistakes</a></li>
+<li><a href="part-07/#fast-lookup-code-and-references">87. Fast Lookup: Code and References</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 8. Tables: From First Table to Paper-Ready Table</summary>
-<p><em>From your first table to a paper-ready booktabs table with notes and panels.</em></p>
+<p><em>From your first table to a paper-ready booktabs table with notes and panels.</em> <a href="part-08/">Read Part 8</a></p>
 <ul>
-<li>The Difference Between table and tabular</li>
-<li>Your First Table</li>
-<li>A Paper-Ready Table with booktabs</li>
-<li>Table Notes with threeparttable</li>
-<li>Panels and cmidrule</li>
-<li>What Does [htbp] Mean?</li>
-<li>Common Table Errors</li>
+<li><a href="part-08/#the-difference-between-table-and-tabular">88. The Difference Between table and tabular</a></li>
+<li><a href="part-08/#your-first-table">89. Your First Table</a></li>
+<li><a href="part-08/#a-paper-ready-table-with-booktabs">90. A Paper-Ready Table with booktabs</a></li>
+<li><a href="part-08/#table-notes-with-threeparttable">91. Table Notes with threeparttable</a></li>
+<li><a href="part-08/#panels-and-cmidrule">92. Panels and cmidrule</a></li>
+<li><a href="part-08/#what-does-htbp-mean">93. What Does [htbp] Mean?</a></li>
+<li><a href="part-08/#common-table-errors">94. Common Table Errors</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 9. Figures and Graphics</summary>
-<p><em>Including images, captions, subfigures, and float placement.</em></p>
+<p><em>Including images, captions, subfigures, and float placement.</em> <a href="part-09/">Read Part 9</a></p>
 <ul>
-<li>Your First Figure</li>
-<li>Choosing Figure File Types</li>
-<li>Sizing and Cropping Figures</li>
-<li>Figure File Not Found</li>
-<li>Keeping Floats from Crossing a Section</li>
+<li><a href="part-09/#your-first-figure">95. Your First Figure</a></li>
+<li><a href="part-09/#choosing-figure-file-types">96. Choosing Figure File Types</a></li>
+<li><a href="part-09/#sizing-and-cropping-figures">97. Sizing and Cropping Figures</a></li>
+<li><a href="part-09/#figure-file-not-found">98. Figure File Not Found</a></li>
+<li><a href="part-09/#keeping-floats-from-crossing-a-section">99. Keeping Floats from Crossing a Section</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 10. Cross-References, Footnotes, Links, and Citations</summary>
-<p><em>Labels, footnotes, links, and natbib citations with a .bib file.</em></p>
+<p><em>Labels, footnotes, links, and natbib citations with a .bib file.</em> <a href="part-10/">Read Part 10</a></p>
 <ul>
-<li>Labels and References</li>
-<li>Where Should the label Go?</li>
-<li>Footnotes</li>
-<li>URLs and Hyperlinks</li>
-<li>Citations: natbib Basics</li>
-<li>Your references.bib File</li>
-<li>Citation Variants You May Need</li>
+<li><a href="part-10/#labels-and-references">100. Labels and References</a></li>
+<li><a href="part-10/#where-should-the-label-go">101. Where Should the label Go?</a></li>
+<li><a href="part-10/#footnotes">102. Footnotes</a></li>
+<li><a href="part-10/#urls-and-hyperlinks">103. URLs and Hyperlinks</a></li>
+<li><a href="part-10/#citations-natbib-basics">104. Citations: natbib Basics</a></li>
+<li><a href="part-10/#your-references-bib-file">105. Your references.bib File</a></li>
+<li><a href="part-10/#citation-variants-you-may-need">106. Citation Variants You May Need</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 11. Research Paper-Writing Patterns You Will Actually Reuse</summary>
-<p><em>Reusable patterns for real papers: title page, abstract, notation, theorems, results sections, tables from software.</em></p>
+<p><em>Reusable patterns for real papers: title page, abstract, notation, theorems, results sections, tables from software.</em> <a href="part-11/">Read Part 11</a></p>
 <ul>
-<li>Front Matter: Title, Affiliation, Contact, and Thanks</li>
-<li>Two or More Authors</li>
-<li>Abstract, Keywords, and JEL Codes</li>
-<li>Writing the Introduction with LaTeX, Not Fighting LaTeX</li>
-<li>Defining Variables Clearly in Prose</li>
-<li>A Small Notation Style Guide</li>
-<li>Displaying a Baseline Specification Without Building a Formula Handbook</li>
-<li>Long Variable Names: Use Text or a Command</li>
-<li>Assumptions, Definitions, Propositions, and Proofs</li>
-<li>Numbered Conditions: (i), (ii), (iii)</li>
-<li>Professional Summary-Statistics Tables</li>
-<li>A Regression-Style Results Table</li>
-<li>Significance Stars Without Retyping Them</li>
-<li>Aligning Numbers on the Decimal Point</li>
-<li>Column Groups with multicolumn and cmidrule</li>
-<li>Importing a Table Generated by Stata or R</li>
-<li>A Figure with a Professional Note</li>
-<li>Two-Panel Figures with subcaption</li>
-<li>Referencing Panels, Tables, and Appendices in Sentences</li>
-<li>A Variable-Definition or Data-Construction Table</li>
-<li>Showing Sample Construction as a Small Table</li>
-<li>Robustness and Heterogeneity: Organize the Presentation</li>
-<li>Appendix Table and Figure Numbering: A1, A2, ...</li>
-<li>Appendix Numbering by Section: A.1, A.2, B.1, ...</li>
-<li>Wide Tables: First Fix the Content, Then the Layout</li>
-<li>Do Not Use resizebox as the First Solution</li>
-<li>Common Quantitative-Paper Typesetting Details</li>
-<li>Percentage Points vs. Percent Signs</li>
-<li>Citing Papers in Different Sentence Positions</li>
-<li>Avoid Hard-Coding Names of Sections, Tables, and Equations</li>
-<li>Useful Cross-Reference Naming Conventions</li>
-<li>Reusable Commands for Long Names</li>
-<li>Draft Notes That Cannot Accidentally Look Final</li>
-<li>Anonymous and Named Drafts from One File</li>
-<li>Double Spacing and Line Numbers for Submission</li>
-<li>A Reproducible Folder Structure for a Research Project</li>
-<li>A More Realistic Research-Paper Skeleton</li>
+<li><a href="part-11/#front-matter-title-affiliation-contact-and-thanks">107. Front Matter: Title, Affiliation, Contact, and Thanks</a></li>
+<li><a href="part-11/#two-or-more-authors">108. Two or More Authors</a></li>
+<li><a href="part-11/#abstract-keywords-and-jel-codes">109. Abstract, Keywords, and JEL Codes</a></li>
+<li><a href="part-11/#writing-the-introduction-with-latex-not-fighting-latex">110. Writing the Introduction with LaTeX, Not Fighting LaTeX</a></li>
+<li><a href="part-11/#defining-variables-clearly-in-prose">111. Defining Variables Clearly in Prose</a></li>
+<li><a href="part-11/#a-small-notation-style-guide">112. A Small Notation Style Guide</a></li>
+<li><a href="part-11/#displaying-a-baseline-specification-without-building-a-formula-handbook">113. Displaying a Baseline Specification Without Building a Formula Handbook</a></li>
+<li><a href="part-11/#long-variable-names-use-text-or-a-command">114. Long Variable Names: Use Text or a Command</a></li>
+<li><a href="part-11/#assumptions-definitions-propositions-and-proofs">115. Assumptions, Definitions, Propositions, and Proofs</a></li>
+<li><a href="part-11/#numbered-conditions-i-ii-iii">116. Numbered Conditions: (i), (ii), (iii)</a></li>
+<li><a href="part-11/#professional-summary-statistics-tables">117. Professional Summary-Statistics Tables</a></li>
+<li><a href="part-11/#a-regression-style-results-table">118. A Regression-Style Results Table</a></li>
+<li><a href="part-11/#significance-stars-without-retyping-them">119. Significance Stars Without Retyping Them</a></li>
+<li><a href="part-11/#aligning-numbers-on-the-decimal-point">120. Aligning Numbers on the Decimal Point</a></li>
+<li><a href="part-11/#column-groups-with-multicolumn-and-cmidrule">121. Column Groups with multicolumn and cmidrule</a></li>
+<li><a href="part-11/#importing-a-table-generated-by-stata-or-r">122. Importing a Table Generated by Stata or R</a></li>
+<li><a href="part-11/#a-figure-with-a-professional-note">123. A Figure with a Professional Note</a></li>
+<li><a href="part-11/#two-panel-figures-with-subcaption">124. Two-Panel Figures with subcaption</a></li>
+<li><a href="part-11/#referencing-panels-tables-and-appendices-in-sentences">125. Referencing Panels, Tables, and Appendices in Sentences</a></li>
+<li><a href="part-11/#a-variable-definition-or-data-construction-table">126. A Variable-Definition or Data-Construction Table</a></li>
+<li><a href="part-11/#showing-sample-construction-as-a-small-table">127. Showing Sample Construction as a Small Table</a></li>
+<li><a href="part-11/#robustness-and-heterogeneity-organize-the-presentation">128. Robustness and Heterogeneity: Organize the Presentation</a></li>
+<li><a href="part-11/#appendix-table-and-figure-numbering-a1-a2">129. Appendix Table and Figure Numbering: A1, A2, ...</a></li>
+<li><a href="part-11/#appendix-numbering-by-section-a-1-a-2-b-1">130. Appendix Numbering by Section: A.1, A.2, B.1, ...</a></li>
+<li><a href="part-11/#wide-tables-first-fix-the-content-then-the-layout">131. Wide Tables: First Fix the Content, Then the Layout</a></li>
+<li><a href="part-11/#do-not-use-resizebox-as-the-first-solution">132. Do Not Use resizebox as the First Solution</a></li>
+<li><a href="part-11/#common-quantitative-paper-typesetting-details">133. Common Quantitative-Paper Typesetting Details</a></li>
+<li><a href="part-11/#percentage-points-vs-percent-signs">134. Percentage Points vs. Percent Signs</a></li>
+<li><a href="part-11/#citing-papers-in-different-sentence-positions">135. Citing Papers in Different Sentence Positions</a></li>
+<li><a href="part-11/#avoid-hard-coding-names-of-sections-tables-and-equations">136. Avoid Hard-Coding Names of Sections, Tables, and Equations</a></li>
+<li><a href="part-11/#useful-cross-reference-naming-conventions">137. Useful Cross-Reference Naming Conventions</a></li>
+<li><a href="part-11/#reusable-commands-for-long-names">138. Reusable Commands for Long Names</a></li>
+<li><a href="part-11/#draft-notes-that-cannot-accidentally-look-final">139. Draft Notes That Cannot Accidentally Look Final</a></li>
+<li><a href="part-11/#anonymous-and-named-drafts-from-one-file">140. Anonymous and Named Drafts from One File</a></li>
+<li><a href="part-11/#double-spacing-and-line-numbers-for-submission">141. Double Spacing and Line Numbers for Submission</a></li>
+<li><a href="part-11/#a-reproducible-folder-structure-for-a-research-project">142. A Reproducible Folder Structure for a Research Project</a></li>
+<li><a href="part-11/#a-more-realistic-research-paper-skeleton">143. A More Realistic Research-Paper Skeleton</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 12. Appendices, Project Organization, and Reuse</summary>
-<p><em>Appendices, splitting a paper into files, custom commands, draft notes, safe file names.</em></p>
+<p><em>Appendices, splitting a paper into files, custom commands, draft notes, safe file names.</em> <a href="part-12/">Read Part 12</a></p>
 <ul>
-<li>Appendices</li>
-<li>Page Breaks: newpage vs. clearpage</li>
-<li>Splitting a Large Paper into Files</li>
-<li>Custom Commands: Avoid Re-Typing Long Notation</li>
-<li>Draft Comments and Temporary Notes</li>
-<li>Safe File Names</li>
+<li><a href="part-12/#appendices">144. Appendices</a></li>
+<li><a href="part-12/#page-breaks-newpage-vs-clearpage">145. Page Breaks: newpage vs. clearpage</a></li>
+<li><a href="part-12/#splitting-a-large-paper-into-files">146. Splitting a Large Paper into Files</a></li>
+<li><a href="part-12/#custom-commands-avoid-re-typing-long-notation">147. Custom Commands: Avoid Re-Typing Long Notation</a></li>
+<li><a href="part-12/#draft-comments-and-temporary-notes">148. Draft Comments and Temporary Notes</a></li>
+<li><a href="part-12/#safe-file-names">149. Safe File Names</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 13. Common Mistakes and Debugging</summary>
-<p><em>The beginner error map and a step-by-step way to find what broke.</em></p>
+<p><em>The beginner error map and a step-by-step way to find what broke.</em> <a href="part-13/">Read Part 13</a></p>
 <ul>
-<li>The Beginner Error Map</li>
-<li>Mistake: Missing or Extra Braces</li>
-<li>Mistake: Math Command Outside Math Mode</li>
-<li>Mistake: Unescaped Percent, Ampersand, or Underscore</li>
-<li>Mistake: Mismatched Environments</li>
-<li>Mistake: Using Double Dollars for Display Math</li>
-<li>Mistake: Using Line-Break Commands for Paragraph Spacing</li>
-<li>Mistake: Manually Typing Numbers</li>
-<li>Mistake: caption and label in the Wrong Order</li>
-<li>Mistake: Forcing Every Float with [H]</li>
-<li>Mistake: Very Long URLs or Unbreakable Text</li>
-<li>Overfull and Underfull Boxes</li>
-<li>A Systematic Debugging Method</li>
+<li><a href="part-13/#the-beginner-error-map">150. The Beginner Error Map</a></li>
+<li><a href="part-13/#mistake-missing-or-extra-braces">151. Mistake: Missing or Extra Braces</a></li>
+<li><a href="part-13/#mistake-math-command-outside-math-mode">152. Mistake: Math Command Outside Math Mode</a></li>
+<li><a href="part-13/#mistake-unescaped-percent-ampersand-or-underscore">153. Mistake: Unescaped Percent, Ampersand, or Underscore</a></li>
+<li><a href="part-13/#mistake-mismatched-environments">154. Mistake: Mismatched Environments</a></li>
+<li><a href="part-13/#mistake-using-double-dollars-for-display-math">155. Mistake: Using Double Dollars for Display Math</a></li>
+<li><a href="part-13/#mistake-using-line-break-commands-for-paragraph-spacing">156. Mistake: Using Line-Break Commands for Paragraph Spacing</a></li>
+<li><a href="part-13/#mistake-manually-typing-numbers">157. Mistake: Manually Typing Numbers</a></li>
+<li><a href="part-13/#mistake-caption-and-label-in-the-wrong-order">158. Mistake: caption and label in the Wrong Order</a></li>
+<li><a href="part-13/#mistake-forcing-every-float-with-h">159. Mistake: Forcing Every Float with [H]</a></li>
+<li><a href="part-13/#mistake-very-long-urls-or-unbreakable-text">160. Mistake: Very Long URLs or Unbreakable Text</a></li>
+<li><a href="part-13/#overfull-and-underfull-boxes">161. Overfull and Underfull Boxes</a></li>
+<li><a href="part-13/#a-systematic-debugging-method">162. A Systematic Debugging Method</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 14. Complete Beginner Templates</summary>
-<p><em>Problem set, research paper and a multi-file skeleton requiring separate section files.</em></p>
+<p><em>Problem set, research paper and a multi-file skeleton requiring separate section files.</em> <a href="part-14/">Read Part 14</a></p>
 <ul>
-<li>Minimal Problem-Set Template</li>
-<li>Minimal Research Paper Template</li>
-<li>Multi-File Paper Template</li>
+<li><a href="part-14/#minimal-problem-set-template">163. Minimal Problem-Set Template</a></li>
+<li><a href="part-14/#minimal-research-paper-template">164. Minimal Research Paper Template</a></li>
+<li><a href="part-14/#multi-file-paper-template">165. Multi-File Paper Template</a></li>
 </ul>
 </details>
 <details>
 <summary>Part 15. Quick Reference for Daily Use</summary>
-<p><em>Fast lookup tables, a ten-point pre-submission check, and a first-week plan.</em></p>
+<p><em>Fast lookup tables, a ten-point pre-submission check, and a first-week plan.</em> <a href="part-15/">Read Part 15</a></p>
 <ul>
-<li>The Commands to Learn First</li>
-<li>Spacing, Alignment, and Tiny Commands - Fast Lookup</li>
-<li>Reserved Characters - Fast Lookup</li>
-<li>Before You Submit: Ten Checks</li>
-<li>A First-Week Learning Plan</li>
-<li>Final Advice</li>
+<li><a href="part-15/#the-commands-to-learn-first">166. The Commands to Learn First</a></li>
+<li><a href="part-15/#spacing-alignment-and-tiny-commands-fast-lookup">167. Spacing, Alignment, and Tiny Commands - Fast Lookup</a></li>
+<li><a href="part-15/#reserved-characters-fast-lookup">168. Reserved Characters - Fast Lookup</a></li>
+<li><a href="part-15/#before-you-submit-ten-checks">169. Before You Submit: Ten Checks</a></li>
+<li><a href="part-15/#a-first-week-learning-plan">170. A First-Week Learning Plan</a></li>
+<li><a href="part-15/#final-advice">171. Final Advice</a></li>
 </ul>
 </details>
 
@@ -866,7 +903,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/insert-a-figure/">Put a figure in your paper</a></span><span><small>Next</small><a href="/latex/learn/path/">One-week learning path</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/learn/float-placement/">Where figures and tables go</a></span><span><small>Next</small><a href="/latex/learn/journal-formats/">Prepare for a journal</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1163,4 +1200,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script defer src="/latex/activities.js"></script></body></html>

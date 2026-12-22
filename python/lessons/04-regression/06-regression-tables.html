@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Build a regression table from fitted models and export it with notes.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/06-regression-tables.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/06-regression-tables.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/05-fixed-effects.html">4.5 Fixed effects and panel models</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/05-fixed-effects.html">4.5 Fixed effects and panel models</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
 <span id="cell-004"></span>
@@ -664,10 +665,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
-
-
-<span id="separate-estimates-and-uncertainty-in-a-table"></span>
-
+</div>
+<div id="separate-estimates-and-uncertainty-in-a-table">
 <h3>Separate estimates and uncertainty in a table</h3>
 <p>These coefficient and standard-error values are made-up numbers for fictional models; they illustrate layout only. They are not fitted to the course data. Keep separate columns for estimates and standard errors rather than encoding meaning in colour or unexplained symbols.</p>
 <span id="cell-007"></span>
@@ -722,14 +721,14 @@ practice</pre></div>
 
 
 <p>The columns have explicit roles, but this toy is still missing outcome units, transformation, covariance assumptions and sample definition. A table can look complete while omitting information needed for interpretation.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb4"></span>
 <span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><span id="cb4-5"></span><span id="cb4-6"></span><span id="cb4-7"></span><span id="cb4-8"></span><span id="cb4-9"></span><span id="cb4-10"></span><span id="cb4-11"></span><span id="cb4-12"></span><span id="cb4-13"></span><span id="cb4-14"></span><span id="cb4-15"></span><span id="cb4-16"></span><span id="cb4-17"></span><span id="cb4-18"></span><span id="cb4-19"></span><span id="cb4-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -754,6 +753,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">Course data ready: data/gapminder.csv</pre></div>
@@ -762,10 +762,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="fit-comparable-models-on-one-sample"></span>
-
+</div>
+<div id="fit-comparable-models-on-one-sample">
 <h3>Fit comparable models on one sample</h3>
 <p>Select complete 2007 country observations including region. Fit the simple and region-adjusted specifications using HC1 t-based approximate inference in both. The weights are equal per country. Selecting one common sample prevents a coefficient change from being silently mixed with a sample change.</p>
 <span id="cell-013"></span>
@@ -788,10 +786,8 @@ print(&quot;N for models A and B:&quot;, int(model_a.nobs), int(model_b.nobs))</
 
 
 <p>Both samples contain 142 countries. The added region indicators change the specification, not the units or year. These models compare cross-country fitted associations in 2007; the country/year fixed-effects panel model from lesson 4.5 uses a different sample and comparison and should not be labelled as another 2007 cross-section.</p>
-
-
-<span id="extract-results-without-retyping-numbers"></span>
-
+</div>
+<div id="extract-results-without-retyping-numbers">
 <h3>Extract results without retyping numbers</h3>
 <p>The function below takes a fitted result and returns a named record for the log-income coefficient. Read the coefficient, standard error, confidence interval and sample size directly from the result. Keep full precision in the result object; rounding is for display and export.</p>
 <span id="cell-016"></span>
@@ -875,10 +871,8 @@ coefficient_table.round(3)</pre></div>
 
 
 <p>The income coefficients are about 7.203 and 4.631 years per natural-log unit. The table exposes the uncertainty convention and the included region controls. It reports one selected coefficient from each model; omitted region coefficients are controls, not evidence that no group differences were estimated. A p-value, if reported elsewhere, is not the probability that a causal effect is absent.</p>
-
-
-<span id="make-a-compact-reading-view"></span>
-
+</div>
+<div id="make-a-compact-reading-view">
 <h3>Make a compact reading view</h3>
 <p>Round a separate reading view to three decimals and transpose selected fields so each model is a column. Friendly row labels clarify units. This display keeps the two confidence bounds as separate rows; concatenated stars and parentheses are not necessary for a readable comparison.</p>
 <span id="cell-019"></span>
@@ -945,10 +939,8 @@ reading_table</pre></div>
 
 
 <p>Read a coefficient together with its uncertainty, not as a rank of model quality. Both models remain descriptive. Their R-squared values are omitted here to keep the focus on the specified comparison; a larger R-squared would not make one model a better causal design.</p>
-
-
-<span id="export-results-with-notes"></span>
-
+</div>
+<div id="export-results-with-notes">
 <h3>Export results with notes</h3>
 <p>Save the structured, one-row-per-model CSV for later checking. Save a separate HTML reading table with its caption and notes. HTML is a webpage document; a browser can display or print it. The simple table uses ordinary text and headings, not colour as a carrier of statistical meaning.</p>
 <span id="cell-022"></span>
@@ -976,15 +968,13 @@ downloads/outputs/regression-table.html</pre></div>
 
 
 <p>On the website download the <a href="/python/downloads/outputs/regression-models.csv">structured CSV</a> or <a href="/python/downloads/outputs/regression-table.html">reading table</a>. In Colab, download the generated files through the Files panel under downloads → outputs. The source-data CC0 terms do not select a license for the course’s original text or table presentation. Check the reported values against the fitted results before placing the table in a paper.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="verify-the-exported-coefficient"></span>
-
+<div id="verify-the-exported-coefficient">
 <h3>1. Verify the exported coefficient</h3>
 <p>Read the structured CSV and compare model A’s coefficient with its fitted result, allowing for the six-decimal export rounding.</p>
 <details>
@@ -1004,17 +994,15 @@ print(model_a.params[&quot;log_gdp_pc&quot;])</pre></div>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">7.202802
-7.202801571010749</pre></div>
+7.20280157101075</pre></div>
 
 
 
 
 <p>The values agree up to six-decimal rounding. Reading back an export can reveal swapped rows, wrong columns or unintended precision loss; it does not independently validate the regression design.</p>
 </details>
-
-
-<span id="keep-a-full-coefficient-record"></span>
-
+</div>
+<div id="keep-a-full-coefficient-record">
 <h3>2. Keep a full coefficient record</h3>
 <p>Export every coefficient and standard error of model B to another CSV. Do not label it as the selected-coefficient table.</p>
 <details>
@@ -1095,10 +1083,8 @@ all_coefficients</pre></div>
 
 <p>The <a href="/python/downloads/outputs/regression-all-coefficients.csv">full coefficient CSV</a> includes the intercept and four region contrasts as well as log income. It needs the same sample, units and uncertainty notes as the selected-coefficient table. Africa has no separate contrast because it is the reference.</p>
 </details>
-
-
-<span id="translate-the-model-comparison"></span>
-
+</div>
+<div id="translate-the-model-comparison">
 <h3>3. Translate the model comparison</h3>
 <p>Add a displayed column for each model’s fitted difference associated with twice the income, using log(2). Why should its unit be years?</p>
 <details>
@@ -1154,15 +1140,13 @@ doubling_table.round(3)</pre></div>
 
 <p>The differences are about 4.993 and 3.210 years. These are differences in the unlogged life-expectancy outcome for an income ratio, not percentage changes in life expectancy or causal income effects.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-result-attribute-is-guessed"></span>
-
+<div id="a-result-attribute-is-guessed">
 <h3>A result attribute is guessed</h3>
 <p>Fitted-result objects use package-specific attribute names.</p>
 <span id="cell-036"></span>
@@ -1183,10 +1167,8 @@ except AttributeError as error:
 
 
 <p>statsmodels uses bse for standard errors; linearmodels uses std_errors. Inspect the package API rather than copying a field name across estimators.</p>
-
-
-<span id="a-coefficient-is-requested-by-the-wrong-term"></span>
-
+</div>
+<div id="a-coefficient-is-requested-by-the-wrong-term">
 <h3>A coefficient is requested by the wrong term</h3>
 <p>The formula fitted log income, not raw dollar income.</p>
 <span id="cell-039"></span>
@@ -1207,8 +1189,7 @@ except KeyError as error:
 
 
 <p>Use the fitted formula term log_gdp_pc and report its transformation in the table. Merely renaming the row to “income” would obscure the coefficient’s unit and interpretation.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1522,4 +1503,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Table note","text":"The lines under a table that say what the numbers, parentheses and stars mean."},{"type":"think","title":"Two columns use different samples. Can you compare them directly?","text":"Not safely. Use one sample or say why they differ."},{"type":"myth","title":"Copying numbers by hand is fine for a small table.","text":"Generate the table from the fitted models so it updates with the data."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

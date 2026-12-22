@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Compare groups with shared scales and cues that do not rely on colour alone.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/03-viz/03-groups-small-multiples.ipynb">Open in Colab</a> <a href="/python/downloads/03-viz/03-groups-small-multiples.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/03-viz/02-readable-charts.html">3.2 Making a chart readable</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/03-viz/02-readable-charts.html">3.2 Making a chart readable</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="give-a-reader-more-than-colour"></span>
-
+<div id="give-a-reader-more-than-colour">
 <h3>Give a reader more than colour</h3>
 <p>These made-up Northland and Eastria series use the same dark colour but different markers and line patterns. A legend maps the visual cues to their names. This remains interpretable when printed in grey or viewed by someone who cannot distinguish the colours.</p>
 <span id="cell-fig-two-fictional-lines"></span>
@@ -661,14 +662,14 @@ Figure 1: Made-up numbers; shape and line style repeat the country distinction.
 
 
 <p>The legend and marker/line differences carry the distinction even without colour. Points identify measured dates. Similar time trends in two series do not imply that one series causes the other.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb2"></span>
 <span id="cb2-1"></span><span id="cb2-2"></span><span id="cb2-3"></span><span id="cb2-4"></span><span id="cb2-5"></span><span id="cb2-6"></span><span id="cb2-7"></span><span id="cb2-8"></span><span id="cb2-9"></span><span id="cb2-10"></span><span id="cb2-11"></span><span id="cb2-12"></span><span id="cb2-13"></span><span id="cb2-14"></span><span id="cb2-15"></span><span id="cb2-16"></span><span id="cb2-17"></span><span id="cb2-18"></span><span id="cb2-19"></span><span id="cb2-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -693,6 +694,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">Course data ready: data/gapminder.csv</pre></div>
@@ -701,10 +703,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="define-group-cues-once"></span>
-
+</div>
+<div id="define-group-cues-once">
 <h3>Define group cues once</h3>
 <p>The source uses five broad continent groups. The dictionary below assigns a colour and marker to each. A tuple, such as <code>(colour, marker)</code>, is an ordered pair. Keeping the mapping fixed avoids making the same colour mean different groups in different panels.</p>
 <span id="cell-010"></span>
@@ -736,10 +736,8 @@ Name: country, dtype: int64</pre></div>
 
 
 <p>Each marker means the same source group throughout this lesson. Group sizes are unequal; Oceania has only two countries in this teaching extract. The classification is not a claim that all countries within a region share a single process.</p>
-
-
-<span id="compare-regional-clouds-in-one-cross-section"></span>
-
+</div>
+<div id="compare-regional-clouds-in-one-cross-section">
 <h3>Compare regional clouds in one cross-section</h3>
 <p>A loop draws each group onto the same Axes. Each call supplies a label, colour and marker. <code>legend</code> then displays the mapping. Keep all countries as individual points rather than plotting only regional means.</p>
 <span id="cell-fig-region-scatter"></span>
@@ -778,10 +776,8 @@ Figure 2: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The broad pattern is visible within and across several groups, but regions overlap and individual countries differ. A slope calculated from five regional means need not equal a relationship among countries. This is an example of aggregation changing the question, not evidence about individual people’s earnings or longevity.</p>
-
-
-<span id="repeat-the-chart-with-shared-axes"></span>
-
+</div>
+<div id="repeat-the-chart-with-shared-axes">
 <h3>Repeat the chart with shared axes</h3>
 <p><code>plt.subplots(3, 1)</code> creates three stacked Axes. <code>sharex=True</code> and <code>sharey=True</code> link their scales. Select 1957, 1982 and 2007, keep the same group cues, and derive one common income range from all three cross-sections. The vertical range is also fixed. This makes an apparent movement comparable across panels.</p>
 <span id="cell-fig-three-periods"></span>
@@ -826,15 +822,13 @@ Figure 3: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The panels show long-run movement and persistent dispersion, including historical exceptions. Connecting country paths or estimating within-country changes would require using country identifiers; the separate clouds do not themselves track each point through time. Look at the large figure and the alt text together; a table is preferable for exact values.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="check-comparability"></span>
-
+<div id="check-comparability">
 <h3>1. Check comparability</h3>
 <p>Count distinct countries per selected year. Verify that the small-multiple x and y ranges are the same.</p>
 <details>
@@ -866,10 +860,8 @@ Name: country, dtype: int64
 
 <p>Each year contains 142 countries, and the displayed ranges match. Equal counts alone would not prove the same country membership, so the outcome checks also compare country sets.</p>
 </details>
-
-
-<span id="compare-two-real-series"></span>
-
+</div>
+<div id="compare-two-real-series">
 <h3>2. Compare two real series</h3>
 <p>Plot Canada and Japan over time using distinct markers and line styles. Preserve labels and source scope.</p>
 <details>
@@ -912,10 +904,8 @@ Figure 4: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 <p>The crossing describes these historical measurements. It does not tell you which intervention produced the differing changes.</p>
 </details>
-
-
-<span id="recover-the-exact-numbers"></span>
-
+</div>
+<div id="recover-the-exact-numbers">
 <h3>3. Recover the exact numbers</h3>
 <p>Create a table of Canada and Japan in 1957, 1982 and 2007 with country, year and life expectancy.</p>
 <details>
@@ -994,15 +984,13 @@ comparison</pre></div>
 
 <p>The table contains six observations. It supports exact reading alongside the overview in the plot; no visual distinction alone needs to carry every measurement.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-requested-cue-is-missing"></span>
-
+<div id="a-requested-cue-is-missing">
 <h3>A requested cue is missing</h3>
 <p>A style mapping must cover every group you intend to plot.</p>
 <span id="cell-030"></span>
@@ -1023,10 +1011,8 @@ except KeyError as error:
 
 
 <p>Inspect the real group values and handle unknown labels explicitly. Do not assign them another group’s colour without documenting the change.</p>
-
-
-<span id="a-non-existent-subplot-is-indexed"></span>
-
+</div>
+<div id="a-non-existent-subplot-is-indexed">
 <h3>A non-existent subplot is indexed</h3>
 <p>There are three Axes, at positions 0, 1 and 2.</p>
 <span id="cell-033"></span>
@@ -1047,8 +1033,7 @@ except IndexError as error:
 
 
 <p>The number of panels must match the supplied years. Check the list length and use zip deliberately; zip stops at the shorter collection, which can otherwise omit a requested year.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1362,4 +1347,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Small multiples","text":"The same chart repeated once per group, on shared scales."},{"type":"myth","title":"Colour is enough to tell groups apart.","text":"Add a marker, line style or label so it also works in grey or for colour-blind readers."},{"type":"think","title":"Why share the axes?","text":"So that a higher point means a higher value in every panel."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

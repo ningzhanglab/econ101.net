@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Read CSV, Excel and Stata files and check size, columns and types first.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/02-data/01-loading-data.ipynb">Open in Colab</a> <a href="/python/downloads/02-data/01-loading-data.ipynb">Download notebook</a></p>
 
 
-<p><strong>No install required.</strong> To run and save in Colab, sign in with a Google account. If the GitHub link cannot open, download the notebook, go to <a href="https://colab.research.google.com/">Colab</a>, choose <strong>File → Upload notebook</strong>, and select the downloaded <code>.ipynb</code> file. A notebook is a document containing text and runnable code.</p>
-<p><strong>Time:</strong> about 35–40 minutes · <strong>Before you begin:</strong> complete <a href="../../lessons/01-basics/06-importing-libraries.html">1.6 Importing libraries</a>. This lesson loads a fresh table and does not depend on variables from another notebook.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/06-importing-libraries.html">1.6 Importing libraries</a>. This lesson loads a fresh table and does not depend on variables from another notebook.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -621,8 +623,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="meet-a-table-small-enough-to-check-by-hand"></span>
-
+<div id="meet-a-table-small-enough-to-check-by-hand">
 <h3>1. Meet a table small enough to check by hand</h3>
 <p>A <strong>library</strong> is a collection of reusable code. <code>import pandas as pd</code> loads the pandas library and gives it the short name <code>pd</code>. A <strong>DataFrame</strong> is pandas’ table: columns hold variables and rows hold observations. Here each observation is one country in one year.</p>
 <p>This cell makes a two-row table. Each column name is followed by a list of values in square brackets. Braces group the named columns; quotation marks mark text. The numbers below are made-up numbers.</p>
@@ -682,15 +683,15 @@ small</pre></div>
 
 
 <p>Notice two rows and four named columns. The extra numbers at the far left are the <strong>index</strong>, pandas’ row labels; they are not another country variable.</p>
-
-
-<span id="get-the-real-course-file"></span>
-
+</div>
+<div id="get-the-real-course-file">
 <h3>2. Get the real course file</h3>
 <p>A <strong>CSV</strong> is a text file of comma-separated values: the first line names the columns, and the remaining lines hold rows. Our committed CSV is a renamed copy of Jennifer Bryan’s CC0 Gapminder extract: 142 countries, 1952–2007 at five-year intervals. It is a <strong>panel</strong>, meaning the same countries are observed repeatedly over time.</p>
 <p>Run the prepared setup below. <code>Path</code> describes a file location. <code>data/gapminder.csv</code> means a file called <code>gapminder.csv</code> inside a folder called <code>data</code>. The setup uses that file when available, or downloads a fixed public extract and creates it in a fresh Colab runtime. It checks the download before using it. You can run the setup without learning all of its commands yet.</p>
 <span id="cell-005"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb2"></span>
 <span id="cb2-1"></span><span id="cb2-2"></span><span id="cb2-3"></span><span id="cb2-4"></span><span id="cb2-5"></span><span id="cb2-6"></span><span id="cb2-7"></span><span id="cb2-8"></span><span id="cb2-9"></span><span id="cb2-10"></span><span id="cb2-11"></span><span id="cb2-12"></span><span id="cb2-13"></span><span id="cb2-14"></span><span id="cb2-15"></span><span id="cb2-16"></span><span id="cb2-17"></span><span id="cb2-18"></span><span id="cb2-19"></span><span id="cb2-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -715,6 +716,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">Course data ready: data/gapminder.csv</pre></div>
@@ -723,10 +725,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. This downloads no private data and does not connect to your Google Drive. Colab files disappear when the runtime is reset, so rerun the setup after a reset.</p>
-
-
-<span id="read-and-inspect"></span>
-
+</div>
+<div id="read-and-inspect">
 <h3>3. Read and inspect</h3>
 <p><code>pd.read_csv(...)</code> reads a CSV into a DataFrame. Store it as <code>countries</code>, then use <code>.head()</code> to show its first five rows. The dot asks a table to perform an operation; the parentheses call that operation.</p>
 <span id="cell-007"></span>
@@ -875,10 +875,8 @@ print(countries[&quot;year&quot;].max())</pre></div>
 
 
 <p>The years run from 1952 to 2007. These are historical teaching data, not current country estimates. Always check the source, measurement definitions and coverage before interpreting results.</p>
-
-
-<span id="read-excel-and-stata-files"></span>
-
+</div>
+<div id="read-excel-and-stata-files">
 <h3>4. Read Excel and Stata files</h3>
 <p><strong>Excel</strong> workbooks usually end in <code>.xlsx</code>; <strong>Stata</strong> data files end in <code>.dta</code>. Changing a file’s name does not change its format. For this demonstration, we write the same country observations to both formats in a disposable <code>scratch</code> folder. These are format conversions, not extra datasets or new sources.</p>
 <p>Run this preparation cell to create the two practice files. <code>index=False</code> avoids saving pandas’ row labels as an extra column. <code>sheet_name</code> names the Excel worksheet. Excel support uses the <code>openpyxl</code> library. Colab normally includes it; if it is missing, follow the course environment instructions or ask for help.</p>
@@ -1055,15 +1053,18 @@ Stata: (1704, 6)</pre></div>
 
 
 <p>All three should be <code>(1704, 6)</code>. Matching sizes alone do not guarantee matching values; look at the first rows and definitions too. The automated course checks also compare the converted values.</p>
-
-
+</div>
+<div id="use-your-own-file">
+<h3>Use your own file</h3>
+<p>In Colab open the <strong>Files</strong> panel, choose <strong>Upload</strong>, then read the file by name: <code>pd.read_csv(&quot;my_file.csv&quot;)</code>. Uploaded files vanish when the runtime is reset. On your computer, keep the file in a <code>data</code> folder beside the notebook and use <code>pd.read_csv(&quot;data/my_file.csv&quot;)</code>. On Windows, forward slashes work in paths too. If you see <code>FileNotFoundError</code>, follow <a href="../../reference/errors.html#file-not-found">that error’s checks</a>. Do not upload private data without permission.</p>
+<p>Then practise on <a href="../../topics/own-data.html">a table you have not seen</a>.</p>
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Attempt each task in a new code cell before opening its solution.</p>
-<span id="show-more-observations"></span>
-
+<div id="show-more-observations">
 <h3>1. Show more observations</h3>
 <p>Use <code>.head(8)</code> on <code>countries</code>. Why are the first eight rows not eight countries?</p>
 <details>
@@ -1180,10 +1181,8 @@ Solution 1
 
 <p>They are different years for Afghanistan. The table is ordered by country and then year.</p>
 </details>
-
-
-<span id="count-unique-countries"></span>
-
+</div>
+<div id="count-unique-countries">
 <h3>2. Count unique countries</h3>
 <p><code>.nunique()</code> counts different values in a column. Use it on <code>countries[&quot;country&quot;]</code>. Compare the result to the number of rows.</p>
 <details>
@@ -1207,10 +1206,8 @@ Solution 2
 
 <p>There are 142 countries and 1,704 country-year rows. Repeated observations are part of a panel, not automatically duplicate mistakes.</p>
 </details>
-
-
-<span id="check-the-measurement-range"></span>
-
+</div>
+<div id="check-the-measurement-range">
 <h3>3. Check the measurement range</h3>
 <p>Find the smallest and largest <code>life_exp</code> in the real panel using <code>.min()</code> and <code>.max()</code>. What are the units? Does the range alone establish that the data are correct?</p>
 <details>
@@ -1236,10 +1233,8 @@ print(countries[&quot;life_exp&quot;].max())</pre></div>
 
 <p>The range is 23.599 to 82.603 <strong>years</strong>. A plausible range is one useful check; it does not prove correct units, country coverage or source quality.</p>
 </details>
-
-
-<span id="check-an-imported-format"></span>
-
+</div>
+<div id="check-an-imported-format">
 <h3>4. Check an imported format</h3>
 <p>Reload the Excel worksheet under the new name <code>reloaded</code>. Print its column names and its shape. Compare them with the CSV results.</p>
 <details>
@@ -1268,14 +1263,12 @@ print(reloaded.shape)</pre></div>
 
 <p>The six column names and 1,704 rows match. On your own project, retain the original raw file and document any conversion.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
-<span id="filenotfounderror"></span>
-
+<div id="filenotfounderror">
 <h3>“FileNotFoundError”</h3>
 <p>Python looks for a relative file location inside the <strong>working folder</strong>, the folder the runtime currently uses. A <strong>FileNotFoundError</strong> means it did not find that location. This demonstration asks for a deliberately absent file. <code>try</code>/<code>except</code> catches the expected error to let the lesson continue; the wrapper is taught later.</p>
 <span id="cell-031"></span>
@@ -1306,17 +1299,15 @@ print(data_file.exists())</pre></div>
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-27">Copy code</button></div><pre id="example-27">/tmp/python-course-build-zo4c7hby
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-27">Copy code</button></div><pre id="example-27">/tmp/python-course-build-u5pzvrgp
 True</pre></div>
 
 
 
 
 <p>The exact folder differs across computers; the second line should be <code>True</code>. If it is <code>False</code>, rerun the setup. For your own Colab files, use the folder icon on the left and its upload button; then use the uploaded file’s location. Files uploaded to the runtime are temporary.</p>
-
-
-<span id="keyerror"></span>
-
+</div>
+<div id="keyerror">
 <h3>“KeyError”</h3>
 <p>A <strong>KeyError</strong> means a requested label is absent. Python distinguishes capital letters. This deliberately asks for a column named <code>GDP</code>, then catches and displays the expected error.</p>
 <span id="cell-035"></span>
@@ -1357,8 +1348,7 @@ Name: gdp_pc, dtype: float64</pre></div>
 
 
 <p>You should see the first five GDP-per-person values. If a CSV appears as one giant column, the separator may be different: some files use semicolons or tabs. Check the raw file before choosing a <code>sep</code> argument. Do not fix a format problem by guessing column names.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1676,4 +1666,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Unit of observation","text":"What one row stands for, such as one country in one year."},{"type":"think","title":"A file loads without an error. What do you check first?","text":"Rows and columns, column names, types, and what one row means."},{"type":"link","title":"Try a table you have not seen","href":"topics/own-data.html","text":"Practise"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

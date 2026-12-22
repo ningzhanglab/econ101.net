@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Bring in a library with import and use a short name for pandas.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/01-basics/06-importing-libraries.ipynb">Open in Colab</a> <a href="/python/downloads/01-basics/06-importing-libraries.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 30 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/01-basics/05-reading-errors.html">1.5 Reading error messages</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/01-basics/05-reading-errors.html">1.5 Reading error messages</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="import-a-standard-module"></span>
-
+<div id="import-a-standard-module">
 <h3>Import a standard module</h3>
 <p><code>import math</code> makes the math module available. The dot in <code>math.sqrt</code> looks up its square-root function. Test it with a made-up variance of 25 square years; the square root is a standard deviation in years.</p>
 <span id="cell-004"></span>
@@ -641,10 +642,8 @@ print(math.sqrt(fictional_variance))</pre></div>
 
 
 <p>The answer is 5.0 years. <code>math</code> is part of Python itself, so no separate package installation is needed. A variance and its square root have different units.</p>
-
-
-<span id="use-a-short-alias"></span>
-
+</div>
+<div id="use-a-short-alias">
 <h3>Use a short alias</h3>
 <p><code>as</code> gives an imported module a shorter name. pandas is conventionally imported as <code>pd</code>. The alias is a local convenience, not a different library. This small table contains made-up numbers for fictional countries.</p>
 <span id="cell-007"></span>
@@ -697,14 +696,14 @@ small</pre></div>
 
 
 <p>A <strong>DataFrame</strong> is a table with named columns. <code>.shape</code> reports rows and columns: (2, 2). The names before colons identify columns; the lists after them give the values. Lesson 2.1 explains this structure slowly and loads it from a file.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -729,6 +728,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -737,10 +737,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="use-the-imported-library-on-the-real-file"></span>
-
+</div>
+<div id="use-the-imported-library-on-the-real-file">
 <h3>Use the imported library on the real file</h3>
 <p><code>pd.read_csv</code> reads a comma-separated text table. It returns a DataFrame. Store it under a name and inspect its first two rows with <code>.head(2)</code>.</p>
 <span id="cell-013"></span>
@@ -798,10 +796,8 @@ countries.head(2)</pre></div>
 
 
 <p>The first two rows are Afghanistan in two different years. A row is a country-year, not always a different country. These are real historical observations; the small table earlier in this lesson used made-up numbers.</p>
-
-
-<span id="identify-the-environment"></span>
-
+</div>
+<div id="identify-the-environment">
 <h3>Identify the environment</h3>
 <p>A <strong>version</strong> identifies a release of a library. <code>pd.__version__</code> displays pandas’ release label. <code>sys.version_info</code> describes the Python interpreter, the program that reads Python instructions. These prepared commands help you report your environment when asking for help.</p>
 <span id="cell-016"></span>
@@ -822,15 +818,13 @@ Python: 3 12</pre></div>
 
 
 <p>Your versions may differ between the local pinned course environment and Colab. Recording them helps explain differences in display or behaviour. The course uses one requirements file for its tested build. Do not install or upgrade packages in the middle of an analysis without checking the consequences.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="reuse-the-standard-library"></span>
-
+<div id="reuse-the-standard-library">
 <h3>1. Reuse the standard library</h3>
 <p>Use <code>math.sqrt</code> to take the square root of a made-up variance of 9 square years.</p>
 <details>
@@ -855,10 +849,8 @@ print(standard_deviation)</pre></div>
 
 <p>The result is 3.0 years. The module name and dot make the origin of the function visible.</p>
 </details>
-
-
-<span id="inspect-the-real-panel"></span>
-
+</div>
+<div id="inspect-the-real-panel">
 <h3>2. Inspect the real panel</h3>
 <p>Use the already imported pandas alias to reload the real course CSV as <code>panel_again</code>. Print its shape.</p>
 <details>
@@ -883,10 +875,8 @@ print(panel_again.shape)</pre></div>
 
 <p>The result is (1704, 6). Importing a library does not load a dataset automatically; you still need a reading function and file location.</p>
 </details>
-
-
-<span id="find-a-named-function"></span>
-
+</div>
+<div id="find-a-named-function">
 <h3>3. Find a named function</h3>
 <p>Call <code>math.log</code> on 1. A logarithm expresses multiplicative levels on an additive scale; at 1 its natural-log value is zero. No research interpretation is needed for this simple check.</p>
 <details>
@@ -911,15 +901,13 @@ print(log_one)</pre></div>
 
 <p>The answer is 0.0. Lesson 2.3 explains why and how we transform a whole column of GDP per person with a logarithm.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-module-name-is-misspelled"></span>
-
+<div id="a-module-name-is-misspelled">
 <h3>A module name is misspelled</h3>
 <p>This name deliberately does not refer to an installed module.</p>
 <span id="cell-030"></span>
@@ -940,10 +928,8 @@ except ModuleNotFoundError as error:
 
 
 <p>Check spelling first. A ModuleNotFoundError can also mean a package is absent from the active environment. For this course, return to the documented environment or a fresh Colab runtime before adding unrelated installation commands.</p>
-
-
-<span id="a-function-name-is-misspelled"></span>
-
+</div>
+<div id="a-function-name-is-misspelled">
 <h3>A function name is misspelled</h3>
 <p>A module can be imported successfully while a requested name inside it is absent.</p>
 <span id="cell-033"></span>
@@ -964,12 +950,12 @@ except AttributeError as error:
 
 
 <p>AttributeError means the named object does not have that attribute or operation. The function is <code>math.sqrt</code>, not <code>math.squareroot</code>. Use the library’s official documentation to check spelling and arguments.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
 
+<p><strong>Go further:</strong> <a href="../../topics/modules.html">Your own modules</a>.</p>
 <ul>
 <li>Import a library before using its names.</li>
 <li>A module alias is just another name, such as pd for pandas.</li>
@@ -1283,4 +1269,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Library","text":"Code other people wrote that you bring into your session with import."},{"type":"myth","title":"Installing a package also imports it.","text":"Installing puts it on the computer. Each new session still needs import."},{"type":"link","title":"Import your own module","href":"topics/modules.html","text":"See also"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

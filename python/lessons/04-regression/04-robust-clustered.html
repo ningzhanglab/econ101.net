@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Choose robust or clustered standard errors for a stated assumption.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/04-regression/04-robust-clustered.ipynb">Open in Colab</a> <a href="/python/downloads/04-regression/04-robust-clustered.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/04-regression/03-multiple-regression.html">4.3 Multiple regression, categories and interactions</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/04-regression/03-multiple-regression.html">4.3 Multiple regression, categories and interactions</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="prepare-the-analysis-libraries"></span>
-
+<div id="prepare-the-analysis-libraries">
 <h3>Prepare the analysis libraries</h3>
 <p>Run this prepared cell <strong>before importing other analysis libraries</strong>. It uses the versions generated from the course’s single dependency file. If needed, it installs free packages inside this temporary Python runtime, not on your own computer. An internet connection is needed for installation. If it reports that a restart is required, restart the Colab session and run from the top; mixing already loaded old code with newly installed libraries can produce misleading errors.</p>
 <span id="cell-004"></span>
@@ -664,10 +665,8 @@ print(&quot;Analysis libraries ready:&quot;, &quot;, &quot;.join(requested))</pr
 
 
 <p>Look for <strong>Analysis libraries ready</strong>. In the pinned course environment this cell installs nothing. Colab may take a few minutes the first time. The current course environment uses Python 3.12; an older runtime that cannot install the pinned dependencies needs a current Python runtime rather than arbitrary version substitutions.</p>
-
-
-<span id="see-coefficients-and-uncertainty-as-separate-outputs"></span>
-
+</div>
+<div id="see-coefficients-and-uncertainty-as-separate-outputs">
 <h3>See coefficients and uncertainty as separate outputs</h3>
 <p>Fit the same invented measurements twice, once with conventional uncertainty and once with HC1. Both use OLS for the coefficient estimates. The tiny made-up table is for commands only; it does not justify real-world inference.</p>
 <span id="cell-007"></span>
@@ -700,14 +699,14 @@ log_gdp_pc        8.404            0.330   0.339</pre></div>
 
 
 <p>Changing to HC1 leaves the fitted coefficients unchanged but can change their standard errors. HC1 includes a degrees-of-freedom scale correction, where degrees of freedom account for the parameters estimated from the sample. Robust standard errors can be larger <strong>or smaller</strong> than conventional ones.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-010"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb5"></span>
 <span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><span id="cb5-8"></span><span id="cb5-9"></span><span id="cb5-10"></span><span id="cb5-11"></span><span id="cb5-12"></span><span id="cb5-13"></span><span id="cb5-14"></span><span id="cb5-15"></span><span id="cb5-16"></span><span id="cb5-17"></span><span id="cb5-18"></span><span id="cb5-19"></span><span id="cb5-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -732,6 +731,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">Course data ready: data/gapminder.csv</pre></div>
@@ -740,10 +740,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="preserve-the-country-grouping-vector"></span>
-
+</div>
+<div id="preserve-the-country-grouping-vector">
 <h3>Preserve the country grouping vector</h3>
 <p>The full panel repeats 142 countries over 12 observed years. Prepare complete cases first, then obtain the cluster labels from exactly that prepared DataFrame. Country clustering addresses possible within-country dependence across time; it does not treat all 1704 country-years as independent units for uncertainty.</p>
 <span id="cell-013"></span>
@@ -770,10 +768,8 @@ Name: count, dtype: int64</pre></div>
 
 
 <p>The counts are 1704 country-years, 142 countries and 12 observations in each country. Constructing group labels before dropping observations can misalign them with the rows used by a model. With a different dataset, report both sample size and cluster count after all sample restrictions.</p>
-
-
-<span id="hold-the-formula-fixed-while-comparing-uncertainty"></span>
-
+</div>
+<div id="hold-the-formula-fixed-while-comparing-uncertainty">
 <h3>Hold the formula fixed while comparing uncertainty</h3>
 <p>Fit a pooled model with year categories to account for shared fitted year-level differences. This is not yet a country fixed-effects model. For country clustering, provide <code>groups</code>, request a finite-sample scale correction, and retain the group-based degrees-of-freedom correction. Explicit use_t=True requests t-based approximate intervals.</p>
 <span id="cell-016"></span>
@@ -830,10 +826,8 @@ comparison.loc[[&quot;log_gdp_pc&quot;]].round(4)</pre></div>
 
 
 <p>The income coefficient agrees across all three fits. The three uncertainty columns use different dependence assumptions. HC1 alone does not allow serial dependence within a country. Clustering by the five broad regions would have very few clusters and is not a substitute for the country dependence structure. Never choose a covariance setting just because it gives a smaller p-value.</p>
-
-
-<span id="read-the-chosen-interval-and-cluster-count"></span>
-
+</div>
+<div id="read-the-chosen-interval-and-cluster-count">
 <h3>Read the chosen interval and cluster count</h3>
 <p>Inspect the t-based country-clustered interval. statsmodels stores the group-corrected inference degrees of freedom separately from the ordinary residual degrees of freedom. Here 142 country clusters give 141 inference degrees of freedom.</p>
 <span id="cell-019"></span>
@@ -858,15 +852,13 @@ Same point estimates: True</pre></div>
 
 
 <p>Country clustering permits dependence within a country but does not automatically handle arbitrary dependence between countries. Common year controls address shared fitted levels, not every cross-country correlated error. Few or highly unbalanced clusters can make standard approximations unreliable. The historical extract’s sampling and measurement limitations remain regardless of how standard errors are computed.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="show-a-cross-section-uncertainty-setting"></span>
-
+<div id="show-a-cross-section-uncertainty-setting">
 <h3>1. Show a cross-section uncertainty setting</h3>
 <p>Fit the same simple 2007 model with HC1 and use_t=True. Report N and the income standard error. Why is country clustering not adding repeated-time information in that single-year sample?</p>
 <details>
@@ -887,17 +879,15 @@ print(cross_model.bse[&quot;log_gdp_pc&quot;])</pre></div>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">142
-0.33397732887058346</pre></div>
+0.3339773288705836</pre></div>
 
 
 
 
 <p>There are 142 observations, one per country, with HC1 standard error about 0.334 for the log-income slope. Every country appears once, so clustering by country cannot use within-country repeated observations there; its relationship to robust covariance also depends on correction conventions.</p>
 </details>
-
-
-<span id="verify-the-common-sample"></span>
-
+</div>
+<div id="verify-the-common-sample">
 <h3>2. Verify the common sample</h3>
 <p>Print the number of observations and income coefficient for all three full-panel fits. Do not compare uncertainty as if sample changes were harmless.</p>
 <details>
@@ -924,10 +914,8 @@ Country clustered 1704 7.767908</pre></div>
 
 <p>All three use 1704 rows and the same income coefficient. A coefficient difference would mean something beyond this covariance change had changed, such as sample or specification.</p>
 </details>
-
-
-<span id="count-clusters-after-a-restriction"></span>
-
+</div>
+<div id="count-clusters-after-a-restriction">
 <h3>3. Count clusters after a restriction</h3>
 <p>Restrict the panel to years 1982 onward. Recompute the number of country-years and countries from that restricted sample.</p>
 <details>
@@ -954,15 +942,13 @@ print(recent_panel[&quot;country&quot;].nunique())</pre></div>
 
 <p>The restriction leaves 852 country-years and 142 countries. A shorter time window does not necessarily mean fewer clusters; check the actual data rather than deriving a cluster count from row count alone.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="the-covariance-label-is-not-supported"></span>
-
+<div id="the-covariance-label-is-not-supported">
 <h3>The covariance label is not supported</h3>
 <p>A generic word may not be an accepted API option.</p>
 <span id="cell-033"></span>
@@ -983,10 +969,8 @@ except ValueError as error:
 
 
 <p>Use a documented choice such as HC1 or cluster and state its assumptions. The word “robust” does not identify one universal method.</p>
-
-
-<span id="cluster-labels-have-the-wrong-length"></span>
-
+</div>
+<div id="cluster-labels-have-the-wrong-length">
 <h3>Cluster labels have the wrong length</h3>
 <p>Drop one group label without dropping the corresponding model row, deliberately creating a mismatch.</p>
 <span id="cell-036"></span>
@@ -1007,8 +991,7 @@ except ValueError as error:
 
 
 <p>Build group labels from the final analysis sample in the same order. Matching lengths alone are not enough if you separately reorder one vector; preserve the shared row selection.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1322,4 +1305,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Cluster","text":"A group of observations that may share unexplained shocks, such as one country’s years."},{"type":"think","title":"Do robust standard errors change the slope?","text":"No. They change the uncertainty around the same estimate."},{"type":"myth","title":"Clustering always makes standard errors larger.","text":"Often, not always. Choose it from the sampling design, not the result."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Make a scatter plot readable with units, a year, a log axis and one annotation.</p>
 
 
 
@@ -601,8 +603,8 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/03-viz/02-readable-charts.ipynb">Open in Colab</a> <a href="/python/downloads/03-viz/02-readable-charts.ipynb">Download notebook</a></p>
 
 
-<p><strong>Run in your browser.</strong> Colab needs a Google account to run and save work. If its GitHub link cannot open, download this notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. You can read the website without an account. A notebook is a document containing explanatory text and runnable code cells.</p>
-<p><strong>Time:</strong> about 40 minutes, including exercises · <strong>Before you begin:</strong> Complete <a href="../../lessons/03-viz/01-first-plots.html">3.1 First plots from a DataFrame</a> first. Each notebook starts afresh: it does not remember variables from another lesson.</p>
+<p><strong>Run it:</strong> open in Colab (a Google account is needed to run and save) or download the notebook and use <strong>File → Upload notebook</strong> at <a href="https://colab.research.google.com/">Colab</a>. Reading needs no account. <a href="../../lessons/00-start/02-first-notebook.html">How to run, save and reopen</a>.</p>
+<p><strong>Helpful before this page:</strong> <a href="../../lessons/03-viz/01-first-plots.html">3.1 First plots from a DataFrame</a>. This notebook starts afresh: run it from the top.</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
@@ -620,8 +622,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </section>
 <section id="worked-example"><h2>Worked example</h2>
 
-<span id="put-two-measurements-on-two-axes"></span>
-
+<div id="put-two-measurements-on-two-axes">
 <h3>Put two measurements on two axes</h3>
 <p>The x-axis is horizontal and the y-axis vertical. Use one row per fictional country in one year; no connecting line is appropriate because these countries have no natural sequence. Labels include units rather than just code names.</p>
 <span id="cell-fig-fictional-scatter"></span>
@@ -659,14 +660,14 @@ Figure 1: Made-up numbers; three points are only a command demonstration.
 
 
 <p>The points describe paired measurements. Switching which variable is on the horizontal axis changes the presentation, but neither choice establishes causation.</p>
-
-
-<span id="prepare-the-real-country-panel"></span>
-
+</div>
+<div id="prepare-the-real-country-panel">
 <h3>Prepare the real country panel</h3>
 <p>Run this prepared setup once in a fresh session. It uses the course CSV in a local checkout, or downloads its fixed, checksum-verified public source in Colab. A checksum is a fingerprint of a file’s contents; a mismatch stops the download from being used. You do not need to retype the setup. It does not use your Google Drive or any private data.</p>
 <span id="cell-007"></span>
 
+<details>
+<summary>Course data setup (run this cell once)</summary>
 
 <span id="cb2"></span>
 <span id="cb2-1"></span><span id="cb2-2"></span><span id="cb2-3"></span><span id="cb2-4"></span><span id="cb2-5"></span><span id="cb2-6"></span><span id="cb2-7"></span><span id="cb2-8"></span><span id="cb2-9"></span><span id="cb2-10"></span><span id="cb2-11"></span><span id="cb2-12"></span><span id="cb2-13"></span><span id="cb2-14"></span><span id="cb2-15"></span><span id="cb2-16"></span><span id="cb2-17"></span><span id="cb2-18"></span><span id="cb2-19"></span><span id="cb2-20"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2"># Prepared setup: use the course CSV locally; fetch its pinned source in Colab.
@@ -691,6 +692,7 @@ if not data_file.exists():
 print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
+</details>
 
 
 <div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">Course data ready: data/gapminder.csv</pre></div>
@@ -699,10 +701,8 @@ print(&quot;Course data ready: data/gapminder.csv&quot;)</pre></div>
 
 
 <p>Look for <strong>Course data ready</strong>. Colab working files are temporary; rerun this cell after a runtime reset. The data cover 142 countries at five-year intervals from 1952 to 2007. Each row is one country in one year.</p>
-
-
-<span id="choose-the-sample-and-check-log-eligibility"></span>
-
+</div>
+<div id="choose-the-sample-and-check-log-eligibility">
 <h3>Choose the sample and check log eligibility</h3>
 <p>Load the panel, select 2007 and count the rows and missing values. The GDP values must be positive to use a real logarithmic scale. A plot should not silently discard zero or negative measurements.</p>
 <span id="cell-010"></span>
@@ -728,10 +728,8 @@ All GDP values positive: True</pre></div>
 
 
 <p>There are 142 countries, no missing values in the plotted fields and all GDP-per-person values are positive. These checks support this display; a real raw dataset may need an explicit excluded-observation count.</p>
-
-
-<span id="compare-a-linear-and-a-logarithmic-axis"></span>
-
+</div>
+<div id="compare-a-linear-and-a-logarithmic-axis">
 <h3>Compare a linear and a logarithmic axis</h3>
 <p>A linear axis uses equal spacing for equal dollar differences. A <strong>logarithmic axis</strong> uses equal spacing for equal ratios: for example, 1000 to 2000 has the same horizontal distance as 10000 to 20000. <code>set_xscale(&quot;log&quot;)</code> changes only the display, not the stored GDP column. Use two panels with the same vertical range to compare.</p>
 <span id="cell-fig-compare-scales"></span>
@@ -768,10 +766,8 @@ Figure 2: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The log axis makes a broad upward association easier to see without changing its data. It is not the same thing as relabelling GDP in thousands. A reader must be told that the scale is logarithmic. A log-transformed regression in Part 4 changes the model’s predictor, not merely an axis.</p>
-
-
-<span id="add-one-useful-annotation"></span>
-
+</div>
+<div id="add-one-useful-annotation">
 <h3>Add one useful annotation</h3>
 <p>An <strong>annotation</strong> attaches text to a point. Select Canada’s 2007 row, then offset a short label in points (a display unit) so it does not cover the marker. A uniform dark marker and horizontal grid supply structure without a colour legend.</p>
 <span id="cell-fig-annotated-canada"></span>
@@ -809,15 +805,13 @@ Figure 3: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 
 <p>The annotation identifies one observation; it does not imply that it is representative. The other points retain equal size, so no population weighting is encoded. Avoid labelling every country if the text overlaps; provide a table when exact identification matters.</p>
-
-
+</div>
 
 </section>
 <section id="try-it"><h2>Try it</h2>
 
 <p>Work in your own notebook copy. Add a new code cell for each task, try it yourself, then open the solution to compare. Run from the top if a name is missing.</p>
-<span id="check-that-the-display-preserved-data"></span>
-
+<div id="check-that-the-display-preserved-data">
 <h3>1. Check that the display preserved data</h3>
 <p>Report the maximum GDP per person in the 2007 table and the x-axis scale of the final figure. Did setting the scale replace GDP with its logarithm?</p>
 <details>
@@ -843,10 +837,8 @@ log</pre></div>
 
 <p>The table still stores GDP in dollars; the axis scale is log. Transforming a stored column requires a separate assignment, such as the one taught in 2.3.</p>
 </details>
-
-
-<span id="label-japan-instead"></span>
-
+</div>
+<div id="label-japan-instead">
 <h3>2. Label Japan instead</h3>
 <p>Draw the same log-axis scatter and annotate Japan. Preserve the sample and units.</p>
 <details>
@@ -889,10 +881,8 @@ Figure 4: Historical Gapminder teaching extract via Jennifer Bryan (CC0). Count
 
 <p>The selected country changes, but the sample and scale do not. Annotation choices should serve the question rather than select only points that support a preferred story.</p>
 </details>
-
-
-<span id="write-an-honest-caption"></span>
-
+</div>
+<div id="write-an-honest-caption">
 <h3>3. Write an honest caption</h3>
 <p>Print a caption stating the year, unit of observation, scale, weighting and limitation on causal interpretation.</p>
 <details>
@@ -917,15 +907,13 @@ print(caption)</pre></div>
 
 <p>This caption identifies the essential choices. A caption and alt text have different jobs: the caption documents scope, while alt text also describes the chart’s key visual pattern for a reader who cannot see it.</p>
 </details>
-
-
+</div>
 
 </section>
 <section id="when-it-goes-wrong"><h2>When it goes wrong</h2>
 
 <p>The following examples deliberately trigger specific errors. The prepared <code>try</code>/<code>except</code> wrapper catches that named error and prints its message so the notebook can continue. It is for these demonstrations; an unexpected error elsewhere should still stop execution. You can read the message without memorizing the wrapper.</p>
-<span id="a-scale-name-is-not-recognized"></span>
-
+<div id="a-scale-name-is-not-recognized">
 <h3>A scale name is not recognized</h3>
 <p>Use an intentionally invalid scale label.</p>
 <span id="cell-030"></span>
@@ -946,10 +934,8 @@ except ValueError as error:
 
 
 <p>The supported name is “log”. Invalid scale names should stop you before interpreting the plot.</p>
-
-
-<span id="an-annotation-column-is-absent"></span>
-
+</div>
+<div id="an-annotation-column-is-absent">
 <h3>An annotation column is absent</h3>
 <p>A country row still uses the source column names.</p>
 <span id="cell-033"></span>
@@ -970,8 +956,7 @@ except KeyError as error:
 
 
 <p>The field is gdp_pc. Verify the observation year and measurement definition as well as spelling; a pretty label cannot correct the wrong underlying variable.</p>
-
-
+</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
@@ -1285,4 +1270,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../../","notes":[{"type":"term","title":"Log axis","text":"Equal distances mean equal ratios: 1,000 to 10,000 is as long as 10,000 to 100,000."},{"type":"think","title":"What does a reader need to interpret one dot?","text":"What it stands for, both units, the year and the source."},{"type":"myth","title":"A log axis changes the data.","text":"It changes where points are drawn. The values stay the same."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

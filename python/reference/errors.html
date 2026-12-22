@@ -568,7 +568,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li class="now"><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#find-the-right-kind-of-problem">Find the right kind of problem</a><a href="#names-types-and-keys">Names, types and keys</a><a href="#positions-and-invalid-values">Positions and invalid values</a><a href="#files-and-packages">Files and packages</a><a href="#structure-and-join-contracts">Structure and join contracts</a><a href="#code-that-runs-can-still-be-wrong">Code that runs can still be wrong</a></div></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Resources</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><p class="group"><a class="go" href="/python/">Beginner</a></p><p class="group"><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></p><p class="group">Look it up</p><ol class="chapters"><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li class="now"><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#name-error">NameError: name is not defined</a><a href="#type-error">TypeError: unsupported operand or can only concatenate</a><a href="#key-error">KeyError: ‘name of a column or key’</a><a href="#index-error">IndexError: out of range</a><a href="#value-error">ValueError: invalid literal or could not convert</a><a href="#file-not-found">FileNotFoundError: no such file or directory</a><a href="#module-not-found">ModuleNotFoundError: No module named</a><a href="#indentation-error">IndentationError and SyntaxError</a><a href="#merge-error">MergeError: Merge keys are not unique</a><a href="#attribute-error">AttributeError: object has no attribute</a><a href="#wrong-result">No error, but a surprising result</a><a href="#asking-for-help">Asking for help</a></div></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -578,11 +578,13 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="overview"><h2>Overview</h2>
 
 
+
 <span id="title-block-header"></span>
 
 
 
 
+<p>Find the last line of an error report and follow the checks for it.</p>
 
 
 
@@ -596,259 +598,220 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 
 
 
-<p><strong>No error, but a surprising result?</strong> Compare the actual year values with the chart title. Two samples can have the same size. <a href="../index.html#read">See the worked example</a>.</p>
-<p>Read the final exception name/message first, then find the line in your own code that triggered it. Restart and run from the top when state is uncertain. Use <a href="../lessons/01-basics/05-reading-errors.html">lesson 1.5</a> for a slow worked walkthrough. The examples below deliberately trigger named errors and catch only those expected exceptions so the page can finish executing.</p>
-<p>Tables can be scrolled sideways on a narrow screen.</p>
-</section>
-<section id="find-the-right-kind-of-problem"><h2>Find the right kind of problem</h2>
-
-
-
-<div class="scroll"><table>
-
-
-
-
-
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Likely question to investigate</th>
-<th>First action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>NameError</td>
-<td>Was the name defined in this kernel, with this spelling?</td>
-<td>Rerun definitions in order; inspect case/spelling</td>
-</tr>
-<tr>
-<td>TypeError</td>
-<td>Did a numeric operation receive text or another incompatible type?</td>
-<td>Inspect values and types before conversion</td>
-</tr>
-<tr>
-<td>KeyError</td>
-<td>Does the exact field/key exist?</td>
-<td>Print columns/keys and consult the codebook</td>
-</tr>
-<tr>
-<td>IndexError</td>
-<td>Was a position requested beyond the collection length?</td>
-<td>Check length and zero-based indexing</td>
-</tr>
-<tr>
-<td>ValueError</td>
-<td>Is a value inconsistent with the requested conversion/operation?</td>
-<td>Inspect invalid source values before choosing a rule</td>
-</tr>
-<tr>
-<td>FileNotFoundError</td>
-<td>Which folder is the path relative to?</td>
-<td>Check working folder and documented layout</td>
-</tr>
-<tr>
-<td>ModuleNotFoundError</td>
-<td>Is the package name correct and installed in this kernel?</td>
-<td>Check interpreter and shared requirements</td>
-</tr>
-<tr>
-<td>IndentationError / SyntaxError</td>
-<td>Does Python understand the written structure?</td>
-<td>Check the indicated line and preceding punctuation</td>
-</tr>
-<tr>
-<td>pandas MergeError</td>
-<td>Do join keys satisfy the promised multiplicity?</td>
-<td>Inspect duplicates and the observation definition</td>
-</tr>
-<tr>
-<td>AttributeError</td>
-<td>Does this object support the requested method/field?</td>
-<td>Check its type and official API documentation</td>
-</tr>
-</tbody>
-</table></div>
-
-
-<p>An error message is evidence about what the program could not do, not a complete diagnosis. Do not install an unfamiliar package, overwrite a source file or drop observations simply because a plausible-looking fix was suggested.</p>
-
-</section>
-<section id="names-types-and-keys"><h2>Names, types and keys</h2>
-
-<p>A name belongs to a live kernel; seeing a cell on screen does not mean it has been executed in the current session.</p>
-<span id="2c2aff03"></span>
+<p>Find the last line of your error report, then open that entry. Each example catches its error so this page can finish; in your notebook you also see a longer <strong>traceback</strong> above the last line. Its arrow shows where Python stopped. <em>Example names and values are made up.</em></p>
+<p><a href="#name-error">NameError</a> · <a href="#type-error">TypeError</a> · <a href="#key-error">KeyError</a> · <a href="#index-error">IndexError</a> · <a href="#value-error">ValueError</a> · <a href="#file-not-found">FileNotFoundError</a> · <a href="#module-not-found">ModuleNotFoundError</a> · <a href="#indentation-error">IndentationError and SyntaxError</a> · <a href="#merge-error">MergeError</a> · <a href="#attribute-error">AttributeError</a> · <a href="#wrong-result">No error, but a surprising result</a></p>
+<span id="295549f6"></span>
 
 
 <span id="cb1"></span>
-<span id="cb1-1"></span><span id="cb1-2"></span><span id="cb1-3"></span><span id="cb1-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">try:
-    print(income_not_defined_for_this_example)
+<span id="cb1-1"></span><span id="cb1-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">import pandas as pd
+practice = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;Eastria&quot;], &quot;age_text&quot;: [&quot;34&quot;, &quot;unknown&quot;]})</pre></div>
+
+
+
+
+<p><span id="find-the-right-kind-of-problem"></span><span id="names-types-and-keys"></span></p>
+</section>
+<section id="name-error"><h2>NameError: name is not defined</h2>
+
+<p><strong>Means:</strong> the running session has no value under that name. <strong>Likely causes:</strong> the defining cell did not run, or the spelling or capital letters differ. <strong>Check first:</strong> find where the name is created. <strong>Fix:</strong> run that cell, or correct the spelling. <strong>Verify:</strong> restart and run from the top.</p>
+<span id="f970302e"></span>
+
+
+<span id="cb2"></span>
+<span id="cb2-1"></span><span id="cb2-2"></span><span id="cb2-3"></span><span id="cb2-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2">try:
+    print(income_not_defined_here)
 except NameError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;NameError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-2">Copy code</button></div><pre id="example-2">NameError: name 'income_not_defined_for_this_example' is not defined</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">NameError: name 'income_not_defined_here' is not defined</pre></div>
 
 
 
 
-<p>Define the intended value and run cells in order. An assistant cannot infer the right research variable merely by replacing an unknown name with another one.</p>
-<p>These made-up Northland responses include text that is not automatically a number.</p>
-<span id="0d2193d9"></span>
+
+</section>
+<section id="type-error"><h2>TypeError: unsupported operand or can only concatenate</h2>
+
+<p><strong>Means:</strong> an operation received a type it cannot use. <strong>Likely causes:</strong> a number stored as text, or a function given the wrong kind of input. <strong>Check first:</strong> <code>type(value)</code> or <code>d.dtypes</code>. <strong>Fix:</strong> convert with a stated rule, and count failures. <strong>Verify:</strong> rerun and compare one value by hand.</p>
+<span id="0d7fe150"></span>
 
 
-<span id="cb3"></span>
-<span id="cb3-1"></span><span id="cb3-2"></span><span id="cb3-3"></span><span id="cb3-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">try:
+<span id="cb4"></span>
+<span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">try:
     print(&quot;34&quot; + 1)
 except TypeError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;TypeError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre></div>
 
 
 
 
-<p>Choose a conversion based on the codebook, and count conversion failures. Blindly coercing every unexpected entry to missing can change the analysis sample.</p>
-<p>Inspect a small table’s actual columns before requesting a guessed name.</p>
-<span id="e791f26d"></span>
+
+</section>
+<section id="key-error"><h2>KeyError: ‘name of a column or key’</h2>
+
+<p><strong>Means:</strong> that exact key does not exist. <strong>Likely causes:</strong> different spelling or capitals, or a column that was renamed or never loaded. <strong>Check first:</strong> <code>print(d.columns.tolist())</code>. <strong>Fix:</strong> use the real name after checking the codebook. <strong>Verify:</strong> look at a few rows of the selected column.</p>
+<span id="521280ea"></span>
 
 
-<span id="cb5"></span>
-<span id="cb5-1"></span><span id="cb5-2"></span><span id="cb5-3"></span><span id="cb5-4"></span><span id="cb5-5"></span><span id="cb5-6"></span><span id="cb5-7"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">import pandas as pd
-practice = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;Eastria&quot;], &quot;age_text&quot;: [&quot;34&quot;, &quot;unknown&quot;]})
-try:
+<span id="cb6"></span>
+<span id="cb6-1"></span><span id="cb6-2"></span><span id="cb6-3"></span><span id="cb6-4"></span><span id="cb6-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">try:
     practice[&quot;age&quot;]
 except KeyError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)
-print(&quot;Actual columns:&quot;, practice.columns.tolist())</pre></div>
+    print(f&quot;KeyError: {error}&quot;)
+print(practice.columns.tolist())</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">KeyError: 'age'
-Actual columns: ['economy', 'age_text']</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">KeyError: 'age'
+['economy', 'age_text']</pre></div>
 
 
 
 
-<p>The field is age_text. Renaming it does not convert its contents into ages. The word unknown is a missingness code that needs a stated rule.</p>
+<p><span id="positions-and-invalid-values"></span></p>
 
 </section>
-<section id="positions-and-invalid-values"><h2>Positions and invalid values</h2>
+<section id="index-error"><h2>IndexError: out of range</h2>
 
-<p>A two-row table has positions 0 and 1. A label and a position are different selection concepts.</p>
-<span id="3af9610d"></span>
+<p><strong>Means:</strong> you asked for a position that does not exist. <strong>Likely causes:</strong> counting from 1, or an empty result from an earlier filter. <strong>Check first:</strong> <code>len(...)</code>. <strong>Fix:</strong> positions run from 0 to length − 1. <strong>Verify:</strong> print the length and the selected item.</p>
+<span id="56939680"></span>
 
 
-<span id="cb7"></span>
-<span id="cb7-1"></span><span id="cb7-2"></span><span id="cb7-3"></span><span id="cb7-4"></span><span id="cb7-5"></span><span id="cb7-6"></span><span id="cb7-7"></span><span id="cb7-8"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">try:
+<span id="cb8"></span>
+<span id="cb8-1"></span><span id="cb8-2"></span><span id="cb8-3"></span><span id="cb8-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-8">Copy code</button></div><pre id="example-8">try:
     practice.iloc[2]
 except IndexError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)
-try:
+    print(f&quot;IndexError: {error}&quot;)</pre></div>
+
+
+
+
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">IndexError: single positional indexer is out-of-bounds</pre></div>
+
+
+
+
+
+</section>
+<section id="value-error"><h2>ValueError: invalid literal or could not convert</h2>
+
+<p><strong>Means:</strong> the type is acceptable but this value is not. <strong>Likely causes:</strong> text such as <code>unknown</code>, or a stray space or symbol. <strong>Check first:</strong> list the unusual values. <strong>Fix:</strong> recode with a documented rule, such as <code>pd.to_numeric(..., errors=&quot;coerce&quot;)</code>, and keep the raw column. <strong>Verify:</strong> count the new missing values. See <a href="../topics/missing-values.html">missing values</a>.</p>
+<span id="e62f0a9a"></span>
+
+
+<span id="cb10"></span>
+<span id="cb10-1"></span><span id="cb10-2"></span><span id="cb10-3"></span><span id="cb10-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">try:
     practice[&quot;age_text&quot;].astype(int)
 except ValueError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;ValueError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-8">Copy code</button></div><pre id="example-8">IndexError: single positional indexer is out-of-bounds
-ValueError: invalid literal for int() with base 10: 'unknown'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">ValueError: invalid literal for int() with base 10: 'unknown'</pre></div>
 
 
 
 
-<p>Check length for IndexError. For the conversion error, preserve age_text and use a documented clean field, such as <code>pd.to_numeric</code> with an explicit missingness audit. See <a href="../lessons/02-data/04-missing-types.html">missing values</a>.</p>
+<p><span id="files-and-packages"></span></p>
 
 </section>
-<section id="files-and-packages"><h2>Files and packages</h2>
+<section id="file-not-found"><h2>FileNotFoundError: no such file or directory</h2>
 
-<p>This intentionally absent file demonstrates a path failure without depending on your computer’s private folder names.</p>
-<span id="ff4ae9c0"></span>
+<p><strong>Means:</strong> nothing exists at that path from the current folder. <strong>Likely causes:</strong> the file is elsewhere, or the name differs, for example <code>data.csv.txt</code>. <strong>Check first:</strong> <code>Path.cwd()</code> and the list of files. <strong>Fix:</strong> move the file or correct the path; do not create an empty file. <strong>Verify:</strong> read it and check the row count.</p>
+<span id="325ab91f"></span>
 
 
-<span id="cb9"></span>
-<span id="cb9-1"></span><span id="cb9-2"></span><span id="cb9-3"></span><span id="cb9-4"></span><span id="cb9-5"></span><span id="cb9-6"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">from pathlib import Path
+<span id="cb12"></span>
+<span id="cb12-1"></span><span id="cb12-2"></span><span id="cb12-3"></span><span id="cb12-4"></span><span id="cb12-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">from pathlib import Path
 try:
-    Path(&quot;scratch/intentionally-absent-reference-input.csv&quot;).read_text()
-except FileNotFoundError:
-    print(&quot;FileNotFoundError: check the starting folder and documented input path.&quot;)
-print(&quot;Working folder name:&quot;, Path.cwd().name)</pre></div>
+    Path(&quot;scratch/intentionally-absent.csv&quot;).read_text()
+except FileNotFoundError as error:
+    print(f&quot;FileNotFoundError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">FileNotFoundError: check the starting folder and documented input path.
-Working folder name: python-course-build-zo4c7hby</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">FileNotFoundError: [Errno 2] No such file or directory: 'scratch/intentionally-absent.csv'</pre></div>
 
 
 
 
-<p>Paths on one computer are not universal. The <a href="../lessons/05-workflow/02-folders-paths-scripts.html">portable project</a> anchors inputs to the script location and distinguishes inputs from generated results.</p>
-<p>A deliberately misspelled module demonstrates why checking the name comes before installing anything.</p>
-<span id="f32b7bf2"></span>
+
+</section>
+<section id="module-not-found"><h2>ModuleNotFoundError: No module named</h2>
+
+<p><strong>Means:</strong> this Python cannot find that module. <strong>Likely causes:</strong> a misspelled name, or the package is installed in a different environment. <strong>Check first:</strong> spelling and <code>sys.executable</code>. <strong>Fix:</strong> install the course requirements into the environment your notebook uses. <strong>Verify:</strong> import it again after a restart. See <a href="../lessons/05-workflow/01-local-installation.html">local setup</a>.</p>
+<span id="bd4a0242"></span>
 
 
-<span id="cb11"></span>
-<span id="cb11-1"></span><span id="cb11-2"></span><span id="cb11-3"></span><span id="cb11-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">try:
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><span id="cb14-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">try:
     import pandas_typo_for_this_reference
 except ModuleNotFoundError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;ModuleNotFoundError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">ModuleNotFoundError: No module named 'pandas_typo_for_this_reference'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">ModuleNotFoundError: No module named 'pandas_typo_for_this_reference'</pre></div>
 
 
 
 
-<p>Use the correct package name, the course requirements and the intended notebook kernel. Installing into a different Python environment will not fix the current kernel. See <a href="../lessons/05-workflow/01-local-installation.html">local setup</a>.</p>
+<p><span id="structure-and-join-contracts"></span></p>
 
 </section>
-<section id="structure-and-join-contracts"><h2>Structure and join contracts</h2>
+<section id="indentation-error"><h2>IndentationError and SyntaxError</h2>
 
-<p>Ordinarily an indentation error prevents a cell from starting. This prepared demonstration asks Python to compile a short text string, so we can catch and display that parsing error.</p>
-<span id="1a172969"></span>
+<p><strong>Means:</strong> Python cannot read the structure, so no line of the cell runs. <strong>Likely causes:</strong> a missing indent after a colon, or an unclosed quote or bracket on the line above. <strong>Check first:</strong> the indicated line and the one before it. <strong>Fix:</strong> correct the structure. <strong>Verify:</strong> run the whole cell.</p>
+<p>Because a structure error stops the whole cell, this example asks Python to read a short piece of text as code.</p>
+<span id="cecad33a"></span>
 
 
-<span id="cb13"></span>
-<span id="cb13-1"></span><span id="cb13-2"></span><span id="cb13-3"></span><span id="cb13-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">try:
-    compile(&quot;if True:\nprint('Northland')&quot;, &quot;fictional_example&quot;, &quot;exec&quot;)
+<span id="cb16"></span>
+<span id="cb16-1"></span><span id="cb16-2"></span><span id="cb16-3"></span><span id="cb16-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">try:
+    compile(&quot;if True:\nprint('Northland')&quot;, &quot;example&quot;, &quot;exec&quot;)
 except IndentationError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;IndentationError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">IndentationError: expected an indented block after 'if' statement on line 1 (fictional_example, line 2)</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">IndentationError: expected an indented block after 'if' statement on line 1 (example, line 2)</pre></div>
 
 
 
 
-<p>Indent the body after a colon. An error position can also be caused by an unclosed quote or bracket on the preceding line; inspect the surrounding structure rather than changing random whitespace.</p>
-<p>A duplicated lookup violates a many-to-one join contract even though the economy names look plausible.</p>
-<span id="0390d8d9"></span>
+
+</section>
+<section id="merge-error"><h2>MergeError: Merge keys are not unique</h2>
+
+<p><strong>Means:</strong> the join broke the rule you stated in <code>validate</code>. <strong>Likely causes:</strong> repeated records, or a key that needs a second column such as year. <strong>Check first:</strong> <code>lookup[lookup[&quot;economy&quot;].duplicated(keep=False)]</code>. <strong>Fix:</strong> correct the key with evidence from the source. <strong>Verify:</strong> row count, unique IDs and unmatched rows. See <a href="../topics/duplicate-keys.html">duplicate keys</a>.</p>
+<span id="e32efc2a"></span>
 
 
-<span id="cb15"></span>
-<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><span id="cb15-4"></span><span id="cb15-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">lookup = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;Northland&quot;], &quot;region&quot;: [&quot;North&quot;, &quot;North&quot;]})
+<span id="cb18"></span>
+<span id="cb18-1"></span><span id="cb18-2"></span><span id="cb18-3"></span><span id="cb18-4"></span><span id="cb18-5"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">lookup = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;Northland&quot;], &quot;region&quot;: [&quot;North&quot;, &quot;North&quot;]})
 try:
     practice.merge(lookup, on=&quot;economy&quot;, how=&quot;left&quot;, validate=&quot;many_to_one&quot;)
 except pd.errors.MergeError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;MergeError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
 
 Duplicates in right:
    economy
@@ -857,37 +820,45 @@ Northland ...</pre></div>
 
 
 
-<p>Find why the key repeats and what one row represents. Counting final rows alone can miss a dropped-and-duplicated observation. Read <a href="../lessons/02-data/06-combining.html">safe merges</a> before deciding whether any duplicate should be removed.</p>
 
 </section>
-<section id="code-that-runs-can-still-be-wrong"><h2>Code that runs can still be wrong</h2>
+<section id="attribute-error"><h2>AttributeError: object has no attribute</h2>
 
-<p>A method or result field can sound reasonable and still not exist. Different packages expose different interfaces.</p>
-<span id="5a5ceef1"></span>
+<p><strong>Means:</strong> this object has no method or field with that name. <strong>Likely causes:</strong> an invented or misspelled method, or an object of a different type than you expect. <strong>Check first:</strong> <code>type(obj)</code> and the official documentation. <strong>Fix:</strong> use the documented name. <strong>Verify:</strong> test on a small table with a known answer.</p>
+<span id="d4de5e5a"></span>
 
 
-<span id="cb17"></span>
-<span id="cb17-1"></span><span id="cb17-2"></span><span id="cb17-3"></span><span id="cb17-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">try:
+<span id="cb20"></span>
+<span id="cb20-1"></span><span id="cb20-2"></span><span id="cb20-3"></span><span id="cb20-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-20">Copy code</button></div><pre id="example-20">try:
     practice.average_age_that_was_never_defined()
 except AttributeError as error:
-    print(f&quot;{type(error).__name__}: {error}&quot;)</pre></div>
+    print(f&quot;AttributeError: {error}&quot;)</pre></div>
 
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-18">Copy code</button></div><pre id="example-18">AttributeError: 'DataFrame' object has no attribute 'average_age_that_was_never_defined'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">AttributeError: 'DataFrame' object has no attribute 'average_age_that_was_never_defined'</pre></div>
 
 
 
 
-<p>Check object type and the official documentation. Separately, code can run with the wrong denominator, wrong income units, the wrong year or an unjustified causal claim. There may be no exception for those mistakes. Use known answers, sample/key audits, explicit units and an interpretation review, as in <a href="../lessons/05-workflow/04-checking-ai.html">checking AI assistance</a>.</p>
-<p>For a bug report, provide the lesson title, a small fictional example, the exact error name/message and package versions when relevant. Remove private data, identifiers and credentials. State what you actually ran; never describe a suggested check as a passed test.</p>
+<p><span id="code-that-runs-can-still-be-wrong"></span></p>
+
+</section>
+<section id="wrong-result"><h2>No error, but a surprising result</h2>
+
+<p>Code can run with the wrong year, wrong denominator, wrong unit or an unhandled missing code. <strong>Check:</strong> which rows entered, how many, in what units, and one value by hand. See <a href="../index.html#read">the sample example</a>, <a href="../topics/missing-values.html">missing-value codes</a> and <a href="../lessons/05-workflow/04-checking-ai.html">checking AI assistance</a>.</p>
+
+</section>
+<section id="asking-for-help"><h2>Asking for help</h2>
+
+<p>Give the lesson title, a small made-up example, the exact last line of the error and what you already checked. Remove private data, names, identifiers and passwords.</p>
 
 
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/projects/">Guided projects</a></span><span><small>Next</small><a href="/python/reference/glossary.html">Glossary</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/cheat-sheet.html">Python cheat sheet</a></span><span><small>Next</small><a href="/python/reference/glossary.html">Glossary</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1184,4 +1155,4 @@ g.style.setProperty("--dx", "0px");
   });
 }
 </script>
-</body></html>
+<script type="application/json" id="page-notes">{"root":"../","notes":[{"type":"term","title":"Error name","text":"The word before the colon on the last line. Search for it."},{"type":"think","title":"No error, but the number looks wrong?","text":"Check the sample, the units and missing-value codes."}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>
