@@ -584,6 +584,10 @@ function fill(key, path, entries, pos) {
     }
     const parts = kids(n).map(convert);
     let inner = parts.join("");
+    // Keep the heading inside the Quarto anchor for the exercise loader.
+    // Only top-level lesson sections belong to the kit's contents list.
+    if (key === "python" && tag === "section" && ident)
+      return "<div" + mark + ">" + inner + "</div>";
     if (has(n, "x-actions")) inner = parts.filter((t) => t.trim()).join(" · ");
     if (tag === "li" && has(n.parentNode, "x-list"))
       inner = parts.filter((t) => t.trim()).join(" ");
