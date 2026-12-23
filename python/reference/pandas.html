@@ -610,7 +610,7 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 <section id="load-inspect-and-select"><h2>Load, inspect and select</h2>
 
 <p>The real historical country panel is the same input used throughout the course. Inspect size, column names and types before transforming it.</p>
-<span id="e3e43791"></span>
+<span id="6a174176"></span>
 
 
 <span id="cb1"></span>
@@ -696,7 +696,7 @@ dtype: object
 
 
 <p>Select 2007, check positive GDP and create a named log column. <code>.copy()</code> makes the intended separate analysis table clear.</p>
-<span id="7d2d2351"></span>
+<span id="3f5f6af8"></span>
 
 
 <span id="cb3"></span>
@@ -722,7 +722,7 @@ print(selected.sort_values(&quot;life_exp&quot;, ascending=False).head(3))</pre>
 <section id="clean-with-an-audit"><h2>Clean with an audit</h2>
 
 <p>These are made-up numbers and responses for fictional Northland respondents. Preserve raw age text and wage codes before defining cleaned fields.</p>
-<span id="8fb77d22"></span>
+<span id="d27f4724"></span>
 
 
 <span id="cb5"></span>
@@ -807,7 +807,7 @@ dtype: int64</pre></div>
 
 
 <p>Count countries and mean life expectancy by source region. Group means describe countries equally weighted here.</p>
-<span id="469f484c"></span>
+<span id="5897b075"></span>
 
 
 <span id="cb7"></span>
@@ -838,7 +838,7 @@ Name: count, dtype: int64</pre></div>
 
 <p>All 1704 country-years match a lookup. Key validation and match validation answer different questions. pandas can match null join keys to each other, so investigate missing identifiers before a research join; a successful merge is not an identity audit.</p>
 <p>Reshape life expectancy to one column per year and back, then compare keys and values with the original selection.</p>
-<span id="e7ad32a1"></span>
+<span id="5c1da3cd"></span>
 
 
 <span id="cb9"></span>
