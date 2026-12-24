@@ -20,6 +20,39 @@ with sync_playwright() as pw:
         assert len(ids) == len(set(ids)), name
         print(name, "OK")
 
+    # Practice components: each one leads to its answer, and a typical mistake gets its own explanation.
+    page.set_viewport_size({"width": 390, "height": 900})
+    page.goto((ROOT / "Econ101-Library.html").as_uri())
+    for watch in page.locator("[data-watch]").all():
+        for _ in range(watch.locator(".stack > li").count() - 1):
+            watch.locator(".btn.main").click()
+        assert watch.locator(".btn.main").inner_text() == "Start again"
+    fill = page.locator("[data-fill]")
+    for blanks, message in (
+        (("wage", ">", "20"), "NameError"), (('"Wage"', ">", "20"), "KeyError"), (('"wage"', "=", "20"), "SyntaxError"),
+        (('"wage"', ">", '"20"'), "TypeError"), (('"wage"', ">=", "20"), "sign says something else"), (('"wage"', ">", "20"), "Right."),
+    ):
+        for i, value in enumerate(blanks):
+            fill.locator("input").nth(i).fill(value)
+        fill.locator(".btn.main").click()
+        assert message in fill.locator(".fb").inner_text(), blanks
+    move = page.locator("[data-slide]")
+    move.locator("input").fill("20")
+    assert "Found it" in move.locator(".goal").inner_text()
+    build = page.locator("[data-build]")
+    for order, message in ((("groupby",), "NameError"), (("import", "read_csv", "== -99", "groupby", "print("), "answer is wrong"), (("import", "read_csv", "!= -99", "groupby", "print("), "Right.")):
+        build.get_by_text("Start again").click()
+        for line in order:
+            build.locator(".pool button", has_text=line).click()
+        build.locator(".btn.main").click()
+        assert message in build.locator(".fb").inner_text(), order
+    guess = page.locator("[data-guess]")
+    for value, message in (("21", "what a person would do"), ("-19", "saw it coming")):
+        guess.locator("input").fill(value)
+        guess.locator(".btn.main").click()
+        assert message in guess.locator(".fb").inner_text(), value
+    print("Practice components OK")
+
     # Paste each component into the starter page, on its own.
     page.goto((ROOT / "Econ101-Library.html").as_uri())
     page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async (t) => { window.copied = t; }}})")
@@ -64,6 +97,10 @@ with sync_playwright() as pw:
     assert plain.locator("#links a:visible").count() == 5
     assert plain.locator(".tools button:visible, [data-copy]:visible").count() == 0
     assert plain.locator(".note:visible").count() == 2
+    plain.goto((ROOT / "Econ101-Library.html").as_uri())
+    assert plain.locator(".play .needjs:visible").count() == 0
+    assert plain.locator(".play .nojs:visible").count() == 3
+    assert plain.locator(".play .stack li:visible").count() == plain.locator(".play .stack li").count()
     print("No scripts OK")
 
     # Numbered lesson: a reference in the text must match the section it points to.

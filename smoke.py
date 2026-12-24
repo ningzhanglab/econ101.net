@@ -95,7 +95,7 @@ for path in Path(".").rglob("*.html"):
     if path.parts[0] in {"ai", "python", "github", "markdown", "latex"} and path.name != "404.html":
         rail = html.split('<aside id="rail">', 1)[1].split("</aside>", 1)[0]
         assert '<p class="group">' not in rail, path
-        assert rail.count('<ol class="chapters">') == 1, path
+        assert rail.count('<ol class="chapters plain">') == 1, path
         assert rail.count('<li><a class="go" href=') >= 6, path
         assert rail.count('id="links"') == 1, path
     else:
@@ -137,6 +137,8 @@ with sync_playwright() as pw:
                     assert rows.locator(":scope > :is(b, a.go)").all_text_contents() == groups, name
                     assert rows.locator(":scope > a.go[href]").count() == 6, name
                     assert rows.locator(":scope > b").count() == 1, name
+                    # The seven chapter entries carry no number. Lesson numbers stay.
+                    assert rows.evaluate_all("rs => rs.every(r => getComputedStyle(r, '::before').content === 'none')"), name
                     assert page.locator(rail + " .group a").count() == 0, name
             assert page.locator("#search").is_visible()
             # Previous sits on the left edge of the text, Next on the right edge.

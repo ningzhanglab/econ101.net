@@ -149,7 +149,7 @@ function chapter(key, path, entries, links, title) {
   // Course entries use the kit's chapter list. Only the active chapter
   // contains lessons. The hub keeps its existing single group and page list.
   const course = key !== "hub";
-  if (course) out += '<ol class="chapters">';
+  if (course) out += '<ol class="chapters plain">';
   for (const name of namesFor(key)) {
     const rows = entries.filter(([p]) => group(key, p) === name);
     if (!rows.length || (!course && name !== current)) continue;

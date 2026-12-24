@@ -54,9 +54,9 @@ A push to main or a manual main build runs all checks. Only after success, a sep
 
 In Pages select deploy as the production branch, enable automatic production deployments, leave the root directory and build command blank and serve the repository root (/). The legacy main homepage remains a fallback. Check /start/, /course/, /reference/, /ai/ and /search/ after switching. To refresh the deployment, run Integrated textbook on main. To roll back, restore the previous working deployment in Pages, then revert the source change on main.
 
-## Approved reading design (2.8.3, navigation package 2.9.2)
+## Approved reading design (2.8.3, navigation and practice components 2.10.0)
 
-The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 40 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
+The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 46 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
 
 The homepage uses the kit’s Home page. Its text lives in src/pages/index.astro, in the kit’s markup, and assemble.py puts it into the compiled page. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. No page loads the legacy reader. Do not publish the component gallery as course material.
 
