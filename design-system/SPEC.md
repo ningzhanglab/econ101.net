@@ -26,7 +26,7 @@ Readers are social science students and researchers with no technical background
 | `Econ101-Lesson.html` | Beginner lesson, sections not numbered |
 | `Econ101-Lesson-Numbered.html` | Advanced lesson, sections numbered 4.1.1, 4.1.2 |
 | `Econ101-Home.html` | Home page |
-| `Econ101-Library.html` | All 40 components, each with a Copy HTML button |
+| `Econ101-Library.html` | All 46 components, each with a Copy HTML button |
 
 ### Home page
 
@@ -52,13 +52,14 @@ On a desktop, readers can start without scrolling.
 
 | Level | Example | Treatment |
 |---|---|---|
-| Part | 4 Regression | One item in the contents list. Only the current part is expanded. Other parts link to their first lesson. |
+| Part | Regression | One item in the contents list, without a number. Only the current part is expanded. Other parts link to their first lesson. |
 | Lesson | 4.1 | Its own page. A light gray number comes before the title. |
 | Section | 4.1.1 | `<section>` with an `<h2>`. The number is generated. |
 | Smaller heading | none | `<h3>`. Not numbered, not in the contents list. |
 
 - The contents list has no arrows and nothing to fold. Beginner and advanced pages use the same style.
-- Beginner chapters are numbered 1, 2, 3 in the contents list, and their sections have no numbers. Use 4.1.x for advanced courses and handbooks, which readers cite and search.
+- In a course, the seven chapter entries (Overview to Reference) have no numbers: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
+- A plain list of lessons without parts is numbered 1, 2, 3 in the contents list, and its sections have no numbers. Use 4.1.x for advanced courses and handbooks, which readers cite and search.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
 - To refer to a section in the text, write `{{no:section-id}}`. The build fills in the number.
@@ -158,7 +159,7 @@ The library groups them by purpose. New components go into one of these groups.
 |---|---|
 | In the margin | A term, A whole paragraph, Think first, Common mistake, Side path, A small chart, *A whole section, More practice, Connections* |
 | In the text | Basic text, Definition, Word card, Worked example, Numbered equation, Pinned equation, Warning, Data table, What to remember, *In one line, Objectives, Key takeaways* |
-| To try | Slider, Slider with a chart and text, Read code piece by piece, Write and preview, A question of judgment, Two choices and a number |
+| To try | Slider, Slider with a chart and text, Read code piece by piece, Write and preview, A question of judgment, Two choices and a number, Watch the code run, Watch a loop, Fill in and check, Move one number, Build a program, Guess, then look |
 | To compare | Two versions, A change in a file, Three places, Choose your setup, Two approaches |
 | Data and charts | A wide chart, Who is left in the sample, *A few values* |
 | To look up | Reference entry, Files, Code with the changed step marked, If you get an error, Commands on this page |
@@ -171,6 +172,17 @@ The seven components in italics are optional. A regular lesson usually doesn't n
 - One margin item in a section at most. Use either Think first or Common mistake on a page, not both.
 - One of each on a page at most: Side path, Warning, Definition, What to remember.
 - Anything readers need to get the right answer belongs in the text, not in the margin.
+
+### Practice components
+
+The owner approved five practice components on December 24, 2026: Watch (with a table or a loop), Fill in, Move one number, Build and Guess. They share one frame: the task at the top, the activity, then the feedback.
+
+- **One purpose each.** Watch is for readers who cannot see what a line does. Fill in is for readers who do not know what to type. Move one number is for a relationship. Build is for readers who cannot start with an empty page. Guess is for a result that surprises.
+- **Limits.** They count as "To try" components, so two on a page at most. Use one Fill in or Build on a page at most.
+- **Content.** Each component carries its own content, so a page can use the same one twice. New content needs no change to the script.
+- **Feedback.** It says what happened and why, quotes the message Python gives, and uses a sign as well as a color. Check every quoted message and number by running the code.
+- **Tapping is enough.** Readers can finish every activity without typing.
+- **Without JavaScript and in print,** all steps, the answer or a sentence with the result appear instead.
 
 ### Behavior
 

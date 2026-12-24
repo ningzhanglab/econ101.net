@@ -25,6 +25,7 @@ You can also paste components straight into `Econ101-Starter.html` and save it. 
 
 - Use at most two components from "To try" on a page. Use at most one Side path, one Warning, one Definition and one What to remember.
 - Use at most one margin item in a section. Put anything readers need to get the right answer in the text.
+- For a lesson that teaches code, start with the practice components at the end of “To try”: Watch the code run, Fill in and check, Move one number, Build a program, and Guess, then look. `SPEC.md` says which one suits which problem.
 - Components marked Optional are there when you need them. A regular lesson usually doesn't.
 
 ## Numbered pages (4.1.x)
@@ -33,7 +34,7 @@ Beginner lessons have no section numbers. For advanced courses and handbooks, wh
 
 | Level | Example | Where it goes |
 |---|---|---|
-| Part | 4 Regression | Contents list. Only the current part is expanded |
+| Part | Regression | Contents list, without a number. Only the current part is expanded |
 | Lesson | 4.1 | Its own page, in the title |
 | Section | 4.1.1 | A `<section>` with an `<h2>`. **The number is generated**, so don't type it |
 | Smaller heading | none | An `<h3>`, left out of the contents list |
@@ -51,7 +52,7 @@ Lists, quotations, smaller headings and keys (`<kbd>`) are standard HTML and nee
 - These components can appear only once on a page, because their parts are connected by fixed names: both sliders, Write and preview, Three places, Two versions, and Two choices and a number.
 - A page can have several numbered notes, but each pair needs its own `data-key`.
 - If a page has several sets of options (A question of judgment, Choose your setup, Two approaches), give each set its own `name`. If it has several code samples, give each its own `id` and point `data-copy` to it.
-- To use your own data in a slider, change the numbers in `src/components.js` too.
+- To use your own data in Slider or Slider with a chart and text, change the numbers in `src/components.js` too. The practice components need no such change: edit the list inside the component.
 
 ## Logo
 

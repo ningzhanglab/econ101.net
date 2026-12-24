@@ -293,7 +293,8 @@ h1 .no{margin-right:.18em}
 .numbered main{counter-reset:sec}
 .numbered main>section{counter-increment:sec}
 .numbered main>section>h2::before{content:var(--no) counter(sec);margin-right:.5em;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.chapters.from-zero{counter-reset:c -1}
+.chapters.plain>li{padding-left:0}
+.chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
 .lessons{list-style:none;margin:4px 0 0;padding:0}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
