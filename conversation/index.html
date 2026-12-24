@@ -315,7 +315,8 @@ h1 .no{margin-right:.18em}
 .numbered main{counter-reset:sec}
 .numbered main>section{counter-increment:sec}
 .numbered main>section>h2::before{content:var(--no) counter(sec);margin-right:.5em;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.chapters.from-zero{counter-reset:c -1}
+.chapters.plain>li{padding-left:0}
+.chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
 .lessons{list-style:none;margin:4px 0 0;padding:0}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
@@ -558,6 +559,62 @@ main:not(:has(.reveal[open])) mark.was{background:none;border-left-color:transpa
 .gloss:hover .tip,.gloss:focus-within .tip{display:block}
 .gloss.off .tip{display:none}
 }
+
+/* Practice components: Watch, Fill in, Move one number, Build, Guess. All rules stay inside .play */
+.play{margin:26px 0 24px;font:var(--t-ui)/1.55 var(--sans);padding:0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:var(--body)}
+.play *{box-sizing:border-box}.play p,.play ol,.play ul,.play table,.play pre{margin:0;padding:0}.play li{margin:0;padding:0}.play ol,.play ul{list-style:none}
+.play .hd{padding:18px 24px 16px;border-bottom:1px solid var(--rule);background:var(--soft)}
+.play .kind{font:600 13px/1.4 var(--sans);color:var(--blue)}.play .hd b{display:block;font:600 18px/1.4 var(--sans);color:var(--ink);margin-top:2px}.play .hd p+p{margin-top:4px}
+.play .bd{padding:20px 24px 24px}
+.play .codeb{font:14px/1.6 var(--mono);font-variant-ligatures:none;color:var(--ink);background:var(--soft);border-radius:6px;padding:8px 0}
+.play .codeb>*{display:block;width:100%;min-height:34px;padding:6px 14px 6px 11px;border:0;border-left:3px solid transparent;font:inherit;color:inherit;text-align:left;white-space:pre-wrap}
+.play .codeb button:hover{background:#ebedef}.play .codeb .on,.play .codeb .on:hover{border-left-color:var(--blue);background:var(--pale)}
+.play .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.play .btn{min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:6px;background:var(--surface);color:var(--ink);font:500 var(--t-ui)/1.3 var(--sans)}
+.play .btn:hover{background:var(--soft)}.play .btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}.play .btn.main:hover{background:#124673}
+.play .btn.quiet{border-color:transparent;color:var(--blue);padding:0 10px;background:none}.play .btn.quiet:hover{text-decoration:underline}
+.play .btn[disabled],.play .btn.main[disabled]{color:var(--muted);background:var(--soft);border-color:var(--rule);cursor:default;text-decoration:none}
+.play table{width:100%;min-width:0;font:14px/1.4 var(--sans);border-collapse:collapse;border:0}.play th,.play td{padding:7px 8px;text-align:left}.play th{font:13px/1.4 var(--mono);color:var(--muted)}
+.play tr.gone td{color:var(--muted);text-decoration:line-through}.play tr.hot td{background:var(--pale);color:var(--ink)}.play tr.keep td{background:var(--good-bg);color:var(--ink)}.play tr.drop td{color:var(--muted)}
+.play .fb{margin-top:18px;padding:14px 16px 14px 48px;border-radius:6px;background:var(--soft);position:relative}.play .fb:empty{display:none}
+.play .fb::before{content:"i";position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--muted);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.play .fb.no{background:var(--alert-bg)}.play .fb.no::before{content:"!";background:var(--alert)}.play .fb.yes{background:var(--good-bg)}.play .fb.yes::before{content:"✓";background:var(--good)}
+.play .fb p+p{margin-top:8px}.play .fb p{color:var(--ink)}.play .fb .py,.play .out{display:block;font:13px/1.5 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border-radius:4px;padding:8px 10px;margin-top:4px;color:var(--ink)}
+.play .needs{min-height:0}.play :focus-visible{outline:2px solid var(--blue);outline-offset:2px}.play small.t{display:block;font:13px/1.5 var(--sans);color:var(--muted)}
+html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
+/* Watch */
+.play .duo{display:grid;gap:20px}.play .stack{display:block}.play .stack>li+li{margin-top:20px}.js .play .stack{display:grid}.js .play .stack>li{grid-area:1/1;visibility:hidden;margin:0}.js .play .stack>li.on{visibility:visible}
+.play .stack p{color:var(--ink);margin-bottom:12px}.play .dots{display:flex;gap:4px;flex:1;min-width:110px;margin-left:8px;align-items:center}.play .dots i{height:4px;flex:1;border-radius:2px;background:var(--rule)}.play .dots i.on{background:var(--blue)}.play .dots span{color:var(--muted);margin-left:8px;white-space:nowrap}
+.play .list{display:flex;gap:6px;margin-bottom:14px}.play .list span{font:15px/1 var(--mono);padding:10px 12px;border-radius:6px;background:var(--soft);color:var(--muted)}.play .list .now{background:var(--blue);color:#fff}.play .list .done{text-decoration:line-through}
+.play .vars{display:flex;gap:8px}.play .vars div{flex:0 0 auto;min-width:94px;border:1px solid var(--rule);border-radius:6px;padding:8px 12px}.play .vars small{display:block;font:13px/1.5 var(--mono);color:var(--muted)}.play .vars b{font:600 24px/1.3 var(--sans);color:var(--ink)}.play .vars code{display:block;font:600 15px/31px var(--mono);white-space:nowrap;background:none;border:0;padding:0}.play .vars .hot{border-color:var(--blue);background:var(--pale)}
+/* Fill in */
+.play .fill{font:16px/1 var(--mono);font-variant-ligatures:none;color:var(--ink);display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 4px;margin-top:18px}.play .fill>span{padding-bottom:14px}
+.play .slot small{display:block;font:13px/1.4 var(--sans);color:var(--muted);margin-bottom:4px}.play .slot input{font:16px/1.2 var(--mono);font-variant-ligatures:none;color:var(--ink);height:44px;width:104px;border:1px solid var(--field);border-radius:6px;background:var(--surface);padding:0 7px}.play .slot.s input{width:64px}
+.play .slot.cur input{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.play .slot.bad input{border-color:var(--alert);box-shadow:inset 0 0 0 1px var(--alert);background:var(--alert-bg)}.play .slot.good input{border-color:var(--good);background:var(--good-bg)}
+.play .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}.play .chips small{color:var(--muted);font:14px/1.4 var(--sans);width:100%}.play .chip{min-height:44px;min-width:44px;padding:0 14px;text-align:center;border:1px solid var(--rule);border-radius:22px;background:var(--soft);color:var(--ink);font:15px/1 var(--mono);font-variant-ligatures:none}.play .chip:hover{border-color:var(--field)}
+/* Move one number */
+.play .read{display:flex;align-items:center;gap:8px;font:var(--t-ui)/1.4 var(--sans);color:var(--muted)}.play .read b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.play .read .va{min-width:32px}.play .read .r{margin-left:auto}
+.play .chart{height:270px}.play .chart svg{display:block;width:100%;height:100%;font:13px var(--sans)}
+.play[data-slide] input{display:block;margin:0 0 4px 27px;width:calc(100% - 28px);height:44px}
+.play[data-slide] input::-webkit-slider-runnable-track{height:4px}.play[data-slide] input::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border:0;background:var(--ink);box-shadow:0 0 0 3px #fff}
+.play[data-slide] input::-moz-range-track,.play[data-slide] input::-moz-range-progress{height:4px}.play[data-slide] input::-moz-range-thumb{width:18px;height:18px;border:0;box-shadow:0 0 0 3px #fff}
+.play[data-slide] input:focus-visible{outline:none}.play[data-slide] input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}.play[data-slide] input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.play .tell{display:grid;margin-top:12px;color:var(--ink)}.play .tell>*{grid-area:1/1}.play .tell .ghost{visibility:hidden}
+.play .goal{margin-top:12px;color:var(--ink)}.play .goal.done{color:var(--good)}
+/* Build */
+.play .slots{display:grid;gap:8px;counter-reset:l}.play .slots li{counter-increment:l;display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 6px;align-items:center}.play .slots li::before{content:counter(l);grid-row:1/3;color:var(--muted);font:600 14px/1 var(--sans)}.play .slots small{color:var(--muted);font:13px/1.4 var(--sans);grid-column:2}.play .slots small:empty{display:none}
+.play .pick{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--field);border-radius:6px;background:var(--surface);color:var(--ink);font:13.5px/1.45 var(--mono);font-variant-ligatures:none;text-align:left;grid-column:2}.play .pick:hover{background:var(--soft)}
+.play .pick.empty{border-style:dashed;border-color:var(--field);color:var(--muted);font-family:var(--sans);background:none}.play .pick.cur{border:2px solid var(--blue);background:var(--pale)}.play .pick.bad{border:2px solid var(--alert);background:var(--alert-bg)}.play .pick.good{border-color:var(--good);background:var(--good-bg)}
+.play .poolh{margin:20px 0 8px;font:600 14px/1.4 var(--sans);color:var(--ink)}.play .pool{display:grid;gap:8px}.play .pool .pick{background:var(--soft);border-color:var(--rule)}.play .pool .pick:hover{border-color:var(--field)}
+/* Guess */
+.play .codeb+.needjs{margin-top:18px}
+.play .gv{font:500 34px/1.2 var(--book);color:var(--ink);letter-spacing:-.02em}.play .axis{position:relative;height:24px;margin:0 11px}.play .axis span{position:absolute;transform:translateX(-50%);font:13px/1.5 var(--sans);color:var(--muted)}
+.play .cmp{position:relative;height:78px;margin:8px 11px 0}.play .cmp[hidden]{display:none}.play .cmp i{position:absolute;top:36px;height:4px;background:var(--alert);opacity:.35}.play .cmp div{position:absolute;top:28px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff;background:var(--ink)}.play .cmp div.p{background:var(--blue)}
+.play .cmp b{position:absolute;left:50%;transform:translateX(-50%);bottom:19px;white-space:nowrap;font:600 13px/1.4 var(--sans);color:var(--ink)}.play .cmp .p b{bottom:auto;top:19px;color:var(--blue)}
+.play .calc{display:grid;gap:8px;margin-top:16px}.js .play .calc:not(.on){display:none}.play .calc li{border:1px solid var(--rule);border-radius:6px;padding:12px 14px}.play .calc code{color:var(--ink)}.play .calc small{display:block;font:13px/1.5 var(--sans);color:var(--muted)}
+@media(min-width:860px){.play .duo{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.play .duo.wide{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.play .codeb{align-self:start;font-size:13px}.play .codeb>*{padding-right:6px}.play .calc{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:859px){.play .fill>span:first-child{flex-basis:100%;padding-bottom:0}.play .gv{font-size:30px}.play .hd{padding:16px 16px 14px}.play .bd{padding:16px}.play .codeb{font-size:13px}.play .dots{flex-basis:100%;margin:4px 0 0}.play .chart{height:240px}.play .btn{padding:0 14px}.play .pick{font-size:13px;padding-inline:10px}}
+@media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
 <body id="top">
@@ -888,6 +945,113 @@ g.style.setProperty("--dx", "0px");
     g.addEventListener("focusin", show);
     g.onkeydown = (e) => { if (e.key === "Escape") g.classList.add("off"); };
   });
+}
+// Practice components: Watch, Fill in, Move one number, Build, Guess
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el("button",c,x);b.type="button";b.onclick=f;return b};
+// Text only: whatever a reader types is shown as text and never becomes part of the page
+const rich=(p,s)=>{String(s).split("`").forEach((x,i)=>p.append(i%2?el("code","",x):x));return p};
+function tell(box,kind,head,text,py){box.className="fb "+kind;box.replaceChildren();if(!head)return;const p=el("p");p.append(el("b","",head)," ");rich(p,text||"");box.append(p);
+ if(py){const q=el("p","","Python would say:");q.append(el("span","py",py));box.append(q)}}
+const conf=w=>JSON.parse($("script",w).textContent);
+// a long line of code may break after a bracket, a dot or a sign, never inside a word
+const code=(b,s)=>{s.split(/(?<=[(\[=])/).forEach((x,i)=>{if(i)b.append(el("wbr"));b.append(x)});return b};
+
+// Watch
+$$("[data-watch]").forEach(w=>{const li=$$(".stack>li",w),cs=$$(".codeb button",w),[b,n]=$$(".btns .btn",w),dots=$(".dots",w),go=n.textContent;let k=0;
+ const bars=li.map(()=>{const i=el("i");dots.append(i);return i}),c=el("span");dots.append(c);
+ const show=()=>{li.forEach((x,i)=>x.classList.toggle("on",i===k));cs.forEach((x,i)=>{const on=i==li[k].dataset.line;x.classList.toggle("on",on);on?x.setAttribute("aria-current","step"):x.removeAttribute("aria-current")});
+  bars.forEach((x,i)=>x.classList.toggle("on",i<=k));c.textContent=k+1+" of "+li.length;b.disabled=!k;n.textContent=k===li.length-1?"Start again":go;$(".sr",w).textContent=$("p",li[k]).textContent};
+ b.onclick=()=>{k--;show();if(!k)n.focus()};n.onclick=()=>{k=(k+1)%li.length;show()};
+ cs.forEach((x,i)=>x.onclick=()=>{k=li.findIndex(l=>l.dataset.line==i);show()});show()});
+
+// Fill in. A new question needs only a table, a column, a sign, a value and a hint.
+$$("[data-fill]").forEach(w=>{const Q=conf(w),names=$$("th",w).map(x=>x.textContent),rows=$$("tbody tr",w),val=x=>/^-?\d+(\.\d+)?$/.test(x)?+x:x,data=rows.map(r=>[...r.cells].map(c=>val(c.textContent)));
+ const ins=$$(".slot input",w),slots=$$(".slot",w),fb=$(".fb",w),chips=$(".chips",w),[go,hint,next]=$$(".btns .btn",w),what=["a column","a sign","a value"];let q=0;
+ const clear=()=>{slots.forEach(s=>s.classList.remove("bad","good"));rows.forEach(r=>r.className="");tell(fb,"")};
+ function pick(i){slots.forEach((s,j)=>s.classList.toggle("cur",i===j));chips.replaceChildren(el("small","","Type "+what[i]+", or choose one:"));
+  Q[q].chips[i].forEach(c=>chips.append(btn("chip",c,()=>{ins[i].value=c;clear();const e=ins.findIndex(x=>!x.value);if(e>=0){pick(e);$(".chip",chips).focus({preventScroll:true})}else go.focus({preventScroll:true})})))}
+ // The blanks are as wide as the longest choice.
+ ins.forEach((x,i)=>{x.style.width=`max(${i?46:104}px,${Math.max(...Q.flatMap(t=>t.chips[i]).map(c=>c.length))}ch + 17px)`});
+ function load(){$(".hd b",w).textContent=Q[q].task;ins.forEach(x=>x.value="");hint.textContent="Give me a hint";hint.hidden=false;clear();pick(0);next.hidden=true}
+ function check(){const t=Q[q],text=typeof t.val==="string";let curly=false;const [A,O,V]=ins.map(x=>{const s=x.value.trim();if(/[“”‘’]/.test(s))curly=true;return s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'")});clear();
+  const bad=(i,h,m,py)=>{pick(i);slots[i].classList.add("bad");tell(fb,"no",h,m,py)},e=[A,O,V].findIndex(x=>!x);if(e>=0)return bad(e,"One blank is still empty.","It needs "+what[e]+".");
+  const isWord=s=>/^[A-Za-z_]\w*$/.test(s),quoted=s=>s.match(/^(["'])([^"']*)\1$/),signs={">":["more than",(x,n)=>x>n],">=":["at least",(x,n)=>x>=n],"<":["less than",(x,n)=>x<n],"<=":["at most",(x,n)=>x<=n],"==":["exactly",(x,n)=>x===n],"!=":["anything except",(x,n)=>x!==n]};
+  const m=quoted(A),str=quoted(V),num=/^-?\d+(\.\d+)?$/.test(V);
+  // Mistakes that stop Python from reading the line come first, as they do in Python.
+  if(!m&&!isWord(A))return bad(0,"Python cannot read this blank.",/["']/.test(A)?"A quote is missing. Put one at each end.":"A column name goes here, in quotes.","SyntaxError");
+  if(O==="=")return bad(1,"One equals sign does not compare.","`=` stores a value. Use a comparison sign, such as `>` or `==`.","SyntaxError: cannot assign to subscript here. Maybe you meant '==' instead of '='?");
+  if(O==="=>"||O==="=<")return bad(1,"The two signs are in the wrong order.","The equals sign comes second: `"+O[1]+"=`.","SyntaxError: invalid syntax");
+  if(!signs[O])return bad(1,"This is not a comparison sign.","Use `>`, `<`, `>=`, `<=`, `==` or `!=`.");
+  if(!num&&!str&&!isWord(V))return bad(2,/["']/.test(V)?"A quote is missing.":text?"Python cannot read this blank.":"Write only the number.",/["']/.test(V)?"Put one at each end.":text?"Text from the data goes here, in quotes.":"No dollar sign, no unit and no comma.","SyntaxError");
+  if(!m)return bad(0,"The quotes are missing.","`"+A+"` is a name from the table, so it needs quotes. Without them, Python looks for something you made earlier.","NameError: name '"+A+"' is not defined");
+  const ci=names.indexOf(m[2]);
+  if(ci<0){const near=names.find(c=>{const s=m[2].trim().toLowerCase();return s===c||s===c+"s"||s+"s"===c});return bad(0,"The table has no column with this name.",near?"Almost. It must match exactly: `"+near+"`.":"Look at the first row of the table and copy a name from there.","KeyError: '"+m[2]+"'")}
+  if(!num&&!str)return bad(2,text?"The quotes are missing.":"Python does not know this word.",text?"`"+V+"` is text from the data, so it needs quotes. Without them, Python looks for something you made earlier.":"A number goes here, without quotes.","NameError: name '"+V+"' is not defined");
+  const numbers=typeof data[0][ci]==="number",order=/[<>]/.test(O);
+  if(numbers&&str&&(order||names[ci]===t.col))return bad(2,"Numbers do not take quotes.","With quotes, `"+V+"` is a piece of text, and the column holds numbers.",order?"TypeError: Invalid comparison between dtype=int64 and str":"");
+  if(!numbers&&num&&order)return bad(names[ci]===t.col?1:0,"This column holds text, not numbers.",names[ci]===t.col?"“More than” makes no sense here. Which sign means “exactly this”?":"You cannot ask whether a word is larger than a number. Which column fits the question?","TypeError: '"+O+"' not supported between instances of 'str' and 'int'");
+  const v=num?+V:str[2],keep=data.map(r=>signs[O][1](r[ci],v)),who=data.filter((r,i)=>keep[i]).map(r=>r[0]),got=who.length?"It keeps "+who.join(", ")+".":"It keeps nobody.";
+  rows.forEach((r,i)=>r.className=keep[i]?"keep":"drop");
+  if(names[ci]!==t.col)return bad(0,"It runs, but it answers another question.",got+" You compared `"+names[ci]+"`. Which column is the question about?");
+  if(v!==t.val)return bad(2,text?"It runs, but this is another text.":"It runs, but with another limit.",got+(text?num?" The column holds text, so this value needs to be text too.":" The text must match exactly, also in small and capital letters.":" Read the number in the question again."));
+  if(O!==t.op)return bad(1,"It runs, but the sign says something else.",got+" `"+O+"` means “"+signs[O][0]+" "+v+"”. "+t.edge);
+  slots.forEach(s=>{s.classList.remove("cur");s.classList.add("good")});chips.replaceChildren();hint.hidden=true;next.hidden=q===Q.length-1;
+  tell(fb,"yes","Right.",got+" "+t.yes+(curly?" One warning: your keyboard typed curly quotes. Python needs straight ones.":""))}
+ $("form",w).onsubmit=e=>{e.preventDefault();check()};
+ hint.onclick=()=>{const t=Q[q];if(hint.textContent==="Show the answer"){['"'+t.col+'"',t.op,typeof t.val==="string"?'"'+t.val+'"':String(t.val)].forEach((x,i)=>ins[i].value=x);return check()}clear();tell(fb,"","A hint.",t.hint);hint.textContent="Show the answer"};
+ next.onclick=()=>{q++;load();ins[0].focus({preventScroll:true})};
+ ins.forEach((x,i)=>{x.addEventListener("focus",()=>pick(i));x.oninput=()=>{clear();hint.hidden=false}});load()});
+
+// Move one number. Everything shown comes from the data beside it.
+$$("[data-slide]").forEach(w=>{const D=conf(w),r=$("input",w),box=$(".chart",w),[va,vb]=$$(".read b",w),say=$(".tell span:last-child",w),goal=$(".goal",w);let won=false;
+ $(".ghost",w).textContent=D.say.reduce((a,b)=>b.length>a.length?b:a);
+ const NS="http://www.w3.org/2000/svg",s=(t,o,x)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(x!=null)e.textContent=x;return e};
+ function draw(){const W=box.clientWidth,H=box.clientHeight,L=36,R=W-10,T=22,B=H-40,X=x=>L+(x-D.x[0])/(D.x.at(-1)-D.x[0])*(R-L),Y=y=>B-y/D.top*(B-T),i=+r.value;
+  const g=s("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":D.alt});
+  g.append(s("text",{x:0,y:10,fill:"#586572"},D.ylabel));
+  D.yt.forEach(y=>g.append(s("line",{x1:L,x2:R,y1:Y(y),y2:Y(y),stroke:"#dfe4e8"}),s("text",{x:L-14,y:Y(y)+4,"text-anchor":"end",fill:"#586572"},y)));
+  D.xt.forEach(x=>g.append(s("text",{x:X(x),y:B+20,"text-anchor":x===D.x.at(-1)?"end":"middle",fill:"#586572"},x)));g.append(s("text",{x:(L+R)/2,y:B+37,"text-anchor":"middle",fill:"#586572"},D.xlabel));
+  g.append(s("line",{x1:X(D.x[i]),x2:X(D.x[i]),y1:T,y2:B,stroke:"#7b8894","stroke-dasharray":"2 4"}));
+  D.lines.forEach(l=>{const pts=a=>a.map((y,j)=>X(D.x[j])+","+Y(y)).join(" ");if(l.grow)g.append(s("polyline",{points:pts(l.y),fill:"none",stroke:"#c5ced6","stroke-width":2}));
+   g.append(s("polyline",{points:pts(l.grow?l.y.slice(0,i+1):l.y),fill:"none",stroke:l.color,"stroke-width":2.5,"stroke-dasharray":l.dash||"none"}));if(l.name)g.append(s("text",{x:X(l.at[0]),y:Y(l.at[1]),fill:l.color,"font-weight":600},l.name))});
+  const a=Y(D.lines[0].y[i]),b=Y(D.lines[1].y[i]);if(Math.abs(a-b)>1)g.append(s("line",{x1:X(D.x[i]),x2:X(D.x[i]),y1:a,y2:b,stroke:"#9c420c","stroke-width":5}));
+  D.lines.filter(l=>l.dot).forEach(l=>g.append(s("circle",{cx:X(D.x[i]),cy:Y(l.y[i]),r:7,fill:l.color,stroke:"#fff","stroke-width":2.5})));
+  box.replaceChildren(g);va.textContent=D.a[i];vb.textContent=D.b[i];const hit=i>=D.goal.at&&i<=D.goal.at+(D.goal.near||0);vb.style.color=hit?"var(--good)":"";say.textContent=D.say[i];r.setAttribute("aria-valuetext",D.a[i]+". "+D.say[i]);r.style.setProperty("--p",i/r.max*100+"%");
+  if(hit&&!won&&moved){won=true;goal.classList.add("done");goal.replaceChildren(el("b","","✓ Found it. "),D.goal.done)}}
+ let moved=false;r.oninput=()=>{moved=true;draw()};new ResizeObserver(draw).observe(box);draw()});
+
+// Build. Each line says what it makes and what it needs; the messages follow from that.
+$$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),pool=$(".pool",w),fb=$(".fb",w),[go,hint,again]=$$(".btns .btn",w);let P,cur,plan=false,mark;
+ function draw(focus){sl.replaceChildren();pool.replaceChildren();
+  for(let i=0;i<N;i++){const li=el("li"),k=P[i];li.append(el("small","",plan?D.plan[i]:""));let b;
+   if(k==null){b=btn("pick empty"+(i===cur?" cur":""),i===cur?"Choose a line below":"Empty",()=>{cur=i;draw("s"+i)});b.setAttribute("aria-label",`Line ${i+1}, empty`)}
+   else{b=btn("pick "+(mark&&mark.i===i?"bad":mark&&mark.ok?"good":""),null,()=>{P[i]=null;cur=i;mark=null;tell(fb,"");draw("s"+i)});code(b,D.lines[k].code);b.setAttribute("aria-label",`Line ${i+1}: ${D.lines[k].code}. Take it out`)}
+   b.dataset.f="s"+i;li.append(b);sl.append(li)}
+  D.start.filter(k=>!P.includes(k)).forEach(k=>{const li=el("li"),b=btn("pick",null,()=>{if(cur<0)return;P[cur]=k;mark=null;tell(fb,"");cur=P.findIndex(x=>x==null);draw(cur<0?"go":"p")});code(b,D.lines[k].code);b.disabled=cur<0;b.dataset.f="p";li.append(b);pool.append(li)});
+  $(".poolh",w).textContent=cur<0?"Left over. To swap a line, select it above.":"Lines to choose from";go.disabled=P.every(x=>x==null);
+  if(focus==="go")go.focus({preventScroll:true});else if(focus){const t=$(`[data-f="${focus}"]`,w);t&&t.focus({preventScroll:true})}}
+ const reset=()=>{P=Array(N).fill(null);cur=0;mark=null;tell(fb,"")};
+ go.onclick=()=>{const have={},flaw={};let e=null;
+  for(let i=0;i<N&&!e;i++){const L=D.lines[P[i]];if(!L){if(P.slice(i).some(x=>x!=null)||i<N)e={i,gap:1};break}
+   if(L.needs&&!have[L.needs]){e={i,L};break}if(L.makes)have[L.makes]=1;if(L.flaw)flaw[L.makes]=L.flaw;else if(L.makes)flaw[L.makes]=flaw[L.needs]}
+  if(e&&e.L){mark={i:e.i};draw();return tell(fb,"no",`Line ${e.i+1} runs too early.`,`It uses \`${e.L.needs}\`, but no line above has made it yet.`,`NameError: name '${e.L.needs}' is not defined`)}
+  if(e){mark=null;cur=e.i;draw();return tell(fb,"",e.i?"These lines can run.":"The first line is empty.",e.i?`Now line ${e.i+1} is empty. What does line ${e.i+1} have to do?`:"What does Python need before anything else?")}
+  const f=flaw[D.lines[P[N-1]].needs];if(f){const i=P.findIndex(k=>D.lines[k].flaw);mark={i};draw();return tell(fb,"no","It runs, but the answer is wrong.",f)}
+  mark={ok:1};draw();tell(fb,"yes","Right. This program prints:","");fb.append(el("span","out",D.prints));fb.append(rich(el("p"),D.yes))};
+ hint.onclick=()=>{plan=!plan;hint.textContent=plan?"Hide the plan":"Show the plan";draw()};again.onclick=()=>{reset();draw("s0")};reset();draw()});
+
+// Guess
+$$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=$(".cmp",w),calc=$(".calc",w),fb=$(".fb",w),[go,skip]=$$(".btns .btn",w),m=x=>String(x).replace("-","−"),at=x=>(x-r.min)/(r.max-r.min)*100+"%";
+ const hide=()=>{cmp.hidden=true;calc.classList.remove("on");tell(fb,"")};
+ r.oninput=()=>{gv.textContent=m(r.value);go.disabled=false;r.style.setProperty("--p",at(r.value));hide()};
+ function look(g){hide();cmp.replaceChildren();cmp.hidden=false;calc.classList.add("on");const mark=(x,c,t)=>{const d=el("div",c);d.style.left=at(x);d.append(el("b","",t));cmp.append(d)};
+  if(g!==null){const i=el("i");i.style.left=at(Math.min(g,D.answer));i.style.width=Math.abs(g-D.answer)/(r.max-r.min)*100+"%";cmp.append(i)}mark(D.answer,"p","Python: "+m(D.answer));if(g!==null)mark(g,"","You: "+m(g));
+  if(g===null)return tell(fb,"",`The answer is ${m(D.answer)}.`,D.none);if(g===D.answer)return tell(fb,"yes","You saw it coming.",D.right);
+  const c=D.cases[g];if(c)return tell(fb,"no",c[0],c[1]);const d=Math.abs(g-D.answer);tell(fb,d<=5?"yes":"no",d<=5?"Very close.":`You are ${d} away.`,D.none)}
+ go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
 <script defer src="/exercises.js"></script></body></html>
