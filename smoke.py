@@ -175,7 +175,7 @@ with sync_playwright() as pw:
         page.locator(".quiz input").first.check()
         assert page.locator(".quiz p:visible").count() == 1
         page.fill("#slips", "21")
-        assert page.inner_text("#slipm") == "$11.64"
+        assert page.inner_text("[data-show=mean]") == "$11.64"
         page.goto(base + "read/")
         page.select_option("figure select", label="2002")
         assert page.locator('g[data-year="2002"] circle:visible').count() == 142

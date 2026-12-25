@@ -1,4 +1,4 @@
-# Econ101 Template Kit 2.8.2
+# Econ101 Template Kit 2.12.0
 
 Double-click any of the five HTML files to open it. You don't need to install anything or be online.
 
@@ -25,7 +25,8 @@ You can also paste components straight into `Econ101-Starter.html` and save it. 
 
 - Use at most two components from "To try" on a page. Use at most one Side path, one Warning, one Definition and one What to remember.
 - Use at most one margin item in a section. Put anything readers need to get the right answer in the text.
-- For a lesson that teaches code, start with the practice components at the end of “To try”: Watch the code run, Fill in and check, Move one number, Build a program, and Guess, then look. `SPEC.md` says which one suits which problem.
+- Every component works for every tool: Python, LaTeX, Markdown, GitHub and AI. Put `data-tool="LaTeX"`, for example, on a practice component, and it names the tool in its feedback.
+- For a lesson that teaches code, start with the practice components at the end of “To try”: Watch the code run, Fill in and check, Fill in any line, Move one number, Build a program, and Guess, then look. `SPEC.md` says which one suits which problem.
 - Components marked Optional are there when you need them. A regular lesson usually doesn't.
 
 ## Numbered pages (4.1.x)
@@ -49,10 +50,11 @@ Lists, quotations, smaller headings and keys (`<kbd>`) are standard HTML and nee
 
 ## When you paste
 
-- These components can appear only once on a page, because their parts are connected by fixed names: both sliders, Write and preview, Three places, Two versions, and Two choices and a number.
+- These components can appear only once on a page: Two versions, and Two choices and a number.
+- If a page has several sliders or previews, give each one its own `id` and use it in the label. If it has Three places twice, give each set of options its own `name`.
 - A page can have several numbered notes, but each pair needs its own `data-key`.
 - If a page has several sets of options (A question of judgment, Choose your setup, Two approaches), give each set its own `name`. If it has several code samples, give each its own `id` and point `data-copy` to it.
-- To use your own data in Slider or Slider with a chart and text, change the numbers in `src/components.js` too. The practice components need no such change: edit the list inside the component.
+- To use your own content, edit the list inside the component. No component needs a change in `src/components.js`. `SPEC.md` says what each list can hold.
 
 ## Logo
 

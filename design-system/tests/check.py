@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         for _ in range(watch.locator(".stack > li").count() - 1):
             watch.locator(".btn.main").click()
         assert watch.locator(".btn.main").inner_text() == "Start again"
-    fill = page.locator("[data-fill]")
+    fill = page.locator("[data-fill]").first
     for blanks, message in (
         (("wage", ">", "20"), "NameError"), (('"Wage"', ">", "20"), "KeyError"), (('"wage"', "=", "20"), "SyntaxError"),
         (('"wage"', ">", '"20"'), "TypeError"), (('"wage"', ">=", "20"), "sign says something else"), (('"wage"', ">", "20"), "Right."),
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     move.locator("input").fill("20")
     assert "Found it" in move.locator(".goal").inner_text()
     build = page.locator("[data-build]")
-    for order, message in ((("groupby",), "NameError"), (("import", "read_csv", "== -99", "groupby", "print("), "answer is wrong"), (("import", "read_csv", "!= -99", "groupby", "print("), "Right.")):
+    for order, message in ((("groupby",), "NameError"), (("import", "read_csv", "== -99", "groupby", "print("), "result is wrong"), (("import", "read_csv", "!= -99", "groupby", "print("), "Right.")):
         build.get_by_text("Start again").click()
         for line in order:
             build.locator(".pool button", has_text=line).click()
@@ -51,7 +51,28 @@ with sync_playwright() as pw:
         guess.locator("input").fill(value)
         guess.locator(".btn.main").click()
         assert message in guess.locator(".fb").inner_text(), value
+    blanks = page.locator("[data-fill]").nth(1)
+    for values, message in ((("tabular", ""), "This makes a table."), (("equation", "figure"), "Not this one."), (("equation", "equation"), "Right.")):
+        for i, value in enumerate(values):
+            blanks.locator("input").nth(i).fill(value)
+        blanks.locator(".btn.main").click()
+        assert message in blanks.locator(".fb").inner_text(), values
+    slides = page.locator("[data-follow]")
+    slides.nth(0).locator("input").fill("21")
+    assert "$11.64" in slides.nth(0).inner_text() and "21 of them codes" in slides.nth(0).inner_text()
+    slides.nth(1).locator("input").fill("60")
+    assert "the average of all six is $26.67" in slides.nth(1).inner_text()
+    places = page.locator("[data-places]")
+    places.get_by_text("Pushed").click()
+    assert places.locator(".st.on").count() == 3
+    page.locator("[data-preview] textarea").fill("# One\n- **two**")
+    assert page.locator("[data-out] h4").inner_text() == "One" and page.locator("[data-out] strong").count() == 1
     print("Practice components OK")
+
+    # The shared script belongs to no tool: without data-tool, no component names one.
+    script = (ROOT / "src/components.js").read_text(encoding="utf-8")
+    for line in script.splitlines():
+        assert line.strip().startswith("//") or not any(t in line for t in ("Python", "LaTeX", "GitHub")), line
 
     # Paste each component into the starter page, on its own.
     page.goto((ROOT / "Econ101-Library.html").as_uri())
@@ -99,7 +120,7 @@ with sync_playwright() as pw:
     assert plain.locator(".note:visible").count() == 2
     plain.goto((ROOT / "Econ101-Library.html").as_uri())
     assert plain.locator(".play .needjs:visible").count() == 0
-    assert plain.locator(".play .nojs:visible").count() == 3
+    assert plain.locator(".play .nojs:visible").count() == 4
     assert plain.locator(".play .stack li:visible").count() == plain.locator(".play .stack li").count()
     print("No scripts OK")
 

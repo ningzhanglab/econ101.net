@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.8.2, December 21, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.12.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -159,7 +159,7 @@ The library groups them by purpose. New components go into one of these groups.
 |---|---|
 | In the margin | A term, A whole paragraph, Think first, Common mistake, Side path, A small chart, *A whole section, More practice, Connections* |
 | In the text | Basic text, Definition, Word card, Worked example, Numbered equation, Pinned equation, Warning, Data table, What to remember, *In one line, Objectives, Key takeaways* |
-| To try | Slider, Slider with a chart and text, Read code piece by piece, Write and preview, A question of judgment, Two choices and a number, Watch the code run, Watch a loop, Fill in and check, Move one number, Build a program, Guess, then look |
+| To try | Slider, Slider with a chart and text, Read code piece by piece, Write and preview, A question of judgment, Two choices and a number, Watch the code run, Watch a loop, Fill in and check, Fill in any line, Move one number, Build a program, Guess, then look |
 | To compare | Two versions, A change in a file, Three places, Choose your setup, Two approaches |
 | Data and charts | A wide chart, Who is left in the sample, *A few values* |
 | To look up | Reference entry, Files, Code with the changed step marked, If you get an error, Commands on this page |
@@ -179,10 +179,20 @@ The owner approved five practice components on December 24, 2026: Watch (with a 
 
 - **One purpose each.** Watch is for readers who cannot see what a line does. Fill in is for readers who do not know what to type. Move one number is for a relationship. Build is for readers who cannot start with an empty page. Guess is for a result that surprises.
 - **Limits.** They count as "To try" components, so two on a page at most. Use one Fill in or Build on a page at most.
-- **Content.** Each component carries its own content, so a page can use the same one twice. New content needs no change to the script.
-- **Feedback.** It says what happened and why, quotes the message Python gives, and uses a sign as well as a color. Check every quoted message and number by running the code.
+- **Any tool.** On December 24, 2026 the owner decided that every component is general and belongs to no single tool. All of them work for Python, LaTeX, Markdown, GitHub and AI lessons. Name the tool with `data-tool="LaTeX"` on the component; without it, the wording is neutral. Never write a tool's name into the shared script.
+- **Content.** Each component carries its own content, so a page can use the same one twice. New content needs no change to the script. The table below lists what the content can say.
+- **Feedback.** It says what happened and why, quotes the message the tool gives, and uses a sign as well as a color. Check every quoted message and number by running the code.
 - **Tapping is enough.** Readers can finish every activity without typing.
 - **Without JavaScript and in print,** all steps, the answer or a sentence with the result appear instead.
+
+| Component | What the list inside can hold |
+|---|---|
+| Fill in, any line | For each question: `task`, `hint`, `yes`, optional `prints`, and `blanks`. Each blank has `what`, `answer`, `chips`, and optionally `also` (other right answers), `hint`, and `wrong`: for each typical mistake a heading, an explanation and, if there is one, the message |
+| Fill in, choosing rows | `col`, `op`, `val`, `chips`, `edge`. The table and the explanations use Python's rules for quotes and signs |
+| Build | `lines` with `code`, `makes`, `needs`, `closes`, `flaw` and `early` (an explanation of its own, and a message). `needs` and `makes` can be lists. `plan`, `start`, `prints` and `yes`. Optional `first`, `done` and `message`, where `{name}` is the missing part |
+| Guess | `answer`, `none`, `right`, `cases`, and optionally `close`: how far away still counts as very close |
+| Both sliders | `show` and `move`: one entry for each position, used by `data-show` and `data-move`. Optional `bad` |
+| Three places | `text` and `on`: one row for each choice, one entry for each place |
 
 ### Behavior
 
