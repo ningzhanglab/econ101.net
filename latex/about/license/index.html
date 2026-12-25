@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -621,7 +626,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'5.8.'">
+<body id="top">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,12 +640,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li><a class="go" href="/latex/first-document/">Quick Start</a></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Intermediate</a></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">5.1</span><a class="go" href="/latex/cheatsheet/">Cheat sheet</a></li><li><span class="no">5.2</span><a class="go" href="/latex/learn/troubleshooting/">Common errors</a></li><li><span class="no">5.3</span><a class="go" href="/latex/reference/commands/">Commands A–Z</a></li><li><span class="no">5.4</span><a class="go" href="/latex/reference/glossary/">Glossary</a></li><li><span class="no">5.5</span><a class="go" href="/latex/about/changelog/">Changelog</a></li><li><span class="no">5.6</span><a class="go" href="/latex/about/contributing/">Contributing</a></li><li><span class="no">5.7</span><a class="go" href="/latex/about/faq/">FAQ</a></li><li class="now"><span class="no">5.8</span><b>License</b><div id="links"><a href="#overview">Overview</a><a href="#example-notice">Example notice</a></div></li><li><span class="no">5.9</span><a class="go" href="/latex/downloads/">Downloads</a></li><li><span class="no">5.10</span><a class="go" href="/latex/resources/">Find a resource</a></li><li><span class="no">5.11</span><a class="go" href="/latex/topics/">Topics</a></li></ol></li></ol>
+<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li><a class="go" href="/latex/first-document/">Quick Start</a></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Intermediate</a></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/latex/cheatsheet/">Cheat sheet</a></li><li><a class="go" href="/latex/learn/troubleshooting/">Common errors</a></li><li><a class="go" href="/latex/reference/commands/">Commands A–Z</a></li><li><a class="go" href="/latex/reference/glossary/">Glossary</a></li><li><a class="go" href="/latex/about/changelog/">Changelog</a></li><li><a class="go" href="/latex/about/contributing/">Contributing</a></li><li><a class="go" href="/latex/about/faq/">FAQ</a></li><li class="now"><b>License</b><div id="links"><a href="#overview">Overview</a><a href="#example-notice">Example notice</a></div></li><li><a class="go" href="/latex/downloads/">Downloads</a></li><li><a class="go" href="/latex/resources/">Find a resource</a></li><li><a class="go" href="/latex/topics/">Topics</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">LaTeX / Reference</p>
-<h1><span class="no">5.8</span> License</h1>
+<h1>License</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -675,7 +680,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/about/faq/">5.7 FAQ</a></span><span><small>Next</small><a href="/latex/downloads/">5.9 Downloads</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/about/faq/">FAQ</a></span><span><small>Next</small><a href="/latex/downloads/">Downloads</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

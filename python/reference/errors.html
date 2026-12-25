@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -621,7 +626,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'7.3.'">
+<body id="top">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,12 +640,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">7.1</span><a class="go" href="/python/reference/">Reference</a></li><li><span class="no">7.2</span><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li class="now"><span class="no">7.3</span><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#name-error">NameError: name is not defined</a><a href="#type-error">TypeError: unsupported operand or can only concatenate</a><a href="#key-error">KeyError: ‘name of a column or key’</a><a href="#index-error">IndexError: out of range</a><a href="#value-error">ValueError: invalid literal or could not convert</a><a href="#file-not-found">FileNotFoundError: no such file or directory</a><a href="#module-not-found">ModuleNotFoundError: No module named</a><a href="#indentation-error">IndentationError and SyntaxError</a><a href="#merge-error">MergeError: Merge keys are not unique</a><a href="#attribute-error">AttributeError: object has no attribute</a><a href="#wrong-result">No error, but a surprising result</a><a href="#asking-for-help">Asking for help</a></div></li><li><span class="no">7.4</span><a class="go" href="/python/topics/">Topics</a></li><li><span class="no">7.5</span><a class="go" href="/python/about.html">About this course</a></li><li><span class="no">7.6</span><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><span class="no">7.7</span><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><span class="no">7.8</span><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><span class="no">7.9</span><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><span class="no">7.10</span><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python on one sheet · Cheat sheet</a></li><li><a class="go" href="/python/reference/patterns.html">How do I write it? · Pattern reference</a></li><li><a class="go" href="/python/reference/common-problems.html">What does this message mean? · Common problems</a></li><li class="now"><b>Common errors and fixes</b><div id="links"><a href="#overview">Overview</a><a href="#name-error">NameError: name is not defined</a><a href="#type-error">TypeError: unsupported operand or can only concatenate</a><a href="#key-error">KeyError: ‘name of a column or key’</a><a href="#index-error">IndexError: out of range</a><a href="#value-error">ValueError: invalid literal or could not convert</a><a href="#file-not-found">FileNotFoundError: no such file or directory</a><a href="#module-not-found">ModuleNotFoundError: No module named</a><a href="#indentation-error">IndentationError and SyntaxError</a><a href="#merge-error">MergeError: Merge keys are not unique</a><a href="#attribute-error">AttributeError: object has no attribute</a><a href="#wrong-result">No error, but a surprising result</a><a href="#asking-for-help">Asking for help</a></div></li><li><a class="go" href="/python/topics/installation-errors.html">Python will not install or start · Installation errors</a></li><li><a class="go" href="/python/reference/regression.html">How do I write this regression? · Regression reference</a></li><li><a class="go" href="/python/reference/algorithms.html">How do I solve this model? · Method reference</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/topics/read-my-data.html">How do I read my own data?</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a class="go" href="/python/topics/duplicate-keys.html">Why did my merge add rows? · Duplicate keys</a></li><li><a class="go" href="/python/topics/data-checks.html">Stop the run when data break a rule · Validation checks</a></li><li><a class="go" href="/python/lessons/02-data/08-dates-time-series.html">Dates and time series basics</a></li><li><a class="go" href="/python/lessons/03-viz/04-saving-figures.html">Saving figures for a paper or slides</a></li><li><a class="go" href="/python/lessons/03-viz/03-groups-small-multiples.html">Comparing groups and small multiples</a></li><li><a class="go" href="/python/lessons/05-workflow/02-folders-paths-scripts.html">Folders, paths, notebooks and scripts</a></li><li><a class="go" href="/python/lessons/05-workflow/03-public-data.html">Getting public data by code</a></li><li><a class="go" href="/python/topics/which-standard-error.html">Which standard error should I use?</a></li><li><a class="go" href="/python/topics/variable-disappears.html">Why did my variable disappear when I added fixed effects?</a></li><li><a class="go" href="/python/topics/paper-tables.html">How do I put regression results in a paper table?</a></li><li><a class="go" href="/python/topics/stata-differences.html">Why is my result different from Stata?</a></li><li><a class="go" href="/python/topics/not-converging.html">Why does my calculation never settle?</a></li><li><a class="go" href="/python/topics/grid-points.html">How many grid points do I need?</a></li><li><a class="go" href="/python/lessons/01-basics/06-importing-libraries.html">Importing libraries</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></li><li><a class="go" href="/python/topics/comprehensions-strings.html">Build lists and text in one line · Comprehensions and f-strings</a></li><li><a class="go" href="/python/topics/loops-while.html">Repeat until a condition changes · while loops</a></li><li><a class="go" href="/python/topics/exceptions.html">Handle an error without hiding it · try and except</a></li><li><a class="go" href="/python/topics/modules.html">Reuse your own code from a file · Modules</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Python / Reference</p>
-<h1><span class="no">7.3</span> Common errors and fixes</h1>
+<h1>Common errors and fixes</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -667,7 +672,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 <p>Find the last line of your error report, then open that entry. Each example catches its error so this page can finish; in your notebook you also see a longer <strong>traceback</strong> above the last line. Its arrow shows where Python stopped. <em>Example names and values are made up.</em></p>
 <p><a href="#name-error">NameError</a> · <a href="#type-error">TypeError</a> · <a href="#key-error">KeyError</a> · <a href="#index-error">IndexError</a> · <a href="#value-error">ValueError</a> · <a href="#file-not-found">FileNotFoundError</a> · <a href="#module-not-found">ModuleNotFoundError</a> · <a href="#indentation-error">IndentationError and SyntaxError</a> · <a href="#merge-error">MergeError</a> · <a href="#attribute-error">AttributeError</a> · <a href="#wrong-result">No error, but a surprising result</a></p>
-<span id="8a9af1cc"></span>
+<span id="3a0de430"></span>
 
 
 <span id="cb1"></span>
@@ -682,7 +687,7 @@ practice = pd.DataFrame({&quot;economy&quot;: [&quot;Northland&quot;, &quot;East
 <section id="name-error"><h2>NameError: name is not defined</h2>
 
 <p><strong>Means:</strong> the running session has no value under that name. <strong>Likely causes:</strong> the defining cell did not run, or the spelling or capital letters differ. <strong>Check first:</strong> find where the name is created. <strong>Fix:</strong> run that cell, or correct the spelling. <strong>Verify:</strong> restart and run from the top.</p>
-<span id="a47ac5e5"></span>
+<span id="9b50a576"></span>
 
 
 <span id="cb2"></span>
@@ -704,7 +709,7 @@ except NameError as error:
 <section id="type-error"><h2>TypeError: unsupported operand or can only concatenate</h2>
 
 <p><strong>Means:</strong> an operation received a type it cannot use. <strong>Likely causes:</strong> a number stored as text, or a function given the wrong kind of input. <strong>Check first:</strong> <code>type(value)</code> or <code>d.dtypes</code>. <strong>Fix:</strong> convert with a stated rule, and count failures. <strong>Verify:</strong> rerun and compare one value by hand.</p>
-<span id="eb6d95d6"></span>
+<span id="5839819a"></span>
 
 
 <span id="cb4"></span>
@@ -726,7 +731,7 @@ except TypeError as error:
 <section id="key-error"><h2>KeyError: ‘name of a column or key’</h2>
 
 <p><strong>Means:</strong> that exact key does not exist. <strong>Likely causes:</strong> different spelling or capitals, or a column that was renamed or never loaded. <strong>Check first:</strong> <code>print(d.columns.tolist())</code>. <strong>Fix:</strong> use the real name after checking the codebook. <strong>Verify:</strong> look at a few rows of the selected column.</p>
-<span id="9a2c383a"></span>
+<span id="307b47c6"></span>
 
 
 <span id="cb6"></span>
@@ -751,7 +756,7 @@ print(practice.columns.tolist())</pre></div>
 <section id="index-error"><h2>IndexError: out of range</h2>
 
 <p><strong>Means:</strong> you asked for a position that does not exist. <strong>Likely causes:</strong> counting from 1, or an empty result from an earlier filter. <strong>Check first:</strong> <code>len(...)</code>. <strong>Fix:</strong> positions run from 0 to length − 1. <strong>Verify:</strong> print the length and the selected item.</p>
-<span id="f4e4c72f"></span>
+<span id="66a60aa0"></span>
 
 
 <span id="cb8"></span>
@@ -773,7 +778,7 @@ except IndexError as error:
 <section id="value-error"><h2>ValueError: invalid literal or could not convert</h2>
 
 <p><strong>Means:</strong> the type is acceptable but this value is not. <strong>Likely causes:</strong> text such as <code>unknown</code>, or a stray space or symbol. <strong>Check first:</strong> list the unusual values. <strong>Fix:</strong> recode with a documented rule, such as <code>pd.to_numeric(..., errors=&quot;coerce&quot;)</code>, and keep the raw column. <strong>Verify:</strong> count the new missing values. See <a href="../topics/missing-values.html">missing values</a>.</p>
-<span id="49ecc99d"></span>
+<span id="f4778103"></span>
 
 
 <span id="cb10"></span>
@@ -796,7 +801,7 @@ except ValueError as error:
 <section id="file-not-found"><h2>FileNotFoundError: no such file or directory</h2>
 
 <p><strong>Means:</strong> nothing exists at that path from the current folder. <strong>Likely causes:</strong> the file is elsewhere, or the name differs, for example <code>data.csv.txt</code>. <strong>Check first:</strong> <code>Path.cwd()</code> and the list of files. <strong>Fix:</strong> move the file or correct the path; do not create an empty file. <strong>Verify:</strong> read it and check the row count.</p>
-<span id="1887fac6"></span>
+<span id="b9b14f69"></span>
 
 
 <span id="cb12"></span>
@@ -818,8 +823,8 @@ except FileNotFoundError as error:
 </section>
 <section id="module-not-found"><h2>ModuleNotFoundError: No module named</h2>
 
-<p><strong>Means:</strong> this Python cannot find that module. <strong>Likely causes:</strong> a misspelled name, or the package is installed in a different environment. <strong>Check first:</strong> spelling and <code>sys.executable</code>. <strong>Fix:</strong> install the course requirements into the environment your notebook uses. <strong>Verify:</strong> import it again after a restart. See <a href="../lessons/05-workflow/01-local-installation.html">local setup</a>.</p>
-<span id="ac7a0a74"></span>
+<p><strong>Means:</strong> this Python cannot find that module. <strong>Likely causes:</strong> a misspelled name, or the package is installed in a different environment. <strong>Check first:</strong> spelling and <code>sys.executable</code>. <strong>Fix:</strong> install the course requirements into the environment your notebook uses. <strong>Verify:</strong> import it again after a restart. See <a href="../lessons/00-start/01-get-python-running.html">local setup</a>.</p>
+<span id="036b34d4"></span>
 
 
 <span id="cb14"></span>
@@ -843,7 +848,7 @@ except ModuleNotFoundError as error:
 
 <p><strong>Means:</strong> Python cannot read the structure, so no line of the cell runs. <strong>Likely causes:</strong> a missing indent after a colon, or an unclosed quote or bracket on the line above. <strong>Check first:</strong> the indicated line and the one before it. <strong>Fix:</strong> correct the structure. <strong>Verify:</strong> run the whole cell.</p>
 <p>Because a structure error stops the whole cell, this example asks Python to read a short piece of text as code.</p>
-<span id="d7db0ba7"></span>
+<span id="df2cc7db"></span>
 
 
 <span id="cb16"></span>
@@ -865,7 +870,7 @@ except IndentationError as error:
 <section id="merge-error"><h2>MergeError: Merge keys are not unique</h2>
 
 <p><strong>Means:</strong> the join broke the rule you stated in <code>validate</code>. <strong>Likely causes:</strong> repeated records, or a key that needs a second column such as year. <strong>Check first:</strong> <code>lookup[lookup[&quot;economy&quot;].duplicated(keep=False)]</code>. <strong>Fix:</strong> correct the key with evidence from the source. <strong>Verify:</strong> row count, unique IDs and unmatched rows. See <a href="../topics/duplicate-keys.html">duplicate keys</a>.</p>
-<span id="50a9a2a8"></span>
+<span id="2de6ec2a"></span>
 
 
 <span id="cb18"></span>
@@ -892,7 +897,7 @@ Northland ...</pre></div>
 <section id="attribute-error"><h2>AttributeError: object has no attribute</h2>
 
 <p><strong>Means:</strong> this object has no method or field with that name. <strong>Likely causes:</strong> an invented or misspelled method, or an object of a different type than you expect. <strong>Check first:</strong> <code>type(obj)</code> and the official documentation. <strong>Fix:</strong> use the documented name. <strong>Verify:</strong> test on a small table with a known answer.</p>
-<span id="36ec455e"></span>
+<span id="aece56d5"></span>
 
 
 <span id="cb20"></span>
@@ -914,7 +919,7 @@ except AttributeError as error:
 </section>
 <section id="wrong-result"><h2>No error, but a surprising result</h2>
 
-<p>Code can run with the wrong year, wrong denominator, wrong unit or an unhandled missing code. <strong>Check:</strong> which rows entered, how many, in what units, and one value by hand. See <a href="../index.html#read">the sample example</a>, <a href="../topics/missing-values.html">missing-value codes</a> and <a href="../lessons/05-workflow/04-checking-ai.html">checking AI assistance</a>.</p>
+<p>Code can run with the wrong year, wrong denominator, wrong unit or an unhandled missing code. <strong>Check:</strong> which rows entered, how many, in what units, and one value by hand. See <a href="../index.html#read">the sample example</a>, <a href="../topics/missing-values.html">missing-value codes</a> and <a href="../work-with-ai/03-trust-the-result.html">checking AI assistance</a>.</p>
 
 </section>
 <section id="asking-for-help"><h2>Asking for help</h2>
@@ -925,7 +930,7 @@ except AttributeError as error:
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/cheat-sheet.html">7.2 Python cheat sheet</a></span><span><small>Next</small><a href="/python/topics/">7.4 Topics</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/common-problems.html">What does this message mean? · Common problems</a></span><span><small>Next</small><a href="/python/topics/installation-errors.html">Python will not install or start · Installation errors</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

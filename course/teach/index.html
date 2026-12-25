@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,14 +640,16 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><p class="group">Course</p><ol class="chapters"><li><a class="go" href="/course/">The course</a></li><li><a class="go" href="/course/check/">Round 1 · Check a finished piece of work</a></li><li><a class="go" href="/course/units/define-the-question/">Which average is this?</a></li><li><a class="go" href="/course/units/restore-the-rules/">What did the tidy version lose?</a></li><li><a class="go" href="/course/units/find-the-change/">Which difference matters?</a></li><li><a class="go" href="/course/units/who-disappeared/">Who disappeared from your sample?</a></li><li><a class="go" href="/course/units/fix-the-claim/">Does education raise wages here?</a></li><li><a class="go" href="/course/analyze/">Round 2 · Run your own analysis</a></li><li><a class="go" href="/course/units/plan-before-results/">Write the plan before you look</a></li><li><a class="go" href="/course/units/write-the-dictionary/">Write the rules down</a></li><li><a class="go" href="/course/units/peer-review/">Review a partner's changes</a></li><li><a class="go" href="/course/units/check-the-analysis/">Check the merge, the missing values and the model</a></li><li><a class="go" href="/course/units/report-with-limits/">Put the evidence next to the claim</a></li><li><a class="go" href="/course/own/">Round 3 · Your own research</a></li><li><a class="go" href="/course/units/scope-your-question/">What will you leave out?</a></li><li><a class="go" href="/course/units/record-decisions/">Keep a decision record</a></li><li><a class="go" href="/course/units/keep-versions/">Keep the versions that matter</a></li><li><a class="go" href="/course/units/rebuild-the-result/">Rebuild the main result from the start</a></li><li><a class="go" href="/course/units/submit-and-defend/">Submit, answer questions, exchange</a></li><li class="now"><b>For teachers</b><div id="links"><a href="#run">Run a unit</a><a href="#rubric">What to look for</a><a href="#qualitative">The qualitative route</a><a href="#data">About the practice data</a></div></li></ol>
+<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><ol class="chapters plain"><li class="now"><b>Course</b><ol class="lessons"><li><a class="go" href="/course/">Practice on a whole report</a></li><li><a class="go" href="/course/check/">Check a finished piece of work</a></li><li><a class="go" href="/course/analyze/">Run your own analysis</a></li><li><a class="go" href="/course/own/">Your own research</a></li><li class="now"><b>For teachers</b><div id="links"><a href="#run">Run a unit</a><a href="#formats">How much time do you have?</a><a href="#weeks">A 12-week outline</a><a href="#rubric">What to look for</a><a href="#qualitative">The qualitative route</a><a href="#data">About the practice data</a></div></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Econ101 / Course</p>
 <h1>For teachers</h1>
 <p class="lede">How to run a unit, what to look for and a route that needs no numbers or code.</p></header>
-<section id="run"><h2>Run a unit</h2> <p>Send the starter files beforehand. Spend most of the time on “Do it together” and “Make”. Ask each group to show one number or one line of evidence and where it came from.</p> </section>
+<section id="run"><h2>Run a unit</h2> <p>Send the starter files beforehand. Spend most of the time on “Try it” and “Make.” End with “Think about it” as a discussion. Ask each group to show one number or one line of evidence and where it came from.</p> </section>
+<section id="formats"><h2>How much time do you have?</h2> <ul> <li><strong>15 minutes</strong> Walk through the key changes in <a href="/start/">the story</a>.</li> <li><strong>60 minutes</strong> One tool’s quick start, then repeat it with new input.</li> <li><strong>2-hour workshop</strong> Add checking, one error and saving the work.</li> <li><strong>One day</strong> Join two tools and review in small groups.</li> </ul> </section>
+<section id="weeks"><h2>A 12-week outline</h2> <ol><li>AI and research judgment</li><li>Tools and files</li><li>Project rules</li><li>Version collaboration</li><li>Documentation</li><li>Data quality</li><li>Reading and changing code</li><li>Analysis and figures</li><li>Academic writing</li><li>Reviewing AI work</li><li>Reproduction</li><li>Project presentations</li></ol> <p>Assessment is up to you. This site collects no work and records no grades.</p> </section>
 <section id="rubric"><h2>What to look for</h2> <div class="scroll"><table> <thead><tr><th></th><th>Not yet</th><th>Good</th></tr></thead> <tbody> <tr><th>Question</th><td>A topic</td><td>Population, quantity and unit</td></tr> <tr><th>Rules</th><td>“Cleaned the data”</td><td>Each exclusion with its count</td></tr> <tr><th>Changes</th><td>Only the final file</td><td>What changed, who accepted it and why</td></tr> <tr><th>Trace</th><td>A number without rows</td><td>Someone else can rebuild it</td></tr> <tr><th>Claim</th><td>Stronger than the evidence</td><td>Wording, sample and limit agree</td></tr> </tbody> </table></div> </section>
 <section id="qualitative"><h2>The qualitative route</h2> <p>Use the <a href="/course-files/interviews-fictional.md" download>fictional interview excerpts</a>. They follow the same five questions.</p> <ol> <li>State a question and which lines are in scope. Cite excerpts by participant and line, such as P02 line 2.</li> <li>Build a small codebook: code, definition, one example and one non-example.</li> <li>Ask an assistant to code one excerpt. Compare its codes with yours and record every change.</li> <li>Trace each theme back to original sentences. Look for a line that does not fit.</li> <li>Exchange de-identified review material and state what the excerpts cannot show.</li> </ol> <p>Never place real sensitive material in a public repository or an unapproved service.</p> </section>
 <section id="data"><h2>About the practice data</h2> <p>The wage file is simulated with a fixed seed. It is public, so file names and seeds hide nothing. If you change the seed, generate new answers and check that the lesson still works before class. Real data and weights need their own permission and design review.</p>  </section>

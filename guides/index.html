@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,19 +640,22 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><ol class="chapters"><li><a class="go" href="/">Research Tools in the Age of AI</a></li><li><a class="go" href="/start/">One Number, Five Questions</a></li><li class="now"><b>Tools</b><div id="links"><a href="#ai">AI for research</a><a href="#github">GitHub</a><a href="#markdown">Markdown</a><a href="#python">Python</a><a href="#latex">LaTeX</a></div></li></ol>
+<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><ol class="chapters plain"><li class="now"><b>Tools</b><div id="links"><a href="#choose">Where do I start?</a><a href="#ai">AI</a><a href="#github">GitHub</a><a href="#markdown">Markdown</a><a href="#python">Python</a><a href="#latex">LaTeX</a></div></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">Econ101</p>
+<p class="crumbs">Econ101 / Tools</p>
 <h1>Tools</h1>
-<p class="lede">Each tool stands on its own. Pick the one your work needs today.</p></header>
-<section id="ai"><h2>AI for research</h2>  <p>Give an assistant a clear task and check what it used, changed and left unknown.</p> <p><strong>You can leave with:</strong> A four-line task brief you can reuse.</p> <p><a href="/ai/">Overview</a> · <a href="/ai/00_Start_Here/">Learn</a> · <a href="/ai/03_Templates/Prompt_Library.html">Reference</a> · <a href="/ai/03_Templates/">Examples</a></p> </section>
-<section id="github"><h2>GitHub</h2>  <p>See what changed, who can see it and how to get an earlier version back.</p> <p><strong>You can leave with:</strong> A note with a history you can compare.</p> <p><a href="/github/">Overview</a> · <a href="/github/#step-1">Learn</a> · <a href="/github/help.html">Reference</a> · <a href="/github/course.html">Practice simulator</a></p> </section>
-<section id="markdown"><h2>Markdown</h2>  <p>Write notes that make sense as plain text and as a formatted page.</p> <p><strong>You can leave with:</strong> A research note you can save and reopen.</p> <p><a href="/markdown/">Overview</a> · <a href="/markdown/start-here/practice/">Learn</a> · <a href="/markdown/cheat-sheets/simple/">Reference</a> · <a href="/markdown/templates/">Examples</a></p> </section>
-<section id="python"><h2>Python</h2>  <p>Read an analysis, change one part and check which observations reach the result.</p> <p><strong>You can leave with:</strong> A table or figure you can reproduce.</p> <p><a href="/python/">Overview</a> · <a href="/python/lessons/">Learn</a> · <a href="/python/reference/">Reference</a> · <a href="/python/projects/">Examples</a></p> </section>
-<section id="latex"><h2>LaTeX</h2>  <p>Turn a source file into a paper with equations, figures and citations.</p> <p><strong>You can leave with:</strong> A short report as a PDF.</p> <p><a href="/latex/">Overview</a> · <a href="/latex/first-document/">Learn</a> · <a href="/latex/cheatsheet/">Reference</a> · <a href="/latex/templates/">Examples</a></p>  </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/start/">One Number, Five Questions</a></span><span><small>Next</small><a href="/course/">The course</a></span></nav>
+<p class="lede">Five tutorials you can read on your own. Each starts from zero, and you can open any page when you need it.</p></header>
+<section id="choose"><h2>Where do I start?</h2> <p>Pick the one your work needs today. You don’t need all five, and you can learn them in any order.</p> 
+ <div class="scroll"><table> <thead><tr><th>Your situation</th><th>Start with</th></tr></thead> <tbody><tr><td>I have never used ChatGPT or Claude</td><td><a href="#ai">AI</a></td></tr><tr><td>I have a data file and need a table or a chart</td><td><a href="#python">Python</a></td></tr><tr><td>My folder is full of files called final_v3</td><td><a href="#github">GitHub</a></td></tr><tr><td>I have to hand in a paper with equations and references</td><td><a href="#latex">LaTeX</a></td></tr><tr><td>I want notes that both I and an AI can read</td><td><a href="#markdown">Markdown</a></td></tr></tbody> </table></div> 
+ <p><strong>Learn the basics even if an AI does most of the work.</strong> You will know what to ask for, notice when an answer is wrong and fix common problems when no AI is around.</p> </section>
+<section id="ai"><h2>AI</h2>  <p>Find out what ChatGPT and Claude do, what you may share with them and how to check an answer.</p> <ul> <li><strong>Start here:</strong> <a href="/ai/00_Start_Here/What_An_AI_RA_Can_Do.html">What is AI?</a> · <a href="/ai/00_Start_Here/First_Conversation.html">How do I start?</a> · <a href="/ai/01_Setup_Guides/Privacy_And_Data.html">What may I share?</a> · <a href="/ai/00_Start_Here/Check_One_Answer.html">Ask and check</a></li> <li><strong>After the basics you can</strong> write a clear request, compare the answer with its source and test whether a reference exists.</li> <li><strong>Go deeper:</strong> <a href="/ai/02_RA_Workflows/01_Literature_Review.html">Read and find papers</a> · <a href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data and code</a> · <a href="/ai/walkthroughs/replication.html">Replicate a table</a></li> <li><strong>Stuck?</strong> <a href="/ai/walkthroughs/troubleshooting.html">What went wrong?</a> · <a href="/ai/03_Templates/Cheat_Sheet.html">Cheat sheet</a></li> </ul> <p><a href="/ai/">See everything in AI</a></p> </section>
+<section id="github"><h2>GitHub</h2>  <p>Keep every version of your paper, get an old one back and work with a coauthor. You need no commands.</p> <ul> <li><strong>Start here:</strong> <a href="/github/lessons/01-what-is-github.html">Why use GitHub?</a> · <a href="/github/lessons/install-github-desktop.html">Install GitHub Desktop</a> · <a href="/github/lessons/03-your-first-project.html">Save your first version</a></li> <li><strong>After the basics you can</strong> save versions of your own paper, find an old one and undo a mistake.</li> <li><strong>Go deeper:</strong> <a href="/github/lessons/06-work-with-other-people.html">Write with a coauthor</a> · <a href="/github/lessons/share-replication-files.html">Share replication files</a> · <a href="/github/lessons/07-work-with-ai.html">Check what an AI changed</a></li> <li><strong>Stuck?</strong> <a href="/github/help.html">Something is wrong</a> · <a href="/github/lessons/cheat-sheet.html">Cheat sheet</a></li> </ul> <p><a href="/github/">See everything in GitHub</a></p> </section>
+<section id="markdown"><h2>Markdown</h2>  <p>Read the # and ** in an AI answer, and write notes that open in any text editor.</p> <ul> <li><strong>Start here:</strong> <a href="/markdown/learn/start/">Do I need to install Markdown?</a> · <a href="/markdown/learn/read-the-marks/">What do these marks mean?</a> · <a href="/markdown/learn/fix-the-page/">Why does my page look wrong?</a></li> <li><strong>After the basics you can</strong> write a reading note with lists, links, a picture and a small table.</li> <li><strong>Go deeper:</strong> <a href="/markdown/learn/notebooks/">Write text in Jupyter or Colab</a> · <a href="/markdown/learn/word-and-pdf/">Turn a note into Word or PDF</a> · <a href="/markdown/learn/ai-changes/">See what AI changed</a></li> <li><strong>Stuck?</strong> <a href="/markdown/reference/">How do I write…?</a> · <a href="/markdown/start-here/troubleshooting/">Troubleshooting</a> · <a href="/markdown/reference/quick-card/">Cheat sheet</a></li> </ul> <p><a href="/markdown/">See everything in Markdown</a></p> </section>
+<section id="python"><h2>Python</h2>  <p>Turn a data file into a table, a chart or a regression, and check who was counted.</p> <ul> <li><strong>Start here:</strong> <a href="/python/lessons/00-start/01-get-python-running.html">Your first notebook</a> · <a href="/python/lessons/01-basics/01-first-code.html">Values and variables</a> · <a href="/python/lessons/01-basics/07-errors-and-checks.html">Read an error message</a> · <a href="/python/lessons/01-basics/03-read-a-table.html">Load a data file</a></li> <li><strong>After the basics you can</strong> open a data file, choose rows, deal with missing values, draw a chart and read an error message.</li> <li><strong>Go deeper:</strong> <a href="/python/lessons/02-research/01-combine-tables.html">Combine two tables</a> · <a href="/python/lessons/02-research/06-fixed-effects.html">Fixed effects</a> · <a href="/python/lessons/02-research/07-tables-and-replication.html">Regression tables</a></li> <li><strong>Stuck?</strong> <a href="/python/reference/errors.html">Common errors and fixes</a> · <a href="/python/reference/stata-python.html">From Stata</a> · <a href="/python/reference/r-python.html">From R</a> · <a href="/python/reference/cheat-sheet.html">Cheat sheet</a></li> </ul> <p><a href="/python/">See everything in Python</a></p> </section>
+<section id="latex"><h2>LaTeX</h2>  <p>Write a paper with equations, tables and citations, and fix the errors that stop it.</p> <ul> <li><strong>Start here:</strong> <a href="/latex/first-document/">See your first PDF</a> · <a href="/latex/write-a-paragraph/">Write a paragraph</a> · <a href="/latex/learn/first-error/">Fix your first error</a></li> <li><strong>After the basics you can</strong> write a short report with an equation, a table, a figure and a list of references.</li> <li><strong>Go deeper:</strong> <a href="/latex/learn/tables-from-software/">Tables from a data file</a> · <a href="/latex/learn/bibliography/">Manage a bibliography</a> · <a href="/latex/learn/beamer/">Make slides</a></li> <li><strong>Stuck?</strong> <a href="/latex/learn/troubleshooting/">Troubleshooting</a> · <a href="/latex/reference/commands/">Commands A–Z</a> · <a href="/latex/cheatsheet/">Cheat sheet</a></li> </ul> <p><a href="/latex/">See everything in LaTeX</a></p>  </section>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/start/">One Number, Five Questions</a></span><span><small>Next</small><a href="/course/">Practice on a whole report</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

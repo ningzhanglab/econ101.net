@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -621,7 +626,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'7.8.'">
+<body id="top">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,12 +640,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">7.1</span><a class="go" href="/python/reference/">Reference</a></li><li><span class="no">7.2</span><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><span class="no">7.3</span><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><span class="no">7.4</span><a class="go" href="/python/topics/">Topics</a></li><li><span class="no">7.5</span><a class="go" href="/python/about.html">About this course</a></li><li><span class="no">7.6</span><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><span class="no">7.7</span><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li class="now"><span class="no">7.8</span><b>Python syntax reference</b><div id="links"><a href="#overview">Overview</a><a href="#assignment">Assignment and types</a><a href="#if">if</a><a href="#for">for</a><a href="#def">def</a><a href="#collections">Lists and dictionaries</a><a href="#import">import</a><a href="#paths">Paths</a><a href="#errors">Errors</a></div></li><li><span class="no">7.9</span><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><span class="no">7.10</span><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python on one sheet · Cheat sheet</a></li><li><a class="go" href="/python/reference/patterns.html">How do I write it? · Pattern reference</a></li><li><a class="go" href="/python/reference/common-problems.html">What does this message mean? · Common problems</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/installation-errors.html">Python will not install or start · Installation errors</a></li><li><a class="go" href="/python/reference/regression.html">How do I write this regression? · Regression reference</a></li><li><a class="go" href="/python/reference/algorithms.html">How do I solve this model? · Method reference</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/topics/read-my-data.html">How do I read my own data?</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a class="go" href="/python/topics/duplicate-keys.html">Why did my merge add rows? · Duplicate keys</a></li><li><a class="go" href="/python/topics/data-checks.html">Stop the run when data break a rule · Validation checks</a></li><li><a class="go" href="/python/lessons/02-data/08-dates-time-series.html">Dates and time series basics</a></li><li><a class="go" href="/python/lessons/03-viz/04-saving-figures.html">Saving figures for a paper or slides</a></li><li><a class="go" href="/python/lessons/03-viz/03-groups-small-multiples.html">Comparing groups and small multiples</a></li><li><a class="go" href="/python/lessons/05-workflow/02-folders-paths-scripts.html">Folders, paths, notebooks and scripts</a></li><li><a class="go" href="/python/lessons/05-workflow/03-public-data.html">Getting public data by code</a></li><li><a class="go" href="/python/topics/which-standard-error.html">Which standard error should I use?</a></li><li><a class="go" href="/python/topics/variable-disappears.html">Why did my variable disappear when I added fixed effects?</a></li><li><a class="go" href="/python/topics/paper-tables.html">How do I put regression results in a paper table?</a></li><li><a class="go" href="/python/topics/stata-differences.html">Why is my result different from Stata?</a></li><li><a class="go" href="/python/topics/not-converging.html">Why does my calculation never settle?</a></li><li><a class="go" href="/python/topics/grid-points.html">How many grid points do I need?</a></li><li><a class="go" href="/python/lessons/01-basics/06-importing-libraries.html">Importing libraries</a></li><li class="now"><b>Python syntax reference</b><div id="links"><a href="#overview">Overview</a><a href="#assignment">Assignment and types</a><a href="#if">if</a><a href="#for">for</a><a href="#def">def</a><a href="#collections">Lists and dictionaries</a><a href="#import">import</a><a href="#paths">Paths</a><a href="#errors">Errors</a></div></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></li><li><a class="go" href="/python/topics/comprehensions-strings.html">Build lists and text in one line · Comprehensions and f-strings</a></li><li><a class="go" href="/python/topics/loops-while.html">Repeat until a condition changes · while loops</a></li><li><a class="go" href="/python/topics/exceptions.html">Handle an error without hiding it · try and except</a></li><li><a class="go" href="/python/topics/modules.html">Reuse your own code from a file · Modules</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Python / Reference</p>
-<h1><span class="no">7.8</span> Python syntax reference</h1>
+<h1>Python syntax reference</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -670,7 +675,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="assignment"><h2>Assignment and types</h2>
 
 <p><code>name = expression</code>. A name starts with a letter or underscore and is case-sensitive.</p>
-<span id="43ff1144"></span>
+<span id="b251298a"></span>
 
 
 <span id="cb1"></span>
@@ -685,13 +690,13 @@ print(type(count).__name__, type(share).__name__, type(label).__name__, type(fla
 
 
 
-<p>Misuse: <code>=</code> assigns, <code>==</code> compares. <a href="../lessons/01-basics/01-values-variables.html">1.1</a></p>
+<p>Misuse: <code>=</code> assigns, <code>==</code> compares. <a href="../lessons/01-basics/01-first-code.html">1.1</a></p>
 
 </section>
 <section id="if"><h2>if</h2>
 
 <p><code>if condition:</code>, then optional <code>elif condition:</code> blocks and one optional <code>else:</code>. Only the first true branch runs.</p>
-<span id="ee14953e"></span>
+<span id="67ae1c73"></span>
 
 
 <span id="cb3"></span>
@@ -711,13 +716,13 @@ else:
 
 
 
-<p>Misuse: forgetting the colon or the indentation. <a href="../lessons/01-basics/03-decisions-repetition.html">1.3</a></p>
+<p>Misuse: forgetting the colon or the indentation. <a href="../lessons/01-basics/06-loops-and-functions.html">1.6</a></p>
 
 </section>
 <section id="for"><h2>for</h2>
 
 <p><code>for name in collection:</code> with an indented body. <code>range(3)</code> gives 0, 1, 2. <code>enumerate</code> also gives positions.</p>
-<span id="f2d0a9cc"></span>
+<span id="06e7a5fd"></span>
 
 
 <span id="cb5"></span>
@@ -739,7 +744,7 @@ else:
 <section id="def"><h2>def</h2>
 
 <p><code>def name(required, optional=default):</code> then a body; <code>return</code> is optional, and without it the function returns <code>None</code>.</p>
-<span id="947a9bc5"></span>
+<span id="fe8d8871"></span>
 
 
 <span id="cb7"></span>
@@ -761,7 +766,7 @@ print(rate(1, 4), rate(1, 4, scale=1))</pre></div>
 </section>
 <section id="collections"><h2>Lists and dictionaries</h2>
 
-<span id="72421ca7"></span>
+<span id="926e1b28"></span>
 
 
 <span id="cb9"></span>
@@ -780,13 +785,13 @@ Northland not recorded</pre></div>
 
 
 
-<p>Misuse: <code>record[&quot;year&quot;]</code> raises <code>KeyError</code>; <code>.get</code> returns a fallback, which can hide a missing field. <a href="../lessons/01-basics/02-lists-dictionaries.html">1.2</a></p>
+<p>Misuse: <code>record[&quot;year&quot;]</code> raises <code>KeyError</code>; <code>.get</code> returns a fallback, which can hide a missing field. <a href="../lessons/01-basics/06-loops-and-functions.html">1.6</a></p>
 
 </section>
 <section id="import"><h2>import</h2>
 
 <p><code>import module</code>, <code>import module as alias</code>, <code>from module import name</code>.</p>
-<span id="ac52bb3c"></span>
+<span id="4dd19c1f"></span>
 
 
 <span id="cb11"></span>
@@ -807,7 +812,7 @@ print(math.sqrt(9), Path(&quot;data&quot;) / &quot;file.csv&quot;)</pre></div>
 </section>
 <section id="paths"><h2>Paths</h2>
 
-<p>A relative path starts at the working folder. Build paths with <code>/</code> on a <code>Path</code>; this works on Windows, macOS and Linux. In a Windows path typed as text, use a raw string, <code>r&quot;C:\Users\name\file.csv&quot;</code>, or forward slashes. <a href="../lessons/05-workflow/02-folders-paths-scripts.html">5.2</a></p>
+<p>A relative path starts at the working folder. Build paths with <code>/</code> on a <code>Path</code>; this works on Windows, macOS and Linux. In a Windows path typed as text, use a raw string, <code>r&quot;C:\Users\name\file.csv&quot;</code>, or forward slashes. <a href="../lessons/05-workflow/02-folders-paths-scripts.html">Folders and paths</a></p>
 
 </section>
 <section id="errors"><h2>Errors</h2>
@@ -818,7 +823,7 @@ print(math.sqrt(9), Path(&quot;data&quot;) / &quot;file.csv&quot;)</pre></div>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/pandas.html">7.7 pandas quick reference</a></span><span><small>Next</small><a href="/python/reference/r-python.html">7.9 R → Python</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/lessons/01-basics/06-importing-libraries.html">Importing libraries</a></span><span><small>Next</small><a href="/python/reference/pandas.html">pandas quick reference</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -1,3 +1,0 @@
-model,estimate_years_per_log_unit,standard_error,ci95_lower,ci95_upper,n_countries,year,region_controls,covariance
-A: income only,7.202802,0.333977,6.542510,7.863093,142,2007,No,HC1; t-based approximate intervals
-B: income + region,4.630775,0.662675,3.320295,5.941256,142,2007,Yes; Africa reference,HC1; t-based approximate intervals

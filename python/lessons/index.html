@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,7 +640,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li class="now"><b>Learning paths</b><div id="links"><a href="#overview">Overview</a><a href="#quick">Quick Start</a><a href="#beginner">Beginner</a><a href="#intermediate">Intermediate</a><a href="#advanced-research">Advanced: research track</a><a href="#advanced-programming">Advanced: programming track</a><a href="#all-lessons">All lessons by part</a></div></li><li><span class="no">0.1</span><a class="go" href="/python/lessons/00-start/01-what-python-is-for.html">What Python is for in social science</a></li><li><span class="no">0.2</span><a class="go" href="/python/lessons/00-start/02-first-notebook.html">Your first notebook, in the browser</a></li><li><span class="no">0.3</span><a class="go" href="/python/lessons/00-start/03-how-to-learn.html">How to use this course and get unstuck</a></li></ol></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li class="now"><b>Learning paths</b><div id="links"><a href="#overview">Overview</a><a href="#quick">Quick Start</a><a href="#part-1">Part 1. Read and check a table</a><a href="#part-2">Part 2. From data to evidence</a><a href="#part-3">Part 3. Solve a model</a><a href="#part-4">Choices over time, Lessons 3.5 to 3.8</a><a href="#work-with-ai">Work with AI</a><a href="#all-lessons">Whole projects</a><a href="#reference">Look something up</a></div></li><li><span class="no">0.1</span><a class="go" href="/python/lessons/00-start/01-get-python-running.html">Get Python running</a></li></ol></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -651,7 +656,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p>Choose a level by what you can already do. The order is the same for everyone.</p>
+<p>Every lesson in order, from your first line of code to saving and wealth.</p>
 
 
 
@@ -665,70 +670,100 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p>Four levels in one order. A level tells you where material sits, not who may read it: open any page you need. <a href="../topics/index.html">Look up one topic instead</a>.</p>
+<p>Start at the top if you are new. Every lesson works on its own page, so you can also open just the one you need. <a href="../topics/index.html">Look up one topic instead</a>.</p>
+<p>Each lesson has an example, short exercises with solutions, and a notebook to run in your browser or on your own computer.</p>
 <p><span id="find-a-task"></span></p>
 </section>
 <section id="quick"><h2>Quick Start</h2>
 
-<p><strong>Start:</strong> you have never run code. <strong>Finish:</strong> you changed an input, reran it, saved a copy and opened it again.</p>
-<ol>
-<li><a href="../index.html#read">Which countries are in this chart?</a> (reading only)</li>
-<li><a href="../lessons/00-start/02-first-notebook.html">0.2 Your first notebook, in the browser</a></li>
-</ol>
-
-</section>
-<section id="beginner"><h2>Beginner</h2>
-
-<p><strong>Start:</strong> you can run a cell. <strong>Finish:</strong> you read a new table, report a result table and a chart, and say who is in the sample.</p>
+<p><strong>Before:</strong> nothing. <strong>After:</strong> Python runs, in your browser or on your own computer.</p>
+<p><span id="part-0-start-here"></span></p>
 <ul>
-<li>Start: <a href="../lessons/00-start/01-what-python-is-for.html">0.1 What Python is for</a> · <a href="../lessons/00-start/03-how-to-learn.html">0.3 How to get unstuck</a> (optional)</li>
-<li>Python: <a href="../lessons/01-basics/01-values-variables.html">1.1 Values</a> · <a href="../lessons/01-basics/02-lists-dictionaries.html">1.2 Lists and dictionaries</a> · <a href="../lessons/01-basics/03-decisions-repetition.html">1.3 Decisions and repetition</a> · <a href="../lessons/01-basics/04-functions.html">1.4 Functions</a> · <a href="../lessons/01-basics/05-reading-errors.html">1.5 Error messages</a> · <a href="../lessons/01-basics/06-importing-libraries.html">1.6 Libraries</a></li>
-<li>First table: <a href="../lessons/02-data/01-loading-data.html">2.1 Loading data</a> · <a href="../lessons/02-data/02-selecting.html">2.2 Selecting</a> · <a href="../lessons/02-data/03-transforming.html">2.3 New variables</a> · <a href="../lessons/02-data/04-missing-types.html">2.4 Missing values</a> · <a href="../lessons/02-data/05-group-summaries.html">2.5 Group summaries</a></li>
-<li>First figure: <a href="../lessons/03-viz/01-first-plots.html">3.1 First plots</a> · <a href="../lessons/03-viz/04-saving-figures.html">3.4 Saving figures</a></li>
-<li><strong>Check yourself:</strong> <a href="../topics/own-data.html">a table you have not seen</a></li>
+<li><a href="../lessons/00-start/01-get-python-running.html">0.1 Get Python running</a> Run one line in the browser, then set up Python on your own computer in one folder.</li>
 </ul>
 
 </section>
-<section id="intermediate"><h2>Intermediate</h2>
+<section id="part-1"><h2>Part 1. Read and check a table</h2>
 
-<p><strong>Start:</strong> you can make a table and a chart. <strong>Finish:</strong> you join and reshape safely, rerun from files and check code an assistant suggests.</p>
+<p><span id="beginner"></span><span id="part-1-python-basics"></span><span id="part-2-working-with-data"></span></p>
+<p><strong>Before:</strong> Python runs. <strong>After:</strong> you can read a table, clean it, compare groups, draw a chart and repair common errors, also without AI.</p>
 <ul>
-<li>Join, reshape, dates: <a href="../lessons/02-data/06-combining.html">2.6 Combining</a> · <a href="../lessons/02-data/07-reshaping.html">2.7 Wide and long</a> · <a href="../lessons/02-data/08-dates-time-series.html">2.8 Dates</a></li>
-<li>Figures: <a href="../lessons/03-viz/02-readable-charts.html">3.2 Readable charts</a> · <a href="../lessons/03-viz/03-groups-small-multiples.html">3.3 Small multiples</a></li>
-<li>First statistics: <a href="../lessons/04-regression/01-descriptive-statistics.html">4.1 Descriptive statistics</a> · <a href="../lessons/04-regression/02-correlation-ols.html">4.2 Correlation and OLS</a></li>
-<li>Workflow: <a href="../lessons/05-workflow/01-local-installation.html">5.1 Local installation</a> (optional) · <a href="../lessons/05-workflow/02-folders-paths-scripts.html">5.2 Paths and scripts</a> · <a href="../lessons/05-workflow/04-checking-ai.html">5.4 Checking AI assistance</a></li>
+<li><a href="../lessons/01-basics/01-first-code.html">1.1 What happens when I change one number?</a> Store a number under a name, change it and run the code again.</li>
+<li><a href="../lessons/01-basics/02-read-a-line.html">1.2 Which parts of a line can I change?</a> See which parts of a line stay as they are and which parts you fill in.</li>
+<li><a href="../lessons/01-basics/03-read-a-table.html">1.3 Who is in this survey?</a> Read a survey into Python, check what one row is, then choose the columns and rows you need.</li>
+<li><a href="../lessons/01-basics/04-missing-values.html">1.4 Why is the average wage so low?</a> Turn a code such as -99 into a missing value, count the gaps and calculate the mean again.</li>
+<li><a href="../lessons/01-basics/05-groups-and-charts.html">1.5 Do people with more education earn more?</a> Compare groups with a mean and a count, then draw a clear bar chart.</li>
+<li><a href="../lessons/01-basics/06-loops-and-functions.html">1.6 How do I avoid writing the same code three times?</a> Let the code decide with if, repeat with for and give a few lines a name with def.</li>
+<li><a href="../lessons/01-basics/07-errors-and-checks.html">1.7 My code runs. Is it right?</a> Read an error message, find a mistake that gives no message and add checks to your code.</li>
+<li><a href="../lessons/01-basics/08-basic-skills-check.html">1.8 Can you work with a table you have not seen? · Basic skills check</a> Six short tasks on a new table show whether you can now work on your own data.</li>
 </ul>
 
 </section>
-<section id="advanced-research"><h2>Advanced: research track</h2>
+<section id="part-2"><h2>Part 2. From data to evidence</h2>
 
-<p><strong>Start:</strong> simple OLS. <strong>Finish:</strong> a reproducible analysis that states its inference assumptions.</p>
+<p><span id="intermediate"></span><span id="part-3-visualization"></span><span id="part-4-statistics-and-regression"></span></p>
+<p><strong>Before:</strong> Part 1, or a pass on the basic skills check. <strong>After:</strong> you can do the data work of an empirical paper. Many people can stop here.</p>
 <ul>
-<li><a href="../lessons/04-regression/03-multiple-regression.html">4.3 Multiple regression</a> · <a href="../lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered errors</a> · <a href="../lessons/04-regression/05-fixed-effects.html">4.5 Fixed effects</a> · <a href="../lessons/04-regression/06-regression-tables.html">4.6 Regression tables</a></li>
-<li><a href="../lessons/05-workflow/03-public-data.html">5.3 Public data by code</a></li>
-<li>Projects: <a href="../projects/01-fertility-income/01-starter.html">fertility and income</a> · <a href="../projects/02-internet-urban/01-starter.html">internet and urbanization</a></li>
+<li><a href="../lessons/02-research/01-combine-tables.html">2.1 Why did my table get longer?</a> Join two tables, check that no rows were lost or doubled, and turn long tables into wide ones.</li>
+<li><a href="../lessons/02-research/02-table-1.html">2.2 What belongs in Table 1?</a> Show how you got from all rows to your sample, and describe that sample in a small table.</li>
+<li><a href="../lessons/02-research/03-regression.html">2.3 How much more do people earn with one more year of education?</a> Fit a line, read its slope, add a control variable and write a careful sentence.</li>
+<li><a href="../lessons/02-research/04-simulate.html">2.4 Is 1.87 the true effect?</a> Make data in which you know the right answer, then see what a missing variable does.</li>
+<li><a href="../lessons/02-research/05-standard-errors.html">2.5 Do 12 rows for one country count as 12 pieces of evidence?</a> Learn what a standard error measures and choose between ordinary, robust and clustered ones.</li>
+<li><a href="../lessons/02-research/06-fixed-effects.html">2.6 How do I compare a country only with itself?</a> Compare a country only with itself, and say which comparison is left in the data.</li>
+<li><a href="../lessons/02-research/07-tables-and-replication.html">2.7 Can someone else make my table again?</a> Build a regression table with code, write its notes and redo a published result step by step.</li>
 </ul>
 
 </section>
-<section id="advanced-programming"><h2>Advanced: programming track</h2>
+<section id="part-3"><h2>Part 3. Solve a model</h2>
 
-<p><strong>Start:</strong> the Python lessons above. <strong>Finish:</strong> you organise, test and reuse your own code.</p>
+<p><span id="advanced-programming"></span></p>
+<p><strong>Before:</strong> Part 1. One example in 3.1 also uses the regression from 2.3; you do not need the rest of Part 2. <strong>After:</strong> you can solve small economic models with your own code.</p>
 <ul>
-<li><a href="../topics/arguments-scope.html">Arguments and scope</a> · <a href="../topics/comprehensions-strings.html">Comprehensions and f-strings</a> · <a href="../topics/loops-while.html">while loops</a></li>
-<li><a href="../topics/exceptions.html">try and except</a> · <a href="../topics/modules.html">Your own modules</a> · <a href="../topics/data-checks.html">Data checks</a> · <a href="../topics/duplicate-keys.html">Duplicate keys</a></li>
+<li><a href="../lessons/03-models/01-arrays.html">3.1 How does a computer calculate many rows at once?</a> Calculate with whole columns of numbers at once and read the shape of an array.</li>
+<li><a href="../lessons/03-models/02-equilibrium.html">3.2 Which price makes supply equal demand?</a> Turn supply equals demand into a gap that must be zero, and find the price in two ways.</li>
+<li><a href="../lessons/03-models/03-two-periods.html">3.3 How much should I spend today?</a> Choose how much to spend today and how much to save, and find the best choice in three ways.</li>
+<li><a href="../lessons/03-models/04-iterate.html">3.4 When can I stop calculating?</a> Repeat a rule until nothing changes, with a stopping rule and a limit.</li>
 </ul>
-<p><span id="part-0-start-here"></span><span id="part-1-python-basics"></span><span id="part-2-working-with-data"></span><span id="part-3-visualization"></span><span id="part-4-statistics-and-regression"></span><span id="part-5-a-workflow-others-can-rerun"></span><span id="part-6-guided-projects"></span><span id="reference"></span></p>
 
 </section>
-<section id="all-lessons"><h2>All lessons by part</h2>
+<section id="part-4"><h2>Choices over time, Lessons 3.5 to 3.8</h2>
 
-<p>The numbered parts keep their original order: Part 0 Start, Part 1 Python, Part 2 Data, Part 3 Visualization, Part 4 Statistics, Part 5 Workflow, Part 6 <a href="../projects/index.html">Guided projects</a>. The outline button on every page lists them.</p>
+<p><span id="advanced-research"></span></p>
+<p>The second half of Part 3, and the hardest lessons here.</p>
+<p><strong>Before:</strong> Lessons 3.1 to 3.4. <strong>After:</strong> you can solve and check a model of saving with risk, and simulate many households.</p>
+<ul>
+<li><a href="../lessons/04-dynamic/01-cake.html">3.5 How much of the cake should I eat today?</a> Solve a problem with many days by starting from the last day and working back.</li>
+<li><a href="../lessons/04-dynamic/02-saving.html">3.6 What if there is no last day?</a> Solve a saving problem that never ends, and read the rule it gives.</li>
+<li><a href="../lessons/04-dynamic/03-risk.html">3.7 Why do people save when their job is not safe?</a> Add a job that can be lost and found again, and measure how much people save because of risk.</li>
+<li><a href="../lessons/04-dynamic/04-wealth.html">3.8 Why do equal households end up with unequal savings?</a> Follow thousands of equal households and see how unequal their savings become.</li>
+</ul>
+
+</section>
+<section id="work-with-ai"><h2>Work with AI</h2>
+
+<p><strong>Before:</strong> Part 1, so that you can judge what comes back. <strong>After:</strong> you can ask for code, let AI run it safely and check the result.</p>
+<ul>
+<li><a href="../work-with-ai/01-ask-for-code.html">4.1 How do I ask AI for Python code?</a> Ask AI for code in five parts: the data, the goal, the rules, the output and your own check.</li>
+<li><a href="../work-with-ai/02-let-ai-run-python.html">4.2 How do I let AI run Python for me?</a> Choose between running the code yourself, a chat tool and a coding agent, and keep your files safe.</li>
+<li><a href="../work-with-ai/03-trust-the-result.html">4.3 Can I trust the result?</a> Check code and numbers from AI before you use them, even when they look finished.</li>
+</ul>
+
+</section>
+<section id="all-lessons"><h2>Whole projects</h2>
+
+<p><span id="part-5-a-workflow-others-can-rerun"></span><span id="part-6-guided-projects"></span></p>
+<p>Practice on a complete analysis with public data: <a href="../projects/index.html">Examples</a>.</p>
+
+</section>
+<section id="reference"><h2>Look something up</h2>
+
+<p><a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/patterns.html">How do I write it?</a> · <a href="../reference/common-problems.html">Error messages</a> · <a href="../reference/index.html">All reference pages</a></p>
 
 
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/">Reading Python for Research</a></span><span><small>Next</small><a href="/python/lessons/00-start/01-what-python-is-for.html">0.1 What Python is for in social science</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/">Reading Python for Research</a></span><span><small>Next</small><a href="/python/lessons/00-start/01-get-python-running.html">0.1 Get Python running</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1155,4 +1190,4 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
-<script type="application/json" id="page-notes">{"root":"../","notes":[{"type":"link","title":"Search one topic","href":"topics/index.html","text":"Already know what you need?"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>
+<script type="application/json" id="page-notes">{"root":"../","notes":[],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

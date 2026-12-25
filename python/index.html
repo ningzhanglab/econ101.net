@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,7 +640,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li class="now"><b>Overview</b><div id="links"><a href="#overview">Overview</a><a href="#read">Getting Started</a><a href="#questions">Common questions</a><a href="#examples">Finished examples</a><a href="#is-this-for-me">Is Python for me?</a><a href="#go-deeper">Go Deeper</a><a href="#resources">Resources</a></div></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li class="now"><b>Overview</b><div id="links"><a href="#overview">Overview</a><a href="#how-much">How much do I need?</a><a href="#read">Read one line first</a><a href="#questions">Common questions</a><a href="#examples">Finished examples</a><a href="#is-this-for-me">Is Python for me?</a><a href="#go-deeper">Go Deeper</a><a href="#resources">Resources</a></div></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -668,35 +673,79 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p><strong>Ning Zhang Lab · Research Tools</strong></p>
-<p>Open a notebook, follow a few lines of code and check which observations reach your result.</p>
-<p><a href="./lessons/index.html">Start learning</a></p>
-<p><a href="./lessons/00-start/02-first-notebook.html">Quick start</a> · <a href="./topics/index.html">Browse topics</a> · <a href="./reference/cheat-sheet.html">Cheat sheet</a></p>
-<p><strong>Do people live longer in richer countries?</strong> Each dot represents one country. As you look from left to right, where do the dots tend to sit? <a href="#read">Read a data example</a></p>
-<p>Read here without an account. Only running and saving in Google Colab requires Google sign-in. You can also <a href="downloads/00-start/02-first-notebook.ipynb">download the notebook</a>.</p>
+<p>Python for economics students who have never written code. Learn the basics well enough to work without AI, then go as deep as your research needs. Come back whenever you want to look something up.</p>
+<p><a href="./lessons/00-start/01-get-python-running.html">Start learning</a></p>
+<p><a href="./lessons/index.html">All lessons</a> · <a href="./topics/index.html">Browse topics</a> · <a href="./reference/cheat-sheet.html">Cheat sheet</a></p>
+<p>Reading needs no account. To run code in your browser you need a Google account, or you can install Python on your own computer.</p>
 
 
 
 
 <p><a href="lessons/income-life.svg"><img alt="Across 142 countries in 2007, life expectancy generally rose with GDP per person but varied even among countries with similar incomes." src="lessons/income-life.svg"></a></p>
-<p>Gapminder via Jennifer Bryan · 2007 historical extract. Each country counts equally. Equal horizontal distances mean equal ratios of inflation-adjusted GDP per person. The pattern shows an association.</p>
+<p>Each dot is one country in 2007. You will draw this chart yourself in <a href="./lessons/02-research/02-table-1.html">Lesson 2.2</a>. Data: Gapminder via Jennifer Bryan, a historical extract.</p>
 
 
 
 
 </section>
-<section id="read"><h2>Getting Started</h2>
+<section id="how-much"><h2>How much do I need?</h2>
 
-<div id="which-year-did-we-actually-plot">
-<h3>Which year did we actually plot?</h3>
-<p>Your seminar note asks for <strong>2007</strong>. The chart above shows 142 countries. Before trusting its title, check the rows behind it. Python lets you repeat a selection rule across the whole table, much like filtering a column in Excel.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Learn</th>
+<th>You can then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Follow and check code, also from AI</td>
+<td><a href="./lessons/index.html#part-1">Part 1</a></td>
+<td>Read a table, clean it, compare groups, draw a chart and repair errors</td>
+</tr>
+<tr>
+<td>Write a data paper</td>
+<td><a href="./lessons/index.html#part-2">Part 2</a></td>
+<td>Join files, describe a sample, run regressions and make tables others can redo</td>
+</tr>
+<tr>
+<td>Solve economic models</td>
+<td><a href="./lessons/index.html#part-3">Lessons 3.1 to 3.4</a></td>
+<td>Find an equilibrium, a best choice or a steady state</td>
+</tr>
+<tr>
+<td>Work on saving and wealth</td>
+<td><a href="./lessons/index.html#part-4">Lessons 3.5 to 3.8</a></td>
+<td>Solve choices over many years, with and without risk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most people can stop after Part 2. After Part 1, the <a href="./lessons/01-basics/08-basic-skills-check.html">basic skills check</a> shows whether you can work on your own data.</p>
+
+</section>
+<section id="read"><h2>Read one line first</h2>
+
+<p>Does this chart really show 2007? One line of Python decides:</p>
+
+<span id="cb1"></span>
+<span id="cb1-1"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">year_2007 = countries[countries[&quot;year&quot;] == 2007]</pre></div>
+
+
+<ol>
+<li><code>countries</code> is the table.</li>
+<li><code>countries[&quot;year&quot;]</code> is its year column.</li>
+<li><code>== 2007</code> asks, for each row, whether the year equals 2007.</li>
+<li>The outer brackets keep the rows where the answer is yes.</li>
+<li><code>year_2007 =</code> gives the new table a name.</li>
+</ol>
+<p>Now imagine that an AI tool changes the line to <code>== 2002</code> and keeps the name:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Country</th>
 <th>Year</th>
 <th>Life expectancy at birth</th>
-<th>Include?</th>
 </tr>
 </thead>
 <tbody>
@@ -704,119 +753,52 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <td>Afghanistan</td>
 <td>2002</td>
 <td>42.129 years</td>
-<td>No</td>
 </tr>
 <tr>
 <td>Afghanistan</td>
 <td>2007</td>
 <td>43.828 years</td>
-<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
-<p>These are real rows in the <a href="data/gapminder.csv">historical teaching table</a>. One row represents a country in one year. The table spans 1952–2007. It cannot tell us about current conditions.</p>
-</div>
-<div id="read-the-filter">
-<h3>Read the filter</h3>
-<p>After the notebook has loaded the table, this line keeps the rows we want. In an empty notebook the name <code>countries</code> would be missing.</p>
-
-<span id="cb1"></span>
-<span id="cb1-1"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">year_2007 = countries[countries[&quot;year&quot;] == 2007]</pre></div>
-
-
-
-
-
-
-<p><strong>Read from the inside out</strong></p>
-<ol>
-<li><code>countries</code> is the table.</li>
-<li><code>countries[&quot;year&quot;]</code> reads its year column.</li>
-<li><code>== 2007</code> asks whether each year equals 2007.</li>
-<li>The outer brackets keep rows where the answer is yes.</li>
-<li><code>year_2007 =</code> names the new table. A name alone cannot select a year.</li>
-</ol>
-<p>If copying fails, select the original line by hand.</p>
-
-
-
-
-<p><strong>Check an AI edit · teaching simulation</strong></p>
-<p>Imagine an assistant changes the condition to <code>== 2002</code> while keeping the name and chart title. Compare the edited line with your saved version, just as you would in GitHub. No account or prior file is needed.</p>
-<p><strong>Both years have 142 rows.</strong> Afghanistan now contributes 42.129 years instead of 43.828. A correct count can hide the wrong sample.</p>
-<p>Keep 2007 for the original question. To investigate 2002, use a separate copy and name the selection <code>year_2002</code>. Check the actual years, plotting input, title, caption and filenames together. Protect the original exports.</p>
-
-
-
-
-</div>
-<div id="decide-what-you-can-say">
-<h3>Decide what you can say</h3>
-<p><strong>Original:</strong> “Higher GDP per person is associated with longer life expectancy in this sample.”</p>
-<p><strong>Simulated suggestion:</strong> “Higher income causes people to live longer.”</p>
-<p>This drops the sample boundary, changes countries to individuals and claims causation. Selecting rows only defines the sample. The scatter shows a pattern across countries, with considerable variation at similar incomes.</p>
-<p><strong>Keep:</strong> “In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy.”</p>
-</div>
-<div id="read-an-assistants-analysis-in-seven-steps">
-<h3>Read an assistant’s analysis in seven steps</h3>
-<p>Imagine you asked for one dot per country in 2007. These are pieces of the worked example. Read them in order. You can leave the editor closed.</p>
-<ol>
-<li><p><strong><a href="./lessons/05-workflow/04-checking-ai.html">The request</a></strong> — Ask the assistant to explain its inputs and output. Did it describe the file or actually read it?</p></li>
-<li><p><strong><a href="./lessons/01-basics/01-values-variables.html">Names and values</a></strong> — In <code>year = 2007</code>, one equals sign stores a number. In <code>&quot;year&quot;</code>, quotes mark text.</p></li>
-<li><p><strong><a href="./lessons/02-data/01-loading-data.html">Loading</a></strong> — <code>countries = pd.read_csv(data_file)</code> reads a table. Check where the name <code>data_file</code> points.</p></li>
-<li><p><strong><a href="./lessons/02-data/02-selecting.html">Selection</a></strong> — <code>==</code> compares values. Read the condition before trusting the name of a table.</p></li>
-<li><p><strong><a href="./lessons/02-data/05-group-summaries.html">Summary</a></strong> — <code>year_2007[&quot;life_exp&quot;].mean()</code> averages available values with equal weight. One mean cannot tell you how two variables move together.</p></li>
-<li><p><strong><a href="./lessons/03-viz/01-first-plots.html">Plot</a></strong> — In <code>ax.scatter(x, y)</code>, the first input goes across and the second goes up. Here they are GDP per person and life expectancy.</p></li>
-<li><p><strong><a href="./lessons/03-viz/04-saving-figures.html">Review</a></strong> — Match the year and axes to the exported figure and caption. A plausible title can hide a different selection.</p></li>
-</ol>
-<p><strong>If you get lost</strong>, ask: “Explain this one line in plain English. What table goes in, what comes out and which assumption should I check?” Use public examples. Compare the reply with the rows above.</p>
-</div>
-<div id="try-it-yourself-optional">
-<h3>Try it yourself · optional</h3>
-<p>A notebook combines explanations with cells, blocks of instructions you can run. Running asks the computer to carry out those instructions. In <a href="./lessons/00-start/02-first-notebook.html">lesson 0.2</a>, save a copy in Drive before editing. Press <strong>Shift + Enter</strong> on <code>73.5 - 68.0</code>. These fictional numbers give <strong>5.5 years</strong>. Change only 73.5 to 74.0 and rerun to see <strong>6.0</strong>.</p>
-<p><strong>Still seeing 5.5?</strong> Run the edited cell again. For a <code>NameError</code>, run the earlier cell defining the missing name. Before the real chart, look for <strong>Course data ready</strong>. If Colab cannot open the link, download the notebook above and choose <strong>File → Upload notebook</strong> in Colab. Without Colab, everything above remains readable.</p>
-</div>
-<div id="you-can-stop-here">
-<h3>You can stop here</h3>
-<p>You can check the year behind a figure and defend a sentence about it. To place a figure in a LaTeX paper, first find the example figure in a copy of the Paper template. Keep its original caption if you use the template image. To use the chart from this course, <a href="./lessons/03-viz/04-saving-figures.html">take the figure and notes together</a>.</p>
-<p><a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/docs/insert-a-figure.md">Put your PDF into a LaTeX paper</a>. No export yet? Follow the template example there first.</p>
-</div>
+<p>There is no error, and <strong>both years have 142 rows</strong>. The chart title would still say 2007, and it would be wrong. You can only see this if you can read the line. That is the first thing this course teaches.</p>
 
 </section>
 <section id="questions"><h2>Common questions</h2>
 
 <ul>
+<li><a href="./topics/installation-errors.html">Python will not install or start</a></li>
+<li><a href="./reference/common-problems.html">What does this error message mean?</a></li>
+<li><a href="./topics/read-my-data.html">How do I read my own data?</a></li>
 <li><a href="./topics/missing-values.html">Why did the average become negative?</a></li>
 <li><a href="./topics/duplicate-keys.html">Why did my merge add rows?</a></li>
-<li><a href="./reference/errors.html#key-error">KeyError: a column is not found</a></li>
-<li><a href="./reference/errors.html#file-not-found">FileNotFoundError: a file is not found</a></li>
-<li><a href="./reference/stata-python.html">Coming from Stata: keep if</a></li>
+<li><a href="./topics/which-standard-error.html">Which standard error should I use?</a></li>
+<li><a href="./reference/stata-python.html">I know Stata. How do I write this in Python?</a></li>
 </ul>
 
 </section>
 <section id="examples"><h2>Finished examples</h2>
 
-<p>A chart exported as PDF, a regression table, a portable project and two real-data projects, each with its data source and what to change: <a href="./projects/index.html">Examples</a>.</p>
+<p>Two projects go from public data to a figure, a regression table and notes. Each has a version for you to complete and a full solution: <a href="./projects/index.html">Examples</a>.</p>
 
 </section>
 <section id="is-this-for-me"><h2>Is Python for me?</h2>
 
-<p><strong>One use:</strong> turn a data file into a table or figure that someone else can rerun.</p>
-<p><strong>What AI can help with:</strong> explaining a line, drafting a filter or chart, reading an error.</p>
-<p><strong>What you must still check:</strong> which observations are in the sample, units, file paths, variable definitions and the result itself.</p>
-<p><strong>What you can skip:</strong> installing anything (start in the browser), statistics until you need it, and every exercise.</p>
-<p><strong>Words used here:</strong> a <em>script</em> is a file of Python commands; a <em>notebook</em> mixes text with <em>cells</em> of code; the <em>kernel</em> is the running Python that remembers your values; <em>output</em> is what a cell shows. A notebook can run online (Colab, needs a Google account to run) or on your computer (<a href="./lessons/05-workflow/01-local-installation.html">local setup</a>).</p>
+<p><strong>Yes, if</strong> you want to clean data, run regressions, draw charts or solve models, and want someone else to be able to run it again.</p>
+<p><strong>Not yet, if</strong> you only need one mean from one small table. A spreadsheet is enough.</p>
+<p><strong>What about AI?</strong> It can write the code. You still have to say what you want and check the answer. <a href="./work-with-ai/01-ask-for-code.html">Work with AI</a> shows how, after you know the basics.</p>
+<p><strong>You do not need</strong> any programming experience, a paid program or every exercise.</p>
 
 </section>
 <section id="go-deeper"><h2>Go Deeper</h2>
 
-<p><a href="./lessons/index.html">Learn: four levels, 31 lessons and two projects</a>. Jump to <a href="./lessons/02-data/02-selecting.html">selecting rows</a> or <a href="./lessons/05-workflow/04-checking-ai.html">checking AI suggestions</a>. Exercises are optional.</p>
+<p><a href="./lessons/index.html">All lessons in order</a> · <a href="./reference/patterns.html">How do I write it?</a> · <a href="./reference/algorithms.html">Which method solves my model?</a></p>
 
 </section>
 <section id="resources"><h2>Resources</h2>
 
-<p><a href="./reference/index.html">Reference: find a command, term or fix</a> · <a href="./about.html">About the course</a></p>
-<p>To report a problem, share the lesson title and a small anonymous example in <a href="https://github.com/ningzhanglab/Python-for-Beginners/issues">GitHub Issues</a>. Leave out private data.</p>
+<p><a href="./reference/index.html">Reference: find a command, word or fix</a> · <a href="./about.html">About the course</a></p>
+<p>Is something wrong or unclear? Tell us in <a href="https://github.com/ningzhanglab/Python-for-Beginners/issues">GitHub Issues</a>. Add the lesson title and a small made-up example. Leave out private data.</p>
 
 
 
@@ -1249,4 +1231,4 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
-<script type="application/json" id="page-notes">{"root":"./","notes":[{"type":"think","title":"A scatterplot has 142 dots. What is one dot?","text":"Here, one country in one year. Always ask what a row stands for before reading a pattern."},{"type":"myth","title":"A clear upward pattern shows that income raises life expectancy.","text":"It shows an association in this sample. Health, schooling and history differ between countries too."},{"type":"link","title":"Open your first notebook","href":"lessons/00-start/02-first-notebook.html","text":"Ready to run code?"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>
+<script type="application/json" id="page-notes">{"root":"./","notes":[],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

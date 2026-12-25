@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,11 +640,11 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">4.1</span><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Descriptive statistics and a Table 1</a></li><li><span class="no">4.2</span><a class="go" href="/python/lessons/04-regression/02-correlation-ols.html">Correlation and simple OLS</a></li><li><span class="no">4.3</span><a class="go" href="/python/lessons/04-regression/03-multiple-regression.html">Multiple regression, categories and interactions</a></li><li><span class="no">4.4</span><a class="go" href="/python/lessons/04-regression/04-robust-clustered.html">Robust and clustered standard errors</a></li><li><span class="no">4.5</span><a class="go" href="/python/lessons/04-regression/05-fixed-effects.html">Fixed effects and panel models</a></li><li><span class="no">4.6</span><a class="go" href="/python/lessons/04-regression/06-regression-tables.html">Regression tables you can share</a></li><li><span class="no">5.1</span><a class="go" href="/python/lessons/05-workflow/01-local-installation.html">Optional local Python installation</a></li><li><span class="no">5.2</span><a class="go" href="/python/lessons/05-workflow/02-folders-paths-scripts.html">Folders, paths, notebooks and scripts</a></li><li><span class="no">5.3</span><a class="go" href="/python/lessons/05-workflow/03-public-data.html">Getting public data by code</a></li><li><span class="no">5.4</span><a class="go" href="/python/lessons/05-workflow/04-checking-ai.html">Checking AI coding assistance</a></li><li><a class="go" href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></li><li class="now"><b>Build lists and text in one line · Comprehensions and f-strings</b><div id="links"><a href="#overview">Overview</a><a href="#quick-answer">Quick answer</a><a href="#string-methods">Clean labels</a><a href="#filter-items">Keep only some items</a><a href="#f-strings">Format results</a><a href="#split-slice">Split, join and slice</a><a href="#try-it">Try it</a></div></li><li><a class="go" href="/python/topics/loops-while.html">Repeat until a condition changes · while loops</a></li><li><a class="go" href="/python/topics/exceptions.html">Handle an error without hiding it · try and except</a></li><li><a class="go" href="/python/topics/modules.html">Reuse your own code from a file · Modules</a></li><li><a class="go" href="/python/topics/data-checks.html">Stop the run when data break a rule · Validation checks</a></li><li><a class="go" href="/python/topics/duplicate-keys.html">Why did my merge add rows? · Duplicate keys</a></li></ol></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python on one sheet · Cheat sheet</a></li><li><a class="go" href="/python/reference/patterns.html">How do I write it? · Pattern reference</a></li><li><a class="go" href="/python/reference/common-problems.html">What does this message mean? · Common problems</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/installation-errors.html">Python will not install or start · Installation errors</a></li><li><a class="go" href="/python/reference/regression.html">How do I write this regression? · Regression reference</a></li><li><a class="go" href="/python/reference/algorithms.html">How do I solve this model? · Method reference</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/topics/read-my-data.html">How do I read my own data?</a></li><li><a class="go" href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a class="go" href="/python/topics/duplicate-keys.html">Why did my merge add rows? · Duplicate keys</a></li><li><a class="go" href="/python/topics/data-checks.html">Stop the run when data break a rule · Validation checks</a></li><li><a class="go" href="/python/lessons/02-data/08-dates-time-series.html">Dates and time series basics</a></li><li><a class="go" href="/python/lessons/03-viz/04-saving-figures.html">Saving figures for a paper or slides</a></li><li><a class="go" href="/python/lessons/03-viz/03-groups-small-multiples.html">Comparing groups and small multiples</a></li><li><a class="go" href="/python/lessons/05-workflow/02-folders-paths-scripts.html">Folders, paths, notebooks and scripts</a></li><li><a class="go" href="/python/lessons/05-workflow/03-public-data.html">Getting public data by code</a></li><li><a class="go" href="/python/topics/which-standard-error.html">Which standard error should I use?</a></li><li><a class="go" href="/python/topics/variable-disappears.html">Why did my variable disappear when I added fixed effects?</a></li><li><a class="go" href="/python/topics/paper-tables.html">How do I put regression results in a paper table?</a></li><li><a class="go" href="/python/topics/stata-differences.html">Why is my result different from Stata?</a></li><li><a class="go" href="/python/topics/not-converging.html">Why does my calculation never settle?</a></li><li><a class="go" href="/python/topics/grid-points.html">How many grid points do I need?</a></li><li><a class="go" href="/python/lessons/01-basics/06-importing-libraries.html">Importing libraries</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></li><li class="now"><b>Build lists and text in one line · Comprehensions and f-strings</b><div id="links"><a href="#overview">Overview</a><a href="#quick-answer">Quick answer</a><a href="#string-methods">Clean labels</a><a href="#filter-items">Keep only some items</a><a href="#f-strings">Format results</a><a href="#split-slice">Split, join and slice</a><a href="#try-it">Try it</a></div></li><li><a class="go" href="/python/topics/loops-while.html">Repeat until a condition changes · while loops</a></li><li><a class="go" href="/python/topics/exceptions.html">Handle an error without hiding it · try and except</a></li><li><a class="go" href="/python/topics/modules.html">Reuse your own code from a file · Modules</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/about.html">About this course</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">Python / Advanced</p>
+<p class="crumbs">Python / Reference</p>
 <h1>Build lists and text in one line · Comprehensions and f-strings</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
@@ -675,7 +680,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="string-methods"><h2>Clean labels</h2>
 
 <p>String methods return new text. The original list does not change.</p>
-<span id="a1716335"></span>
+<span id="a59708df"></span>
 
 
 <span id="cb1"></span>
@@ -694,7 +699,7 @@ print(raw)</pre></div>
 
 
 <p>The loop form does the same work and is easier to inspect while learning.</p>
-<span id="02c20d7a"></span>
+<span id="0d4e646d"></span>
 
 
 <span id="cb3"></span>
@@ -715,7 +720,7 @@ print(clean_again == clean)</pre></div>
 </section>
 <section id="filter-items"><h2>Keep only some items</h2>
 
-<span id="1119781f"></span>
+<span id="4398c091"></span>
 
 
 <span id="cb5"></span>
@@ -736,7 +741,7 @@ print(len(ages), len(reported), reported)</pre></div>
 <section id="f-strings"><h2>Format results</h2>
 
 <p><code>:.1f</code> shows one decimal place. Formatting changes the text shown, not the stored number.</p>
-<span id="a3a0ba82"></span>
+<span id="0a175678"></span>
 
 
 <span id="cb7"></span>
@@ -755,7 +760,7 @@ print(f&quot;{len(reported)} of {len(ages)} ages reported ({share:.1f} of a whol
 </section>
 <section id="split-slice"><h2>Split, join and slice</h2>
 
-<span id="f7352e3c"></span>
+<span id="8172ab05"></span>
 
 
 <span id="cb9"></span>
@@ -783,7 +788,7 @@ Reference answer and reason
 </summary>
 <p><code>[item.split(&quot;@&quot;)[1] for item in [&quot;a@x&quot;, &quot;b@y&quot;]]</code> gives <code>['x', 'y']</code>. <code>split</code> returns a list and position 1 is the second part.</p>
 </details>
-<p><strong>Before this page:</strong> <a href="../lessons/01-basics/03-decisions-repetition.html">1.3 Decisions and repetition</a> · <strong>Next:</strong> <a href="../topics/loops-while.html">Repeat until a condition changes</a></p>
+<p><strong>Before this page:</strong> <a href="../lessons/01-basics/06-loops-and-functions.html">1.6 How do I avoid writing the same code three times?</a> · <strong>Next:</strong> <a href="../topics/loops-while.html">Repeat until a condition changes</a></p>
 
 
 
@@ -1216,4 +1221,4 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
-<script type="application/json" id="page-notes">{"root":"../","notes":[{"type":"term","title":"f-string","text":"Text starting with f that fills in values written inside braces."},{"type":"think","title":"When is a plain for loop better?","text":"When the step needs several lines or checks."},{"type":"link","title":"Loops","href":"lessons/01-basics/03-decisions-repetition.html","text":"Lesson 1.3"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>
+<script type="application/json" id="page-notes">{"root":"../","notes":[{"type":"term","title":"f-string","text":"Text starting with f that fills in values written inside braces."},{"type":"think","title":"When is a plain for loop better?","text":"When the step needs several lines or checks."},{"type":"link","title":"Loops","href":"lessons/01-basics/06-loops-and-functions.html","text":"Lesson 1.3"}],"widgets":[]}</script><script defer src="/python/notes.js"></script></body></html>

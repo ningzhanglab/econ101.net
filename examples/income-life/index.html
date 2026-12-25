@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -626,7 +631,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
 <a class="brand" href="/" aria-label="Econ101 home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.5 128.6 45.8" aria-hidden="true"><rect x="2" y="10.8" width="22" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="23.1" width="14" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="35.4" width="22" height="6.6" rx="1.1" fill="#17558f"/><path fill="#15202b" d="M 27.2 33.5V 23.4A6.6 6.6 0 0 1 33.8 16.8H 46.8V 23.4H 33.8V 33.5zM 27.2 35.4A6.6 6.6 0 0 0 33.8 42H 46.8V 35.4zM 49.4 33.5V 23.4A6.6 6.6 0 0 1 56 16.8H 65.4A6.6 6.6 0 0 1 72 23.4H 56V 33.5zM 49.4 35.4A6.6 6.6 0 0 0 56 42H 65.4A6.6 6.6 0 0 0 72 35.4V 25.3H 65.4V 35.4zM 74.8 42V 16.8H 90.8A6.6 6.6 0 0 1 97.4 23.4H 81.4V 42zM 90.8 25.3H 97.4V 42H 90.8z"/><path fill="#17558f" d="M 103.3 20.1V 8.38L 100 10.47V 6.6L 103.7 3.5H 107.2V 20.1zM 109.1 7.4A3.9 3.9 0 0 1 113 3.5H 117.6A3.9 3.9 0 0 1 121.5 7.4V 16.2A3.9 3.9 0 0 1 117.6 20.1H 113A3.9 3.9 0 0 1 109.1 16.2zM 113 7.4V 16.2H 117.6V 7.4zM 126.7 20.1V 8.38L 123.4 10.47V 6.6L 127.1 3.5H 130.6V 20.1z"/></svg></a>
-<nav class="site" aria-label="Site"><a href="/start/" aria-current="true">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></nav>
+<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/" aria-current="true">Reference</a></nav>
 <div class="tools">
 <button id="menu" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 <button id="search" aria-label="Search this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search this page</span></button>
@@ -635,14 +640,14 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><p class="group">Examples</p><ol class="chapters"><li><a class="go" href="/examples/">Examples</a></li><li class="now"><b>Do people live longer in richer countries?</b><div id="links"><a href="#overview">Overview</a><a href="#step-1">Ask a question</a><a href="#step-2">Write a brief</a><a href="#step-3">Save a checkpoint</a><a href="#step-4">Read the analysis</a><a href="#step-5">Make a figure</a><a href="#step-6">Place the figure</a><a href="#step-7">Review an AI edit</a></div></li><li><a class="go" href="/conversation/">Your first conversation with AI</a></li><li><a class="go" href="/read/">Read a line of Python</a></li></ol>
+<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><ol class="chapters plain"><li class="now"><b>Examples</b><ol class="lessons"><li><a class="go" href="/examples/">Examples</a></li><li class="now"><b>Do people live longer in richer countries?</b><div id="links"><a href="#folder">Inside the project folder</a><a href="#step-1">Ask a question</a><a href="#step-2">Write a brief</a><a href="#step-3">Save a checkpoint</a><a href="#step-4">Read the analysis</a><a href="#step-5">Make a figure</a><a href="#step-6">Place the figure</a><a href="#step-7">Review an AI edit</a></div></li><li><a class="go" href="/conversation/">Your first conversation with AI</a></li><li><a class="go" href="/read/">Read a line of Python</a></li></ol></li><li><a class="go" href="/reference/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Econ101 / Examples</p>
 <h1>Do people live longer in richer countries?</h1>
 <p class="lede">One question, seven steps, from the first prompt to the final figure.</p></header>
-<section id="overview"><h2>Overview</h2>    <div class="tabs"><fieldset><legend class="sr">Project files</legend><label><input type="radio" name="file" value="figure" checked>Figure</label><label><input type="radio" name="file" value="note">README.md</label><label><input type="radio" name="file" value="data">data.csv</label><label><input type="radio" name="file" value="code">analysis.py</label><label><input type="radio" name="file" value="paper">paper.tex</label></fieldset><div data-panel="figure"> <figure><strong>Income &amp; life expectancy</strong> <select aria-label="Year"> <option>2007</option> <option>2002</option> </select><svg viewBox="0 0 455 265" role="img" aria-label="Each dot represents a country. Life expectancy generally rises with GDP per person, with substantial variation."> <text x="11" y="14">
+<section id="folder"><h2>Inside the project folder</h2> <div class="tabs"><fieldset><legend class="sr">Project files</legend><label><input type="radio" name="file" value="figure" checked>Figure</label><label><input type="radio" name="file" value="note">README.md</label><label><input type="radio" name="file" value="data">data.csv</label><label><input type="radio" name="file" value="code">analysis.py</label><label><input type="radio" name="file" value="paper">paper.tex</label></fieldset><div data-panel="figure"> <figure><strong>Income &amp; life expectancy</strong> <select aria-label="Year"> <option>2007</option> <option>2002</option> </select><svg viewBox="0 0 455 265" role="img" aria-label="Each dot represents a country. Life expectancy generally rises with GDP per person, with substantial variation."> <text x="11" y="14">
 Life expectancy (years)
 </text> <g> <path d="M45 198H444" stroke="#e0e6e0" stroke-dasharray="3 3"></path> <text x="12" y="202"> 40 </text> </g><g> <path d="M45 158H444" stroke="#e0e6e0" stroke-dasharray="3 3"></path> <text x="12" y="162"> 50 </text> </g><g> <path d="M45 118H444" stroke="#e0e6e0" stroke-dasharray="3 3"></path> <text x="12" y="122"> 60 </text> </g><g> <path d="M45 78H444" stroke="#e0e6e0" stroke-dasharray="3 3"></path> <text x="12" y="82"> 70 </text> </g><g> <path d="M45 38H444" stroke="#e0e6e0" stroke-dasharray="3 3"></path> <text x="12" y="42"> 80 </text> </g> <text x="52" y="232" text-anchor="middle"> $200 </text><text x="160.34035067208293" y="232" text-anchor="middle"> $1k </text><text x="268.68070134416587" y="232" text-anchor="middle"> $5k </text><text x="362" y="232" text-anchor="middle"> $20k </text><text x="435.9537944815477" y="232" text-anchor="middle"> $60k </text> <text x="242" y="258" text-anchor="middle">
 GDP per person (adjusted US$, log scale)
@@ -657,11 +662,11 @@ Afghanistan,2007,43.828</pre></div> <p>Three columns from the Gapminder file. Th
   {income-life-2007.pdf}</pre></div> <p>This line places the exported graph in your paper. The filename must match exactly.</p>  <p><a href="/latex/insert-a-figure/">Insert a figure →</a></p> </div></div> </section>
 <section id="step-1"><h2>Ask a question</h2> <p>AI</p>  <p>Before sharing any data, ask for a plan. “How could I describe the relationship between income and life expectancy across countries?” A good first answer suggests a scatterplot and asks which year to use.</p> <p><a href="/conversation/">Read the conversation →</a></p> </section>
 <section id="step-2"><h2>Write a brief</h2> <p>Markdown</p>  <p>In README.md write “# Income and health” followed by “Compare countries in 2007. One point per country.” The # marks a heading. Keep the question and year visible for the next person.</p> <p><a href="/markdown/start-here/practice/">Preview a note →</a></p> </section>
-<section id="step-3"><h2>Save a checkpoint</h2> <p>GitHub</p>  <p>A commit records a version you can return to. Save the note with the message “Define the 2007 sample”. The linked story uses a separate wage project to demonstrate the same operation.</p> <p><a href="/github/#step-3">See a commit →</a></p> </section>
+<section id="step-3"><h2>Save a checkpoint</h2> <p>GitHub</p>  <p>A commit records a version you can return to. Save the note with the message “Define the 2007 sample”. The linked story uses a separate wage project to demonstrate the same operation.</p> <p><a href="/github/lessons/03-your-first-project.html">See a commit →</a></p> </section>
 <section id="step-4"><h2>Read the analysis</h2> <p>Python</p>  <p>Select 2007 from the historical Gapminder data. Check that every row is from 2007 and that each of the 142 countries appears once. A count alone cannot detect a change of year.</p> <p><a href="/read/">Change the year →</a></p> </section>
 <section id="step-5"><h2>Make a figure</h2> <p>Python</p>  <p>Plot GDP per person on a log scale and life expectancy in years. Save income-life-2007.pdf with a caption that identifies the year, units, sample and source.</p> <p><a href="/python/lessons/03-viz/04-saving-figures.html">See how to export →</a></p> </section>
 <section id="step-6"><h2>Place the figure</h2> <p>LaTeX</p>  <p>Put the PDF beside your paper file. In a document with the graphicx package, use \includegraphics{income-life-2007.pdf}. Compile and compare the figure to the original.</p> <p><a href="/latex/insert-a-figure/">Insert a figure →</a></p> </section>
-<section id="step-7"><h2>Review an AI edit</h2> <p>GitHub</p>  <p>Suppose AI replaces “is associated with” with “causes”. A cross-country plot cannot support that edit. Compare the two versions and keep the descriptive wording. Try spotting a numerical error in Mia’s review.</p> <p><a href="/github/#step-14">Review the changes →</a></p>  </section>
+<section id="step-7"><h2>Review an AI edit</h2> <p>GitHub</p>  <p>Suppose AI replaces “is associated with” with “causes”. A cross-country plot cannot support that edit. Compare the two versions and keep the descriptive wording. Try spotting a numerical error in Mia’s review.</p> <p><a href="/github/lessons/07-work-with-ai.html">Review the changes →</a></p>  </section>
 <nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/examples/">Examples</a></span><span><small>Next</small><a href="/conversation/">Your first conversation with AI</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>

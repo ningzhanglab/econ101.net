@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -621,7 +626,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'6.2.'">
+<body id="top">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,12 +640,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">6.1</span><a class="go" href="/markdown/reference/">How do I write…?</a></li><li class="now"><span class="no">6.2</span><b>Markdown - Simple Cheat Sheet</b><div id="links"><a href="#overview">Overview</a><a href="#start-here">Start here</a><a href="#1-headings">Headings</a><a href="#2-paragraphs">Paragraphs</a><a href="#3-bold-and-italic">Bold and italic</a><a href="#4-bullet-and-numbered-lists">Bullet and numbered lists</a><a href="#5-checkboxes">Checkboxes</a><a href="#6-links">Links</a><a href="#7-images">Images</a><a href="#8-inline-code">Inline code</a><a href="#9-code-blocks">Code blocks</a><a href="#10-a-small-table">A small table</a><a href="#11-simple-math-optional">Simple math - optional</a><a href="#12-five-beginner-mistakes">Five beginner mistakes</a><a href="#quick-lookup">Quick lookup</a><a href="#a-complete-first-note">A complete first note</a></div></li><li><span class="no">6.3</span><a class="go" href="/markdown/cheat-sheets/advanced/">Advanced cheat sheet (older version)</a></li><li><span class="no">6.4</span><a class="go" href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></li><li><span class="no">6.5</span><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><span class="no">6.6</span><a class="go" href="/markdown/topics/">Topics</a></li><li><span class="no">6.7</span><a class="go" href="/markdown/handbooks/beginner-handbook/">Complete handbook (older version)</a></li><li><span class="no">6.8</span><a class="go" href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><span class="no">6.9</span><a class="go" href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><span class="no">6.10</span><a class="go" href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><span class="no">6.11</span><a class="go" href="/markdown/learn/research-folder/">Notes across several files</a></li><li><span class="no">6.12</span><a class="go" href="/markdown/reference/quick-card/">Markdown cheat sheet</a></li><li><span class="no">6.13</span><a class="go" href="/markdown/reference/renderers/">Renderer comparison</a></li><li><span class="no">6.14</span><a class="go" href="/markdown/resources/">All resources</a></li><li><span class="no">6.15</span><a class="go" href="/markdown/start-here/first-note/">Your first note</a></li><li><span class="no">6.16</span><a class="go" href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><span class="no">6.17</span><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li><span class="no">6.18</span><a class="go" href="/markdown/start-here/save/">Save and reopen your note</a></li><li><span class="no">6.19</span><a class="go" href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><span class="no">6.20</span><a class="go" href="/markdown/topics/code/">Inline code and code blocks</a></li><li><span class="no">6.21</span><a class="go" href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><span class="no">6.22</span><a class="go" href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><span class="no">6.23</span><a class="go" href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><span class="no">6.24</span><a class="go" href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><span class="no">6.25</span><a class="go" href="/markdown/topics/headings/">Headings</a></li><li><span class="no">6.26</span><a class="go" href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><span class="no">6.27</span><a class="go" href="/markdown/topics/links/">Links</a></li><li><span class="no">6.28</span><a class="go" href="/markdown/topics/lists/">Lists and task boxes</a></li><li><span class="no">6.29</span><a class="go" href="/markdown/topics/math/">Math</a></li><li><span class="no">6.30</span><a class="go" href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><span class="no">6.31</span><a class="go" href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><span class="no">6.32</span><a class="go" href="/markdown/topics/tables/">Tables</a></li></ol></li></ol>
+<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/markdown/reference/">How do I write…?</a></li><li class="now"><b>Markdown - Simple Cheat Sheet</b><div id="links"><a href="#overview">Overview</a><a href="#start-here">Start here</a><a href="#1-headings">1. Headings</a><a href="#2-paragraphs">2. Paragraphs</a><a href="#3-bold-and-italic">3. Bold and italic</a><a href="#4-bullet-and-numbered-lists">4. Bullet and numbered lists</a><a href="#5-checkboxes">5. Checkboxes</a><a href="#6-links">6. Links</a><a href="#7-images">7. Images</a><a href="#8-inline-code">8. Inline code</a><a href="#9-code-blocks">9. Code blocks</a><a href="#10-a-small-table">10. A small table</a><a href="#11-simple-math-optional">11. Simple math - optional</a><a href="#12-five-beginner-mistakes">12. Five beginner mistakes</a><a href="#quick-lookup">Quick lookup</a><a href="#a-complete-first-note">A complete first note</a></div></li><li><a class="go" href="/markdown/cheat-sheets/advanced/">Advanced cheat sheet (older version)</a></li><li><a class="go" href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></li><li><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><a class="go" href="/markdown/topics/">Topics</a></li><li><a class="go" href="/markdown/handbooks/beginner-handbook/">Complete handbook (older version)</a></li><li><a class="go" href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><a class="go" href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><a class="go" href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><a class="go" href="/markdown/learn/research-folder/">Notes across several files</a></li><li><a class="go" href="/markdown/reference/quick-card/">Markdown cheat sheet</a></li><li><a class="go" href="/markdown/reference/renderers/">Renderer comparison</a></li><li><a class="go" href="/markdown/resources/">All resources</a></li><li><a class="go" href="/markdown/start-here/first-note/">Your first note</a></li><li><a class="go" href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li><a class="go" href="/markdown/start-here/save/">Save and reopen your note</a></li><li><a class="go" href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><a class="go" href="/markdown/topics/code/">Inline code and code blocks</a></li><li><a class="go" href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><a class="go" href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><a class="go" href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><a class="go" href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><a class="go" href="/markdown/topics/headings/">Headings</a></li><li><a class="go" href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><a class="go" href="/markdown/topics/links/">Links</a></li><li><a class="go" href="/markdown/topics/lists/">Lists and task boxes</a></li><li><a class="go" href="/markdown/topics/math/">Math</a></li><li><a class="go" href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><a class="go" href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><a class="go" href="/markdown/topics/tables/">Tables</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Markdown / Reference</p>
-<h1><span class="no">6.2</span> Markdown - Simple Cheat Sheet</h1>
+<h1>Markdown - Simple Cheat Sheet</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -686,7 +691,7 @@ Windows/Linux: Ctrl + Shift + V
 
 <hr>
 </section>
-<section id="1-headings"><h2>Headings</h2>
+<section id="1-headings"><h2>1. Headings</h2>
 <h3 id="type-this">Type this</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-5">Copy code</button></div><pre id="example-5"># Main title
@@ -710,7 +715,7 @@ Windows/Linux: Ctrl + Shift + V
 
 <hr>
 </section>
-<section id="2-paragraphs"><h2>Paragraphs</h2>
+<section id="2-paragraphs"><h2>2. Paragraphs</h2>
 <h3 id="type-this_1">Type this</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">This is the first paragraph.
@@ -724,7 +729,7 @@ This is the second paragraph.
 <p><strong>Simple rule:</strong> leave one blank line between paragraphs.</p>
 <hr>
 </section>
-<section id="3-bold-and-italic"><h2>Bold and italic</h2>
+<section id="3-bold-and-italic"><h2>3. Bold and italic</h2>
 <h3 id="type-this_2">Type this</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-8">Copy code</button></div><pre id="example-8">**important result**
@@ -747,7 +752,7 @@ This is the second paragraph.
 
 <hr>
 </section>
-<section id="4-bullet-and-numbered-lists"><h2>Bullet and numbered lists</h2>
+<section id="4-bullet-and-numbered-lists"><h2>4. Bullet and numbered lists</h2>
 <h3 id="bullets-type-this">Bullets - type this</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-10">Copy code</button></div><pre id="example-10">- Read the paper
@@ -776,7 +781,7 @@ This is the second paragraph.
 </ol>
 <hr>
 </section>
-<section id="5-checkboxes"><h2>Checkboxes</h2>
+<section id="5-checkboxes"><h2>5. Checkboxes</h2>
 <p>Checkboxes are useful for research tasks.</p>
 <h3 id="type-this_3">Type this</h3>
 
@@ -796,7 +801,7 @@ This is the second paragraph.
 </blockquote>
 <hr>
 </section>
-<section id="6-links"><h2>Links</h2>
+<section id="6-links"><h2>6. Links</h2>
 <p>The pattern is:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">[text people see](web address)
@@ -817,7 +822,7 @@ This is the second paragraph.
 <p><strong>Simple rule:</strong> square brackets contain the label; parentheses contain the destination.</p>
 <hr>
 </section>
-<section id="7-images"><h2>Images</h2>
+<section id="7-images"><h2>7. Images</h2>
 <p>An image looks like a link with <code>!</code> at the beginning.</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-16">Copy code</button></div><pre id="example-16">![description](path-to-image)
@@ -840,7 +845,7 @@ This is the second paragraph.
 <p>If an image does not appear, check the filename and folder path first.</p>
 <hr>
 </section>
-<section id="8-inline-code"><h2>Inline code</h2>
+<section id="8-inline-code"><h2>8. Inline code</h2>
 <p>Use one backtick when you want to show a filename, variable name, command, or code literally.</p>
 <h3 id="type-this_5">Type this</h3>
 
@@ -852,7 +857,7 @@ This is the second paragraph.
 <p>This is also useful for showing a LaTeX command such as <code>\qquad</code> without running it.</p>
 <hr>
 </section>
-<section id="9-code-blocks"><h2>Code blocks</h2>
+<section id="9-code-blocks"><h2>9. Code blocks</h2>
 <p>Use three backticks before and after a larger block of code.</p>
 <h3 id="type-this_6">Type this</h3>
 
@@ -872,7 +877,7 @@ summary(model)
 <p><strong>Simple rule:</strong> every opening set of three backticks needs a closing set.</p>
 <hr>
 </section>
-<section id="10-a-small-table"><h2>A small table</h2>
+<section id="10-a-small-table"><h2>10. A small table</h2>
 <p>Tables are optional. Learn them only when you need them.</p>
 <h3 id="type-this_7">Type this</h3>
 
@@ -905,7 +910,7 @@ summary(model)
 <p>For complicated publication tables, use LaTeX, Quarto, or generated output instead of forcing everything into Markdown.</p>
 <hr>
 </section>
-<section id="11-simple-math-optional"><h2>Simple math - optional</h2>
+<section id="11-simple-math-optional"><h2>11. Simple math - optional</h2>
 <p>Some Markdown tools support LaTeX-style math (the notation many papers use for equations; you can just copy the examples).</p>
 <h3 id="inline-math">Inline math</h3>
 <p>Type:</p>
@@ -933,7 +938,7 @@ y_i = \alpha + \beta x_i + \varepsilon_i
 <p>If you see the dollar signs and backslashes literally, your current Markdown viewer may not support math in that context.</p>
 <hr>
 </section>
-<section id="12-five-beginner-mistakes"><h2>Five beginner mistakes</h2>
+<section id="12-five-beginner-mistakes"><h2>12. Five beginner mistakes</h2>
 <h3 id="no-space-after-a-heading-marker">No space after a heading marker</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-25">Copy code</button></div><pre id="example-25">##Results      wrong
@@ -1088,7 +1093,7 @@ The main result is ...
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/reference/">6.1 How do I write…?</a></span><span><small>Next</small><a href="/markdown/cheat-sheets/advanced/">6.3 Advanced cheat sheet (older version)</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/reference/">How do I write…?</a></span><span><small>Next</small><a href="/markdown/cheat-sheets/advanced/">Advanced cheat sheet (older version)</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -635,17 +640,19 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><p class="group">Reference</p><ol class="chapters"><li><a class="go" href="/reference/">Quick reference</a></li><li><a class="go" href="/workflows/">Research workflows</a></li><li><a class="go" href="/glossary/">Glossary</a></li><li><a class="go" href="/search/">Search the textbook</a></li><li class="now"><b>About Econ101</b><div id="links"><a href="#overview">Overview</a><a href="#data">Data and credit</a><a href="#sources">Course sources and terms</a><a href="#updates">Updates</a></div></li></ol>
+<p class="tool">Econ101</p><p class="toolq">Research tools in the age of AI</p><ol class="chapters plain"><li><a class="go" href="/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/reference/">Quick reference</a></li><li><a class="go" href="/workflows/">Research workflows</a></li><li><a class="go" href="/glossary/">Glossary</a></li><li><a class="go" href="/search/">Search the textbook</a></li><li class="now"><b>About Econ101</b><div id="links"><a href="#who">Who is it for?</a><a href="#use">How do I use it?</a><a href="#why">Why learn this if AI can do it?</a><a href="#data">Data and credit</a><a href="#sources">Sources and terms</a><a href="#updates">Updates</a></div></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Econ101 / Reference</p>
 <h1>About Econ101</h1>
-<p class="lede">Research tools for social scientists, for first-time and experienced readers.</p></header>
-<section id="overview"><h2>Overview</h2>    <p>Read the examples at your own pace. Your last page is stored only in this browser when local storage is available. No account is needed. AI replies shown here are written in advance.</p> </section>
-<section id="data"><h2>Data and credit</h2> <p><strong>Education and wages</strong> is simulated for the story and the course. It describes no real person or population.</p> <p><strong>Income and life expectancy</strong> uses the historical Gapminder teaching extract via Jennifer Bryan (CC0). Each country has equal weight. The sample covers 142 countries and does not describe individuals or current conditions. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and limitations</a></p> </section>
-<section id="sources"><h2>Course sources and terms</h2> <p>Each course is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p> <ul> <li><a href="https://github.com/ningzhanglab/For-Beginner-AI-as-RA-setup/tree/180efb23e539641397035d80ab0a413f61254f16">For-Beginner-AI-as-RA-setup <code>180efb2</code></a></li><li><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/ff0a2658f164faad3b50b4cbc7b376dacbd9f931">Github-for-Beginners <code>ff0a265</code></a></li><li><a href="https://github.com/ningzhanglab/Markdown-for-Beginners/tree/fab58a2b4143b7aac489dc67ed6476ecf068ab84">Markdown-for-Beginners <code>fab58a2</code></a></li><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/tree/f324c718a77f433f78438f8ea631cf6d105944eb">Python-for-Beginners <code>f324c71</code></a></li><li><a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/tree/c3fc77749d665359da6a005e3f1fe914427a021a">LaTeX-for-Beginners <code>c3fc777</code></a></li> </ul> </section>
-<section id="updates"><h2>Updates</h2> <p>Courses are updated one at a time after review. Screens and buttons in outside services change; check the date on a lesson before relying on a button name.</p>  </section>
+<p class="lede">Plain tutorials on the tools behind a research paper, for people who are starting from zero.</p></header>
+<section id="who"><h2>Who is it for?</h2> <p>Master’s and PhD students in economics and other social sciences, and anyone who works with them. You need no programming experience. If you already know the basics, skip to the later chapters or look up one page.</p> </section>
+<section id="use"><h2>How do I use it?</h2> <ul> <li><strong>Learn:</strong> open <a href="/guides/">a tool</a> and read Quick Start and Beginner in order.</li> <li><strong>Look something up:</strong> use <a href="/reference/">Quick reference</a> for a command, an error or a word.</li> <li><strong>Go deeper:</strong> Intermediate and Advanced pages stand alone. Read the one your project needs.</li> <li><strong>Practice:</strong> work through <a href="/course/">a whole report</a> or start from <a href="/examples/">an example</a>.</li> </ul> <p>Reading needs no account. Your last page is stored only in this browser.</p> </section>
+<section id="why"><h2>Why learn this if AI can do it?</h2> <p>AI can write code and text quickly, and it can be wrong while sounding sure. If you know the basics, you can ask for the right thing, see what it changed and check the result. You can also fix common problems by yourself when no AI is available. The guides teach those basics first, then show how to work with AI.</p> </section>
+<section id="data"><h2>Data and credit</h2> <p>AI replies shown on this site’s main pages are written in advance.</p> <p><strong>Education and wages</strong> is simulated for the story and the practice units. It describes no real person or population.</p> <p><strong>Income and life expectancy</strong> uses the historical Gapminder teaching extract via Jennifer Bryan (CC0). Each country has equal weight. The sample covers 142 countries and does not describe individuals or current conditions. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and limitations</a></p> </section>
+<section id="sources"><h2>Sources and terms</h2> <p>Each guide is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p> <ul> <li><a href="https://github.com/ningzhanglab/For-Beginner-AI-as-RA-setup/tree/180efb23e539641397035d80ab0a413f61254f16">For-Beginner-AI-as-RA-setup <code>180efb2</code></a></li><li><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/ff0a2658f164faad3b50b4cbc7b376dacbd9f931">Github-for-Beginners <code>ff0a265</code></a></li><li><a href="https://github.com/ningzhanglab/Markdown-for-Beginners/tree/fab58a2b4143b7aac489dc67ed6476ecf068ab84">Markdown-for-Beginners <code>fab58a2</code></a></li><li><a href="https://github.com/ningzhanglab/Python-for-Beginners/tree/36c39c58386808f41c8f035c85757c78649c7a40">Python-for-Beginners <code>36c39c5</code></a></li><li><a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/tree/c3fc77749d665359da6a005e3f1fe914427a021a">LaTeX-for-Beginners <code>c3fc777</code></a></li> </ul> </section>
+<section id="updates"><h2>Updates</h2> <p>Guides are updated one at a time after review. Screens and buttons in outside services change. Check the date on a lesson before you rely on a button name.</p>  </section>
 <nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/search/">Search the textbook</a></span><span></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>

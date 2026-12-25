@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font:var(--t-ui)/1.5 var(--sans)}
 caption{text-align:left;color:var(--muted);padding-bottom:var(--s1)}
 th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);font:600 var(--t-small)/1.35 var(--mono);color:var(--muted);vertical-align:bottom;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+/* A row that starts with a heading: the first lines of all cells share one line. */
+tr:has(>th):has(>td)>:is(th,td){vertical-align:baseline}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 .odd .n:last-child{background:var(--alert-bg);color:var(--alert);font-weight:600}
 td.n:last-child,th.n:last-child{padding-right:10px}
@@ -216,7 +218,6 @@ section td:first-child{padding-right:20px}
 @media (max-width:859px) {
 .home #menu{display:flex}
 }
-.home .in{max-width:1132px}
 .new{font:var(--t-ui)/1.55 var(--sans);color:var(--muted);margin:14px 0 0;max-width:var(--column)}
 .note,.branch{font-size:14px;line-height:1.6}
 .note{border:0;padding:0;margin-top:5px}
@@ -318,15 +319,19 @@ h1 .no{margin-right:.18em}
 .chapters.plain>li{padding-left:0}
 .chapters.plain>li::before{content:none}
 .chapters a.go{padding:0;border:0}
-.lessons{list-style:none;margin:4px 0 0;padding:0}
+.lessons{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}
 .lessons li{padding:5px 0 5px 32px;counter-increment:none}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
+/* A page without a number starts where the numbers start. */
+.lessons.lessons>li:not(:has(>.no)){padding-left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
 /* From the tenth lesson on, numbers such as 1.10 need more room. */
 .lessons:has(>li:nth-child(10))>li{padding-left:42px}
-.numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
-.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
+.numbered #links,.numbered .links{counter-reset:sub}
+/* The line in front of the sections starts below the lesson's number. */
+.lessons>li:has(>.no)>:is(#links,.links){margin-left:-32px}
+.lessons:has(>li:nth-child(10))>li:has(>.no)>:is(#links,.links){margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
 .numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
@@ -621,7 +626,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'6.3.'">
+<body id="top">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,12 +640,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">6.1</span><a class="go" href="/markdown/reference/">How do I write…?</a></li><li><span class="no">6.2</span><a class="go" href="/markdown/cheat-sheets/simple/">Simple cheat sheet (older version)</a></li><li class="now"><span class="no">6.3</span><b>Markdown - Advanced Cheat Sheet</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-start">Before you start</a><a href="#1-hard-line-breaks-and-horizontal-rules">Hard line breaks and horizontal rules</a><a href="#2-strikethrough-nested-lists-and-blockquotes">Strikethrough, nested lists, and blockquotes</a><a href="#3-escaping-markdown-punctuation">Escaping Markdown punctuation</a><a href="#4-links-beyond-the-basics">Links beyond the basics</a><a href="#5-relative-paths-and">Relative paths and ../</a><a href="#6-images-and-size-control">Images and size control</a><a href="#7-tables-alignment-and-pipe-characters">Tables: alignment and pipe characters</a><a href="#8-code-blocks-and-language-labels">Code blocks and language labels</a><a href="#9-inline-code-containing-a-backtick">Inline code containing a backtick</a><a href="#10-math-in-markdown">Math in Markdown</a><a href="#11-footnotes">Footnotes</a><a href="#12-yaml-front-matter">YAML front matter</a><a href="#13-academic-citations">Academic citations</a><a href="#14-a-minimal-research-readme">A minimal research README</a><a href="#15-a-useful-research-folder">A useful research folder</a><a href="#16-paper-reading-note-template">Paper-reading note template</a><a href="#17-research-log-template">Research log template</a><a href="#18-meeting-note-template">Meeting-note template</a><a href="#19-github-readme-habits">GitHub README habits</a><a href="#20-common-mistakes">Common mistakes</a><a href="#advanced-quick-lookup">Advanced quick lookup</a><a href="#which-file-should-you-read-next">Which file should you read next?</a></div></li><li><span class="no">6.4</span><a class="go" href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></li><li><span class="no">6.5</span><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><span class="no">6.6</span><a class="go" href="/markdown/topics/">Topics</a></li><li><span class="no">6.7</span><a class="go" href="/markdown/handbooks/beginner-handbook/">Complete handbook (older version)</a></li><li><span class="no">6.8</span><a class="go" href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><span class="no">6.9</span><a class="go" href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><span class="no">6.10</span><a class="go" href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><span class="no">6.11</span><a class="go" href="/markdown/learn/research-folder/">Notes across several files</a></li><li><span class="no">6.12</span><a class="go" href="/markdown/reference/quick-card/">Markdown cheat sheet</a></li><li><span class="no">6.13</span><a class="go" href="/markdown/reference/renderers/">Renderer comparison</a></li><li><span class="no">6.14</span><a class="go" href="/markdown/resources/">All resources</a></li><li><span class="no">6.15</span><a class="go" href="/markdown/start-here/first-note/">Your first note</a></li><li><span class="no">6.16</span><a class="go" href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><span class="no">6.17</span><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li><span class="no">6.18</span><a class="go" href="/markdown/start-here/save/">Save and reopen your note</a></li><li><span class="no">6.19</span><a class="go" href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><span class="no">6.20</span><a class="go" href="/markdown/topics/code/">Inline code and code blocks</a></li><li><span class="no">6.21</span><a class="go" href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><span class="no">6.22</span><a class="go" href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><span class="no">6.23</span><a class="go" href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><span class="no">6.24</span><a class="go" href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><span class="no">6.25</span><a class="go" href="/markdown/topics/headings/">Headings</a></li><li><span class="no">6.26</span><a class="go" href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><span class="no">6.27</span><a class="go" href="/markdown/topics/links/">Links</a></li><li><span class="no">6.28</span><a class="go" href="/markdown/topics/lists/">Lists and task boxes</a></li><li><span class="no">6.29</span><a class="go" href="/markdown/topics/math/">Math</a></li><li><span class="no">6.30</span><a class="go" href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><span class="no">6.31</span><a class="go" href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><span class="no">6.32</span><a class="go" href="/markdown/topics/tables/">Tables</a></li></ol></li></ol>
+<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/markdown/reference/">How do I write…?</a></li><li><a class="go" href="/markdown/cheat-sheets/simple/">Simple cheat sheet (older version)</a></li><li class="now"><b>Markdown - Advanced Cheat Sheet</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-start">Before you start</a><a href="#1-hard-line-breaks-and-horizontal-rules">1. Hard line breaks and horizontal rules</a><a href="#2-strikethrough-nested-lists-and-blockquotes">2. Strikethrough, nested lists, and blockquotes</a><a href="#3-escaping-markdown-punctuation">3. Escaping Markdown punctuation</a><a href="#4-links-beyond-the-basics">4. Links beyond the basics</a><a href="#5-relative-paths-and">5. Relative paths and ../</a><a href="#6-images-and-size-control">6. Images and size control</a><a href="#7-tables-alignment-and-pipe-characters">7. Tables: alignment and pipe characters</a><a href="#8-code-blocks-and-language-labels">8. Code blocks and language labels</a><a href="#9-inline-code-containing-a-backtick">9. Inline code containing a backtick</a><a href="#10-math-in-markdown">10. Math in Markdown</a><a href="#11-footnotes">11. Footnotes</a><a href="#12-yaml-front-matter">12. YAML front matter</a><a href="#13-academic-citations">13. Academic citations</a><a href="#14-a-minimal-research-readme">14. A minimal research README</a><a href="#15-a-useful-research-folder">15. A useful research folder</a><a href="#16-paper-reading-note-template">16. Paper-reading note template</a><a href="#17-research-log-template">17. Research log template</a><a href="#18-meeting-note-template">18. Meeting-note template</a><a href="#19-github-readme-habits">19. GitHub README habits</a><a href="#20-common-mistakes">20. Common mistakes</a><a href="#advanced-quick-lookup">Advanced quick lookup</a><a href="#which-file-should-you-read-next">Which file should you read next?</a></div></li><li><a class="go" href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></li><li><a class="go" href="/markdown/start-here/glossary/">Glossary</a></li><li><a class="go" href="/markdown/topics/">Topics</a></li><li><a class="go" href="/markdown/handbooks/beginner-handbook/">Complete handbook (older version)</a></li><li><a class="go" href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><a class="go" href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><a class="go" href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><a class="go" href="/markdown/learn/research-folder/">Notes across several files</a></li><li><a class="go" href="/markdown/reference/quick-card/">Markdown cheat sheet</a></li><li><a class="go" href="/markdown/reference/renderers/">Renderer comparison</a></li><li><a class="go" href="/markdown/resources/">All resources</a></li><li><a class="go" href="/markdown/start-here/first-note/">Your first note</a></li><li><a class="go" href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><a class="go" href="/markdown/start-here/organize/">Organize your notes</a></li><li><a class="go" href="/markdown/start-here/save/">Save and reopen your note</a></li><li><a class="go" href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><a class="go" href="/markdown/topics/code/">Inline code and code blocks</a></li><li><a class="go" href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><a class="go" href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><a class="go" href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><a class="go" href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><a class="go" href="/markdown/topics/headings/">Headings</a></li><li><a class="go" href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><a class="go" href="/markdown/topics/links/">Links</a></li><li><a class="go" href="/markdown/topics/lists/">Lists and task boxes</a></li><li><a class="go" href="/markdown/topics/math/">Math</a></li><li><a class="go" href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><a class="go" href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><a class="go" href="/markdown/topics/tables/">Tables</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Markdown / Reference</p>
-<h1><span class="no">6.3</span> Markdown - Advanced Cheat Sheet</h1>
+<h1>Markdown - Advanced Cheat Sheet</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -669,7 +674,7 @@ Advanced Markdown = features that may depend on the renderer
 <p>Different tools can add different features. GitHub, Pandoc, Quarto, Jupyter, Obsidian, and HackMD are not identical.</p>
 <hr>
 </section>
-<section id="1-hard-line-breaks-and-horizontal-rules"><h2>Hard line breaks and horizontal rules</h2>
+<section id="1-hard-line-breaks-and-horizontal-rules"><h2>1. Hard line breaks and horizontal rules</h2>
 <p>Markdown normally uses blank lines for new paragraphs.</p>
 <p>If you truly need a hard line break, two spaces at the end of a line often work:</p>
 
@@ -688,7 +693,7 @@ Department: Economics</p>
 <p>Use these sparingly in ordinary academic prose.</p>
 <hr>
 </section>
-<section id="2-strikethrough-nested-lists-and-blockquotes"><h2>Strikethrough, nested lists, and blockquotes</h2>
+<section id="2-strikethrough-nested-lists-and-blockquotes"><h2>2. Strikethrough, nested lists, and blockquotes</h2>
 <h3 id="strikethrough">Strikethrough</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">~~old wording~~
@@ -730,7 +735,7 @@ Department: Economics</p>
 </blockquote>
 <hr>
 </section>
-<section id="3-escaping-markdown-punctuation"><h2>Escaping Markdown punctuation</h2>
+<section id="3-escaping-markdown-punctuation"><h2>3. Escaping Markdown punctuation</h2>
 <p>Markdown punctuation can have special meaning. A backslash can show a symbol literally.</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">\*literal asterisk\*
@@ -747,7 +752,7 @@ Department: Economics</p>
 
 <hr>
 </section>
-<section id="4-links-beyond-the-basics"><h2>Links beyond the basics</h2>
+<section id="4-links-beyond-the-basics"><h2>4. Links beyond the basics</h2>
 <h3 id="direct-url">Direct URL</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">&lt;https://www.example.com/&gt;
@@ -789,7 +794,7 @@ Department: Economics</p>
 <p>This keeps long URLs out of the middle of prose.</p>
 <hr>
 </section>
-<section id="5-relative-paths-and"><h2>Relative paths and ../</h2>
+<section id="5-relative-paths-and"><h2>5. Relative paths and ../</h2>
 <p>Relative paths make a project portable.</p>
 <p>Suppose:</p>
 
@@ -820,7 +825,7 @@ result.png  open the file
 <p>because they usually work only on your computer.</p>
 <hr>
 </section>
-<section id="6-images-and-size-control"><h2>Images and size control</h2>
+<section id="6-images-and-size-control"><h2>6. Images and size control</h2>
 <p>Basic Markdown:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-19">Copy code</button></div><pre id="example-19">![Main result](figures/main_result.png)
@@ -836,7 +841,7 @@ result.png  open the file
 <p>If an image is missing, check spelling, capitalization, extension, relative path, and whether the image file was actually uploaded or committed.</p>
 <hr>
 </section>
-<section id="7-tables-alignment-and-pipe-characters"><h2>Tables: alignment and pipe characters</h2>
+<section id="7-tables-alignment-and-pipe-characters"><h2>7. Tables: alignment and pipe characters</h2>
 <h3 id="alignment">Alignment</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-21">Copy code</button></div><pre id="example-21">| Left | Center | Right |
@@ -879,7 +884,7 @@ result.png  open the file
 <p>If a table becomes wide or highly formatted, use LaTeX, Quarto, HTML, or generated table output instead.</p>
 <hr>
 </section>
-<section id="8-code-blocks-and-language-labels"><h2>Code blocks and language labels</h2>
+<section id="8-code-blocks-and-language-labels"><h2>8. Code blocks and language labels</h2>
 <p>A fenced code block uses triple backticks:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-24">Copy code</button></div><pre id="example-24">```python
@@ -917,7 +922,7 @@ print(&quot;hello&quot;)
 <p>The outer fence must be longer than the inner one.</p>
 <hr>
 </section>
-<section id="9-inline-code-containing-a-backtick"><h2>Inline code containing a backtick</h2>
+<section id="9-inline-code-containing-a-backtick"><h2>9. Inline code containing a backtick</h2>
 <p>Ordinary inline code uses one backtick:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-28">Copy code</button></div><pre id="example-28">`code`
@@ -932,7 +937,7 @@ print(&quot;hello&quot;)
 <p>Use <code>`code`</code> when explaining inline code syntax.</p>
 <hr>
 </section>
-<section id="10-math-in-markdown"><h2>Math in Markdown</h2>
+<section id="10-math-in-markdown"><h2>10. Math in Markdown</h2>
 <p>Math support is common in academic Markdown tools, but it is not identical everywhere.</p>
 <h3 id="inline-math">Inline math</h3>
 
@@ -973,7 +978,7 @@ $$
 <p>If math works in one viewer but not another, it may be a renderer difference rather than a syntax error.</p>
 <hr>
 </section>
-<section id="11-footnotes"><h2>Footnotes</h2>
+<section id="11-footnotes"><h2>11. Footnotes</h2>
 <p>Many extended Markdown systems support footnotes:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-33">Copy code</button></div><pre id="example-33">This result uses the restricted sample.[^1]
@@ -984,7 +989,7 @@ $$
 <p>Footnotes are common in Pandoc and similar systems, but check your renderer.</p>
 <hr>
 </section>
-<section id="12-yaml-front-matter"><h2>YAML front matter</h2>
+<section id="12-yaml-front-matter"><h2>12. YAML front matter</h2>
 <p>Pandoc and Quarto often use a metadata block at the top of a file:</p>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-34">Copy code</button></div><pre id="example-34">---
@@ -1005,7 +1010,7 @@ format: html
 
 <hr>
 </section>
-<section id="13-academic-citations"><h2>Academic citations</h2>
+<section id="13-academic-citations"><h2>13. Academic citations</h2>
 <p>Plain Markdown does not define one universal citation system.</p>
 <p>For simple notes, ordinary prose is fine:</p>
 
@@ -1020,7 +1025,7 @@ format: html
 <p>If <code>[@smith2024]</code> appears literally, your current viewer is probably treating the file as ordinary Markdown. Bibliography citations need an academic renderer plus bibliography configuration.</p>
 <hr>
 </section>
-<section id="14-a-minimal-research-readme"><h2>A minimal research README</h2>
+<section id="14-a-minimal-research-readme"><h2>14. A minimal research README</h2>
 <p>A README should answer:</p>
 <ol>
 <li>What is this project?</li>
@@ -1049,7 +1054,7 @@ One paragraph describing the project.
 
 <hr>
 </section>
-<section id="15-a-useful-research-folder"><h2>A useful research folder</h2>
+<section id="15-a-useful-research-folder"><h2>15. A useful research folder</h2>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-39">Copy code</button></div><pre id="example-39">project/
   README.md
@@ -1069,7 +1074,7 @@ One paragraph describing the project.
 <p>Markdown is useful for documenting what these folders contain and recording decisions that would otherwise be lost.</p>
 <hr>
 </section>
-<section id="16-paper-reading-note-template"><h2>Paper-reading note template</h2>
+<section id="16-paper-reading-note-template"><h2>16. Paper-reading note template</h2>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-40">Copy code</button></div><pre id="example-40"># Author (Year) - Short Title
 
@@ -1098,7 +1103,7 @@ One paragraph describing the project.
 
 <hr>
 </section>
-<section id="17-research-log-template"><h2>Research log template</h2>
+<section id="17-research-log-template"><h2>17. Research log template</h2>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-41">Copy code</button></div><pre id="example-41"># Research Log - 2026-09-27
 
@@ -1124,7 +1129,7 @@ The coefficient changes after the merge.
 <p>A log records <strong>why</strong> you made changes, not just the final code.</p>
 <hr>
 </section>
-<section id="18-meeting-note-template"><h2>Meeting-note template</h2>
+<section id="18-meeting-note-template"><h2>18. Meeting-note template</h2>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-42">Copy code</button></div><pre id="example-42"># Advisor Meeting - 2026-09-27
 
@@ -1146,7 +1151,7 @@ The coefficient changes after the merge.
 
 <hr>
 </section>
-<section id="19-github-readme-habits"><h2>GitHub README habits</h2>
+<section id="19-github-readme-habits"><h2>19. GitHub README habits</h2>
 <p>Good habits:</p>
 <ul>
 <li>use relative links;</li>
@@ -1166,7 +1171,7 @@ The coefficient changes after the merge.
 </ul>
 <hr>
 </section>
-<section id="20-common-mistakes"><h2>Common mistakes</h2>
+<section id="20-common-mistakes"><h2>20. Common mistakes</h2>
 <h3 id="heading-does-not-render">Heading does not render</h3>
 
 <div class="code"><div class="codebar"><span>Markdown</span><button data-copy="example-43">Copy code</button></div><pre id="example-43">##Results      wrong
@@ -1296,7 +1301,7 @@ The coefficient changes after the merge.
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/cheat-sheets/simple/">6.2 Simple cheat sheet (older version)</a></span><span><small>Next</small><a href="/markdown/start-here/troubleshooting/">6.4 Why doesn’t mine look right?</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/cheat-sheets/simple/">Simple cheat sheet (older version)</a></span><span><small>Next</small><a href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
