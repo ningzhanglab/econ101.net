@@ -642,7 +642,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li class="now"><span class="no">2.6</span><b>How do I compare a country only with itself?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#two-countries-you-can-do-by-hand">Two countries you can do by hand</a><a href="#take-out-each-countrys-own-average">Take out each country’s own average</a><a href="#let-the-formula-do-it">Let the formula do it</a><a href="#the-real-panel">The real panel</a><a href="#why-does-it-change-so-much">Why does it change so much?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li class="now"><span class="no">2.6</span><b>How do I compare a country only with itself?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#two-countries-you-can-do-by-hand">Two countries you can do by hand</a><a href="#take-out-each-countrys-own-average">Take out each country’s own average</a><a href="#let-the-formula-do-it">Let the formula do it</a><a href="#the-real-panel">The real panel</a><a href="#why-does-it-change-so-much">Why does it change so much?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -687,7 +687,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="two-countries-you-can-do-by-hand"><h2>Two countries you can do by hand</h2>
 
-<span id="ef0d8f16"></span>
+<span id="8c57b5b0"></span>
 
 
 <span id="cb1"></span>
@@ -705,7 +705,7 @@ small = pd.DataFrame({
 
 <p><strong>Guess first.</strong> Inside each country, one more unit of income goes with how many more years of life?</p>
 <p>It is 1 year in both. Now fit one line through all six points:</p>
-<span id="73a6974b"></span>
+<span id="6d012cd7"></span>
 
 
 <span id="cb2"></span>
@@ -720,7 +720,7 @@ print(round(simple.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="take-out-each-countrys-own-average"><h2>Take out each country’s own average</h2>
 
-<span id="b74b80cc"></span>
+<span id="40318dfd"></span>
 
 
 <span id="cb3"></span>
@@ -761,7 +761,7 @@ print(small)</pre></div>
 </tbody>
 </table></div>
 <p><code>.transform(&quot;mean&quot;)</code> calculates the mean of each group and writes it next to <strong>every row</strong> of that group. Now A and B look the same: only the changes inside each country are left.</p>
-<span id="5d14188e"></span>
+<span id="1f689ac8"></span>
 
 
 <span id="cb4"></span>
@@ -778,7 +778,7 @@ print(round(within.params[&quot;income_within&quot;], 2))</pre></div>
 </section>
 <section id="let-the-formula-do-it"><h2>Let the formula do it</h2>
 
-<span id="3cf04d22"></span>
+<span id="67ab2b6a"></span>
 
 
 <span id="cb5"></span>
@@ -837,7 +837,7 @@ print(round(effects.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="the-real-panel"><h2>The real panel</h2>
 
-<span id="b50d6bbc"></span>
+<span id="892a3fd8"></span>
 
 
 <span id="cb6"></span>
@@ -856,7 +856,7 @@ assert not world.duplicated([&quot;country&quot;, &quot;year&quot;]).any()</pre>
 
 <p><code>.duplicated([ ])</code> finds rows that repeat, and <code>not ... .any()</code> means “there are none”. The check says: no country appears twice in the same year.</p>
 <p><strong>Guess first.</strong> Incomes and life expectancy both rose in most countries. What will happen to the slope when we add country effects? And when we also add year effects?</p>
-<span id="73c6535d"></span>
+<span id="ec38cd70"></span>
 
 
 <span id="cb7"></span>
@@ -941,7 +941,7 @@ print(round(only_year.params["log_gdp"], 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="d6780daf"></span>
+<span id="d88ee38d"></span>
 
 
 <span id="cb8"></span>
@@ -960,7 +960,7 @@ print(round(only_year.params[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="218aed97"></span>
+<span id="3c55dcf4"></span>
 
 
 <span id="cb9"></span>
@@ -983,7 +983,7 @@ print(round(by_hand.params[&quot;log_gdp_within&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="fb18a70b"></span>
+<span id="f05c4bb7"></span>
 
 
 <span id="cb10"></span>

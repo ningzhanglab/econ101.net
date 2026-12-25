@@ -642,7 +642,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li class="now"><span class="no">2.4</span><b>Is 1.87 the true effect?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-idea">The idea</a><a href="#make-people">Make people</a><a href="#leave-ability-out">Leave ability out</a><a href="#repeat-it-1000-times">Repeat it 1,000 times</a><a href="#would-more-people-help">Would more people help?</a><a href="#now-the-secret-of-our-survey">Now the secret of our survey</a><a href="#what-to-do-with-real-data">What to do with real data</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li class="now"><span class="no">2.4</span><b>Is 1.87 the true effect?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-idea">The idea</a><a href="#make-people">Make people</a><a href="#leave-ability-out">Leave ability out</a><a href="#repeat-it-1000-times">Repeat it 1,000 times</a><a href="#would-more-people-help">Would more people help?</a><a href="#now-the-secret-of-our-survey">Now the secret of our survey</a><a href="#what-to-do-with-real-data">What to do with real data</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -698,7 +698,7 @@ education  →  higher wage   (this is the effect we want)</pre>
 <section id="make-people"><h2>Make people</h2>
 
 <p>A computer can draw random numbers. Try it:</p>
-<span id="6660537c"></span>
+<span id="65e7701a"></span>
 
 
 <span id="cb1"></span>
@@ -714,7 +714,7 @@ print(rng.normal(size=3).round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[ 0.3  -1.04  0.75]</code>. These numbers are spread around 0. The number 42 is the <strong>seed</strong>, the starting point. With the same seed, everyone gets the same “random” numbers. Any number will do.</p>
 <p>Now build 200 people. <strong>We decide that one more year of education adds exactly 1.50 dollars.</strong></p>
-<span id="29b55fd2"></span>
+<span id="bff6ec4f"></span>
 
 
 <span id="cb2"></span>
@@ -772,7 +772,7 @@ print(people.head().round(2))</pre></div>
 <section id="leave-ability-out"><h2>Leave ability out</h2>
 
 <p><strong>Guess first.</strong> The true effect is 1.50. Will the regression give 1.50, more, or less?</p>
-<span id="e75fb05a"></span>
+<span id="0c8b584f"></span>
 
 
 <span id="cb3"></span>
@@ -796,7 +796,7 @@ print(round(full.params[&quot;years&quot;], 2))</pre></div>
 <li>Do this 1,000 times.</li>
 <li>Look at the average slope of each model.</li>
 </ol>
-<span id="b7aa7e84"></span>
+<span id="ddebd6e9"></span>
 
 
 <span id="cb4"></span>
@@ -831,7 +831,7 @@ print(
 <p class="say a">We put 1.50 into the data, and the regression finds <span class="live">2.51</span>. Education gets credit that belongs to ability.</p>
 <p class="say b">We put 1.50 into the data, and the regression finds <span class="live">1.50</span>. Single samples still vary.</p>
 
-<span id="e7ed54ec"></span>
+<span id="3b46f7a9"></span>
 
 
 <span id="cb5"></span>
@@ -876,7 +876,7 @@ plt.show()</pre></div>
 <div><label><input type="radio" name="more"> The slope stays near 2.5, but varies less</label><p class="ok"><b>Yes.</b> You become more certain of the wrong number.</p></div>
 <div><label><input type="radio" name="more"> Nothing changes at all</label><p><b>Not quite.</b> The average stays, but the slopes of the samples lie closer together.</p></div></fieldset>
 
-<span id="6872693d"></span>
+<span id="dc7ef87c"></span>
 
 
 <span id="cb6"></span>
@@ -963,7 +963,7 @@ print(
 <summary>
 Solution 1
 </summary>
-<span id="6df956f0"></span>
+<span id="91ef048e"></span>
 
 
 <span id="cb7"></span>
@@ -979,7 +979,7 @@ Solution 1
 <summary>
 Solution 2
 </summary>
-<span id="19eb4046"></span>
+<span id="02d530a7"></span>
 
 
 <span id="cb8"></span>
@@ -1012,7 +1012,7 @@ print(round(np.mean(slopes), 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="5022f815"></span>
+<span id="bb4ba300"></span>
 
 
 <span id="cb9"></span>

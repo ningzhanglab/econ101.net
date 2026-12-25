@@ -1,22 +1,22 @@
 {
   "ai": {
     "repo": "For-Beginner-AI-as-RA-setup",
-    "sha": "180efb23e539641397035d80ab0a413f61254f16"
+    "sha": "6d9e76fbdd998a3a6bbb6bc78745feffe5787207"
   },
   "github": {
     "repo": "Github-for-Beginners",
-    "sha": "ff0a2658f164faad3b50b4cbc7b376dacbd9f931"
+    "sha": "0c4de8aa269022691f919d942742811be7aa7afe"
   },
   "markdown": {
     "repo": "Markdown-for-Beginners",
-    "sha": "2d3477831a9774b1d502aab5e6b2d23d15841600"
+    "sha": "217a1e6ae3587fa053b20620eba17d4769ddaf37"
   },
   "python": {
     "repo": "Python-for-Beginners",
-    "sha": "36c39c58386808f41c8f035c85757c78649c7a40"
+    "sha": "61ddb5da70f2f2fd5f62712d3da4d88781fd9683"
   },
   "latex": {
     "repo": "LaTeX-for-Beginners",
-    "sha": "d0df18a09f0b52cbca250b9f6fca78e766071b1d"
+    "sha": "bdabacc3f0658a9a970563158f8ebbf1045a6fc6"
   }
 }

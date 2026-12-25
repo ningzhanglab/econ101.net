@@ -642,7 +642,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li class="now"><span class="no">2.7</span><b>Can someone else make my table again?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#one-function-one-row">One function, one row</a><a href="#save-it">Save it</a><a href="#write-the-notes">Write the notes</a><a href="#redo-a-result">Redo a result</a><a href="#now-redo-a-published-table">Now redo a published table</a><a href="#make-the-project-easy-to-run-again">Make the project easy to run again</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a><a href="#now-use-your-own-data">Now use your own data</a></div></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li class="now"><span class="no">2.7</span><b>Can someone else make my table again?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#one-function-one-row">One function, one row</a><a href="#save-it">Save it</a><a href="#write-the-notes">Write the notes</a><a href="#redo-a-result">Redo a result</a><a href="#now-redo-a-published-table">Now redo a published table</a><a href="#make-the-project-easy-to-run-again">Make the project easy to run again</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a><a href="#now-use-your-own-data">Now use your own data</a></div></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -694,7 +694,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <li>Use it for each model.</li>
 <li>Put the rows in one table and save it.</li>
 </ol>
-<span id="c9ecfd6d"></span>
+<span id="a200bb88"></span>
 
 
 <span id="cb1"></span>
@@ -729,7 +729,7 @@ def table_row(result, country_fe, year_fe):
 
 
 <p><code>f&quot;{number:.2f}&quot;</code> turns a number into text with two decimals. It keeps the zero in <code>9.70</code>, which <code>round</code> would drop.</p>
-<span id="49675f58"></span>
+<span id="05c72efa"></span>
 
 
 <span id="cb2"></span>
@@ -803,7 +803,7 @@ print(table)</pre></div>
 </section>
 <section id="save-it"><h2>Save it</h2>
 
-<span id="09f4d8e9"></span>
+<span id="65567a65"></span>
 
 
 <span id="cb3"></span>
@@ -862,7 +862,7 @@ print(pd.read_csv(&quot;table2.csv&quot;, index_col=0).shape)</pre></div>
 
 <div class="steps"><p class="lab">Do these two results agree?</p><ol><li>Compare the number of rows. If it differs, stop: you have a different sample.</li><li>Compare the slope. If it differs, look at the variables: the logarithm, the units, the controls.</li><li>Compare the standard error. If only this differs, look at the kind of standard error.</li></ol><p class="ans">The first difference tells you where to look.</p></div>
 
-<span id="0db428eb"></span>
+<span id="bc77d59f"></span>
 
 
 <span id="cb4"></span>
@@ -879,7 +879,7 @@ print(round(again.bse[&quot;log_gdp&quot;], 2))</pre></div>
 
 
 <p><strong>You should see</strong> <code>142</code>, <code>7.2</code> and <code>0.33</code>. All three agree. Let the code remember it:</p>
-<span id="70e46f98"></span>
+<span id="564873b7"></span>
 
 
 <span id="cb5"></span>
@@ -898,7 +898,7 @@ assert abs(again.bse[&quot;log_gdp&quot;] - 0.33) &lt; 0.005</pre></div>
 <p>The paper is Mankiw, Romer and Weil (1992), <a href="https://mankiw.scholars.harvard.edu/publications/contribution-empirics-economic-growth"><em>A Contribution to the Empirics of Economic Growth</em></a>. It asks why some countries are richer than others. We redo one column of its <strong>Table I</strong>: 98 countries that do not depend on oil.</p>
 <p><strong>What the authors compare.</strong> Countries that invest more should be richer. Countries whose population grows faster should be poorer, because the same machines are shared by more people.</p>
 <p><strong>Step 1. Read the data.</strong> The code reads a public copy of the numbers, so you need an internet connection.</p>
-<span id="168937d4"></span>
+<span id="e3af2c0e"></span>
 
 
 <span id="cb6"></span>
@@ -915,7 +915,7 @@ print(len(growth), len(no_oil))</pre></div>
 
 <p><strong>You should see</strong> <code>121 98</code>. The paper also has 98 countries, so the sample agrees.</p>
 <p><strong>Step 2. Build the same variables.</strong> The file gives percentages, such as <code>24.1</code>. The paper uses shares, such as <code>0.241</code>, so divide by 100.</p>
-<span id="2814a0be"></span>
+<span id="689272e5"></span>
 
 
 <span id="cb7"></span>
@@ -930,7 +930,7 @@ no_oil[&quot;log_popgrowth&quot;] = np.log(
 
 <p>The <code>0.05</code> comes from the paper. The authors assume it for two things together: better technology each year, and machines that wear out.</p>
 <p><strong>Step 3. Run the regression.</strong> The paper uses ordinary standard errors, so no <code>cov_type</code> here.</p>
-<span id="56601242"></span>
+<span id="339bda59"></span>
 
 
 <span id="cb8"></span>
@@ -983,7 +983,7 @@ print(round(paper.rsquared_adj, 2))</pre></div>
 </table></div>
 <p><strong>Is that good enough?</strong> Yes. The main result is the same, and the largest gap is 0.05, far smaller than its standard error of 1.59. The public file keeps only one decimal, such as <code>2.6</code> percent. We tested it: rounding of that size can move the numbers this much. It is a likely reason, not a proven one, so write it that way.</p>
 <p><strong>Step 5. Change one thing.</strong> The authors then add education: the share of working-age people in secondary school. <strong>Guess first:</strong> will the number for investment go up or down?</p>
-<span id="a2c9dfb9"></span>
+<span id="70ea0360"></span>
 
 
 <span id="cb9"></span>
@@ -1045,7 +1045,7 @@ print(round(result.bse["log_gdp"], 2))</pre><script type="application/json">{"me
 <summary>
 Solution 1
 </summary>
-<span id="d75f42e7"></span>
+<span id="b7472f7b"></span>
 
 
 <span id="cb10"></span>
@@ -1062,7 +1062,7 @@ Solution 1
 Solution 2
 </summary>
 <p>The number of rows and the slope agree, so the data and the model are the same. Only the standard error differs.</p>
-<span id="881e3b68"></span>
+<span id="f90ad9d9"></span>
 
 
 <span id="cb11"></span>
@@ -1079,7 +1079,7 @@ print(round(ordinary.bse[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="8b0e04ad"></span>
+<span id="53019cdc"></span>
 
 
 <span id="cb12"></span>
@@ -1124,7 +1124,7 @@ print(pd.DataFrame(rows))</pre></div>
 </section>
 <section id="now-use-your-own-data"><h2>Now use your own data</h2>
 
-<p>You have finished Part 2. Take one question of your own:</p>
+<p>You have finished the Intermediate lessons. Take one question of your own:</p>
 <ol>
 <li>Write down <strong>who you compare with whom</strong>.</li>
 <li>Draw a chart and guess the direction before you run a regression.</li>
@@ -1133,7 +1133,7 @@ print(pd.DataFrame(rows))</pre></div>
 <li>Did you do this analysis in Stata before? Then make both results agree, or find out why they do not.</li>
 </ol>
 <p><strong>You will have</strong> a table that someone else can make again, and a short paragraph that does not claim too much.</p>
-<p><strong>Want to go deeper?</strong> Part 3 shows how to solve economic models with a computer. You do not need it for a course paper.</p>
+<p><strong>Want to go deeper?</strong> The Advanced lessons show how to solve economic models with a computer. You do not need them for a course paper.</p>
 
 
 

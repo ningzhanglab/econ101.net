@@ -642,7 +642,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li><a class="go" href="/python/lessons/">Learning paths</a></li><li class="now"><span class="no">0.1</span><b>Get Python running</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#why-learn-python-when-ai-can-write-it">Why learn Python when AI can write it?</a><a href="#part-a.-run-one-line-in-the-browser">Part A. Run one line in the browser</a><a href="#part-b.-set-up-your-own-computer">Part B. Set up your own computer</a><a href="#part-c.-three-checks">Part C. Three checks</a><a href="#try-it">Try it</a><a href="#when-it-goes-wrong">When it goes wrong</a><a href="#recap">Recap</a></div></li></ol></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li><a class="go" href="/python/lessons/">Learning paths</a></li><li class="now"><span class="no">0.1</span><b>Get Python running</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#why-learn-python-when-ai-can-write-it">Why learn Python when AI can write it?</a><a href="#part-a.-run-one-line-in-the-browser">Part A. Run one line in the browser</a><a href="#part-b.-set-up-your-own-computer">Part B. Set up your own computer</a><a href="#part-c.-three-checks">Part C. Three checks</a><a href="#try-it">Try it</a><a href="#when-it-goes-wrong">When it goes wrong</a><a href="#recap">Recap</a></div></li></ol></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -721,7 +721,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </tr>
 </tbody>
 </table></div>
-<p>You do not have to memorize everything. You need enough to <strong>ask clearly, read what comes back, and check it</strong>. That is what Part 1 teaches, and you can do all of it without AI.</p>
+<p>You do not have to memorize everything. You need enough to <strong>ask clearly, read what comes back, and check it</strong>. That is what the Beginner lessons teach, and you can do all of it without AI.</p>
 <div id="why-python">
 <h3>Why Python?</h3>
 <div class="scroll"><table>
@@ -750,7 +750,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </tr>
 <tr>
 <td>One language does many jobs</td>
-<td>Clean data, run a regression, draw a chart, and solve a model in Part 3</td>
+<td>Clean data, run a regression, draw a chart, and solve a model in the Advanced lessons</td>
 </tr>
 <tr>
 <td>It is written in steps</td>
@@ -777,7 +777,7 @@ Is Python always the best choice? What about Stata and R?
 <li>Click the empty box, called a <strong>cell</strong>, and type the line below.</li>
 <li>Click the round run button to its left. The first run can take a little longer.</li>
 </ol>
-<span id="076af8ae"></span>
+<span id="55f0f471"></span>
 
 
 <span id="cb1"></span>
@@ -797,58 +797,7 @@ Is Python always the best choice? What about Stata and R?
 <li><strong>VS Code</strong>, the window where you write and run code.</li>
 <li><strong>uv</strong>, a small tool that downloads Python and the packages you need. It keeps them in a <strong>virtual environment</strong>, a separate folder for each project.</li>
 </ul>
-<details>
-<summary>
-What is a virtual environment, and why not just install Python?
-</summary>
-<p>A <strong>virtual environment</strong> is a folder with its own Python setup and its own packages, for one project. Think of a separate toolbox for each project, instead of one big toolbox for everything. In Step 4, uv makes this toolbox for you: a hidden folder named <code>.venv</code>.</p>
-<div class="scroll"><table>
-
-
-
-
-
-<thead>
-<tr>
-<th></th>
-<th>One Python for everything</th>
-<th>A virtual environment</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Where packages go</td>
-<td>One shared place</td>
-<td>The <code>.venv</code> folder of this project</td>
-</tr>
-<tr>
-<td>You update pandas for a new project</td>
-<td>An old project may stop working</td>
-<td>Other projects do not change</td>
-</tr>
-<tr>
-<td>Something breaks</td>
-<td>Hard to tell what to repair</td>
-<td>Delete <code>.venv</code> and make it again</td>
-</tr>
-<tr>
-<td>A co-author wants the same setup</td>
-<td>You have to remember what you installed</td>
-<td>You can give them a list of this project’s packages</td>
-</tr>
-<tr>
-<td>What you must remember</td>
-<td>Nothing at first</td>
-<td>Open the right folder and choose <code>.venv</code> as the kernel</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>An example.</strong> Your thesis uses an older version of pandas. A new course needs the newest one. With one shared Python, you can have only one of the two. With two folders, each project keeps its own.</p>
-<p><strong>What uv does.</strong> <code>uv venv</code> makes the folder. If your computer does not have Python 3.12, uv downloads it too. <code>uv pip install</code> then puts packages into the <code>.venv</code> of the folder you have open.</p>
-<p><strong>Do I have to activate it?</strong> Many websites tell you to “activate” the environment first. With uv and VS Code you do not need to: uv finds <code>.venv</code> in the open folder, and you choose it as the kernel in VS Code.</p>
-<p><strong>For your next project,</strong> make a new folder, open it in VS Code and repeat Step 4. Do not copy or move a <code>.venv</code> folder, because it may stop working. Make a new one instead.</p>
-<p><strong>And in Colab?</strong> You do not need any of this. Colab gives you a fresh Python each time.</p>
-</details>
+<p>A virtual environment is like a separate toolbox for each project: updating a package for a new project cannot break an old one. In Step 4, uv makes this toolbox for you, in a hidden folder named <code>.venv</code>. <a href="../../topics/installation-errors.html#what-is-a-virtual-environment">More about virtual environments</a></p>
 <p><em>Already using Anaconda?</em> If pandas works in your notebooks, keep your setup and go to Part C. In Check 1 you will then see your own Python version and folder.</p>
 <div id="step-1.-install-vs-code">
 <h3>Step 1. Install VS Code</h3>
@@ -962,7 +911,7 @@ Why are there so many packages? Is this too much for my computer?
 
 <p>Run each check in its own cell.</p>
 <p><strong>Check 1. Is this the right Python?</strong></p>
-<span id="c67fef4c"></span>
+<span id="79697b49"></span>
 
 
 <span id="cb2"></span>
@@ -975,7 +924,7 @@ print(sys.executable)</pre></div>
 
 <p><strong>You should see</strong> a version that starts with <code>3.12</code>, then a location that contains <code>python-work</code> and <code>.venv</code>.</p>
 <p><strong>Check 2. Does pandas work?</strong></p>
-<span id="9a6db6b1"></span>
+<span id="8eecc25b"></span>
 
 
 <span id="cb3"></span>
@@ -991,7 +940,7 @@ print(people[&quot;wage&quot;].mean())</pre></div>
 
 <p><strong>You should see</strong> <code>24.0</code>, the same answer as in the browser.</p>
 <p><strong>Check 3. Can Python save and read a file?</strong></p>
-<span id="2a7ddf4d"></span>
+<span id="4742799d"></span>
 
 
 <span id="cb4"></span>
@@ -1052,126 +1001,7 @@ Solution 3
 <li><strong>Open the right folder:</strong> File → Open Folder → <code>python-work</code>.</li>
 <li><strong>Choose the right Python:</strong> click the kernel name at the top right and choose <code>.venv</code>.</li>
 </ol>
-<p>Still stuck? Open the line that matches your message.</p>
-<div id="installation">
-<h3>Installation</h3>
-<details>
-<summary>
-<code>command not found: uv</code> or <code>‘uv’ is not recognized</code>
-</summary>
-<p>The terminal was open before uv was installed.</p>
-<ol>
-<li>Quit VS Code completely. On a Mac use <strong>Code → Quit</strong>; closing the window is not enough.</li>
-<li>Open it again, open a new terminal and run <code>uv --version</code>.</li>
-<li>Still not found? Run the install command from Step 3 again and read its last lines.</li>
-</ol>
-</details>
-<details>
-<summary>
-<code>‘winget’ is not recognized</code> (Windows)
-</summary>
-<p>Install <strong>App Installer</strong> from the Microsoft Store and open a new terminal. If the Store is blocked, use another method from the <a href="https://docs.astral.sh/uv/getting-started/installation/">official uv page</a>.</p>
-</details>
-<details>
-<summary>
-<code>No virtual environment found</code> or <code>A virtual environment already exists</code>
-</summary>
-<ul>
-<li><strong>Not found:</strong> open <code>python-work</code> in VS Code, then run <code>uv venv --python 3.12</code>.</li>
-<li><strong>Already exists:</strong> you have done this step. Go on to the next line.</li>
-</ul>
-</details>
-<details>
-<summary>
-<code>SyntaxError</code> after pasting an install command
-</summary>
-<p>You pasted a command for the computer into Python. Lines that start with <code>uv</code>, <code>winget</code> or <code>curl</code> go in the <strong>terminal</strong>, not in a notebook cell. If the terminal line starts with <code>&gt;&gt;&gt;</code>, type <code>exit()</code>, press Enter and try again.</p>
-</details>
-<details>
-<summary>
-<code>running scripts is disabled on this system</code> (Windows)
-</summary>
-<p>You can ignore this message here. The commands on this page work without it. Do not change the security setting that some websites mention.</p>
-</details>
-<details>
-<summary>
-<code>.venv</code> is not in the kernel list
-</summary>
-<ol>
-<li>Check that <code>python-work</code> is the open folder, not a single file.</li>
-<li>Check that the <strong>Python</strong> and <strong>Jupyter</strong> extensions are installed.</li>
-<li>Check that the install lines from Step 4 finished without an error.</li>
-<li>Quit VS Code, open it again and choose <strong>Select Kernel → Python Environments</strong>.</li>
-</ol>
-</details>
-<details>
-<summary>
-The download stops, or you may not install software
-</summary>
-<p>Run the same line again; uv keeps what it already has. Then try another network, such as a phone hotspot. On a managed computer, ask your IT support. Until then, work in the browser.</p>
-</details>
-</div>
-<div id="a-package-is-missing">
-<h3>A package is missing</h3>
-<details>
-<summary>
-VS Code asks for <code>ipykernel</code>, or says that Jupyter is not installed
-</summary>
-<p>Step 4 installs <code>ipykernel</code>, so you have probably chosen another Python. Click the kernel name at the top right and choose <code>.venv</code>. If <code>.venv</code> is already chosen, run the install lines from Step 4 again.</p>
-</details>
-<details>
-<summary>
-You want to use Jupyter in the browser instead of VS Code
-</summary>
-<p>This is optional. It needs one more package. In the terminal, with <code>python-work</code> open, run these two lines, one at a time:</p>
-
-<div class="code"><div class="codebar"><span>Terminal</span><button data-copy="block-5">Copy code</button></div><pre id="block-5">uv pip install jupyterlab</pre></div>
-
-
-<div class="code"><div class="codebar"><span>Terminal</span><button data-copy="block-6">Copy code</button></div><pre id="block-6">uv run jupyter lab</pre></div>
-
-<p>Jupyter opens in your browser. Keep the terminal open while you work. To stop, press <strong>Ctrl+C</strong> in the terminal.</p>
-</details>
-<details>
-<summary>
-<code>ModuleNotFoundError: No module named ‘pandas’</code>
-</summary>
-<p>The package is not in the Python that runs this notebook. Usually it is installed, but in another Python. Run this:</p>
-<span id="2de6c14e"></span>
-
-
-<span id="cb6"></span>
-<span id="cb6-1"></span><span id="cb6-2"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-6">Copy code</button></div><pre id="example-6">import sys
-print(sys.executable)</pre></div>
-
-
-
-
-<ul>
-<li><strong>No <code>python-work</code> and <code>.venv</code> in the answer:</strong> click the kernel name at the top right and choose <code>.venv</code>.</li>
-<li><strong>Both are there:</strong> the installation did not finish. Run the install lines from Step 4 again, then restart the kernel.</li>
-</ul>
-</details>
-<details>
-<summary>
-The missing package was never installed, such as <code>jinja2</code>
-</summary>
-<p>Step 4 covers the packages that the lessons need. To add one more:</p>
-<p><strong>On your computer,</strong> in the terminal, with <code>python-work</code> open:</p>
-
-<div class="code"><div class="codebar"><span>Terminal</span><button data-copy="block-7">Copy code</button></div><pre id="block-7">uv pip install jinja2</pre></div>
-
-<p><strong>In Colab,</strong> in a cell:</p>
-
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="block-8">Copy code</button></div><pre id="block-8">%pip install jinja2</pre></div>
-
-<p>Then restart the kernel and run everything from the top. If you run the <code>uv pip sync</code> line (Way 2) again later, it removes the packages you added. Add them again.</p>
-</details>
-<details>
-<summary>
-The package has a different name when you install it
-</summary>
-<p>The name in the message is not always the name you install:</p>
+<p>Still stuck? <a href="../../topics/installation-errors.html">Python will not install or start</a> lists every setup message we know, with the steps that repair it. These come up most often:</p>
 <div class="scroll"><table>
 
 
@@ -1179,78 +1009,44 @@ The package has a different name when you install it
 
 <thead>
 <tr>
-<th>Message names</th>
-<th>Install</th>
+<th>You see</th>
+<th>Do this</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>statsmodels</code>, <code>scipy</code>, <code>openpyxl</code></td>
-<td>Nothing. They came with the setup, so the notebook probably uses the wrong Python</td>
+<td><code>command not found: uv</code>, <code>'uv' is not recognized</code></td>
+<td>Quit VS Code completely, open it again and use a new terminal</td>
 </tr>
 <tr>
-<td><code>jinja2</code></td>
-<td><code>jinja2</code></td>
+<td><code>SyntaxError</code> after pasting an install command</td>
+<td>Lines that start with <code>uv</code>, <code>winget</code> or <code>curl</code> go in the <strong>terminal</strong>, not in a notebook cell</td>
 </tr>
 <tr>
-<td><code>linearmodels</code></td>
-<td><code>linearmodels</code> (already there on your computer, not always in Colab)</td>
+<td><code>No virtual environment found</code></td>
+<td>Open <code>python-work</code> in VS Code, then run <code>uv venv --python 3.12</code></td>
 </tr>
 <tr>
-<td><code>sklearn</code></td>
-<td><code>scikit-learn</code></td>
+<td>No <code>.venv</code> in the kernel list, or VS Code asks for <code>ipykernel</code></td>
+<td>Check the open folder, then choose <code>.venv</code> as the kernel. If it is missing, run the install lines from Step 4 again</td>
 </tr>
 <tr>
-<td><code>bs4</code></td>
-<td><code>beautifulsoup4</code></td>
+<td><code>No module named 'pandas'</code></td>
+<td>The notebook uses another Python. Choose <code>.venv</code> as the kernel</td>
 </tr>
 <tr>
-<td><code>yaml</code></td>
-<td><code>pyyaml</code></td>
+<td><code>FileNotFoundError</code></td>
+<td>Put the file next to the notebook and compare the name letter by letter</td>
 </tr>
 </tbody>
 </table></div>
-<p>Look the name up before you install it. A package with an almost identical name can be someone else’s code.</p>
-</details>
-<details>
-<summary>
-<code>No module named pip</code>
-</summary>
-<p>A website told you to use <code>pip install</code> or <code>%pip install</code>. The Python in your <code>.venv</code> folder does not include pip. Use the terminal and write <code>uv</code> in front: <code>uv pip install</code> and the name.</p>
-</details>
-</div>
-<div id="files">
-<h3>Files</h3>
-<details>
-<summary>
-<code>FileNotFoundError</code>
-</summary>
-<p>Python looks in one folder only. See which one, and what is there:</p>
-<span id="529e6ddd"></span>
-
-
-<span id="cb7"></span>
-<span id="cb7-1"></span><span id="cb7-2"></span><span id="cb7-3"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">from pathlib import Path
-print(Path.cwd())
-print([file.name for file in Path.cwd().iterdir()])</pre></div>
-
-
-
-
-<ul>
-<li><strong>Your file is not in the list:</strong> move it into that folder.</li>
-<li><strong>The name looks different:</strong> copy the name from the list. <code>wages.csv</code> may really be <code>wages.csv.csv</code>.</li>
-</ul>
-</details>
-<p><strong>Another message?</strong> See the full page: <a href="../../topics/installation-errors.html">Python will not install or start</a>.</p>
 <p><strong>For any error, do four things in this order:</strong></p>
 <ol>
 <li>Read the last line.</li>
-<li>Look for it on this page.</li>
+<li>Look for it in the table above, then on <a href="../../topics/installation-errors.html">the installation page</a>.</li>
 <li>Restart, then run everything from the top.</li>
 <li>If it still fails, ask a person or an AI assistant. Give the full message, your system (Mac or Windows) and the step you were on. Remove passwords and private information first.</li>
 </ol>
-</div>
 
 </section>
 <section id="recap"><h2>Recap</h2>
