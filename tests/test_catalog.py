@@ -62,6 +62,11 @@ class WorkWithAI(unittest.TestCase):
     def test_course_without_the_list_has_no_such_chapter(self):
         self.assertNotIn("Work with AI", [g for _, g in self.groups({})])
 
+    def test_a_course_can_add_its_own_chapter_after_the_five_fixed_ones(self):
+        rows = self.groups({"templates": ["python.ask"], "work-with-ai": ["python.check"]})
+        self.assertEqual(list(dict.fromkeys(g for _, g in rows)),
+                         ["Overview", "Advanced", "Templates", "Work with AI", "Examples", "Reference"])
+
     def test_unknown_page_in_the_list_stops_the_build(self):
         paths = {"quick": [], "beginner": [], "intermediate": [], "advanced": []}
         Catalog.load(self, [ITEM], '<h2 id="gap">', paths={**paths, "work-with-ai": ["python.missing-values"]})
@@ -106,12 +111,13 @@ class GitHubOrder(unittest.TestCase):
         self.assertEqual([(r[0], r[2]) for r in rows], [("index.html", "Overview"), ("lessons/a.html", "Quick Start"),
             ("course.html", "Quick Start"), ("lessons/b.html", "Beginner"), ("help.html", "Reference")])
 
-    def test_earlier_catalog_and_other_courses_are_unchanged(self):
+    def test_earlier_catalog_keeps_its_order_and_every_course_hides_forwarding_pages(self):
         paths = dict(quick=["github.a"], beginner=["github.b"], intermediate=[], advanced=[])
         with tempfile.TemporaryDirectory() as folder:
             site = self.site(folder, paths, ["learn.html"])
             self.assertEqual(catalogue("github", site)[1][0], "course.html")
-            self.assertIn("learn.html", [r[0] for r in catalogue("latex", site)])
+            for course in ("ai", "github", "markdown", "python", "latex"):
+                self.assertNotIn("learn.html", [r[0] for r in catalogue(course, site)])
 
 
 

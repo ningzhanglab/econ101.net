@@ -3,18 +3,30 @@ import Base from "../layouts/Base.astro";
 import sources from "../../courses.json";
 ---
 
-<Base title="About Econ101" lede="Research tools for social scientists, for first-time and experienced readers.">
-  <p>Read the examples at your own pace. Your last page is stored only in this browser when local storage is available. No account is needed. AI replies shown here are written in advance.</p>
+<Base title="About Econ101" lede="Plain tutorials on the tools behind a research paper, for people who are starting from zero.">
+  <h2 id="who">Who is it for?</h2>
+  <p>Master’s and PhD students in economics and other social sciences, and anyone who works with them. You need no programming experience. If you already know the basics, skip to the later chapters or look up one page.</p>
+  <h2 id="use">How do I use it?</h2>
+  <ul>
+    <li><strong>Learn:</strong> open <a href="/guides/">a tool</a> and read Quick Start and Beginner in order.</li>
+    <li><strong>Look something up:</strong> use <a href="/reference/">Quick reference</a> for a command, an error or a word.</li>
+    <li><strong>Go deeper:</strong> Intermediate and Advanced pages stand alone. Read the one your project needs.</li>
+    <li><strong>Practice:</strong> work through <a href="/course/">a whole report</a> or start from <a href="/examples/">an example</a>.</li>
+  </ul>
+  <p>Reading needs no account. Your last page is stored only in this browser.</p>
+  <h2 id="why">Why learn this if AI can do it?</h2>
+  <p>AI can write code and text quickly, and it can be wrong while sounding sure. If you know the basics, you can ask for the right thing, see what it changed and check the result. You can also fix common problems by yourself when no AI is available. The guides teach those basics first, then show how to work with AI.</p>
   <h2 id="data">Data and credit</h2>
-  <p><strong>Education and wages</strong> is simulated for the story and the course. It describes no real person or population.</p>
+  <p>AI replies shown on this site’s main pages are written in advance.</p>
+  <p><strong>Education and wages</strong> is simulated for the story and the practice units. It describes no real person or population.</p>
   <p><strong>Income and life expectancy</strong> uses the historical Gapminder teaching extract via Jennifer Bryan (CC0). Each country has equal weight. The sample covers 142 countries and does not describe individuals or current conditions. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and limitations</a></p>
-  <h2 id="sources">Course sources and terms</h2>
-  <p>Each course is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p>
+  <h2 id="sources">Sources and terms</h2>
+  <p>Each guide is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p>
   <ul class="x-list">
     {Object.values(sources).map(({ repo, sha }) => (
       <li><a href={"https://github.com/ningzhanglab/" + repo + "/tree/" + sha}>{repo} <code>{sha.slice(0, 7)}</code></a></li>
     ))}
   </ul>
   <h2 id="updates">Updates</h2>
-  <p>Courses are updated one at a time after review. Screens and buttons in outside services change; check the date on a lesson before relying on a button name.</p>
+  <p>Guides are updated one at a time after review. Screens and buttons in outside services change. Check the date on a lesson before you rely on a button name.</p>
 </Base>

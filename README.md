@@ -36,7 +36,7 @@ Review upstream changes, including executable lessons and licensing, then update
 
 ## Course catalogs and search
 
-A course may ship `econ101.catalog.json` (schema 1) at its repository root. Without one the course keeps its earlier behaviour. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). List pages in `paths["work-with-ai"]` to show the optional Work with AI chapter; without that list the chapter does not appear. Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
+A course may ship `econ101.catalog.json` (schema 1) at its repository root. Without one the course keeps its earlier behaviour. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). Overview, Quick Start, Beginner, Intermediate and Advanced open every course. Any other name in `paths`, such as `work-with-ai` or `templates`, adds an optional chapter after them. Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
 
 The build writes search-index.json with one record per page section. Ranking lives in lesson/search-engine.js and is shared by the homepage and /search/. Reading pages use the template’s local section search. Symbols such as `#`, `.loc` and `\begin` are matched as typed. Queries never leave the browser. Add `data-noindex` to keep a block, such as teacher notes, out of the index.
 
@@ -54,11 +54,11 @@ A push to main or a manual main build runs all checks. Only after success, a sep
 
 In Pages select deploy as the production branch, enable automatic production deployments, leave the root directory and build command blank and serve the repository root (/). The legacy main homepage remains a fallback. Check /start/, /course/, /reference/, /ai/ and /search/ after switching. To refresh the deployment, run Integrated textbook on main. To roll back, restore the previous working deployment in Pages, then revert the source change on main.
 
-## Approved reading design (2.8.3, practice components 2.10.0, navigation 2.11.0, components for every tool 2.12.0, lesson numbers in every course 2.13.0)
+## Approved reading design (2.8.3, practice components 2.10.0, navigation 2.11.0, components for every tool 2.12.0, lesson numbers in every course 2.13.0, homepage 2.14.0)
 
 The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 46 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
 
-The homepage uses the kit’s Home page. Its text lives in src/pages/index.astro, in the kit’s markup, and assemble.py puts it into the compiled page. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. No page loads the legacy reader. Do not publish the component gallery as course material.
+The homepage uses the kit’s Home page. Its text lives in src/pages/index.astro, in the kit’s markup, and assemble.py puts it into the compiled page. Its styles live in design-system/src/home.css. When the markup changes, change design-system/src/home.html too; smoke.py compares them. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. No page loads the legacy reader. Do not publish the component gallery as course material.
 
 Keep course navigation, footers, theme controls and styles out of the imported body. Keep learning activities in place. For examples see the simulation in /github/course.html, the scatterplot in /read/ and the two definitions in src/pages/start.astro. Check the interactions with python3 smoke.py. The five standalone course repositories are maintained separately.
 

@@ -10,7 +10,8 @@ const own = units.filter((u) => u.round === r.id);
 ---
 
 <Base title={r.name} lede={r.goal}>
-  <p><strong>You finish with:</strong> {r.product}</p>
+  <h2 id="finish">What you finish with</h2>
+  <p>{r.product}</p>
   {r.note && <p class="box">{r.note}</p>}
   {own.map((u) => (
     <section>

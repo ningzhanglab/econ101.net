@@ -13,12 +13,29 @@ FACTS = json.loads((ROOT / "case/expected.json").read_text())["hours35"]
 os.chdir(ROOT / "dist")
 
 
+# What the main site lists: the chapter being read. Examples and Reference go together.
+HUB = (["Story"], ["Tools"], ["Course"], ["Examples", "Reference"])
+# Chapter names start at the left edge, and so does the line in front of the open chapter's pages.
+# Behind it, every number or title starts at the same place, and so does the line in front of the sections.
+EDGE = """list => { const x = (e) => e.getBoundingClientRect().left, edge = x(list), off = [];
+  const at = (e, want) => { if (Math.abs(x(e) - edge - want) > 1) off.push([e.textContent.slice(0, 30), x(e) - edge]); };
+  const first = (li) => li.querySelector(":scope > .no, :scope > a.go, :scope > b");
+  list.querySelectorAll(":scope > li").forEach(li => at(first(li), 0));
+  const lessons = list.querySelector(".lessons"), step = lessons ? 14 : 0;
+  if (lessons) { at(lessons, 0); lessons.querySelectorAll(":scope > li").forEach(li => at(first(li), step)); }
+  at(list.querySelector("#links"), step);
+  if (lessons && getComputedStyle(lessons).borderLeftWidth !== "2px") off.push("no line");
+  return off; }"""
+
+
 def chapters(tool):
-    """The seven chapters, plus Work with AI only where the course lists pages for it."""
+    """Five chapters open every course, in this order. The course's catalog names the others."""
     file = ROOT / ".courses" / tool / "econ101.catalog.json"
     paths = json.loads(file.read_text(encoding="utf-8")).get("paths", {}) if file.is_file() else {}
+    extra = [n.replace("-", " ").capitalize().replace(" ai", " AI") for n in paths
+             if n not in ("quick", "beginner", "intermediate", "advanced") and paths[n]]
     return ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced",
-            *(["Work with AI"] if paths.get("work-with-ai") else []), "Examples", "Reference"]
+            *extra, *(n for n in ("Examples", "Reference") if n not in extra)]
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -35,15 +52,17 @@ PAGES = (
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
     "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows/01_Literature_Review.html", "ai/03_Templates",
-    "python", "python/lessons/02-data/06-combining.html", "python/reference", "github", "latex", "markdown",
+    "python", "python/lessons/02-research/01-combine-tables.html", "python/work-with-ai/01-ask-for-code.html",
+    "python/lessons/04-dynamic/04-wealth.html", "python/reference", "python/projects", "python/lessons", "github", "latex", "markdown",
+    "markdown/handbooks/beginner-handbook", "latex/learn/part-01",
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
-    "merge added rows": "/python/lessons/02-data/06-combining.html",
+    "merge added rows": "/python/lessons/02-research/01-combine-tables.html",
     "undo pushed commit": "/github/help.html#wrong",
-    "blank cells": "/python/lessons/02-data/04-missing-types.html",
-    "-99": "/python/lessons/02-data/04-missing-types.html",
-    ".loc": "/python/lessons/02-data/02-selecting.html",
+    "blank cells": "/python/lessons/01-basics/04-missing-values.html",
+    "-99": "/python/lessons/01-basics/04-missing-values.html",
+    ".loc": "/python/lessons/01-basics/03-read-a-table.html",
     "KeyError": "/python/reference/errors.html#names-types-and-keys",
     "#": "/markdown/cheat-sheets/simple/#1-headings",
     "[]()": "/markdown/cheat-sheets/simple/#6-links",
@@ -97,8 +116,8 @@ for path in Path(".").rglob("*.html"):
     if ("downloads" in path.parts and path.name != "index.html") or str(path) in ("index.html", "github/workflows.html"):
         continue
     html = path.read_text()
-    # An old GitHub or AI address that only sends readers on. It must lead to a real page.
-    if path.parts[0] in {"github", "ai"} and 'http-equiv="refresh"' in html:
+    # An old course address that only sends readers on. It must lead to a real page.
+    if path.parts[0] in {"ai", "python", "github", "markdown", "latex"} and 'http-equiv="refresh"' in html:
         target = re.search(r'http-equiv="refresh" content="0; ?url=([^"#]+)', html)
         assert target, path
         goal = path.parent / target[1]
@@ -139,7 +158,14 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth") <= width, (name, width)
             if not name:
                 assert page.locator(".find input").is_visible()
-                assert page.locator(".tl li").count() == 5
+                # Five notes beside the paper, each with a way to start and a way to look things up.
+                assert page.locator(".aside").count() == 5
+                assert page.locator(".aside .ways a").count() == 10
+                boxes = [b.bounding_box() for b in page.locator(".desk > *").all()]
+                for i, a in enumerate(boxes):
+                    for b in boxes[i + 1:]:
+                        apart = a["x"] + a["width"] <= b["x"] + 1 or b["x"] + b["width"] <= a["x"] + 1
+                        assert apart or a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1, (width, a, b)
                 if width < 860:
                     page.click("#menu")
                     assert page.locator("#drawer a").count() == 4
@@ -152,13 +178,32 @@ with sync_playwright() as pw:
                     assert rows.locator(":scope > :is(b, a.go)").all_text_contents() == groups, name
                     assert rows.locator(":scope > a.go[href]").count() == len(groups) - 1, name
                     assert rows.locator(":scope > b").count() == 1, name
-                    # Every lesson is numbered, except the one list page that opens Python's Quick Start and Examples.
+                    # Every lesson is numbered, except the list page that opens Python's Quick Start.
+                    # Overview, Examples, Reference and Templates have no numbers.
                     lessons = page.locator(rail + " .lessons > li")
                     missing = lessons.count() - lessons.locator(":scope > .no").count()
-                    assert missing == 0 or (name.startswith("python") and missing == 1), name
+                    if rows.locator(":scope > b").text_content() in {"Overview", "Examples", "Reference", "Templates"}:
+                        assert missing == lessons.count(), name
+                    else:
+                        assert missing == 0 or (name.startswith("python") and missing == 1), name
                     # The chapter entries carry no number. Lesson numbers stay.
                     assert rows.evaluate_all("rs => rs.every(r => getComputedStyle(r, '::before').content === 'none')"), name
                     assert page.locator(rail + " .group a").count() == 0, name
+            else:
+                for rail in ("#rail", "#drawer"):
+                    rows = page.locator(rail + " .chapters > li")
+                    labels = rows.locator(":scope > :is(b, a.go)").all_text_contents()
+                    assert labels in HUB, (name, labels)
+                    assert rows.locator(":scope > b").count() == 1, name
+                    if name.startswith("course"):
+                        lessons = page.locator(rail + " .lessons > li")
+                        assert lessons.count() == (6 if "/units/" in name else 5), name
+                assert page.locator(".no").count() == 0, name
+            # On narrower screens the list is in the menu, so there is nothing to measure in the rail.
+            assert width < 1440 or page.locator("#rail .chapters").is_visible(), name
+            if page.locator("#rail .chapters").is_visible():
+                off = page.locator("#rail .chapters").evaluate(EDGE)
+                assert not off, (name, off)
             assert page.locator("#search").is_visible()
             # Previous sits on the left edge of the text, Next on the right edge.
             left, right, text = page.evaluate("""() => {
@@ -198,7 +243,7 @@ with sync_playwright() as pw:
         page.goto(base + "latex/learn/troubleshooting/")
         page.locator("label:has([name=example][value='2'])").click()
         assert page.locator("[data-example='2']").is_visible()
-        page.goto(base + "python/lessons/02-data/04-missing-types.html")
+        page.goto(base + "python/topics/missing-values.html")
         activity = page.locator("[data-widget=missing]")
         activity.locator("input[type=checkbox]").check()
         assert "2 of 3 values used · mean 21" in activity.inner_text()

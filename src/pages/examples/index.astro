@@ -1,18 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
-const examples = [
-  ["Income and life expectancy, seven steps", "/examples/income-life/", "One question carried from a prompt to a figure in a paper. Public historical data."],
-  ["One wrong average", "/start/", "Trace a number back to its rows. Simulated data."],
-  ["Read a line of Python", "/read/", "Change the year and watch the chart."],
-  ["Your first conversation with AI", "/conversation/", "Ask for a plan before sharing data."],
-  ["GitHub practice simulator", "/github/course.html", "Commit and share in a pretend project."],
-  ["Python guided projects", "/python/projects/", "Starter and completed notebooks."],
-  ["Markdown templates", "/markdown/templates/", "Notes you can copy and fill in."],
-  ["LaTeX templates", "/latex/templates/", "Source files with their finished pages."],
-  ["AI templates", "/ai/03_Templates/", "Task brief, checklist and use log."],
+import { link } from "../../content/links.js";
+const groups = [
+  ["follow", "Follow one question", [
+    ["One wrong average", "/start/", "Trace a number back to its rows. Simulated data."],
+    ["Income and life expectancy, seven steps", "/examples/income-life/", "From a first prompt to a figure in a paper. Public historical data."],
+    ["One paper on GitHub, start to finish", link("github.examples"), "See each version of a paper as it changes."],
+    ["Mia’s week with AI", link("ai.worked-week"), "What she asks, and how she checks the answers."],
+  ]],
+  ["try", "Try it in your browser", [
+    ["Read a line of Python", "/read/", "Change the year and watch the chart."],
+    ["Your first conversation with AI", "/conversation/", "Ask for a plan before you share data."],
+    ["GitHub practice simulator", link("github.simulator"), "Save and share in a pretend project."],
+    ["Markdown practice editor", link("markdown.practice"), "Type on one side and see the page on the other."],
+  ]],
+  ["copy", "Copy and fill in", [
+    ["AI templates", link("ai.templates"), "Task brief, checklist and use log."],
+    ["Markdown templates", link("markdown.templates"), "Notes and a README."],
+    ["LaTeX templates", link("latex.templates"), "Source files with their finished pages."],
+  ]],
+  ["project", "Do a small project", [
+    ["Python guided projects", link("python.examples"), "Starter and completed notebooks."],
+    ["Practice on a whole report", "/course/", "Check someone else’s work, then do your own."],
+  ]],
 ];
 ---
 
 <Base title="Examples" lede="Start from something finished, then change one thing.">
-  <ul class="x-list">{examples.map(([name, url, what]) => <li><a href={url}><strong>{name}</strong></a><span>{what}</span></li>)}</ul>
+  {groups.map(([id, title, rows]) => (
+    <>
+      <h2 id={id}>{title}</h2>
+      <ul class="x-list">{rows.map(([name, url, what]) => <li><a href={url}><strong>{name}</strong></a><span>{what}</span></li>)}</ul>
+    </>
+  ))}
 </Base>

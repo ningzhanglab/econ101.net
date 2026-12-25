@@ -58,8 +58,8 @@ def catalogue(key, folder):
         ]:
             continue
         doc = f.read_text()
-        # GitHub and AI keep old addresses as pages that only send readers on. Don't list them.
-        if key in ("github", "ai") and re.search(r'<meta[^>]+http-equiv=["\']refresh', doc, re.I):
+        # Old addresses stay as pages that only send readers on. Don't list them.
+        if key != "hub" and re.search(r'<meta[^>]+http-equiv=["\']refresh', doc, re.I):
             continue
         title = html.unescape(re.search("<title>(.*?)</title>", doc, re.S)[1]).strip()
         title = re.split(
@@ -82,8 +82,13 @@ def course_order(key, folder, pages):
         return pages
     file = folder / "econ101.catalog.json"
     data = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
-    groups = ("Overview", "Quick Start", "Beginner", "Intermediate",
-              "Advanced", "Work with AI", "Examples", "Reference")
+    # Every course opens with these five chapters, in this order. The rest are optional:
+    # the course's catalog names them in "paths", in the order in which they appear.
+    core = ("Overview", "Quick Start", "Beginner", "Intermediate", "Advanced")
+    extra = {n: n.replace("-", " ").capitalize().replace(" ai", " AI")
+             for n in data.get("paths", {}) if n not in ("quick", "beginner", "intermediate", "advanced")}
+    groups = core + tuple(extra.values())
+    groups += tuple(n for n in ("Examples", "Reference") if n not in groups)
     homes = {}
 
     def assign(group, paths):
@@ -96,10 +101,15 @@ def course_order(key, folder, pages):
 
     # Explicit landing pages and exceptions take precedence over reused exercises.
     assign("Overview", ["index.html"])
-    # Optional chapter: it appears only when the course's catalog lists its pages.
     known = {item["id"]: page(item["path"]) for item in data.get("items", [])}
-    assign("Work with AI", (known[i] for i in data.get("paths", {}).get("work-with-ai", [])))
-    if key == "python":
+    for name, group in extra.items():
+        if name not in ("examples", "reference"):
+            assign(group, (known[i] for i in data["paths"][name]))
+    if key != "hub" and "reference" in data.get("paths", {}):
+        # The course's catalog lists every page in reading order.
+        for name, group in [*zip(("quick", "beginner", "intermediate", "advanced"), core[1:]), *extra.items()]:
+            assign(group, (known[i] for i in data["paths"].get(name, [])))
+    elif key == "python":
         assign("Quick Start", ["lessons/index.html"])
         # Keep numbered chapters together, including lessons used in multiple paths.
         for part, group in enumerate(("Quick Start", "Beginner", "Intermediate",
@@ -108,11 +118,6 @@ def course_order(key, folder, pages):
         assign("Examples", ["projects/index.html"])
         assign("Reference", ["reference/index.html", "reference/cheat-sheet.html",
                              "reference/errors.html", "topics/index.html"])
-    elif key in ("github", "ai") and "reference" in data.get("paths", {}):
-        # The course's catalog lists every page in reading order.
-        for group in groups[1:5] + groups[6:]:
-            name = "quick" if group == "Quick Start" else group.lower()
-            assign(group, (known[i] for i in data["paths"].get(name, [])))
     elif key == "github":
         # A catalog without those lists keeps the earlier order.
         assign("Quick Start", ["course.html"])

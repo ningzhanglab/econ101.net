@@ -1,0 +1,92 @@
+/* Home page only. One finished paper with a note for each tool; values come from tokens.css. */
+.home .page{max-width:none;padding:0}
+.home main{max-width:none}
+/* Same outer width as the reading pages, so the logo and menu stay put from page to page. */
+.home .width{max-width:1324px;margin-inline:auto;padding-inline:var(--s3)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px 60px;align-items:end;padding-top:48px}
+.home h1{font-size:46px;line-height:1.08;max-width:none}
+.home .lede{max-width:560px;font-size:20px}
+.top .find{margin:0 0 4px;max-width:none}
+.desk{position:relative;margin-top:44px;--beside:clamp(288px,50vw - 278px,384px)}
+.sheet{background:var(--surface);border:1px solid var(--rule);box-shadow:0 24px 50px -34px #15202b80;padding:46px 52px 34px;margin:0 var(--beside);color:var(--ink);font:17px/1.62 var(--book)}
+.sheet h2{font-size:27px;line-height:1.2;text-align:center;margin:0 0 4px}
+.sheet .by{text-align:center;font-size:15px;color:var(--muted);margin:0 0 24px}
+.sheet h3{font-size:18px;line-height:1.4;margin:0 0 4px}
+.sheet p{margin:0 0 20px}
+.sheet svg{display:block;width:100%;height:auto;font:13px var(--sans)}
+.sheet .under{text-align:center;font-size:14px;margin:8px 0 0}
+.sheet :is(mark,del,ins){padding:1px 3px;text-decoration-thickness:1px}
+.sheet mark{background:var(--pale);color:inherit}
+.sheet del{background:var(--alert-bg);color:var(--alert)}
+.sheet ins{background:var(--good-bg);color:var(--good);text-decoration:none;font-weight:600}
+/* Each rule runs from its note to the line of the paper it is about. */
+.aside{position:absolute;width:calc(var(--beside) - 52px);border-top:1px solid var(--blue);padding-top:10px;font:var(--t-ui)/1.5 var(--sans)}
+.aside::before{content:"";position:absolute;top:-1px;width:52px;border-top:1px solid var(--blue)}
+.aside.ai,.aside.markdown{left:var(--s3)}
+.aside.python,.aside.github,.aside.latex{right:var(--s3)}
+.aside.ai::before,.aside.markdown::before{left:100%}
+.aside.python::before,.aside.github::before,.aside.latex::before{right:100%}
+.latex{top:62px}
+.markdown{top:166px}
+.ai,.github{top:306px}
+.python{top:446px}
+.aside h3{font-size:22px;line-height:1.3;margin:0}
+.aside p{margin:4px 0;text-wrap:balance}
+.aside .ways{margin-bottom:0}
+.ways{display:flex;flex-wrap:wrap;gap:0 18px}
+.ways a{display:inline-flex;align-items:center;min-height:36px}
+.ways a:first-child{font-weight:600}
+.home .made{font:14px/1.5 var(--sans);color:var(--muted);margin-block:24px 0}
+.made a{text-decoration:underline}
+.home .block{padding-top:72px}
+.home .block>h2{font-size:30px;letter-spacing:-.015em;margin:0 0 20px}
+.screen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-bottom:1px solid var(--rule)}
+.screen a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:center;min-height:66px;padding:11px 0;border-top:1px solid var(--rule);color:var(--body);font:var(--t-ui)/1.45 var(--sans);text-decoration:none!important}
+.screen code{font-size:15px;color:var(--ink);font-weight:500}
+.screen a:hover span{color:var(--blue);text-decoration:underline;text-underline-offset:.22em}
+.all{font:600 var(--t-ui)/1.5 var(--sans);margin:12px 0 0}
+.all a{display:inline-flex;align-items:center;min-height:44px}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.jobs h3{margin:0;padding:12px 0;border-top:1px solid var(--blue);font-size:21px}
+.jobs ol{list-style:none;margin:0;padding:0;font:var(--t-ui)/1.45 var(--sans)}
+.jobs li a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
+.jobs small{display:block;color:var(--muted);font-size:var(--t-small)}
+.home .shelf{margin-top:80px;background:var(--soft);padding:40px 0 52px}
+.shelf .width{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px 48px;font:var(--t-ui)/1.5 var(--sans)}
+.shelf h2{font-family:var(--book);font-size:21px;margin:0 0 6px}
+.shelf p{margin:0;color:var(--muted)}
+.sheets{display:flex;flex-wrap:wrap;gap:0 24px}
+.sheets a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (max-width:1131px){
+/* No room beside the paper: it comes first and the notes follow. */
+.top{grid-template-columns:minmax(0,1fr);padding-top:40px}
+.top .find{max-width:var(--column)}
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:32px}
+.sheet{grid-column:1/-1;margin:0 auto 6px;max-width:560px}
+.home .desk .aside{position:static;width:auto;border-color:var(--rule)}
+.aside::before{display:none}
+.screen{grid-template-columns:1fr}
+.jobs{grid-template-columns:1fr 1fr}
+}
+@media (max-width:859px){
+.home .width{padding-inline:18px}
+.home h1{font-size:36px}
+.home .lede{font-size:19px}
+.top{padding-top:30px}
+.ways a{min-height:44px}
+.home .block{padding-top:48px}
+.home .block>h2{font-size:26px;margin-bottom:14px}
+.home .shelf{margin-top:52px}
+.shelf .width{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:559px){
+.desk,.jobs{grid-template-columns:minmax(0,1fr)}
+.desk{gap:20px}
+.sheet{padding:26px 22px 22px;font-size:16px}
+}
+@media print{
+.find,.ways{display:none!important}
+.sheet{box-shadow:none;margin:0}
+.home .desk .aside{position:static;width:auto;margin-top:10pt}
+.aside::before{display:none}
+}

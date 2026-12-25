@@ -1,31 +1,57 @@
 ---
-// Homepage content in the kit's Home markup. assemble.py puts this <main> into the
-// compiled Econ101-Home.html, so keep the kit's elements and class names as they are.
+// The homepage. assemble.py puts this <main> into the compiled Econ101-Home.html, so the kit's
+// design-system/src/home.html must have the same elements and classes (smoke.py compares them).
 import { tools } from "../content/tools.js";
 import { link } from "../content/links.js";
 import facts from "../../case/expected.json";
-const lookups = [
-  ["My average became negative or too small", link("python.missing-values")],
-  ["My merge added rows", link("python.merge")],
-  ["My coauthor sees the old version", link("github.commit-push")],
-  ["The assistant made up a citation", "/ai/walkthroughs/troubleshooting.html#it-gave-me-a-reference-that-doesnt-exist"],
-  ["My Markdown table is not working", link("markdown.tables")],
-  ["LaTeX stops with an error", "/latex/learn/troubleshooting/#find-your-error"],
-  ["Cheat sheets", "/reference/#sheets"],
-];
+const c = facts.hours35;
+const usd = (n) => "$" + n.toFixed(2);
+const wrong = usd(c.invalid_mean), right = usd(c.reported_mean);
+const levels = Object.entries(c.by_education);
+const names = Object.fromEntries(tools.map((t) => [t.id, t.name]));
 const to = (tool, name) => tool.links.find(([label]) => label === name)[1];
+// What each tool does in the paper. home.css places the note beside its line.
+const part = {
+  ai: `Gave ${wrong} first. It counted “no answer” as a wage.`,
+  markdown: "Writes down who is counted, for people and for AI.",
+  python: "Finds the right average and draws the chart.",
+  github: "Keeps both versions, so a coauthor sees what changed.",
+  latex: "Sets the page: sections, figure numbers and references.",
+};
+
+// Links use catalog IDs, so they follow a course when it moves a page.
+const screens = [
+  ["KeyError: 'wage'", "Python cannot find that column.", "python.key-error"],
+  ["Undefined control sequence", "LaTeX does not know a command you typed.", "latex.error-undefined-control-sequence"],
+  ["##Results", "A Markdown heading did not turn into a heading.", "markdown.error-heading"],
+  ["Newer Commits on Remote", "GitHub has work that you don’t have yet.", "github.problem-push-rejected"],
+  ["-99", "Your average is negative, or far too small.", "python.missing-values"],
+  ["Citation undefined", "LaTeX cannot find the paper you cited.", "latex.error-citation-undefined"],
+  ["| Year | Wage |", "Your table shows as plain text.", "markdown.error-table"],
+  ["“Yes, I am sure.”", "The AI gave you a paper that doesn’t exist.", "ai.troubleshoot-citation"],
+];
+const jobs = [
+  ["Read the literature", [["Read papers and check claims", "ai.literature-review"], ["Keep notes you can trust later", "markdown.research-log"], ["Cite a paper", "latex.citations"]]],
+  ["Switch from Stata", [["Find your Stata command", "python.from-stata"], ["Open a data file", "python.load-data"], ["Make a regression table", "python.regression-table"]]],
+  ["Write with a coauthor", [["Avoid overwriting each other", "github.collaborate"], ["See what an AI changed", "github.review"], ["Remember what you submitted", "github.trace-share"]]],
+  ["Finish a term paper", [["Save a chart for your paper", "python.save-figure"], ["Put it on the page", "latex.figures"], ["Write a short report", "latex.short-report"]]],
+];
+const sheets = [["AI", "ai.cheat-sheet"], ["GitHub", "github.cheat-sheet"], ["Markdown", "markdown.quick-card"], ["Python", "python.cheat-sheet"], ["LaTeX", "latex.cheatsheet"]];
 ---
 
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><title>Research Tools in the Age of AI | Econ101</title></head>
+  <head><meta charset="utf-8" /><title>One paper, five tools | Econ101</title></head>
   <body>
-    <main id="lesson"><header class="intro"><div><h1>Research Tools in the Age of AI</h1><p class="lede">Built for beginners. Useful at every level. Explore how research tools work together, learn one from the beginning, or find the command you need.</p>
-<form class="find" action="/search/" role="search"><input name="q" type="search" aria-label="Search all guides" placeholder="Try: undo a commit, -99, KeyError"><button>Search</button></form></div>
-<aside class="case" aria-label="A simulated survey"><p>A simulated survey. Average hourly wage:</p><span class="figure">${facts.hours35.invalid_mean}</span><p><strong>Would you publish this number?</strong></p><a href="/start/#step-1">Find out what went wrong</a></aside></header>
-<div class="split"><section><h2>Choose a tool</h2><ul class="tl">{tools.map((t) => <li><b>{t.name}</b><span>{t.use}</span><span class="go"><a href={to(t, "Learn")} aria-label={"Start: " + t.name}>Start</a><a href={to(t, "Reference")} aria-label={"Look it up: " + t.name}>Look it up</a></span></li>)}</ul></section>
-<section data-noindex><h2>Start from a problem</h2><ul class="pl">{lookups.map(([name, url]) => <li><a href={url}>{name}</a></li>)}</ul></section></div>
-<section class="more" aria-label="Learn it in order, or teach it"><div><a href="/course/">The course</a><p>Five questions, three rounds, with units you can teach.</p></div><div><a href="/examples/">Finished examples</a><p>Start from a figure, a file or a note and change one thing.</p></div></section>
+    <main id="lesson">
+<header class="width top"><div><h1>One paper, five tools</h1><p class="lede">See what each tool does on the page. Then learn the one you need, starting from zero.</p></div>
+<form class="find" action="/search/" role="search"><input name="q" type="search" aria-label="Search all guides" placeholder="Try: undo a commit, -99, KeyError"><button>Search</button></form></header>
+<div class="width desk" data-noindex><article class="sheet"><h2>Education and Hourly Wages</h2><p class="by">A practice paper</p><h3>1&ensp;Data</h3><p>We count people <mark>aged 25 to 55</mark> who work <mark>at least 35 hours a week</mark>. A wage of −99 means no answer, so we leave it out.</p><h3>2&ensp;Results</h3><p>The average hourly wage is <del>{wrong}</del> <ins>{right}</ins> among the {c.reported} people who answered. Wages rise with education (Figure 1).</p><svg viewBox="0 0 330 112" role="img" aria-label={"Average hourly wage: " + levels.map(([k, v]) => k + " " + usd(v)).join(", ")}>{levels.map(([k, v], i) => <g><text x="0" y={i * 27 + 17} fill="#2a3540">{k[0].toUpperCase() + k.slice(1)}</text><rect x="94" y={i * 27 + 4} width={Math.round(v * 6.6)} height="18" fill="#17558f"></rect><text x={Math.round(v * 6.6) + 101} y={i * 27 + 17} fill="#2a3540">{usd(v)}</text></g>)}</svg><p class="under">Figure 1: Average hourly wage by education</p></article>
+{tools.map((t) => <div class={"aside " + t.id}><h3>{t.name}</h3><p>{part[t.id]}</p><p class="ways"><a href={to(t, "Learn")}>Start {t.name}</a><a href={to(t, "Reference")} aria-label={"Look it up: " + t.name}>Look it up</a></p></div>)}</div>
+<p class="width made">The survey and the AI’s reply are made up for teaching. <a href="/start/">Read the whole story</a></p>
+<section class="width block" data-noindex><h2>What do you see on your screen?</h2><ul class="screen">{screens.map(([see, means, id]) => <li><a href={link(id)}><code>{see}</code><span>{means}</span></a></li>)}</ul><p class="all"><a href="/reference/#problems">All problems</a></p></section>
+<section class="width block" data-noindex><h2>What are you working on?</h2><div class="jobs">{jobs.map(([name, steps]) => <div><h3>{name}</h3><ol>{steps.map(([what, id]) => <li><a href={link(id)}>{what}<small>{names[id.split(".")[0]]}</small></a></li>)}</ol></div>)}</div></section>
+<section class="shelf" data-noindex><div class="width"><div><h2>Cheat sheets</h2><p class="sheets">{sheets.map(([name, id]) => <a href={link(id)} aria-label={"Cheat sheet: " + name}>{name}</a>)}</p></div><div><h2><a href="/examples/">Examples</a></h2><p>Open something finished and change one thing.</p></div><div><h2><a href="/course/">Course</a></h2><p>Put the tools together on a whole report.</p></div></div></section>
 </main>
   </body>
 </html>

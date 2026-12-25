@@ -45,7 +45,7 @@ const names = {
 };
 const questions = {
   hub: "Research tools in the age of AI",
-  ai: "How can I check an AI response?",
+  ai: "How do I use AI and check its answers?",
   github: "What changed and who can see it?",
   markdown: "How can I share readable research notes?",
   python: "Where does the number come from?",
@@ -84,6 +84,15 @@ const skipClasses =
   );
 // Set from the course catalog. The patterns below serve pages without one.
 const placed = new Map();
+// The practice units belong to one of three rounds; books.hub lists each round before its units.
+const rounds = new Map();
+let round = "";
+for (const [p] of books.hub || []) {
+  const m = p.match(/^course\/(check|analyze|own)\//);
+  if (m) round = { check: 1, analyze: 2, own: 3 }[m[1]];
+  if (m || p.startsWith("course/units/")) rounds.set(p, round);
+}
+const roundOf = (path) => rounds.get(path);
 const group = (key, path) => {
   if (placed.has(key + "/" + path)) return placed.get(key + "/" + path);
   if (key === "hub")
@@ -93,13 +102,14 @@ const group = (key, path) => {
         ? "Examples"
         : /^(workflows|reference|glossary|search|about)/.test(path)
           ? "Reference"
-          : "Econ101";
+          : path.startsWith("guides/")
+            ? "Tools"
+            : "Story";
   return "Reference";
 };
-const namesFor = (key) =>
-  key === "hub"
-    ? ["Econ101", "Course", "Examples", "Reference"]
-    : ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced", "Work with AI", "Examples", "Reference"];
+// Every course opens with these five chapters. Its catalog decides which others follow (course_order in lesson/build.py).
+const core = ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced"];
+const chaptersOf = (key, entries) => [...new Set(entries.map(([p]) => group(key, p)))];
 const inline = new Set(["a", "span", "b", "strong", "button", "label", "small"]);
 // Old layouts kept neighbours apart with styles alone. Give them a visible divider.
 function apart(n, out) {
@@ -136,23 +146,17 @@ const places = (rows) =>
   '<div class="scroll"><table><thead><tr><th>Place</th><th>What you see</th></tr></thead><tbody>' +
   rows.map(([name, cell]) => "<tr><td>" + esc(name) + "</td><td>" + cell + "</td></tr>").join("") +
   "</tbody></table></div>";
-// Every lesson has a number: the chapter's place in the course, then its own. Quick Start is 0.
-// Python's lessons and projects bring their own numbers, and its two list pages have none.
+// A lesson's number is its chapter, then its place in it: Quick Start 0, Beginner 1, Intermediate 2, Advanced 3,
+// and so on. Pages to look something up are not read in order, so these chapters have no numbers.
+const noNumbers = ["Overview", "Examples", "Reference", "Templates"];
 function numberOf(key, path, entries) {
-  if (key === "hub") return "";
-  if (key === "python") {
-    const m = path.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
-    if (m) return Number(m[1]) + "." + Number(m[2]);
-    const project = path.match(/^projects\/(\d+)-/);
-    if (project) return "6." + Number(project[1]);
-    if (group(key, path) !== "Reference") return "";
-  }
   const name = group(key, path);
-  if (name === "Overview") return "";
-  const rows = entries.filter(([p]) => group(key, p) === name);
-  const course = [...new Set(entries.map(([p]) => group(key, p)))];
-  const place = key === "python" ? 7 : course.indexOf(name) - 1;
-  return place + "." + (rows.findIndex(([p]) => p === path) + 1);
+  // Python's list of lessons opens Quick Start and is not a lesson itself.
+  const list = (p) => key === "python" && p === "lessons/index.html";
+  if (key === "hub" || noNumbers.includes(name) || list(path)) return "";
+  const numbered = [...new Set([...core.slice(1), ...chaptersOf(key, entries)])].filter((n) => !noNumbers.includes(n));
+  const rows = entries.filter(([p]) => group(key, p) === name && !list(p));
+  return numbered.indexOf(name) + "." + (rows.findIndex(([p]) => p === path) + 1);
 }
 const unnumbered = (t) => t.replace(/^\d+\.\d+\s+/, "");
 function chapter(key, path, entries, links, title) {
@@ -165,40 +169,37 @@ function chapter(key, path, entries, links, title) {
     "</p>";
   const link = ([p, t]) =>
     '<a class="go" href="' + esc(url(key, p)) + '">' + esc(t) + "</a>";
-  // Course entries use the kit's chapter list. Only the active chapter
-  // contains lessons. The hub keeps its existing single group and page list.
-  const course = key !== "hub";
-  if (course) out += '<ol class="chapters plain">';
-  for (const name of namesFor(key)) {
-    const rows = entries.filter(([p]) => group(key, p) === name);
-    if (!rows.length || (!course && name !== current)) continue;
-    if (course && name !== current) {
+  out += '<ol class="chapters plain">';
+  // Only the active chapter contains lessons. The main site is not a course: its list shows only the chapter being
+  // read, because the top bar has the rest. Examples and Reference go together, since the top bar has only Reference.
+  const pair = ["Examples", "Reference"];
+  const shown = key !== "hub" ? chaptersOf(key, entries) : pair.includes(current) ? pair : [current];
+  // On the main site the logo leads home, and a question of the course appears only while it is read.
+  const shut = (p) => key === "hub" && p !== path && (p === "index.html" || p.startsWith("course/units/"));
+  for (const name of shown) {
+    const rows = entries.filter(([p]) => group(key, p) === name && !shut(p));
+    if (name !== current) {
       out += "<li>" + link([rows[0][0], name]) + "</li>";
       continue;
     }
-    if (course) {
-      out += '<li class="now"><b>' + esc(name) + "</b>";
-      if (rows.length === 1 && !numberOf(key, rows[0][0], entries)) {
-        out += links + "</li>";
-        continue;
-      }
-      out += '<ol class="lessons">';
-    } else {
-      if (name !== names[key]) out += '<p class="group">' + esc(name) + "</p>";
-      out += '<ol class="chapters">';
+    out += '<li class="now"><b>' + esc(name) + "</b>";
+    if (rows.length === 1 && !numberOf(key, rows[0][0], entries)) {
+      out += links + "</li>";
+      continue;
     }
+    out += '<ol class="lessons">';
     for (const [p, t] of rows) {
       const no = numberOf(key, p, entries);
       const prefix = no ? '<span class="no">' + no + "</span>" : "";
       const label = t === "Learn" ? "Learning paths" : p === path ? title : t;
-      const clean = no ? unnumbered(label) : label;
+      const clean = unnumbered(label);
       out += p === path
         ? '<li class="now">' + prefix + "<b>" + esc(clean) + "</b>" + links + "</li>"
         : "<li>" + prefix + link([p, clean]) + "</li>";
     }
-    out += course ? "</ol></li>" : "</ol>";
+    out += "</ol></li>";
   }
-  return course ? out + "</ol>" : out;
+  return out + "</ol>";
 }
 function fill(key, path, entries, pos) {
   const file = "dist/" + (key === "hub" ? "" : key + "/") + path;
@@ -860,10 +861,10 @@ function fill(key, path, entries, pos) {
         "</section>",
     )
     .join("\n");
-  // Work with AI, Examples and Reference are independent of the guided sequence.
+  // The optional chapters are independent of the guided sequence.
   const sequence = (p) => {
     const name = group(key, p);
-    return key !== "hub" && ["Work with AI", "Examples", "Reference"].includes(name) ? name : "course";
+    return key !== "hub" && !core.includes(name) ? name : "course";
   };
   const pager = [entries[pos - 1], entries[pos + 1]]
     .map((item) => item && sequence(item[0]) === sequence(path) ? item : null)
@@ -890,10 +891,10 @@ function fill(key, path, entries, pos) {
       number +
       "</span> " +
       esc(unnumbered(title))
-    : esc(title);
+    : esc(unnumbered(title));
   const summary =
     path === "search/index.html"
-      ? "Use Search this page to find a topic or a question in the index."
+      ? "Search every guide from the homepage, or browse the common questions below."
       : label(lead);
   const source = counted ? numbered : starter;
   const active =
@@ -901,7 +902,7 @@ function fill(key, path, entries, pos) {
       ? "guides"
       : path.startsWith("course/")
         ? "course"
-        : group(key, path) === "Reference"
+        : ["Examples", "Reference"].includes(group(key, path))
           ? "reference"
           : path.startsWith("guides/")
             ? "guides"
