@@ -351,19 +351,19 @@ h2+.demo-h{margin-top:12px}
 input[type=range]{width:100%;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
 .lab output{font-weight:400;color:var(--muted);margin-left:8px}
 .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
-#slipm{color:var(--good)}
-#slide.bad #slipm{color:var(--alert)}
-#slipt{color:var(--muted);display:block;margin-top:4px}
+#slipm,.good>.figure{color:var(--good)}
+#slide.bad #slipm,.bad>.figure{color:var(--alert)}
+#slipt,[data-follow]>.figure+span{color:var(--muted);display:block;margin-top:4px}
 .tokens{display:flex;flex-wrap:wrap;gap:0}
 .token{font:15px/1.5 var(--mono);font-variant-ligatures:none;color:var(--ink);background:var(--surface);border:1px solid var(--field);min-height:44px;border-radius:0;margin-left:-1px;padding:0 10px;position:relative}
 .token[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);z-index:1}
 .explain{margin:16px 0 0;min-height:3.2em}
 textarea{width:100%;font:14px/1.7 var(--mono);font-variant-ligatures:none;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:6px;padding:14px 16px;resize:vertical;min-height:250px}
-#mdout{background:var(--soft);border-radius:6px;padding:18px 22px;min-height:250px;font-size:17px;line-height:1.55}
-#mdout h4{font:640 24px/1.3 var(--book);color:var(--ink);margin:0 0 10px}
-#mdout h5{font:640 19px/1.3 var(--book);color:var(--ink);margin:14px 0 6px}
-#mdout ul{margin:0;padding-left:20px}
-#mdout p{margin:0 0 8px}
+[data-out]{background:var(--soft);border-radius:6px;padding:18px 22px;min-height:250px;font-size:17px;line-height:1.55}
+[data-out] h4{font:640 24px/1.3 var(--book);color:var(--ink);margin:0 0 10px}
+[data-out] h5{font:640 19px/1.3 var(--book);color:var(--ink);margin:14px 0 6px}
+[data-out] ul{margin:0;padding-left:20px}
+[data-out] p{margin:0 0 8px}
 .quiz{border:0;padding:0;margin:0;font:var(--t-ui)/1.55 var(--sans)}
 .quiz legend{font:var(--t-body)/1.5 var(--book);color:var(--ink);padding:0 0 10px}
 .quiz>div{border-top:1px solid var(--rule)}
@@ -382,7 +382,7 @@ pre mark.was{background:var(--alert-bg);border-left-color:var(--alert)}
 .three .st{display:block;color:var(--muted);margin:6px 0}
 .three .st.on{color:var(--good);font-weight:500}
 .three p{margin:0;font-size:14px;color:var(--muted)}
-#places .choice{font:var(--t-ui)/1.5 var(--sans)}
+[data-places] .choice{font:var(--t-ui)/1.5 var(--sans)}
 .tabs{font:var(--t-ui)/1.6 var(--sans)}
 .tabs fieldset{border:0;padding:0;margin:0 0 14px;display:flex;gap:24px;border-bottom:1px solid var(--rule)}
 .tabs label{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);margin-bottom:-1px;border-bottom:2px solid transparent}
@@ -465,7 +465,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .three>div+div::before{content:"↓";left:20px;top:-24px;transform:none}
 .steps{padding:18px}
 .diff .codebar{padding-inline:10px;font-size:13px}
-#places .choice label{padding:0 10px;gap:6px}
+[data-places] .choice label{padding:0 10px;gap:6px}
 .tokens{flex-wrap:nowrap}
 .token,.token:first-child,.token:last-child{font-size:12.5px;padding:0 7px}
 }
@@ -484,8 +484,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .tip{position:absolute;left:var(--dx,0);bottom:calc(100% + 8px);width:250px;padding:11px 14px;background:var(--ink);color:#fff;font:14px/1.5 var(--sans);border-radius:6px;visibility:hidden;z-index:5}
 .gloss:hover .tip,.gloss:focus-within .tip{visibility:visible}
 .gloss.off .tip{visibility:hidden}
-#sixth svg{display:block;width:100%;margin-top:10px;font:13px var(--sans);fill:var(--muted)}
-#w6t{fill:var(--ink);font-weight:600}
+#sixth svg,[data-follow] svg{display:block;width:100%;margin-top:10px;font:13px var(--sans);fill:var(--muted)}
+#w6t,[data-move] text{fill:var(--ink);font-weight:600}
 .comp .live{background:none;padding:0;color:var(--ink)}
 .cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .cells span{background:var(--soft);border-radius:4px;text-align:center;padding:10px 0 12px;font:500 18px/1.4 var(--mono);color:var(--ink)}
@@ -502,7 +502,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .cells{grid-template-columns:repeat(3,1fr)}
 .eqn{padding:16px 14px}
 .eqn math{font-size:16px}
-#sixth svg{font-size:20px}
+#sixth svg,[data-follow] svg{font-size:20px}
 }
 @media (max-width:1099px) {
 .sec{border-top:0;padding-top:0}
@@ -510,7 +510,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media (max-width:859px) {
 .gloss{white-space:normal}
 .tip{width:min(250px,70vw)}
-#w6t{font-size:20px}
+#w6t,[data-move] text{font-size:20px}
 }
 .comp{max-width:none!important;margin-top:40px;scroll-margin-top:84px;display:flow-root;overflow:visible}
 .comp>*{max-width:var(--column)}
@@ -1545,8 +1545,46 @@ all("[data-walk]").forEach((box) => {
 });
 
 // Each block runs only when its component is on the page.
-// Slider
-if (one("#slips")) {
+// Sliders. A list beside the slider says what to show at each position:
+// data-show="name" takes the text, data-move="name" takes the place in the drawing.
+all("[data-follow]").forEach((w) => {
+  const D = JSON.parse(w.querySelector("script").textContent), r = w.querySelector("input"), lo = +r.min || 0;
+  const f = () => {
+    const v = +r.value, i = Math.round((v - lo) / (+r.step || 1));
+    w.querySelectorAll("[data-show]").forEach((e) => { e.textContent = D.show[e.dataset.show][i]; });
+    w.querySelectorAll("[data-move]").forEach((e) => e.setAttribute("transform", `translate(${D.move[e.dataset.move][i]} 0)`));
+    r.style.setProperty("--p", ((v - lo) / (r.max - lo)) * 100 + "%");
+    if (D.bad) { w.classList.toggle("bad", !!D.bad[i]); w.classList.toggle("good", !D.bad[i]); }
+  };
+  r.oninput = f; f();
+});
+// Three places. "text" and "on" have one row for each choice and one entry for each place.
+all("[data-places]").forEach((w) => {
+  const D = JSON.parse(w.querySelector("script").textContent), radios = [...w.querySelectorAll("input")];
+  const place = () => { const k = radios.findIndex((e) => e.checked); w.querySelectorAll(".st").forEach((e, i) => { e.textContent = D.text[k][i]; e.classList.toggle("on", !!D.on[k][i]); e.parentElement.classList.toggle("has", !!D.on[k][i]); }); };
+  radios.forEach((e) => (e.onchange = place)); place();
+});
+// Write and preview
+all("[data-preview]").forEach((w) => {
+  // Headings, lists and bold only. Text goes in as text, never as HTML.
+  const text = w.querySelector("textarea"), out = w.querySelector("[data-out]");
+  const draw = () => {
+    out.replaceChildren(); let ul = null;
+    for (const line of text.value.split("\n")) {
+      const m = /^(#{1,2}|[-*])\s+(.*)$/.exec(line);
+      if (!line.trim()) { ul = null; continue; }
+      const li = m && !m[1].startsWith("#");
+      const el = document.createElement(!m ? "p" : li ? "li" : m[1].length === 1 ? "h4" : "h5");
+      (m ? m[2] : line).split(/(\*\*[^*]+\*\*)/).forEach((t) => {
+        if (/^\*\*.+\*\*$/.test(t)) { const b = document.createElement("strong"); b.textContent = t.slice(2, -2); el.append(b); } else el.append(t);
+      });
+      if (li) { if (!ul) out.append((ul = document.createElement("ul"))); ul.append(el); } else { ul = null; out.append(el); }
+    }
+  };
+  text.oninput = draw; draw();
+});
+// Two older lessons still use these sliders with fixed names. New pages use data-follow.
+if (one("#slipn")) {
   const S = [21.09,20.6,20.12,19.64,19.17,18.7,18.23,17.76,17.31,16.85,16.4,15.95,15.5,15.06,14.62,14.19,13.75,13.33,12.9,12.48,12.06,11.64];
   const r = one("#slips"), slide = () => {
     const n = +r.value;
@@ -1558,33 +1596,7 @@ if (one("#slips")) {
   };
   r.oninput = slide; slide();
 }
-// Three places
-if (one("[name=pl]")) {
-  const P = [["New line is here", "Shown as a change", "Still the old version"], ["New line is here", "In the history", "Still the old version"], ["New line is here", "In the history", "New line is here"]];
-  const on = [[1, 0, 0], [1, 1, 0], [1, 1, 1]];
-  const place = () => { const k = +one("[name=pl]:checked").value; all(".three .st").forEach((e, i) => { e.textContent = P[k][i]; e.classList.toggle("on", !!on[k][i]); e.parentElement.classList.toggle("has", !!on[k][i]); }); };
-  all("[name=pl]").forEach((e) => (e.onchange = place)); place();
-}
-// Write and preview
-if (one("#md")) {
-  // Headings, lists and bold only. Text goes in as text, never as HTML.
-  const draw = () => {
-    const out = one("#mdout"); out.replaceChildren(); let ul = null;
-    for (const line of one("#md").value.split("\n")) {
-      const m = /^(#{1,2}|[-*])\s+(.*)$/.exec(line);
-      if (!line.trim()) { ul = null; continue; }
-      const li = m && !m[1].startsWith("#");
-      const el = document.createElement(!m ? "p" : li ? "li" : m[1].length === 1 ? "h4" : "h5");
-      (m ? m[2] : line).split(/(\*\*[^*]+\*\*)/).forEach((t) => {
-        if (/^\*\*.+\*\*$/.test(t)) { const b = document.createElement("strong"); b.textContent = t.slice(2, -2); el.append(b); } else el.append(t);
-      });
-      if (li) { if (!ul) out.append((ul = document.createElement("ul"))); ul.append(el); } else { ul = null; out.append(el); }
-    }
-  };
-  one("#md").oninput = draw; draw();
-}
-// Slider with a chart and text
-if (one("#w6")) {
+if (one("#w6o")) {
   const r = one("#w6"), x = (v) => 20 + (v / 60) * 560;
   const f = () => {
     const v = +r.value, m = (100 + v) / 6;
@@ -1621,8 +1633,9 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const btn=(c,x,f)=>{const b=el("button",c,x);b.type="button";b.onclick=f;return b};
 // Text only: whatever a reader types is shown as text and never becomes part of the page
 const rich=(p,s)=>{String(s).split("`").forEach((x,i)=>p.append(i%2?el("code","",x):x));return p};
-function tell(box,kind,head,text,py){box.className="fb "+kind;box.replaceChildren();if(!head)return;const p=el("p");p.append(el("b","",head)," ");rich(p,text||"");box.append(p);
- if(py){const q=el("p","","Python would say:");q.append(el("span","py",py));box.append(q)}}
+// The page names its tool with data-tool="Python" or data-tool="LaTeX". Without it, the wording stays neutral.
+function tell(box,kind,head,text,msg){box.className="fb "+kind;box.replaceChildren();if(!head)return;const p=el("p");p.append(el("b","",head)," ");rich(p,text||"");box.append(p);
+ if(msg){const t=box.closest(".play").dataset.tool,q=el("p","",t?t+" would say:":"The message:");q.append(el("span","py",msg));box.append(q)}}
 const conf=w=>JSON.parse($("script",w).textContent);
 // a long line of code may break after a bracket, a dot or a sign, never inside a word
 const code=(b,s)=>{s.split(/(?<=[(\[=])/).forEach((x,i)=>{if(i)b.append(el("wbr"));b.append(x)});return b};
@@ -1635,29 +1648,38 @@ $$("[data-watch]").forEach(w=>{const li=$$(".stack>li",w),cs=$$(".codeb button",
  b.onclick=()=>{k--;show();if(!k)n.focus()};n.onclick=()=>{k=(k+1)%li.length;show()};
  cs.forEach((x,i)=>x.onclick=()=>{k=li.findIndex(l=>l.dataset.line==i);show()});show()});
 
-// Fill in. A new question needs only a table, a column, a sign, a value and a hint.
+// Fill in. A question has "blanks", each with its answer, choices and what goes wrong.
+// Or it chooses rows from the table above it: then a column, a sign and a value are enough.
 $$("[data-fill]").forEach(w=>{const Q=conf(w),names=$$("th",w).map(x=>x.textContent),rows=$$("tbody tr",w),val=x=>/^-?\d+(\.\d+)?$/.test(x)?+x:x,data=rows.map(r=>[...r.cells].map(c=>val(c.textContent)));
- const ins=$$(".slot input",w),slots=$$(".slot",w),fb=$(".fb",w),chips=$(".chips",w),[go,hint,next]=$$(".btns .btn",w),what=["a column","a sign","a value"];let q=0;
+ const ins=$$(".slot input",w),slots=$$(".slot",w),fb=$(".fb",w),chips=$(".chips",w),[go,hint,next]=$$(".btns .btn",w),rowKind=["a column","a sign","a value"],T=w.dataset.tool||"The computer",t0=w.dataset.tool||"the computer";let q=0;
+ const what=i=>Q[q].blanks?Q[q].blanks[i].what:rowKind[i],choices=(t,i)=>t.blanks?t.blanks[i].chips:t.chips[i],same=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
  const clear=()=>{slots.forEach(s=>s.classList.remove("bad","good"));rows.forEach(r=>r.className="");tell(fb,"")};
- function pick(i){slots.forEach((s,j)=>s.classList.toggle("cur",i===j));chips.replaceChildren(el("small","","Type "+what[i]+", or choose one:"));
-  Q[q].chips[i].forEach(c=>chips.append(btn("chip",c,()=>{ins[i].value=c;clear();const e=ins.findIndex(x=>!x.value);if(e>=0){pick(e);$(".chip",chips).focus({preventScroll:true})}else go.focus({preventScroll:true})})))}
+ function pick(i){slots.forEach((s,j)=>s.classList.toggle("cur",i===j));chips.replaceChildren(el("small","","Type "+what(i)+", or choose one:"));
+  choices(Q[q],i).forEach(c=>chips.append(btn("chip",c,()=>{ins[i].value=c;clear();const e=ins.findIndex(x=>!x.value);if(e>=0){pick(e);$(".chip",chips).focus({preventScroll:true})}else go.focus({preventScroll:true})})))}
  // The blanks are as wide as the longest choice.
- ins.forEach((x,i)=>{x.style.width=`max(${i?46:104}px,${Math.max(...Q.flatMap(t=>t.chips[i]).map(c=>c.length))}ch + 17px)`});
+ ins.forEach((x,i)=>{x.style.width=`max(${Q[0].blanks||i?46:104}px,${Math.max(...Q.flatMap(t=>choices(t,i)).map(c=>c.length))}ch + 17px)`});
  function load(){$(".hd b",w).textContent=Q[q].task;ins.forEach(x=>x.value="");hint.textContent="Give me a hint";hint.hidden=false;clear();pick(0);next.hidden=true}
- function check(){const t=Q[q],text=typeof t.val==="string";let curly=false;const [A,O,V]=ins.map(x=>{const s=x.value.trim();if(/[“”‘’]/.test(s))curly=true;return s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'")});clear();
-  const bad=(i,h,m,py)=>{pick(i);slots[i].classList.add("bad");tell(fb,"no",h,m,py)},e=[A,O,V].findIndex(x=>!x);if(e>=0)return bad(e,"One blank is still empty.","It needs "+what[e]+".");
+ // Blanks with their own answers
+ function checkBlanks(){const t=Q[q];clear();
+  for(let i=0;i<ins.length;i++){const b=t.blanks[i],s=same(ins[i].value.trim());if(s===b.answer||(b.also||[]).includes(s))continue;
+   const m=!s?["One blank is still empty.","It needs "+b.what+"."]:(b.wrong||{})[s]||["Not this one.",b.hint||t.hint];pick(i);slots[i].classList.add("bad");return tell(fb,"no",...m)}
+  done(t,t.yes)}
+ function done(t,yes){slots.forEach(s=>{s.classList.remove("cur");s.classList.add("good")});chips.replaceChildren();hint.hidden=true;next.hidden=q===Q.length-1;
+  tell(fb,"yes","Right.",yes);if(t.prints)fb.append(el("span","out",t.prints))}
+ function check(){if(Q[q].blanks)return checkBlanks();const t=Q[q],text=typeof t.val==="string";let curly=false;const [A,O,V]=ins.map(x=>{const s=x.value.trim();if(/[“”‘’]/.test(s))curly=true;return same(s)});clear();
+  const bad=(i,h,m,py)=>{pick(i);slots[i].classList.add("bad");tell(fb,"no",h,m,py)},e=[A,O,V].findIndex(x=>!x);if(e>=0)return bad(e,"One blank is still empty.","It needs "+what(e)+".");
   const isWord=s=>/^[A-Za-z_]\w*$/.test(s),quoted=s=>s.match(/^(["'])([^"']*)\1$/),signs={">":["more than",(x,n)=>x>n],">=":["at least",(x,n)=>x>=n],"<":["less than",(x,n)=>x<n],"<=":["at most",(x,n)=>x<=n],"==":["exactly",(x,n)=>x===n],"!=":["anything except",(x,n)=>x!==n]};
   const m=quoted(A),str=quoted(V),num=/^-?\d+(\.\d+)?$/.test(V);
-  // Mistakes that stop Python from reading the line come first, as they do in Python.
-  if(!m&&!isWord(A))return bad(0,"Python cannot read this blank.",/["']/.test(A)?"A quote is missing. Put one at each end.":"A column name goes here, in quotes.","SyntaxError");
+  // Mistakes that stop the line from being read come first, as they do in the real program.
+  if(!m&&!isWord(A))return bad(0,T+" cannot read this blank.",/["']/.test(A)?"A quote is missing. Put one at each end.":"A column name goes here, in quotes.","SyntaxError");
   if(O==="=")return bad(1,"One equals sign does not compare.","`=` stores a value. Use a comparison sign, such as `>` or `==`.","SyntaxError: cannot assign to subscript here. Maybe you meant '==' instead of '='?");
   if(O==="=>"||O==="=<")return bad(1,"The two signs are in the wrong order.","The equals sign comes second: `"+O[1]+"=`.","SyntaxError: invalid syntax");
   if(!signs[O])return bad(1,"This is not a comparison sign.","Use `>`, `<`, `>=`, `<=`, `==` or `!=`.");
-  if(!num&&!str&&!isWord(V))return bad(2,/["']/.test(V)?"A quote is missing.":text?"Python cannot read this blank.":"Write only the number.",/["']/.test(V)?"Put one at each end.":text?"Text from the data goes here, in quotes.":"No dollar sign, no unit and no comma.","SyntaxError");
-  if(!m)return bad(0,"The quotes are missing.","`"+A+"` is a name from the table, so it needs quotes. Without them, Python looks for something you made earlier.","NameError: name '"+A+"' is not defined");
+  if(!num&&!str&&!isWord(V))return bad(2,/["']/.test(V)?"A quote is missing.":text?T+" cannot read this blank.":"Write only the number.",/["']/.test(V)?"Put one at each end.":text?"Text from the data goes here, in quotes.":"No dollar sign, no unit and no comma.","SyntaxError");
+  if(!m)return bad(0,"The quotes are missing.","`"+A+"` is a name from the table, so it needs quotes. Without them, "+t0+" looks for something you made earlier.","NameError: name '"+A+"' is not defined");
   const ci=names.indexOf(m[2]);
   if(ci<0){const near=names.find(c=>{const s=m[2].trim().toLowerCase();return s===c||s===c+"s"||s+"s"===c});return bad(0,"The table has no column with this name.",near?"Almost. It must match exactly: `"+near+"`.":"Look at the first row of the table and copy a name from there.","KeyError: '"+m[2]+"'")}
-  if(!num&&!str)return bad(2,text?"The quotes are missing.":"Python does not know this word.",text?"`"+V+"` is text from the data, so it needs quotes. Without them, Python looks for something you made earlier.":"A number goes here, without quotes.","NameError: name '"+V+"' is not defined");
+  if(!num&&!str)return bad(2,text?"The quotes are missing.":T+" does not know this word.",text?"`"+V+"` is text from the data, so it needs quotes. Without them, "+t0+" looks for something you made earlier.":"A number goes here, without quotes.","NameError: name '"+V+"' is not defined");
   const numbers=typeof data[0][ci]==="number",order=/[<>]/.test(O);
   if(numbers&&str&&(order||names[ci]===t.col))return bad(2,"Numbers do not take quotes.","With quotes, `"+V+"` is a piece of text, and the column holds numbers.",order?"TypeError: Invalid comparison between dtype=int64 and str":"");
   if(!numbers&&num&&order)return bad(names[ci]===t.col?1:0,"This column holds text, not numbers.",names[ci]===t.col?"“More than” makes no sense here. Which sign means “exactly this”?":"You cannot ask whether a word is larger than a number. Which column fits the question?","TypeError: '"+O+"' not supported between instances of 'str' and 'int'");
@@ -1666,10 +1688,9 @@ $$("[data-fill]").forEach(w=>{const Q=conf(w),names=$$("th",w).map(x=>x.textCont
   if(names[ci]!==t.col)return bad(0,"It runs, but it answers another question.",got+" You compared `"+names[ci]+"`. Which column is the question about?");
   if(v!==t.val)return bad(2,text?"It runs, but this is another text.":"It runs, but with another limit.",got+(text?num?" The column holds text, so this value needs to be text too.":" The text must match exactly, also in small and capital letters.":" Read the number in the question again."));
   if(O!==t.op)return bad(1,"It runs, but the sign says something else.",got+" `"+O+"` means “"+signs[O][0]+" "+v+"”. "+t.edge);
-  slots.forEach(s=>{s.classList.remove("cur");s.classList.add("good")});chips.replaceChildren();hint.hidden=true;next.hidden=q===Q.length-1;
-  tell(fb,"yes","Right.",got+" "+t.yes+(curly?" One warning: your keyboard typed curly quotes. Python needs straight ones.":""))}
+  done(t,got+" "+t.yes+(curly?" One warning: your keyboard typed curly quotes. "+T+" needs straight ones.":""))}
  $("form",w).onsubmit=e=>{e.preventDefault();check()};
- hint.onclick=()=>{const t=Q[q];if(hint.textContent==="Show the answer"){['"'+t.col+'"',t.op,typeof t.val==="string"?'"'+t.val+'"':String(t.val)].forEach((x,i)=>ins[i].value=x);return check()}clear();tell(fb,"","A hint.",t.hint);hint.textContent="Show the answer"};
+ hint.onclick=()=>{const t=Q[q];if(hint.textContent==="Show the answer"){(t.blanks?t.blanks.map(b=>b.answer):['"'+t.col+'"',t.op,typeof t.val==="string"?'"'+t.val+'"':String(t.val)]).forEach((x,i)=>ins[i].value=x);return check()}clear();tell(fb,"","A hint.",t.hint);hint.textContent="Show the answer"};
  next.onclick=()=>{q++;load();ins[0].focus({preventScroll:true})};
  ins.forEach((x,i)=>{x.addEventListener("focus",()=>pick(i));x.oninput=()=>{clear();hint.hidden=false}});load()});
 
@@ -1691,8 +1712,9 @@ $$("[data-slide]").forEach(w=>{const D=conf(w),r=$("input",w),box=$(".chart",w),
   if(hit&&!won&&moved){won=true;goal.classList.add("done");goal.replaceChildren(el("b","","✓ Found it. "),D.goal.done)}}
  let moved=false;r.oninput=()=>{moved=true;draw()};new ResizeObserver(draw).observe(box);draw()});
 
-// Build. Each line says what it makes and what it needs; the messages follow from that.
-$$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),pool=$(".pool",w),fb=$(".fb",w),[go,hint,again]=$$(".btns .btn",w);let P,cur,plan=false,mark;
+// Build. Each line says what it makes, needs and closes; the explanations follow from that.
+// "early" gives a line its own explanation. "message" is what the tool prints; {name} is the missing part.
+$$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),pool=$(".pool",w),fb=$(".fb",w),[go,hint,again]=$$(".btns .btn",w),list=x=>x==null?[]:[].concat(x);let P,cur,plan=false,mark;
  function draw(focus){sl.replaceChildren();pool.replaceChildren();
   for(let i=0;i<N;i++){const li=el("li"),k=P[i];li.append(el("small","",plan?D.plan[i]:""));let b;
    if(k==null){b=btn("pick empty"+(i===cur?" cur":""),i===cur?"Choose a line below":"Empty",()=>{cur=i;draw("s"+i)});b.setAttribute("aria-label",`Line ${i+1}, empty`)}
@@ -1702,13 +1724,14 @@ $$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),
   $(".poolh",w).textContent=cur<0?"Left over. To swap a line, select it above.":"Lines to choose from";go.disabled=P.every(x=>x==null);
   if(focus==="go")go.focus({preventScroll:true});else if(focus){const t=$(`[data-f="${focus}"]`,w);t&&t.focus({preventScroll:true})}}
  const reset=()=>{P=Array(N).fill(null);cur=0;mark=null;tell(fb,"")};
- go.onclick=()=>{const have={},flaw={};let e=null;
+ go.onclick=()=>{const have={},flaw={},shut={};let e=null;
   for(let i=0;i<N&&!e;i++){const L=D.lines[P[i]];if(!L){if(P.slice(i).some(x=>x!=null)||i<N)e={i,gap:1};break}
-   if(L.needs&&!have[L.needs]){e={i,L};break}if(L.makes)have[L.makes]=1;if(L.flaw)flaw[L.makes]=L.flaw;else if(L.makes)flaw[L.makes]=flaw[L.needs]}
-  if(e&&e.L){mark={i:e.i};draw();return tell(fb,"no",`Line ${e.i+1} runs too early.`,`It uses \`${e.L.needs}\`, but no line above has made it yet.`,`NameError: name '${e.L.needs}' is not defined`)}
-  if(e){mark=null;cur=e.i;draw();return tell(fb,"",e.i?"These lines can run.":"The first line is empty.",e.i?`Now line ${e.i+1} is empty. What does line ${e.i+1} have to do?`:"What does Python need before anything else?")}
-  const f=flaw[D.lines[P[N-1]].needs];if(f){const i=P.findIndex(k=>D.lines[k].flaw);mark={i};draw();return tell(fb,"no","It runs, but the answer is wrong.",f)}
-  mark={ok:1};draw();tell(fb,"yes","Right. This program prints:","");fb.append(el("span","out",D.prints));fb.append(rich(el("p"),D.yes))};
+   const no=list(L.needs).find(x=>!have[x]);if(no){e={i,L,no};break}
+   const f=L.flaw||list(L.needs).map(x=>flaw[x]).find(Boolean);list(L.makes).forEach(x=>{have[x]=1;delete shut[x];flaw[x]=f});list(L.closes).forEach(x=>{delete have[x];shut[x]=1})}
+  if(e&&e.L){mark={i:e.i};draw();const own=e.L.early&&!shut[e.no];return tell(fb,"no",`Line ${e.i+1} comes too ${shut[e.no]?"late":"early"}.`,own?e.L.early[0]:shut[e.no]?`It needs \`${e.no}\`, but a line above has already closed it.`:`It needs \`${e.no}\`, but no line above has made it yet.`,own?e.L.early[1]:(D.message||"").replaceAll("{name}",e.no))}
+  if(e){mark=null;cur=e.i;draw();return tell(fb,"",e.i?"So far, so good.":"The first line is empty.",e.i?`Now line ${e.i+1} is empty. What does line ${e.i+1} have to do?`:D.first||"What has to come before everything else?")}
+  const last=D.lines[P[N-1]],f=last.flaw||list(last.needs).map(x=>flaw[x]).find(Boolean);if(f){const i=P.findIndex(k=>D.lines[k].flaw);mark={i};draw();return tell(fb,"no","It works, but the result is wrong.",f)}
+  mark={ok:1};draw();tell(fb,"yes",D.done||"Right. This is the result:","");fb.append(el("span","out",D.prints));fb.append(rich(el("p"),D.yes))};
  hint.onclick=()=>{plan=!plan;hint.textContent=plan?"Hide the plan":"Show the plan";draw()};again.onclick=()=>{reset();draw("s0")};reset();draw()});
 
 // Guess
@@ -1716,9 +1739,9 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  const hide=()=>{cmp.hidden=true;calc.classList.remove("on");tell(fb,"")};
  r.oninput=()=>{gv.textContent=m(r.value);go.disabled=false;r.style.setProperty("--p",at(r.value));hide()};
  function look(g){hide();cmp.replaceChildren();cmp.hidden=false;calc.classList.add("on");const mark=(x,c,t)=>{const d=el("div",c);d.style.left=at(x);d.append(el("b","",t));cmp.append(d)};
-  if(g!==null){const i=el("i");i.style.left=at(Math.min(g,D.answer));i.style.width=Math.abs(g-D.answer)/(r.max-r.min)*100+"%";cmp.append(i)}mark(D.answer,"p","Python: "+m(D.answer));if(g!==null)mark(g,"","You: "+m(g));
+  if(g!==null){const i=el("i");i.style.left=at(Math.min(g,D.answer));i.style.width=Math.abs(g-D.answer)/(r.max-r.min)*100+"%";cmp.append(i)}mark(D.answer,"p",(w.dataset.tool||"Answer")+": "+m(D.answer));if(g!==null)mark(g,"","You: "+m(g));
   if(g===null)return tell(fb,"",`The answer is ${m(D.answer)}.`,D.none);if(g===D.answer)return tell(fb,"yes","You saw it coming.",D.right);
-  const c=D.cases[g];if(c)return tell(fb,"no",c[0],c[1]);const d=Math.abs(g-D.answer);tell(fb,d<=5?"yes":"no",d<=5?"Very close.":`You are ${d} away.`,D.none)}
+  const c=D.cases[g];if(c)return tell(fb,"no",c[0],c[1]);const d=Math.abs(g-D.answer),near=d<=(D.close??(r.max-r.min)/24);tell(fb,near?"yes":"no",near?"Very close.":`You are ${d} away.`,D.none)}
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>

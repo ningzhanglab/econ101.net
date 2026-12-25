@@ -351,19 +351,19 @@ h2+.demo-h{margin-top:12px}
 input[type=range]{width:100%;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
 .lab output{font-weight:400;color:var(--muted);margin-left:8px}
 .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
-#slipm{color:var(--good)}
-#slide.bad #slipm{color:var(--alert)}
-#slipt{color:var(--muted);display:block;margin-top:4px}
+#slipm,.good>.figure{color:var(--good)}
+#slide.bad #slipm,.bad>.figure{color:var(--alert)}
+#slipt,[data-follow]>.figure+span{color:var(--muted);display:block;margin-top:4px}
 .tokens{display:flex;flex-wrap:wrap;gap:0}
 .token{font:15px/1.5 var(--mono);font-variant-ligatures:none;color:var(--ink);background:var(--surface);border:1px solid var(--field);min-height:44px;border-radius:0;margin-left:-1px;padding:0 10px;position:relative}
 .token[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);z-index:1}
 .explain{margin:16px 0 0;min-height:3.2em}
 textarea{width:100%;font:14px/1.7 var(--mono);font-variant-ligatures:none;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:6px;padding:14px 16px;resize:vertical;min-height:250px}
-#mdout{background:var(--soft);border-radius:6px;padding:18px 22px;min-height:250px;font-size:17px;line-height:1.55}
-#mdout h4{font:640 24px/1.3 var(--book);color:var(--ink);margin:0 0 10px}
-#mdout h5{font:640 19px/1.3 var(--book);color:var(--ink);margin:14px 0 6px}
-#mdout ul{margin:0;padding-left:20px}
-#mdout p{margin:0 0 8px}
+[data-out]{background:var(--soft);border-radius:6px;padding:18px 22px;min-height:250px;font-size:17px;line-height:1.55}
+[data-out] h4{font:640 24px/1.3 var(--book);color:var(--ink);margin:0 0 10px}
+[data-out] h5{font:640 19px/1.3 var(--book);color:var(--ink);margin:14px 0 6px}
+[data-out] ul{margin:0;padding-left:20px}
+[data-out] p{margin:0 0 8px}
 .quiz{border:0;padding:0;margin:0;font:var(--t-ui)/1.55 var(--sans)}
 .quiz legend{font:var(--t-body)/1.5 var(--book);color:var(--ink);padding:0 0 10px}
 .quiz>div{border-top:1px solid var(--rule)}
@@ -382,7 +382,7 @@ pre mark.was{background:var(--alert-bg);border-left-color:var(--alert)}
 .three .st{display:block;color:var(--muted);margin:6px 0}
 .three .st.on{color:var(--good);font-weight:500}
 .three p{margin:0;font-size:14px;color:var(--muted)}
-#places .choice{font:var(--t-ui)/1.5 var(--sans)}
+[data-places] .choice{font:var(--t-ui)/1.5 var(--sans)}
 .tabs{font:var(--t-ui)/1.6 var(--sans)}
 .tabs fieldset{border:0;padding:0;margin:0 0 14px;display:flex;gap:24px;border-bottom:1px solid var(--rule)}
 .tabs label{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);margin-bottom:-1px;border-bottom:2px solid transparent}
@@ -465,7 +465,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .three>div+div::before{content:"↓";left:20px;top:-24px;transform:none}
 .steps{padding:18px}
 .diff .codebar{padding-inline:10px;font-size:13px}
-#places .choice label{padding:0 10px;gap:6px}
+[data-places] .choice label{padding:0 10px;gap:6px}
 .tokens{flex-wrap:nowrap}
 .token,.token:first-child,.token:last-child{font-size:12.5px;padding:0 7px}
 }
@@ -484,8 +484,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .tip{position:absolute;left:var(--dx,0);bottom:calc(100% + 8px);width:250px;padding:11px 14px;background:var(--ink);color:#fff;font:14px/1.5 var(--sans);border-radius:6px;visibility:hidden;z-index:5}
 .gloss:hover .tip,.gloss:focus-within .tip{visibility:visible}
 .gloss.off .tip{visibility:hidden}
-#sixth svg{display:block;width:100%;margin-top:10px;font:13px var(--sans);fill:var(--muted)}
-#w6t{fill:var(--ink);font-weight:600}
+#sixth svg,[data-follow] svg{display:block;width:100%;margin-top:10px;font:13px var(--sans);fill:var(--muted)}
+#w6t,[data-move] text{fill:var(--ink);font-weight:600}
 .comp .live{background:none;padding:0;color:var(--ink)}
 .cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .cells span{background:var(--soft);border-radius:4px;text-align:center;padding:10px 0 12px;font:500 18px/1.4 var(--mono);color:var(--ink)}
@@ -502,7 +502,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .cells{grid-template-columns:repeat(3,1fr)}
 .eqn{padding:16px 14px}
 .eqn math{font-size:16px}
-#sixth svg{font-size:20px}
+#sixth svg,[data-follow] svg{font-size:20px}
 }
 @media (max-width:1099px) {
 .sec{border-top:0;padding-top:0}
@@ -510,7 +510,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media (max-width:859px) {
 .gloss{white-space:normal}
 .tip{width:min(250px,70vw)}
-#w6t{font-size:20px}
+#w6t,[data-move] text{font-size:20px}
 }
 .comp{max-width:none!important;margin-top:40px;scroll-margin-top:84px;display:flow-root;overflow:visible}
 .comp>*{max-width:var(--column)}
@@ -641,7 +641,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div data-search-results></div><section id="common"><h2>Common questions</h2><ul><li><a href="/python/lessons/02-data/06-combining.html">merge: join two tables</a> Why did my merge add rows? Check duplicate keys and unmatched rows.</li><li><a href="/github/help.html#want">merge: bring one branch into another</a> Merge and merge conflict help for GitHub Desktop.</li><li><a href="/github/help.html#wrong">Undo a change you already shared</a> Check History first. A shared commit is reversed with a new commit, not removed with Undo.</li><li><a href="/github/#step-5">My coauthor sees the old version</a> Saved, committed and pushed are three different things.</li><li><a href="/python/lessons/02-data/04-missing-types.html">Missing values and special codes</a> Count missing wages and check which rows enter the mean.</li><li><a href="/python/reference/errors.html#names-types-and-keys">KeyError, NameError and TypeError</a> Column names, variable names and data types.</li><li><a href="/python/lessons/02-data/02-selecting.html">.loc: select rows and columns</a> Keep the rows that meet a condition.</li><li><a href="/ai/walkthroughs/troubleshooting.html#it-gave-me-a-reference-that-doesnt-exist">The assistant made up a citation</a> What to do when a reference does not exist.</li><li><a href="/ai/walkthroughs/troubleshooting.html#it-cant-read-my-pdf">The assistant cannot read my PDF</a> Attachment problems.</li><li><a href="/ai/walkthroughs/troubleshooting.html#it-changed-things-i-didnt-ask-it-to-change">The assistant changed things I did not ask for</a> Limit what may be edited and compare the result.</li><li><a href="/markdown/cheat-sheets/simple/#1-headings"># Headings</a> A hash and a space start a heading.</li><li><a href="/markdown/cheat-sheets/simple/#6-links">[text](url) Links</a> Write a link.</li><li><a href="/markdown/cheat-sheets/simple/#9-code-blocks">Code fences</a> Three backticks start and end a code block.</li><li><a href="/markdown/cheat-sheets/simple/#10-a-small-table">Markdown tables</a> Pipes and a separator row.</li><li><a href="/github/#step-7">Fetch and pull</a> Fetch checks what is new online. Pull brings it into your folder.</li><li><a href="/python/lessons/01-basics/03-decisions-repetition.html">Loops and if statements</a> Repeat an action for each item, or choose between actions.</li><li><a href="/latex/insert-a-figure/">\includegraphics: put a figure in a paper</a> Package, file name and width.</li><li><a href="/latex/learn/troubleshooting/#find-your-error">LaTeX errors</a> Undefined control sequence, missing files and citations.</li><li><a href="/latex/learn/troubleshooting/#bibliography">Citation undefined</a> Bibliography troubleshooting.</li><li><a href="/latex/cheatsheet/#special-characters">% and other special characters</a> Why text disappears after a percent sign.</li></ul></section>
 <section id="topics-ai"><h2>AI</h2><ul><li><a href="/ai/">AI as Your Research Assistant</a></li><li><a href="/ai/00_Start_Here/">Getting Started</a></li><li><a href="/ai/00_Start_Here/Quick_Start.html">Did the assistant see that, or guess it?</a></li><li><a href="/ai/00_Start_Here/First_Task_In_15_Minutes.html">Your First Task in 15 Minutes</a></li><li><a href="/ai/00_Start_Here/Learn.html">Learn</a></li><li><a href="/ai/00_Start_Here/First_Conversation.html">What can I ask before I have data?</a></li><li><a href="/ai/00_Start_Here/What_An_AI_RA_Can_Do.html">What an AI RA Can and Can't Do</a></li><li><a href="/ai/00_Start_Here/Ground_Rules.html">Ground Rules</a></li><li><a href="/ai/00_Start_Here/Check_One_Answer.html">Which number belongs in Mia’s note?</a></li><li><a href="/ai/00_Start_Here/Limit_What_Changes.html">Only change what I asked</a></li><li><a href="/ai/00_Start_Here/Try_A_New_Passage.html">Try a new passage on your own</a></li><li><a href="/ai/walkthroughs/start.html">How to use this site</a></li><li><a href="/ai/walkthroughs/first-hour.html">Your first hour</a></li><li><a href="/ai/walkthroughs/asking-well.html">How to ask well</a></li><li><a href="/ai/walkthroughs/checking.html">Check AI output</a></li><li><a href="/ai/walkthroughs/ground-rules.html">Three ground rules</a></li><li><a href="/ai/walkthroughs/mistakes.html">What not to do</a></li><li><a href="/ai/01_Setup_Guides/">Setup Guides</a></li><li><a href="/ai/01_Setup_Guides/Choose_Your_Tools.html">Choose Your Tools</a></li><li><a href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></li><li><a href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><a href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></li><li><a href="/ai/02_RA_Workflows/06_Multiple_Files.html">Work With Several Files</a></li><li><a href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></li><li><a href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li><a href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data Cleaning</a></li><li><a href="/ai/walkthroughs/qualitative.html">Interviews, text and surveys</a></li><li><a href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><a href="/ai/01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set Up a Coding Agent</a></li><li><a href="/ai/walkthroughs/choose-tools.html">Choose your tools</a></li><li><a href="/ai/walkthroughs/privacy.html">Privacy, IRB and data</a></li><li><a href="/ai/walkthroughs/chat-project.html">Set up a research project</a></li><li><a href="/ai/walkthroughs/sources.html">Sources and dates</a></li><li><a href="/ai/walkthroughs/literature-review.html">Literature review</a></li><li><a href="/ai/walkthroughs/writing.html">Writing, LaTeX and slides</a></li><li><a href="/ai/walkthroughs/what-ai-can-do.html">What AI can and can't do</a></li><li><a href="/ai/02_RA_Workflows/07_Conflicting_Sources.html">Two Passages Disagree</a></li><li><a href="/ai/02_RA_Workflows/08_Screening_And_Batch_Checks.html">Screen Many Items and Check a Sample</a></li><li><a href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></li><li><a href="/ai/02_RA_Workflows/04_Coding_Stata_R_Python.html">Coding in Stata, R and Python</a></li><li><a href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">Recover a Task That Drifted</a></li><li><a href="/ai/walkthroughs/research-ideas.html">Ideas and identification</a></li><li><a href="/ai/walkthroughs/teaching.html">Teaching and TA work</a></li><li><a href="/ai/walkthroughs/disclosure.html">Disclosure and ethics</a></li><li><a href="/ai/walkthroughs/coding-agent.html">Coding agents (optional)</a></li><li><a href="/ai/walkthroughs/data-and-code.html">Data and code, for non-coders</a></li><li><a href="/ai/walkthroughs/replication.html">Replicate a published table</a></li><li><a href="/ai/03_Templates/Examples.html">Examples</a></li><li><a href="/ai/walkthroughs/worked-example.html">A full week, worked example</a></li><li><a href="/ai/03_Templates/Example_Evidence_Table.html">Example: an Evidence Table</a></li><li><a href="/ai/03_Templates/Example_Interview_Coding.html">Example: Coding an Interview Excerpt</a></li><li><a href="/ai/03_Templates/Example_Project_Instructions.html">Example: Filled Project Instructions</a></li><li><a href="/ai/03_Templates/Example_Research_Record.html">Example: a Research Record</a></li><li><a href="/ai/03_Templates/Example_Task_Brief.html">Example: a Task Brief, Filled and Blank</a></li><li><a href="/ai/03_Templates/Reference.html">Reference</a></li><li><a href="/ai/03_Templates/Cheat_Sheet.html">Cheat Sheet</a></li><li><a href="/ai/00_Start_Here/Troubleshooting.html">Troubleshooting</a></li><li><a href="/ai/03_Templates/Prompt_Library.html">Prompt Library</a></li><li><a href="/ai/00_Start_Here/Glossary.html">Glossary</a></li><li><a href="/ai/00_Start_Here/Topics.html">Topics</a></li><li><a href="/ai/03_Templates/">Resources</a></li><li><a href="/ai/03_Templates/RA_Project_Instructions.html">RA Project Instructions (template)</a></li><li><a href="/ai/03_Templates/AGENTS_Template.html">AGENTS.md (template)</a></li><li><a href="/ai/03_Templates/Task_Brief.html">Task Brief (template)</a></li><li><a href="/ai/03_Templates/Verification_Checklist.html">Verification Checklist</a></li><li><a href="/ai/03_Templates/Decision_Log.html">Decision Log</a></li><li><a href="/ai/03_Templates/AI_Use_Log.html">AI Use Log (template)</a></li><li><a href="/ai/walkthroughs/">Step-by-step walkthroughs</a></li><li><a href="/ai/walkthroughs/prompts.html">Prompt library</a></li><li><a href="/ai/walkthroughs/templates.html">Templates</a></li><li><a href="/ai/walkthroughs/troubleshooting.html">Troubleshooting</a></li><li><a href="/ai/walkthroughs/glossary.html">Glossary</a></li></ul></section>
 <section id="topics-github"><h2>GitHub</h2><ul><li><a href="/github/">GitHub for Research: follow one project from start to finish</a></li><li><a href="/github/course.html">Practice simulator</a></li><li><a href="/github/learn.html">Learning paths</a></li><li><a href="/github/lessons/01-what-is-github.html">Lesson 1: What is GitHub, and why use it?</a></li><li><a href="/github/lessons/02-get-set-up.html">Lesson 2: Get set up</a></li><li><a href="/github/lessons/03-your-first-project.html">Lesson 3: Your first project</a></li><li><a href="/github/lessons/04-save-and-sync.html">Lesson 4: Save and sync every day</a></li><li><a href="/github/lessons/08-fix-mistakes.html">Lesson 8: Fix mistakes</a></li><li><a href="/github/lessons/05-branches-and-pull-requests.html">Lesson 5: Branches and pull requests</a></li><li><a href="/github/lessons/06-work-with-other-people.html">Lesson 6: Work with other people</a></li><li><a href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li><a href="/github/lessons/09-resolve-a-conflict.html">Lesson 9: Resolve a conflict</a></li><li><a href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><a href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li><li><a href="/github/examples.html">Examples and starting files</a></li><li><a href="/github/lessons/practice.html">Practise everything</a></li><li><a href="/github/help.html">Quick answers</a></li><li><a href="/github/topics.html">Topics</a></li><li><a href="/github/lessons/ai-prompts.html">AI prompt library</a></li></ul></section>
-<section id="topics-markdown"><h2>Markdown</h2><ul><li><a href="/markdown/">Markdown for Research Notes</a></li><li><a href="/markdown/start-here/practice/">Edit a reading note</a></li><li><a href="/markdown/start-here/organize/">Organize your notes</a></li><li><a href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><a href="/markdown/start-here/save/">Save and reopen your note</a></li><li><a href="/markdown/learn/">Learn</a></li><li><a href="/markdown/start-here/first-note/">Your first note</a></li><li><a href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><a href="/markdown/learn/lists/">Turn a paragraph into a checklist</a></li><li><a href="/markdown/learn/links-and-images/">Point to a file or a figure</a></li><li><a href="/markdown/learn/code-and-tables/">Show a command and a small table</a></li><li><a href="/markdown/learn/finish-a-readme/">Write a README on your own</a></li><li><a href="/markdown/topics/headings/">Headings</a></li><li><a href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><a href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><a href="/markdown/topics/lists/">Lists and task boxes</a></li><li><a href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><a href="/markdown/topics/code/">Inline code and code blocks</a></li><li><a href="/markdown/topics/tables/">Tables</a></li><li><a href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><a href="/markdown/topics/links/">Links</a></li><li><a href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><a href="/markdown/learn/research-folder/">Notes across several files</a></li><li><a href="/markdown/learn/reading-notes/">Reading notes and research log</a></li><li><a href="/markdown/deep/">Six modules</a></li><li><a href="/markdown/topics/math/">Math</a></li><li><a href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><a href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><a href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><a href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><a href="/markdown/examples/">Examples</a></li><li><a href="/markdown/start-here/exercises/">Practice exercises</a></li><li><a href="/markdown/examples/ai-instructions/">AI project instructions</a></li><li><a href="/markdown/examples/analysis-plan/">Analysis plan</a></li><li><a href="/markdown/examples/data-dictionary/">Data dictionary example</a></li><li><a href="/markdown/examples/interview-record/">Interview record</a></li><li><a href="/markdown/examples/project-readme/">Project README example</a></li><li><a href="/markdown/examples/reading-card/">Reading card</a></li><li><a href="/markdown/examples/research-log/">Research log example</a></li><li><a href="/markdown/templates/">Templates</a></li><li><a href="/markdown/reference/">Reference</a></li><li><a href="/markdown/cheat-sheets/simple/">Markdown - Simple Cheat Sheet</a></li><li><a href="/markdown/cheat-sheets/advanced/">Markdown - Advanced Cheat Sheet</a></li><li><a href="/markdown/start-here/troubleshooting/">Common errors</a></li><li><a href="/markdown/start-here/glossary/">Glossary</a></li><li><a href="/markdown/topics/">Topics</a></li><li><a href="/markdown/handbooks/beginner-handbook/">Markdown Beginner Handbook</a></li><li><a href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><a href="/markdown/reference/quick-card/">Quick card</a></li><li><a href="/markdown/reference/renderers/">Renderer comparison</a></li><li><a href="/markdown/resources/">All resources</a></li></ul></section>
+<section id="topics-markdown"><h2>Markdown</h2><ul><li><a href="/markdown/">Markdown for Research Notes</a></li><li><a href="/markdown/learn/start/">Do I need to install Markdown?</a></li><li><a href="/markdown/learn/read-the-marks/">What do these marks mean?</a></li><li><a href="/markdown/learn/fix-the-page/">Why does my page look wrong?</a></li><li><a href="/markdown/learn/">What should I learn next?</a></li><li><a href="/markdown/learn/reading-notes/">How do I write a reading note I can trust later?</a></li><li><a href="/markdown/learn/lists/">How do I write a list or a set of steps?</a></li><li><a href="/markdown/learn/links-and-images/">How do I link to a file or show a picture?</a></li><li><a href="/markdown/learn/code-and-tables/">How do I make a small table or show code?</a></li><li><a href="/markdown/learn/finish-a-readme/">How do I write a README that others can follow?</a></li><li><a href="/markdown/learn/other-programs/">Why does my note look different in another program?</a></li><li><a href="/markdown/learn/notebooks/">How do I write text in Jupyter or Colab?</a></li><li><a href="/markdown/deep/">Handbook in six modules (older version)</a></li><li><a href="/markdown/learn/word-and-pdf/">How do I turn my note into Word or PDF?</a></li><li><a href="/markdown/learn/ai-text/">What do I do with the Markdown AI gives me?</a></li><li><a href="/markdown/learn/ai-changes/">Did AI change what I wrote?</a></li><li><a href="/markdown/learn/ai-request/">How do I write a request AI can follow?</a></li><li><a href="/markdown/examples/">Examples</a></li><li><a href="/markdown/start-here/exercises/">Practice exercises</a></li><li><a href="/markdown/examples/ai-instructions/">AI project instructions</a></li><li><a href="/markdown/examples/analysis-plan/">Analysis plan</a></li><li><a href="/markdown/examples/data-dictionary/">Data dictionary example</a></li><li><a href="/markdown/examples/interview-record/">Interview record</a></li><li><a href="/markdown/examples/project-readme/">Project README example</a></li><li><a href="/markdown/examples/reading-card/">Reading card</a></li><li><a href="/markdown/examples/research-log/">Research log example</a></li><li><a href="/markdown/start-here/practice/">Practice editor</a></li><li><a href="/markdown/templates/">Templates</a></li><li><a href="/markdown/reference/">How do I write…?</a></li><li><a href="/markdown/cheat-sheets/simple/">Simple cheat sheet (older version)</a></li><li><a href="/markdown/cheat-sheets/advanced/">Advanced cheat sheet (older version)</a></li><li><a href="/markdown/start-here/troubleshooting/">Why doesn’t mine look right?</a></li><li><a href="/markdown/start-here/glossary/">Glossary</a></li><li><a href="/markdown/topics/">Topics</a></li><li><a href="/markdown/handbooks/beginner-handbook/">Complete handbook (older version)</a></li><li><a href="/markdown/handbooks/setup-and-editors/">Setup and editors</a></li><li><a href="/markdown/learn/data-dictionary/">Data dictionary</a></li><li><a href="/markdown/learn/headings/">Why is my title showing a #?</a></li><li><a href="/markdown/learn/research-folder/">Notes across several files</a></li><li><a href="/markdown/reference/quick-card/">Markdown cheat sheet</a></li><li><a href="/markdown/reference/renderers/">Renderer comparison</a></li><li><a href="/markdown/resources/">All resources</a></li><li><a href="/markdown/start-here/first-note/">Your first note</a></li><li><a href="/markdown/start-here/instructions/">Check an AI edit</a></li><li><a href="/markdown/start-here/organize/">Organize your notes</a></li><li><a href="/markdown/start-here/save/">Save and reopen your note</a></li><li><a href="/markdown/topics/academic-extensions/">Footnotes, front matter, citations</a></li><li><a href="/markdown/topics/code/">Inline code and code blocks</a></li><li><a href="/markdown/topics/diagrams/">Diagrams with Mermaid</a></li><li><a href="/markdown/topics/emphasis/">Bold, italic and strikethrough</a></li><li><a href="/markdown/topics/escaping/">Symbols, quotes and dividers</a></li><li><a href="/markdown/topics/flavors/">Renderers and flavors</a></li><li><a href="/markdown/topics/headings/">Headings</a></li><li><a href="/markdown/topics/html-comments/">HTML, comments and collapsible sections</a></li><li><a href="/markdown/topics/links/">Links</a></li><li><a href="/markdown/topics/lists/">Lists and task boxes</a></li><li><a href="/markdown/topics/math/">Math</a></li><li><a href="/markdown/topics/paragraphs-and-line-breaks/">Paragraphs and line breaks</a></li><li><a href="/markdown/topics/paths-and-images/">Images and relative paths</a></li><li><a href="/markdown/topics/tables/">Tables</a></li></ul></section>
 <section id="topics-python"><h2>Python</h2><ul><li><a href="/python/">Reading Python for Research</a></li><li><a href="/python/lessons/">Learn</a></li><li><a href="/python/lessons/00-start/01-what-python-is-for.html">0.1 What Python is for in social science</a></li><li><a href="/python/lessons/00-start/02-first-notebook.html">0.2 Your first notebook, in the browser</a></li><li><a href="/python/lessons/00-start/03-how-to-learn.html">0.3 How to use this course and get unstuck</a></li><li><a href="/python/lessons/01-basics/01-values-variables.html">1.1 Values and variables</a></li><li><a href="/python/lessons/01-basics/02-lists-dictionaries.html">1.2 Lists and dictionaries</a></li><li><a href="/python/lessons/01-basics/03-decisions-repetition.html">1.3 Making decisions and repeating things</a></li><li><a href="/python/lessons/01-basics/04-functions.html">1.4 Functions: using them and writing your own</a></li><li><a href="/python/lessons/01-basics/05-reading-errors.html">1.5 Reading error messages</a></li><li><a href="/python/lessons/01-basics/06-importing-libraries.html">1.6 Importing libraries</a></li><li><a href="/python/topics/own-data.html">Try it on a table you have not seen</a></li><li><a href="/python/topics/missing-values.html">Why did the average become negative? · Missing-value codes</a></li><li><a href="/python/lessons/02-data/01-loading-data.html">2.1 Loading data and looking at it</a></li><li><a href="/python/lessons/02-data/02-selecting.html">2.2 Selecting rows and columns</a></li><li><a href="/python/lessons/02-data/03-transforming.html">2.3 Creating and transforming variables</a></li><li><a href="/python/lessons/02-data/04-missing-types.html">2.4 Missing values and data types</a></li><li><a href="/python/lessons/02-data/05-group-summaries.html">2.5 Group summaries: the pivot table lesson</a></li><li><a href="/python/lessons/02-data/06-combining.html">2.6 Combining datasets safely</a></li><li><a href="/python/lessons/02-data/07-reshaping.html">2.7 Wide and long data; panel structure</a></li><li><a href="/python/lessons/02-data/08-dates-time-series.html">2.8 Dates and time series basics</a></li><li><a href="/python/lessons/03-viz/01-first-plots.html">3.1 First plots from a DataFrame</a></li><li><a href="/python/lessons/03-viz/02-readable-charts.html">3.2 Making a chart readable</a></li><li><a href="/python/lessons/03-viz/03-groups-small-multiples.html">3.3 Comparing groups and small multiples</a></li><li><a href="/python/lessons/03-viz/04-saving-figures.html">3.4 Saving figures for a paper or slides</a></li><li><a href="/python/lessons/04-regression/01-descriptive-statistics.html">4.1 Descriptive statistics and a Table 1</a></li><li><a href="/python/lessons/04-regression/02-correlation-ols.html">4.2 Correlation and simple OLS</a></li><li><a href="/python/lessons/04-regression/03-multiple-regression.html">4.3 Multiple regression, categories and interactions</a></li><li><a href="/python/lessons/04-regression/04-robust-clustered.html">4.4 Robust and clustered standard errors</a></li><li><a href="/python/lessons/04-regression/05-fixed-effects.html">4.5 Fixed effects and panel models</a></li><li><a href="/python/lessons/04-regression/06-regression-tables.html">4.6 Regression tables you can share</a></li><li><a href="/python/lessons/05-workflow/01-local-installation.html">5.1 Optional local Python installation</a></li><li><a href="/python/lessons/05-workflow/02-folders-paths-scripts.html">5.2 Folders, paths, notebooks and scripts</a></li><li><a href="/python/lessons/05-workflow/03-public-data.html">5.3 Getting public data by code</a></li><li><a href="/python/lessons/05-workflow/04-checking-ai.html">5.4 Checking AI coding assistance</a></li><li><a href="/python/topics/arguments-scope.html">Why does my function not see that variable? · Arguments and scope</a></li><li><a href="/python/topics/comprehensions-strings.html">Build lists and text in one line · Comprehensions and f-strings</a></li><li><a href="/python/topics/loops-while.html">Repeat until a condition changes · while loops</a></li><li><a href="/python/topics/exceptions.html">Handle an error without hiding it · try and except</a></li><li><a href="/python/topics/modules.html">Reuse your own code from a file · Modules</a></li><li><a href="/python/topics/data-checks.html">Stop the run when data break a rule · Validation checks</a></li><li><a href="/python/topics/duplicate-keys.html">Why did my merge add rows? · Duplicate keys</a></li><li><a href="/python/projects/">Examples</a></li><li><a href="/python/projects/01-fertility-income/01-starter.html">6.1 Fertility and income in 2019 · Starter</a></li><li><a href="/python/projects/01-fertility-income/02-solution.html">6.1 Fertility and income in 2019 · Complete solution</a></li><li><a href="/python/projects/02-internet-urban/01-starter.html">6.2 Internet use and urbanization in 2019 · Starter</a></li><li><a href="/python/projects/02-internet-urban/02-solution.html">6.2 Internet use and urbanization in 2019 · Complete solution</a></li><li><a href="/python/reference/">Reference</a></li><li><a href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a href="/python/reference/errors.html">Common errors and fixes</a></li><li><a href="/python/topics/">Topics</a></li><li><a href="/python/about.html">About this course</a></li><li><a href="/python/reference/glossary.html">Glossary</a></li><li><a href="/python/reference/pandas.html">pandas quick reference</a></li><li><a href="/python/reference/python-basics.html">Python syntax reference</a></li><li><a href="/python/reference/r-python.html">R → Python</a></li><li><a href="/python/reference/stata-python.html">Stata → Python</a></li></ul></section>
 <section id="topics-latex"><h2>LaTeX</h2><ul><li><a href="/latex/">LaTeX for Academic Writing</a></li><li><a href="/latex/first-document/">See your first PDF</a></li><li><a href="/latex/setup/">Setup</a></li><li><a href="/latex/learn/">Choose a path</a></li><li><a href="/latex/learn/path/">One-week plan</a></li><li><a href="/latex/write-a-paragraph/">Write a paragraph</a></li><li><a href="/latex/learn/first-error/">Fix your first error</a></li><li><a href="/latex/read-an-equation/">Read an equation</a></li><li><a href="/latex/read-a-table/">Read a research table</a></li><li><a href="/latex/insert-a-figure/">Put a figure in your paper</a></li><li><a href="/latex/learn/cross-references/">Number and refer</a></li><li><a href="/latex/cite-a-paper/">Cite a paper</a></li><li><a href="/latex/review-your-paper/">Review and share your work</a></li><li><a href="/latex/learn/part-01/">Part 1. Start Here: How LaTeX Works</a></li><li><a href="/latex/learn/part-02/">Part 2. Text, Punctuation, and Document Structure</a></li><li><a href="/latex/learn/part-03/">Part 3. Math from Zero: Syntax You Will Reuse</a></li><li><a href="/latex/learn/side-by-side-figures/">Two figures side by side</a></li><li><a href="/latex/learn/float-placement/">Where figures and tables go</a></li><li><a href="/latex/learn/align-equations/">Align equations</a></li><li><a href="/latex/learn/tables-from-software/">Tables from a data file</a></li><li><a href="/latex/learn/bibliography/">Manage a bibliography</a></li><li><a href="/latex/learn/split-files/">Split a paper into files</a></li><li><a href="/latex/learn/part-04/">Part 4. Equations in an Academic Paper</a></li><li><a href="/latex/learn/part-05/">Part 5. Small Commands and Layout Tricks You Will Use Constantly</a></li><li><a href="/latex/learn/part-06/">Part 6. Gap Check: More Small Commands Beginners Commonly Miss</a></li><li><a href="/latex/learn/part-07/">Part 7. Showing Code and Referencing Things in Your Paper</a></li><li><a href="/latex/learn/part-08/">Part 8. Tables: From First Table to Paper-Ready Table</a></li><li><a href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></li><li><a href="/latex/learn/part-10/">Part 10. Cross-References, Footnotes, Links, and Citations</a></li><li><a href="/latex/go-deeper/">Go Deeper</a></li><li><a href="/latex/learn/packages/">Classes, packages and conflicts</a></li><li><a href="/latex/learn/macros/">Define your own commands</a></li><li><a href="/latex/learn/long-content/">Long equations and long tables</a></li><li><a href="/latex/learn/biblatex/">Use biblatex and Biber</a></li><li><a href="/latex/learn/beamer/">Slides with Beamer</a></li><li><a href="/latex/learn/journal-formats/">Prepare for a journal</a></li><li><a href="/latex/learn/reproducible-builds/">Reproducible builds</a></li><li><a href="/latex/learn/part-11/">Part 11. Research Paper-Writing Patterns You Will Actually Reuse</a></li><li><a href="/latex/learn/part-12/">Part 12. Appendices, Project Organization, and Reuse</a></li><li><a href="/latex/learn/part-13/">Part 13. Common Mistakes and Debugging</a></li><li><a href="/latex/learn/part-14/">Part 14. Complete Beginner Templates</a></li><li><a href="/latex/learn/part-15/">Part 15. Quick Reference for Daily Use</a></li><li><a href="/latex/examples/">Examples</a></li><li><a href="/latex/examples/short-report/">Write a short report</a></li><li><a href="/latex/templates/">Templates</a></li><li><a href="/latex/cheatsheet/">Cheat sheet</a></li><li><a href="/latex/learn/troubleshooting/">Common errors</a></li><li><a href="/latex/reference/commands/">Commands A–Z</a></li><li><a href="/latex/reference/glossary/">Glossary</a></li><li><a href="/latex/about/changelog/">Changelog</a></li><li><a href="/latex/about/contributing/">Contributing</a></li><li><a href="/latex/about/faq/">FAQ</a></li><li><a href="/latex/about/license/">License</a></li><li><a href="/latex/downloads/">Downloads</a></li><li><a href="/latex/resources/">Find a resource</a></li><li><a href="/latex/topics/">Topics</a></li></ul></section>
 <section id="topics-hub"><h2>Econ101</h2><ul><li><a href="/">Research Tools in the Age of AI</a></li><li><a href="/start/">One Number, Five Questions</a></li><li><a href="/guides/">Tools</a></li><li><a href="/course/">The course</a></li><li><a href="/course/check/">Round 1 · Check a finished piece of work</a></li><li><a href="/course/units/define-the-question/">Which average is this?</a></li><li><a href="/course/units/restore-the-rules/">What did the tidy version lose?</a></li><li><a href="/course/units/find-the-change/">Which difference matters?</a></li><li><a href="/course/units/who-disappeared/">Who disappeared from your sample?</a></li><li><a href="/course/units/fix-the-claim/">Does education raise wages here?</a></li><li><a href="/course/analyze/">Round 2 · Run your own analysis</a></li><li><a href="/course/units/plan-before-results/">Write the plan before you look</a></li><li><a href="/course/units/write-the-dictionary/">Write the rules down</a></li><li><a href="/course/units/peer-review/">Review a partner's changes</a></li><li><a href="/course/units/check-the-analysis/">Check the merge, the missing values and the model</a></li><li><a href="/course/units/report-with-limits/">Put the evidence next to the claim</a></li><li><a href="/course/own/">Round 3 · Your own research</a></li><li><a href="/course/units/scope-your-question/">What will you leave out?</a></li><li><a href="/course/units/record-decisions/">Keep a decision record</a></li><li><a href="/course/units/keep-versions/">Keep the versions that matter</a></li><li><a href="/course/units/rebuild-the-result/">Rebuild the main result from the start</a></li><li><a href="/course/units/submit-and-defend/">Submit, answer questions, exchange</a></li><li><a href="/course/teach/">For teachers</a></li><li><a href="/examples/">Examples</a></li><li><a href="/examples/income-life/">Do people live longer in richer countries?</a></li><li><a href="/conversation/">Your first conversation with AI</a></li><li><a href="/read/">Read a line of Python</a></li><li><a href="/reference/">Quick reference</a></li><li><a href="/workflows/">Research workflows</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/search/">Search the textbook</a></li><li><a href="/about/">About Econ101</a></li></ul></section>
@@ -872,8 +872,46 @@ all("[data-walk]").forEach((box) => {
 });
 
 // Each block runs only when its component is on the page.
-// Slider
-if (one("#slips")) {
+// Sliders. A list beside the slider says what to show at each position:
+// data-show="name" takes the text, data-move="name" takes the place in the drawing.
+all("[data-follow]").forEach((w) => {
+  const D = JSON.parse(w.querySelector("script").textContent), r = w.querySelector("input"), lo = +r.min || 0;
+  const f = () => {
+    const v = +r.value, i = Math.round((v - lo) / (+r.step || 1));
+    w.querySelectorAll("[data-show]").forEach((e) => { e.textContent = D.show[e.dataset.show][i]; });
+    w.querySelectorAll("[data-move]").forEach((e) => e.setAttribute("transform", `translate(${D.move[e.dataset.move][i]} 0)`));
+    r.style.setProperty("--p", ((v - lo) / (r.max - lo)) * 100 + "%");
+    if (D.bad) { w.classList.toggle("bad", !!D.bad[i]); w.classList.toggle("good", !D.bad[i]); }
+  };
+  r.oninput = f; f();
+});
+// Three places. "text" and "on" have one row for each choice and one entry for each place.
+all("[data-places]").forEach((w) => {
+  const D = JSON.parse(w.querySelector("script").textContent), radios = [...w.querySelectorAll("input")];
+  const place = () => { const k = radios.findIndex((e) => e.checked); w.querySelectorAll(".st").forEach((e, i) => { e.textContent = D.text[k][i]; e.classList.toggle("on", !!D.on[k][i]); e.parentElement.classList.toggle("has", !!D.on[k][i]); }); };
+  radios.forEach((e) => (e.onchange = place)); place();
+});
+// Write and preview
+all("[data-preview]").forEach((w) => {
+  // Headings, lists and bold only. Text goes in as text, never as HTML.
+  const text = w.querySelector("textarea"), out = w.querySelector("[data-out]");
+  const draw = () => {
+    out.replaceChildren(); let ul = null;
+    for (const line of text.value.split("\n")) {
+      const m = /^(#{1,2}|[-*])\s+(.*)$/.exec(line);
+      if (!line.trim()) { ul = null; continue; }
+      const li = m && !m[1].startsWith("#");
+      const el = document.createElement(!m ? "p" : li ? "li" : m[1].length === 1 ? "h4" : "h5");
+      (m ? m[2] : line).split(/(\*\*[^*]+\*\*)/).forEach((t) => {
+        if (/^\*\*.+\*\*$/.test(t)) { const b = document.createElement("strong"); b.textContent = t.slice(2, -2); el.append(b); } else el.append(t);
+      });
+      if (li) { if (!ul) out.append((ul = document.createElement("ul"))); ul.append(el); } else { ul = null; out.append(el); }
+    }
+  };
+  text.oninput = draw; draw();
+});
+// Two older lessons still use these sliders with fixed names. New pages use data-follow.
+if (one("#slipn")) {
   const S = [21.09,20.6,20.12,19.64,19.17,18.7,18.23,17.76,17.31,16.85,16.4,15.95,15.5,15.06,14.62,14.19,13.75,13.33,12.9,12.48,12.06,11.64];
   const r = one("#slips"), slide = () => {
     const n = +r.value;
@@ -885,33 +923,7 @@ if (one("#slips")) {
   };
   r.oninput = slide; slide();
 }
-// Three places
-if (one("[name=pl]")) {
-  const P = [["New line is here", "Shown as a change", "Still the old version"], ["New line is here", "In the history", "Still the old version"], ["New line is here", "In the history", "New line is here"]];
-  const on = [[1, 0, 0], [1, 1, 0], [1, 1, 1]];
-  const place = () => { const k = +one("[name=pl]:checked").value; all(".three .st").forEach((e, i) => { e.textContent = P[k][i]; e.classList.toggle("on", !!on[k][i]); e.parentElement.classList.toggle("has", !!on[k][i]); }); };
-  all("[name=pl]").forEach((e) => (e.onchange = place)); place();
-}
-// Write and preview
-if (one("#md")) {
-  // Headings, lists and bold only. Text goes in as text, never as HTML.
-  const draw = () => {
-    const out = one("#mdout"); out.replaceChildren(); let ul = null;
-    for (const line of one("#md").value.split("\n")) {
-      const m = /^(#{1,2}|[-*])\s+(.*)$/.exec(line);
-      if (!line.trim()) { ul = null; continue; }
-      const li = m && !m[1].startsWith("#");
-      const el = document.createElement(!m ? "p" : li ? "li" : m[1].length === 1 ? "h4" : "h5");
-      (m ? m[2] : line).split(/(\*\*[^*]+\*\*)/).forEach((t) => {
-        if (/^\*\*.+\*\*$/.test(t)) { const b = document.createElement("strong"); b.textContent = t.slice(2, -2); el.append(b); } else el.append(t);
-      });
-      if (li) { if (!ul) out.append((ul = document.createElement("ul"))); ul.append(el); } else { ul = null; out.append(el); }
-    }
-  };
-  one("#md").oninput = draw; draw();
-}
-// Slider with a chart and text
-if (one("#w6")) {
+if (one("#w6o")) {
   const r = one("#w6"), x = (v) => 20 + (v / 60) * 560;
   const f = () => {
     const v = +r.value, m = (100 + v) / 6;
@@ -948,8 +960,9 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const btn=(c,x,f)=>{const b=el("button",c,x);b.type="button";b.onclick=f;return b};
 // Text only: whatever a reader types is shown as text and never becomes part of the page
 const rich=(p,s)=>{String(s).split("`").forEach((x,i)=>p.append(i%2?el("code","",x):x));return p};
-function tell(box,kind,head,text,py){box.className="fb "+kind;box.replaceChildren();if(!head)return;const p=el("p");p.append(el("b","",head)," ");rich(p,text||"");box.append(p);
- if(py){const q=el("p","","Python would say:");q.append(el("span","py",py));box.append(q)}}
+// The page names its tool with data-tool="Python" or data-tool="LaTeX". Without it, the wording stays neutral.
+function tell(box,kind,head,text,msg){box.className="fb "+kind;box.replaceChildren();if(!head)return;const p=el("p");p.append(el("b","",head)," ");rich(p,text||"");box.append(p);
+ if(msg){const t=box.closest(".play").dataset.tool,q=el("p","",t?t+" would say:":"The message:");q.append(el("span","py",msg));box.append(q)}}
 const conf=w=>JSON.parse($("script",w).textContent);
 // a long line of code may break after a bracket, a dot or a sign, never inside a word
 const code=(b,s)=>{s.split(/(?<=[(\[=])/).forEach((x,i)=>{if(i)b.append(el("wbr"));b.append(x)});return b};
@@ -962,29 +975,38 @@ $$("[data-watch]").forEach(w=>{const li=$$(".stack>li",w),cs=$$(".codeb button",
  b.onclick=()=>{k--;show();if(!k)n.focus()};n.onclick=()=>{k=(k+1)%li.length;show()};
  cs.forEach((x,i)=>x.onclick=()=>{k=li.findIndex(l=>l.dataset.line==i);show()});show()});
 
-// Fill in. A new question needs only a table, a column, a sign, a value and a hint.
+// Fill in. A question has "blanks", each with its answer, choices and what goes wrong.
+// Or it chooses rows from the table above it: then a column, a sign and a value are enough.
 $$("[data-fill]").forEach(w=>{const Q=conf(w),names=$$("th",w).map(x=>x.textContent),rows=$$("tbody tr",w),val=x=>/^-?\d+(\.\d+)?$/.test(x)?+x:x,data=rows.map(r=>[...r.cells].map(c=>val(c.textContent)));
- const ins=$$(".slot input",w),slots=$$(".slot",w),fb=$(".fb",w),chips=$(".chips",w),[go,hint,next]=$$(".btns .btn",w),what=["a column","a sign","a value"];let q=0;
+ const ins=$$(".slot input",w),slots=$$(".slot",w),fb=$(".fb",w),chips=$(".chips",w),[go,hint,next]=$$(".btns .btn",w),rowKind=["a column","a sign","a value"],T=w.dataset.tool||"The computer",t0=w.dataset.tool||"the computer";let q=0;
+ const what=i=>Q[q].blanks?Q[q].blanks[i].what:rowKind[i],choices=(t,i)=>t.blanks?t.blanks[i].chips:t.chips[i],same=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
  const clear=()=>{slots.forEach(s=>s.classList.remove("bad","good"));rows.forEach(r=>r.className="");tell(fb,"")};
- function pick(i){slots.forEach((s,j)=>s.classList.toggle("cur",i===j));chips.replaceChildren(el("small","","Type "+what[i]+", or choose one:"));
-  Q[q].chips[i].forEach(c=>chips.append(btn("chip",c,()=>{ins[i].value=c;clear();const e=ins.findIndex(x=>!x.value);if(e>=0){pick(e);$(".chip",chips).focus({preventScroll:true})}else go.focus({preventScroll:true})})))}
+ function pick(i){slots.forEach((s,j)=>s.classList.toggle("cur",i===j));chips.replaceChildren(el("small","","Type "+what(i)+", or choose one:"));
+  choices(Q[q],i).forEach(c=>chips.append(btn("chip",c,()=>{ins[i].value=c;clear();const e=ins.findIndex(x=>!x.value);if(e>=0){pick(e);$(".chip",chips).focus({preventScroll:true})}else go.focus({preventScroll:true})})))}
  // The blanks are as wide as the longest choice.
- ins.forEach((x,i)=>{x.style.width=`max(${i?46:104}px,${Math.max(...Q.flatMap(t=>t.chips[i]).map(c=>c.length))}ch + 17px)`});
+ ins.forEach((x,i)=>{x.style.width=`max(${Q[0].blanks||i?46:104}px,${Math.max(...Q.flatMap(t=>choices(t,i)).map(c=>c.length))}ch + 17px)`});
  function load(){$(".hd b",w).textContent=Q[q].task;ins.forEach(x=>x.value="");hint.textContent="Give me a hint";hint.hidden=false;clear();pick(0);next.hidden=true}
- function check(){const t=Q[q],text=typeof t.val==="string";let curly=false;const [A,O,V]=ins.map(x=>{const s=x.value.trim();if(/[“”‘’]/.test(s))curly=true;return s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'")});clear();
-  const bad=(i,h,m,py)=>{pick(i);slots[i].classList.add("bad");tell(fb,"no",h,m,py)},e=[A,O,V].findIndex(x=>!x);if(e>=0)return bad(e,"One blank is still empty.","It needs "+what[e]+".");
+ // Blanks with their own answers
+ function checkBlanks(){const t=Q[q];clear();
+  for(let i=0;i<ins.length;i++){const b=t.blanks[i],s=same(ins[i].value.trim());if(s===b.answer||(b.also||[]).includes(s))continue;
+   const m=!s?["One blank is still empty.","It needs "+b.what+"."]:(b.wrong||{})[s]||["Not this one.",b.hint||t.hint];pick(i);slots[i].classList.add("bad");return tell(fb,"no",...m)}
+  done(t,t.yes)}
+ function done(t,yes){slots.forEach(s=>{s.classList.remove("cur");s.classList.add("good")});chips.replaceChildren();hint.hidden=true;next.hidden=q===Q.length-1;
+  tell(fb,"yes","Right.",yes);if(t.prints)fb.append(el("span","out",t.prints))}
+ function check(){if(Q[q].blanks)return checkBlanks();const t=Q[q],text=typeof t.val==="string";let curly=false;const [A,O,V]=ins.map(x=>{const s=x.value.trim();if(/[“”‘’]/.test(s))curly=true;return same(s)});clear();
+  const bad=(i,h,m,py)=>{pick(i);slots[i].classList.add("bad");tell(fb,"no",h,m,py)},e=[A,O,V].findIndex(x=>!x);if(e>=0)return bad(e,"One blank is still empty.","It needs "+what(e)+".");
   const isWord=s=>/^[A-Za-z_]\w*$/.test(s),quoted=s=>s.match(/^(["'])([^"']*)\1$/),signs={">":["more than",(x,n)=>x>n],">=":["at least",(x,n)=>x>=n],"<":["less than",(x,n)=>x<n],"<=":["at most",(x,n)=>x<=n],"==":["exactly",(x,n)=>x===n],"!=":["anything except",(x,n)=>x!==n]};
   const m=quoted(A),str=quoted(V),num=/^-?\d+(\.\d+)?$/.test(V);
-  // Mistakes that stop Python from reading the line come first, as they do in Python.
-  if(!m&&!isWord(A))return bad(0,"Python cannot read this blank.",/["']/.test(A)?"A quote is missing. Put one at each end.":"A column name goes here, in quotes.","SyntaxError");
+  // Mistakes that stop the line from being read come first, as they do in the real program.
+  if(!m&&!isWord(A))return bad(0,T+" cannot read this blank.",/["']/.test(A)?"A quote is missing. Put one at each end.":"A column name goes here, in quotes.","SyntaxError");
   if(O==="=")return bad(1,"One equals sign does not compare.","`=` stores a value. Use a comparison sign, such as `>` or `==`.","SyntaxError: cannot assign to subscript here. Maybe you meant '==' instead of '='?");
   if(O==="=>"||O==="=<")return bad(1,"The two signs are in the wrong order.","The equals sign comes second: `"+O[1]+"=`.","SyntaxError: invalid syntax");
   if(!signs[O])return bad(1,"This is not a comparison sign.","Use `>`, `<`, `>=`, `<=`, `==` or `!=`.");
-  if(!num&&!str&&!isWord(V))return bad(2,/["']/.test(V)?"A quote is missing.":text?"Python cannot read this blank.":"Write only the number.",/["']/.test(V)?"Put one at each end.":text?"Text from the data goes here, in quotes.":"No dollar sign, no unit and no comma.","SyntaxError");
-  if(!m)return bad(0,"The quotes are missing.","`"+A+"` is a name from the table, so it needs quotes. Without them, Python looks for something you made earlier.","NameError: name '"+A+"' is not defined");
+  if(!num&&!str&&!isWord(V))return bad(2,/["']/.test(V)?"A quote is missing.":text?T+" cannot read this blank.":"Write only the number.",/["']/.test(V)?"Put one at each end.":text?"Text from the data goes here, in quotes.":"No dollar sign, no unit and no comma.","SyntaxError");
+  if(!m)return bad(0,"The quotes are missing.","`"+A+"` is a name from the table, so it needs quotes. Without them, "+t0+" looks for something you made earlier.","NameError: name '"+A+"' is not defined");
   const ci=names.indexOf(m[2]);
   if(ci<0){const near=names.find(c=>{const s=m[2].trim().toLowerCase();return s===c||s===c+"s"||s+"s"===c});return bad(0,"The table has no column with this name.",near?"Almost. It must match exactly: `"+near+"`.":"Look at the first row of the table and copy a name from there.","KeyError: '"+m[2]+"'")}
-  if(!num&&!str)return bad(2,text?"The quotes are missing.":"Python does not know this word.",text?"`"+V+"` is text from the data, so it needs quotes. Without them, Python looks for something you made earlier.":"A number goes here, without quotes.","NameError: name '"+V+"' is not defined");
+  if(!num&&!str)return bad(2,text?"The quotes are missing.":T+" does not know this word.",text?"`"+V+"` is text from the data, so it needs quotes. Without them, "+t0+" looks for something you made earlier.":"A number goes here, without quotes.","NameError: name '"+V+"' is not defined");
   const numbers=typeof data[0][ci]==="number",order=/[<>]/.test(O);
   if(numbers&&str&&(order||names[ci]===t.col))return bad(2,"Numbers do not take quotes.","With quotes, `"+V+"` is a piece of text, and the column holds numbers.",order?"TypeError: Invalid comparison between dtype=int64 and str":"");
   if(!numbers&&num&&order)return bad(names[ci]===t.col?1:0,"This column holds text, not numbers.",names[ci]===t.col?"“More than” makes no sense here. Which sign means “exactly this”?":"You cannot ask whether a word is larger than a number. Which column fits the question?","TypeError: '"+O+"' not supported between instances of 'str' and 'int'");
@@ -993,10 +1015,9 @@ $$("[data-fill]").forEach(w=>{const Q=conf(w),names=$$("th",w).map(x=>x.textCont
   if(names[ci]!==t.col)return bad(0,"It runs, but it answers another question.",got+" You compared `"+names[ci]+"`. Which column is the question about?");
   if(v!==t.val)return bad(2,text?"It runs, but this is another text.":"It runs, but with another limit.",got+(text?num?" The column holds text, so this value needs to be text too.":" The text must match exactly, also in small and capital letters.":" Read the number in the question again."));
   if(O!==t.op)return bad(1,"It runs, but the sign says something else.",got+" `"+O+"` means “"+signs[O][0]+" "+v+"”. "+t.edge);
-  slots.forEach(s=>{s.classList.remove("cur");s.classList.add("good")});chips.replaceChildren();hint.hidden=true;next.hidden=q===Q.length-1;
-  tell(fb,"yes","Right.",got+" "+t.yes+(curly?" One warning: your keyboard typed curly quotes. Python needs straight ones.":""))}
+  done(t,got+" "+t.yes+(curly?" One warning: your keyboard typed curly quotes. "+T+" needs straight ones.":""))}
  $("form",w).onsubmit=e=>{e.preventDefault();check()};
- hint.onclick=()=>{const t=Q[q];if(hint.textContent==="Show the answer"){['"'+t.col+'"',t.op,typeof t.val==="string"?'"'+t.val+'"':String(t.val)].forEach((x,i)=>ins[i].value=x);return check()}clear();tell(fb,"","A hint.",t.hint);hint.textContent="Show the answer"};
+ hint.onclick=()=>{const t=Q[q];if(hint.textContent==="Show the answer"){(t.blanks?t.blanks.map(b=>b.answer):['"'+t.col+'"',t.op,typeof t.val==="string"?'"'+t.val+'"':String(t.val)]).forEach((x,i)=>ins[i].value=x);return check()}clear();tell(fb,"","A hint.",t.hint);hint.textContent="Show the answer"};
  next.onclick=()=>{q++;load();ins[0].focus({preventScroll:true})};
  ins.forEach((x,i)=>{x.addEventListener("focus",()=>pick(i));x.oninput=()=>{clear();hint.hidden=false}});load()});
 
@@ -1018,8 +1039,9 @@ $$("[data-slide]").forEach(w=>{const D=conf(w),r=$("input",w),box=$(".chart",w),
   if(hit&&!won&&moved){won=true;goal.classList.add("done");goal.replaceChildren(el("b","","✓ Found it. "),D.goal.done)}}
  let moved=false;r.oninput=()=>{moved=true;draw()};new ResizeObserver(draw).observe(box);draw()});
 
-// Build. Each line says what it makes and what it needs; the messages follow from that.
-$$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),pool=$(".pool",w),fb=$(".fb",w),[go,hint,again]=$$(".btns .btn",w);let P,cur,plan=false,mark;
+// Build. Each line says what it makes, needs and closes; the explanations follow from that.
+// "early" gives a line its own explanation. "message" is what the tool prints; {name} is the missing part.
+$$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),pool=$(".pool",w),fb=$(".fb",w),[go,hint,again]=$$(".btns .btn",w),list=x=>x==null?[]:[].concat(x);let P,cur,plan=false,mark;
  function draw(focus){sl.replaceChildren();pool.replaceChildren();
   for(let i=0;i<N;i++){const li=el("li"),k=P[i];li.append(el("small","",plan?D.plan[i]:""));let b;
    if(k==null){b=btn("pick empty"+(i===cur?" cur":""),i===cur?"Choose a line below":"Empty",()=>{cur=i;draw("s"+i)});b.setAttribute("aria-label",`Line ${i+1}, empty`)}
@@ -1029,13 +1051,14 @@ $$("[data-build]").forEach(w=>{const D=conf(w),N=D.plan.length,sl=$(".slots",w),
   $(".poolh",w).textContent=cur<0?"Left over. To swap a line, select it above.":"Lines to choose from";go.disabled=P.every(x=>x==null);
   if(focus==="go")go.focus({preventScroll:true});else if(focus){const t=$(`[data-f="${focus}"]`,w);t&&t.focus({preventScroll:true})}}
  const reset=()=>{P=Array(N).fill(null);cur=0;mark=null;tell(fb,"")};
- go.onclick=()=>{const have={},flaw={};let e=null;
+ go.onclick=()=>{const have={},flaw={},shut={};let e=null;
   for(let i=0;i<N&&!e;i++){const L=D.lines[P[i]];if(!L){if(P.slice(i).some(x=>x!=null)||i<N)e={i,gap:1};break}
-   if(L.needs&&!have[L.needs]){e={i,L};break}if(L.makes)have[L.makes]=1;if(L.flaw)flaw[L.makes]=L.flaw;else if(L.makes)flaw[L.makes]=flaw[L.needs]}
-  if(e&&e.L){mark={i:e.i};draw();return tell(fb,"no",`Line ${e.i+1} runs too early.`,`It uses \`${e.L.needs}\`, but no line above has made it yet.`,`NameError: name '${e.L.needs}' is not defined`)}
-  if(e){mark=null;cur=e.i;draw();return tell(fb,"",e.i?"These lines can run.":"The first line is empty.",e.i?`Now line ${e.i+1} is empty. What does line ${e.i+1} have to do?`:"What does Python need before anything else?")}
-  const f=flaw[D.lines[P[N-1]].needs];if(f){const i=P.findIndex(k=>D.lines[k].flaw);mark={i};draw();return tell(fb,"no","It runs, but the answer is wrong.",f)}
-  mark={ok:1};draw();tell(fb,"yes","Right. This program prints:","");fb.append(el("span","out",D.prints));fb.append(rich(el("p"),D.yes))};
+   const no=list(L.needs).find(x=>!have[x]);if(no){e={i,L,no};break}
+   const f=L.flaw||list(L.needs).map(x=>flaw[x]).find(Boolean);list(L.makes).forEach(x=>{have[x]=1;delete shut[x];flaw[x]=f});list(L.closes).forEach(x=>{delete have[x];shut[x]=1})}
+  if(e&&e.L){mark={i:e.i};draw();const own=e.L.early&&!shut[e.no];return tell(fb,"no",`Line ${e.i+1} comes too ${shut[e.no]?"late":"early"}.`,own?e.L.early[0]:shut[e.no]?`It needs \`${e.no}\`, but a line above has already closed it.`:`It needs \`${e.no}\`, but no line above has made it yet.`,own?e.L.early[1]:(D.message||"").replaceAll("{name}",e.no))}
+  if(e){mark=null;cur=e.i;draw();return tell(fb,"",e.i?"So far, so good.":"The first line is empty.",e.i?`Now line ${e.i+1} is empty. What does line ${e.i+1} have to do?`:D.first||"What has to come before everything else?")}
+  const last=D.lines[P[N-1]],f=last.flaw||list(last.needs).map(x=>flaw[x]).find(Boolean);if(f){const i=P.findIndex(k=>D.lines[k].flaw);mark={i};draw();return tell(fb,"no","It works, but the result is wrong.",f)}
+  mark={ok:1};draw();tell(fb,"yes",D.done||"Right. This is the result:","");fb.append(el("span","out",D.prints));fb.append(rich(el("p"),D.yes))};
  hint.onclick=()=>{plan=!plan;hint.textContent=plan?"Hide the plan":"Show the plan";draw()};again.onclick=()=>{reset();draw("s0")};reset();draw()});
 
 // Guess
@@ -1043,9 +1066,9 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  const hide=()=>{cmp.hidden=true;calc.classList.remove("on");tell(fb,"")};
  r.oninput=()=>{gv.textContent=m(r.value);go.disabled=false;r.style.setProperty("--p",at(r.value));hide()};
  function look(g){hide();cmp.replaceChildren();cmp.hidden=false;calc.classList.add("on");const mark=(x,c,t)=>{const d=el("div",c);d.style.left=at(x);d.append(el("b","",t));cmp.append(d)};
-  if(g!==null){const i=el("i");i.style.left=at(Math.min(g,D.answer));i.style.width=Math.abs(g-D.answer)/(r.max-r.min)*100+"%";cmp.append(i)}mark(D.answer,"p","Python: "+m(D.answer));if(g!==null)mark(g,"","You: "+m(g));
+  if(g!==null){const i=el("i");i.style.left=at(Math.min(g,D.answer));i.style.width=Math.abs(g-D.answer)/(r.max-r.min)*100+"%";cmp.append(i)}mark(D.answer,"p",(w.dataset.tool||"Answer")+": "+m(D.answer));if(g!==null)mark(g,"","You: "+m(g));
   if(g===null)return tell(fb,"",`The answer is ${m(D.answer)}.`,D.none);if(g===D.answer)return tell(fb,"yes","You saw it coming.",D.right);
-  const c=D.cases[g];if(c)return tell(fb,"no",c[0],c[1]);const d=Math.abs(g-D.answer);tell(fb,d<=5?"yes":"no",d<=5?"Very close.":`You are ${d} away.`,D.none)}
+  const c=D.cases[g];if(c)return tell(fb,"no",c[0],c[1]);const d=Math.abs(g-D.answer),near=d<=(D.close??(r.max-r.min)/24);tell(fb,near?"yes":"no",near?"Very close.":`You are ${d} away.`,D.none)}
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
