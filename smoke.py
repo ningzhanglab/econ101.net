@@ -147,6 +147,10 @@ with sync_playwright() as pw:
                     assert rows.locator(":scope > :is(b, a.go)").all_text_contents() == groups, name
                     assert rows.locator(":scope > a.go[href]").count() == len(groups) - 1, name
                     assert rows.locator(":scope > b").count() == 1, name
+                    # Every lesson is numbered, except the one list page that opens Python's Quick Start and Examples.
+                    lessons = page.locator(rail + " .lessons > li")
+                    missing = lessons.count() - lessons.locator(":scope > .no").count()
+                    assert missing == 0 or (name.startswith("python") and missing == 1), name
                     # The chapter entries carry no number. Lesson numbers stay.
                     assert rows.evaluate_all("rs => rs.every(r => getComputedStyle(r, '::before').content === 'none')"), name
                     assert page.locator(rail + " .group a").count() == 0, name

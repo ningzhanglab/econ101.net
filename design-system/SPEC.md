@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.12.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.13.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -58,8 +58,10 @@ On a desktop, readers can start without scrolling.
 | Smaller heading | none | `<h3>`. Not numbered, not in the contents list. |
 
 - The contents list has no arrows and nothing to fold. Beginner and advanced pages use the same style.
+- On December 24, 2026 the owner decided that all five courses number their lessons, with the numbers on the left edge. Quick Start is 0, Beginner 1, and so on, in the order of the contents list. The build adds the numbers. Python keeps the ones its lessons and projects bring along, and the list pages that open its Quick Start and Examples have none. Overview has no number. The LaTeX and Markdown handbooks count their sections across pages, and other pages cite those numbers, so their sections keep them.
+- Never type a number in front of a title or a section heading. In a text, refer to a page or section by its name.
 - In a course, the seven chapter entries (Overview to Reference), and the optional Work with AI between Advanced and Examples, have no numbers: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
-- A plain list of lessons without parts is numbered 1, 2, 3 in the contents list, and its sections have no numbers. Use 4.1.x for advanced courses and handbooks, which readers cite and search.
+- A plain list of lessons without parts, outside the courses, is numbered 1, 2, 3 in the contents list, and its sections have no numbers.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
 - To refer to a section in the text, write `{{no:section-id}}`. The build fills in the number.

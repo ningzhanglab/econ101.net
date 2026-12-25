@@ -1,4 +1,4 @@
-# Econ101 Template Kit 2.12.0
+# Econ101 Template Kit 2.13.0
 
 Double-click any of the five HTML files to open it. You don't need to install anything or be online.
 
@@ -31,7 +31,7 @@ You can also paste components straight into `Econ101-Starter.html` and save it. 
 
 ## Numbered pages (4.1.x)
 
-Beginner lessons have no section numbers. For advanced courses and handbooks, which readers cite and search, copy `src/numbered.html` and change `--no:'4.1.'` near the top to the number of your lesson.
+Lessons in all five courses are numbered, and the build adds the numbers. For a page of your own outside the courses, copy `src/numbered.html` and change `--no:'4.1.'` near the top to the number of your lesson.
 
 | Level | Example | Where it goes |
 |---|---|---|

@@ -58,8 +58,8 @@ def catalogue(key, folder):
         ]:
             continue
         doc = f.read_text()
-        # GitHub keeps old addresses as pages that only send readers on. Don't list them.
-        if key == "github" and re.search(r'<meta[^>]+http-equiv=["\']refresh', doc, re.I):
+        # GitHub and AI keep old addresses as pages that only send readers on. Don't list them.
+        if key in ("github", "ai") and re.search(r'<meta[^>]+http-equiv=["\']refresh', doc, re.I):
             continue
         title = html.unescape(re.search("<title>(.*?)</title>", doc, re.S)[1]).strip()
         title = re.split(
@@ -108,7 +108,7 @@ def course_order(key, folder, pages):
         assign("Examples", ["projects/index.html"])
         assign("Reference", ["reference/index.html", "reference/cheat-sheet.html",
                              "reference/errors.html", "topics/index.html"])
-    elif key == "github" and "reference" in data.get("paths", {}):
+    elif key in ("github", "ai") and "reference" in data.get("paths", {}):
         # The course's catalog lists every page in reading order.
         for group in groups[1:5] + groups[6:]:
             name = "quick" if group == "Quick Start" else group.lower()
