@@ -45,6 +45,17 @@ class Catalog(unittest.TestCase):
             self.load([ITEM], schema=2)
 
 
+class Archive(unittest.TestCase):
+    PATHS = {"quick": [], "beginner": [], "intermediate": [], "advanced": []}
+
+    def test_older_pages_must_exist_and_stay_out_of_the_chapters(self):
+        ident = ITEM["id"]
+        Catalog.load(self, [ITEM], '<h2 id="gap">', archive=[ident])
+        for archive, paths in ((["python.nowhere"], self.PATHS), ([ident], {**self.PATHS, "quick": [ident]})):
+            with self.subTest(archive=archive), self.assertRaises(CatalogError):
+                Catalog.load(self, [ITEM], '<h2 id="gap">', archive=archive, paths=paths)
+
+
 class WorkWithAI(unittest.TestCase):
     PAGES = [[p, p] for p in ("index.html", "lessons/04-models/01-a.html", "ai/ask.html", "ai/check.html", "projects/index.html", "topics/index.html")]
 

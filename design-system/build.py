@@ -1,4 +1,4 @@
-"""Build the four pages. Edit files in src, then run: python3 build.py"""
+"""Build the five pages. Edit files in src, then run: python3 build.py"""
 import base64
 import json
 import re

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://econ101.net/sitemap.xml

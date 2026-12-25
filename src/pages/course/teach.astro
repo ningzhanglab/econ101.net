@@ -1,6 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
-const weeks = ["AI and research judgment", "Tools and files", "Project rules", "Version collaboration", "Documentation", "Data quality", "Reading and changing code", "Analysis and figures", "Academic writing", "Reviewing AI work", "Reproduction", "Project presentations"];
+import { link } from "../../content/links.js";
+// Each week names one unit, then one lesson to read before class.
+const unit = (slug) => "/course/units/" + slug + "/";
+const weeks = [
+  ["AI and research judgment", unit("define-the-question"), "Which average is this?", link("ai.what-is-ai"), "What is AI?"],
+  ["Tools and files", unit("scope-your-question"), "What will you leave out?", link("markdown.start"), "Do I need to install Markdown?"],
+  ["Project rules", unit("restore-the-rules"), "What did the tidy version lose?", link("ai.privacy"), "What may I share?"],
+  ["Version collaboration", unit("peer-review"), "Review someone’s changes", link("github.collaborate"), "Write with a coauthor"],
+  ["Documentation", unit("write-the-dictionary"), "Write the rules down", link("markdown.readme-lesson"), "Write a README"],
+  ["Data quality", unit("who-disappeared"), "Who disappeared from your sample?", link("python.missing-values"), "Missing values"],
+  ["Reading and changing code", unit("find-the-change"), "Which difference matters?", link("python.load-data"), "Read a table"],
+  ["Analysis and figures", unit("check-the-analysis"), "Check the merge, the missing values and the model", link("python.merge"), "Combine two tables"],
+  ["Academic writing", unit("report-with-limits"), "Put the evidence next to the claim", link("latex.first-document"), "Make your first page in LaTeX"],
+  ["Reviewing AI work", unit("fix-the-claim"), "Does education raise wages here?", link("ai.check-evidence"), "Ask and check"],
+  ["Reproduction", unit("rebuild-the-result"), "Rebuild the main result from the start", link("github.replication"), "Share replication files"],
+  ["Project presentations", unit("submit-and-defend"), "Submit, answer questions, exchange", link("latex.slides"), "Make slides"],
+];
 ---
 
 <Base title="For teachers" lede="How to run a unit, what to look for and a route that needs no numbers or code.">
@@ -14,7 +30,8 @@ const weeks = ["AI and research judgment", "Tools and files", "Project rules", "
     <li><strong>One day</strong><span>Join two tools and review in small groups.</span></li>
   </ul>
   <h2 id="weeks">A 12-week outline</h2>
-  <ol>{weeks.map((w) => <li>{w}</li>)}</ol>
+  <p>Each week has one unit for class and one lesson to read before it. Change the order to suit your course.</p>
+  <ol>{weeks.map(([topic, href, name, lesson, title]) => <li>{topic}. Unit: <a href={href}>{name}</a>. Lesson: <a href={lesson}>{title}</a>.</li>)}</ol>
   <p>Assessment is up to you. This site collects no work and records no grades.</p>
   <h2 id="rubric">What to look for</h2>
   <table>

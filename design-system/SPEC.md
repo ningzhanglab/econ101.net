@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.14.1, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.15.0, December 25, 2026. The visual direction is approved by the site owner. Every page of econ101.net and of the five standalone courses uses this kit.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -47,7 +47,7 @@ The owner turned down a blue band with a list of tabs because it was heavy and u
 - **Code must run exactly as copied**, including imports and loading the data. Results in comments match the text.
 - "If you get an error" follows the code. List only the errors this code can cause.
 - "Commands on this page" closes the lesson for readers who return.
-- Every lesson has previous and next links. Previous is aligned left and Next is aligned right, label and link alike. Together they are as wide as the text (660px).
+- Every lesson has previous and next links. They run through all numbered chapters, so the last Advanced lesson leads to Work with AI. Examples, Reference and Templates each stand alone. Previous is aligned left and Next is aligned right, label and link alike. Together they are as wide as the text (660px).
 
 ## 4. Headings and numbering
 
@@ -64,6 +64,7 @@ The owner turned down a blue band with a list of tabs because it was heavy and u
 - In a course, the chapter entries have no numbers. Overview, Quick Start, Beginner, Intermediate and Advanced always come first, in this order. Work with AI, Examples, Reference and any other chapter after them are optional. For the entries: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
 - On December 24, 2026 the owner set the rule for every contents list. Lessons are numbered by chapter: Quick Start 0, Beginner 1, Intermediate 2, Advanced 3, then the later chapters in order, such as Work with AI 4. Overview, Examples, Reference and Templates have no numbers. The open chapter has a gray line in front of its pages, with or without numbers: line, number, title, or line, title. The line starts at the left edge, under the chapter name. The sections of the current page have the same line, one step further in.
 - The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Story, Tools, Course and Reference. Examples are listed above Reference.
+- A course may name pages from an older version under `archive` in its catalog. They keep their address and appear in the contents list only while they are read.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
 - To refer to a section in the text, write `{{no:section-id}}`. The build fills in the number.
@@ -234,7 +235,9 @@ Reading times, completion rates, a key number repeated in the margin, decorative
 
 The checks above don't replace readers. The kit has not been tried with students yet.
 
-## 11. Moving the kit into econ101.net
+## 11. Moving the kit into econ101.net (history)
+
+The move is finished. This section records what was planned before it and is not a list of open work.
 
 These problems were found in the site at commit `f2a40ba`. Check each one again before you fix it.
 

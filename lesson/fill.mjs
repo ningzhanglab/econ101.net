@@ -158,6 +158,45 @@ function numberOf(key, path, entries) {
   const rows = entries.filter(([p]) => group(key, p) === name && !list(p));
   return numbered.indexOf(name) + "." + (rows.findIndex(([p]) => p === path) + 1);
 }
+// The course's catalog also gives each page a one-line summary, and may name pages from an older version under
+// "archive". Those keep their address, and stand in the contents list only while they are read.
+const shelves = new Map();
+function shelf(key) {
+  if (!shelves.has(key)) {
+    const file = "dist/" + key + "/econ101.catalog.json";
+    const data = key !== "hub" && fs.existsSync(file) ? JSON.parse(read(file)) : {};
+    const page = (p) => p.replace(/(^|\/)$/, "$1index.html");
+    const items = (data.items || []).filter((i) => !i.path.includes("#"));
+    const old = new Set(data.archive || []);
+    // A sentence that several pages share says nothing about any of them.
+    const shared = (i) => items.filter((x) => x.summary === i.summary).length > 1;
+    shelves.set(key, {
+      summary: new Map(items.filter((i) => !shared(i)).map((i) => [page(i.path), i.summary])),
+      archive: new Set(items.filter((i) => old.has(i.id)).map((i) => page(i.path))),
+    });
+  }
+  return shelves.get(key);
+}
+// The line under a title. A page without its own takes its first paragraph, if that is one or two plain sentences,
+// and otherwise the summary from the catalog. Returns that line and what is left of the opening.
+function opening(intro, summary) {
+  const [lead] = intro.match(/^(?:\s|<span id="[^"]*"><\/span>|<p>(?:\s|<span id="[^"]*"><\/span>)*<\/p>)*/);
+  const first = intro.slice(lead.length).match(/^<p(?: id="[^"]*")?>([\s\S]*?)<\/p>/);
+  const line = first ? label(parseFragment(first[1])).replace(/^(The )?short answer:\s*/i, "") : "";
+  // "Example for a first chat" and other labels belong to what follows them, not to the page.
+  const labelled = first && /^<strong>(?!(The )?short answer)[^<]*<\/strong>\s*\S/i.test(first[1].trim());
+  // A paragraph that quotes an example is not about the page either.
+  const plainLine = first && !labelled && !line.includes("“") && !/<(a|img|input|br)\b/.test(first[1]) && !/^<em>[^<]*<\/em>$/.test(first[1].trim());
+  if (!plainLine || line.length < 40 || line.length > 260 || /:$/.test(line)) return [summary || "", intro];
+  const ids = (lead + first[0]).match(/ id="[^"]*"/g) || [];
+  return [line[0].toUpperCase() + line.slice(1), ids.map((i) => "<span" + i + "></span>").join("") + intro.slice(lead.length + first[0].length)];
+}
+// What a search engine shows under the title: whole sentences, up to about 160 characters.
+function describe(line) {
+  if (line.length <= 170) return line;
+  const cut = line.slice(0, 160), end = cut.search(/[.?!] [^.?!]*$/);
+  return end > 60 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + "…";
+}
 const unnumbered = (t) => t.replace(/^\d+\.\d+\s+/, "");
 function chapter(key, path, entries, links, title) {
   const current = group(key, path);
@@ -175,7 +214,8 @@ function chapter(key, path, entries, links, title) {
   const pair = ["Examples", "Reference"];
   const shown = key !== "hub" ? chaptersOf(key, entries) : pair.includes(current) ? pair : [current];
   // On the main site the logo leads home, and a question of the course appears only while it is read.
-  const shut = (p) => key === "hub" && p !== path && (p === "index.html" || p.startsWith("course/units/"));
+  const shut = (p) =>
+    p !== path && (key === "hub" ? p === "index.html" || p.startsWith("course/units/") : shelf(key).archive.has(p));
   for (const name of shown) {
     const rows = entries.filter(([p]) => group(key, p) === name && !shut(p));
     if (name !== current) {
@@ -828,6 +868,19 @@ function fill(key, path, entries, pos) {
     if (sections.length) sections.at(-1).html += out;
     else intro += out;
   }
+  let summary =
+    path === "search/index.html"
+      ? "Search every guide from the homepage, or browse the common questions below."
+      : label(lead);
+  if (!summary && key !== "hub" && path !== "404.html") {
+    const [line, rest] = opening(intro, shelf(key).summary.get(path));
+    const empty = !rest.replace(/<span id="[^"]*"><\/span>/g, "").trim();
+    // A page needs at least one section.
+    if (rest === intro || !empty || sections.length) [summary, intro] = [line, rest];
+    else summary = shelf(key).summary.get(path) || "";
+    // Links to the old opening section still work.
+    if (empty && sections.length) intro += anchor("overview");
+  }
   if (!sections.length || intro.trim()) {
     if (
       sections.length &&
@@ -861,10 +914,11 @@ function fill(key, path, entries, pos) {
         "</section>",
     )
     .join("\n");
-  // The optional chapters are independent of the guided sequence.
+  // Numbered chapters form one course, from Quick Start to the last one. Chapters to look something up stand alone.
   const sequence = (p) => {
     const name = group(key, p);
-    return key !== "hub" && !core.includes(name) ? name : "course";
+    if (key !== "hub" && shelf(key).archive.has(p)) return "archive " + p;
+    return key !== "hub" && name !== "Overview" && noNumbers.includes(name) ? name : "course";
   };
   const pager = [entries[pos - 1], entries[pos + 1]]
     .map((item) => item && sequence(item[0]) === sequence(path) ? item : null)
@@ -892,10 +946,6 @@ function fill(key, path, entries, pos) {
       "</span> " +
       esc(unnumbered(title))
     : esc(unnumbered(title));
-  const summary =
-    path === "search/index.html"
-      ? "Search every guide from the homepage, or browse the common questions below."
-      : label(lead);
   const source = counted ? numbered : starter;
   const active =
     key !== "hub"
@@ -911,7 +961,7 @@ function fill(key, path, entries, pos) {
     .slice(0, source.indexOf('<p class="tool">'))
     .replace(
       /<title>.*?<\/title>/,
-      () => "<title>" + esc(title) + " · Econ101</title>",
+      () => "<title>" + esc(title) + (key === "hub" || path === "index.html" ? "" : " · " + names[key]) + " · Econ101</title>",
     )
     .replace(
       '<body id="top" class="numbered" style="--no:\'4.1.\'',
@@ -923,9 +973,14 @@ function fill(key, path, entries, pos) {
       'href="/' + active + '/"',
       'href="/' + active + '/" aria-current="true"',
     );
+  // One address for each page, also in the standalone editions, and a sentence for search results.
+  const about = path === "404.html" ? "" :
+    '<meta name="description" content="' +
+    esc(describe(summary || title + ": " + sections.map((s) => s.name.replace(/^\d+\.\s*/, "")).filter((n) => n !== "Overview").join(", "))) + '">\n' +
+    '<link rel="canonical" href="https://econ101.net' + esc(url(key, path).replace(/\.html$/, "")) + '">\n';
   const suffix = source.slice(source.indexOf("</nav>\n</main>"));
   let page =
-    prefix +
+    prefix.replace("</title>", () => "</title>\n" + about.trimEnd()) +
     chapter(key, path, entries, links, title) +
     '\n</nav></aside>\n<main id="lesson">\n<header class="intro">\n<p class="crumbs">' +
     esc(crumb) +

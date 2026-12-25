@@ -7,7 +7,7 @@ export const tasks = [
     see: "For the practice list above, you can say which script reads the raw file and which one writes the table.",
     not: "If the order is not written down, record it as unknown. Do not let a file name or an assistant decide it for you.",
     files: "README.md\ndata/raw/survey.csv\ncode/01_clean.py\ncode/02_tables.py\noutput/table1.csv",
-    links: [["Write the order in a note", "markdown.first-note"], ["Folders, paths and scripts", "/python/lessons/05-workflow/02-folders-paths-scripts.html"]],
+    links: [["Write the order as a list", "markdown.lists-lesson"], ["Folders, paths and scripts", "/python/lessons/05-workflow/02-folders-paths-scripts.html"]],
     prompt: "Explain the folder names in this file list: README.md, data/raw/survey.csv, code/01_clean.py, code/02_tables.py, output/table1.csv. Which steps are explicitly documented and which are guesses?",
   },
   {
@@ -23,7 +23,7 @@ export const tasks = [
     do: "Write down the question. Keep raw data apart from outputs. Commit your notes.",
     see: "A raw folder you never edit and an output folder you can delete and rebuild.",
     not: "If a script writes into the raw folder, stop and change the output path before running it again.",
-    links: [["Organize notes", "/markdown/start-here/organize/"], ["Commit a note", "github.first-project"]],
+    links: [["Explain the folder in a README", "markdown.readme-lesson"], ["Commit a note", "github.first-project"]],
     prompt: "Suggest a small folder structure. Explain where to keep raw data and generated figures separately.",
   },
   {
