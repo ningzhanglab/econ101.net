@@ -79,7 +79,7 @@ for page in sorted(out.rglob("*.html")):
         or ("downloads" in parts and local != "downloads/index.html")
         or local.startswith("search/")
         or (tool == "github" and local == "workflows.html")
-        or (tool in ("github", "ai") and 'http-equiv="refresh"' in page.read_text())
+        or (tool != "hub" and 'http-equiv="refresh"' in page.read_text())
     ):
         continue
     index += records(tool, local, page.read_text(), public_url(rel))

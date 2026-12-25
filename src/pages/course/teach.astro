@@ -1,10 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
+const weeks = ["AI and research judgment", "Tools and files", "Project rules", "Version collaboration", "Documentation", "Data quality", "Reading and changing code", "Analysis and figures", "Academic writing", "Reviewing AI work", "Reproduction", "Project presentations"];
 ---
 
 <Base title="For teachers" lede="How to run a unit, what to look for and a route that needs no numbers or code.">
   <h2 id="run">Run a unit</h2>
-  <p>Send the starter files beforehand. Spend most of the time on “Do it together” and “Make”. Ask each group to show one number or one line of evidence and where it came from.</p>
+  <p>Send the starter files beforehand. Spend most of the time on “Try it” and “Make.” End with “Think about it” as a discussion. Ask each group to show one number or one line of evidence and where it came from.</p>
+  <h2 id="formats">How much time do you have?</h2>
+  <ul class="x-list">
+    <li><strong>15 minutes</strong><span>Walk through the key changes in <a href="/start/">the story</a>.</span></li>
+    <li><strong>60 minutes</strong><span>One tool’s quick start, then repeat it with new input.</span></li>
+    <li><strong>2-hour workshop</strong><span>Add checking, one error and saving the work.</span></li>
+    <li><strong>One day</strong><span>Join two tools and review in small groups.</span></li>
+  </ul>
+  <h2 id="weeks">A 12-week outline</h2>
+  <ol>{weeks.map((w) => <li>{w}</li>)}</ol>
+  <p>Assessment is up to you. This site collects no work and records no grades.</p>
   <h2 id="rubric">What to look for</h2>
   <table>
     <thead><tr><th></th><th>Not yet</th><th>Good</th></tr></thead>

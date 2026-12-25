@@ -1,8 +1,8 @@
 // The course: three rounds of the same five questions. Each unit follows one shape.
 export const rounds = [
-  { id: "check", name: "Round 1 · Check a finished piece of work", goal: "Find what a short report leaves out and repair it.", product: "A corrected one-page report." },
-  { id: "analyze", name: "Round 2 · Run your own analysis", goal: "Plan and carry out an analysis on a file you did not build.", product: "An analysis with a decision log.", note: "Practice data are simulated. Replace them with real data only after checking permission, definitions and weights." },
-  { id: "own", name: "Round 3 · Your own research", goal: "Apply the same questions to a project you care about.", product: "A package someone else can rerun, or an approved replication." },
+  { id: "check", name: "Check a finished piece of work", goal: "Find what a short report leaves out and repair it.", product: "A corrected one-page report." },
+  { id: "analyze", name: "Run your own analysis", goal: "Plan and carry out an analysis on a file you did not build.", product: "An analysis with a decision log.", note: "Practice data are simulated. Replace them with real data only after checking permission, definitions and weights." },
+  { id: "own", name: "Your own research", goal: "Apply the same questions to a project you care about.", product: "A package someone else can rerun, or an approved replication." },
 ];
 export const questions = ["What did I ask?", "What are the rules?", "What changed?", "Where did it come from?", "What can I claim?"];
 
@@ -36,7 +36,7 @@ export const units = [
   }),
   u("check", 2, "find-the-change", "Which difference matters?", {
     question: "Which change alters the result, and which only alters the wording?",
-    before: "Bring both versions of the notes.",
+    before: "Have both versions of the notes ready.",
     files: ["notes-original.md", "notes-tidied.md"],
     together: "Compare the files line by line. Then consider a second proposal that nobody has accepted: change 35 hours to 30.",
     make: "A two-row log: the accidental deletion (happened) and the proposed cutoff (not accepted), each with its effect.",
@@ -48,7 +48,7 @@ export const units = [
   }),
   u("check", 3, "who-disappeared", "Who disappeared from your sample?", {
     question: "Which people does this estimate describe?",
-    before: "Bring the data dictionary and read the line about missing wages.",
+    before: "Open the data dictionary and read the line about missing wages.",
     files: [...csv, "assistant-summary.md", "sample-flow.md"],
     together: "An assistant writes: “Removed incomplete rows. Results are robust.” Who was removed? What counts as incomplete? What shows the result is robust?",
     make: "A sample table. One row per rule: how many people it applies to, why they leave and how many remain, ending in the denominator.",
@@ -56,7 +56,7 @@ export const units = [
     good: "“267 eligible, 21 unreported, 246 observed,” with a filter someone else can rerun. “Cleaned the data” is not enough. A new file is marked by the same standard.",
     teacher: "Students may read “excluded from the calculation” as “deleted from the file.” Show the raw file beside the analysis copy.",
     nocode: "Filter the CSV in a spreadsheet copy, one rule at a time, and record the row count after each.",
-    links: ["python.missing-values", "python.select"],
+    links: ["python.missing-values", "python.load-data"],
   }),
   u("check", 4, "fix-the-claim", "Does education raise wages here?", {
     question: "What does a difference between groups allow you to say?",
@@ -84,7 +84,7 @@ export const units = [
   }),
   u("analyze", 1, "write-the-dictionary", "Write the rules down", {
     question: "Could a stranger rebuild your sample from your notes?",
-    before: "Bring your plan.",
+    before: "Have your plan ready.",
     files: csv,
     together: "Look at the education column. Some entries have extra spaces or capitals. Decide the rule and write it down before changing anything.",
     make: "A data dictionary of your own with units, codes, the cleaning rule for education, and a statement that no weights are used.",
@@ -94,11 +94,11 @@ export const units = [
     nocode: "A spreadsheet copy and a text document are enough.",
     links: ["markdown.data-dictionary", "markdown.tables"],
   }),
-  u("analyze", 2, "peer-review", "Review a partner's changes", {
+  u("analyze", 2, "peer-review", "Review someone’s changes", {
     question: "Which edits change the evidence?",
     before: "Keep your first draft unchanged and make a revised copy.",
     files: ["sample-flow.md"],
-    together: "Exchange both versions. Label each change as wording, rule, number or claim.",
+    together: "Exchange both versions with a partner. Working alone? Compare your own two versions a day later. Label each change as wording, rule, number or claim.",
     make: "A review with one accepted change, one question and one change you would reject, each with a reason.",
     discuss: "Who should decide when reviewer and author disagree about an exclusion?",
     good: "The review points to lines, not impressions, and the author records what was accepted.",
@@ -120,19 +120,19 @@ export const units = [
   }),
   u("analyze", 4, "report-with-limits", "Put the evidence next to the claim", {
     question: "Can a reader see the sample and the limits without reading your code?",
-    before: "Bring your results.",
+    before: "Have your results ready.",
     files: ["data-dictionary.md"],
     together: "Improve a figure caption until it states sample, units, number of observations and source.",
     make: "A two-page report with one figure or table, the sample flow, the result and two limitations.",
     discuss: "Which limitation would change the decision a reader makes?",
-    good: "Text, table and figure agree on every number, and the data are labelled as simulated.",
+    good: "Text, table and figure agree on every number, and the data are labeled as simulated.",
     teacher: "Check one number in the text against the table yourself.",
     nocode: "A word processor is acceptable; LaTeX is optional.",
     links: ["latex.tables", "latex.figures"],
   }),
   u("own", 0, "scope-your-question", "What will you leave out?", {
     question: "Is your question small enough to answer with material you may use?",
-    before: "Bring a topic and a note on where the material comes from and what you may do with it.",
+    before: "Write down a topic and a note on where the material comes from and what you may do with it.",
     files: [],
     together: "Turn a topic into a question, a population and three exclusions.",
     make: "A one-page proposal including permission and privacy notes.",
@@ -144,7 +144,7 @@ export const units = [
   }),
   u("own", 1, "record-decisions", "Keep a decision record", {
     question: "Which choices would a reader want to question?",
-    before: "Bring your proposal.",
+    before: "Have your proposal ready.",
     files: ["notes-original.md"],
     together: "Write one decision with its date, reason, alternative and effect.",
     make: "A project README and a decision record that starts today.",
@@ -173,21 +173,21 @@ export const units = [
     together: "Run or repeat every step in order and note anything you had to remember.",
     make: "A run guide that another person follows without you in the room.",
     discuss: "What did you know that the guide did not say?",
-    good: "A partner reproduces the main table or coding summary, and differences are explained.",
+    good: "Another person reproduces the main table or coding summary, and differences are explained.",
     teacher: "Failure here is useful. Grade the repair.",
     nocode: "For qualitative work, trace three claims back to the source lines.",
     links: ["python.first-notebook"],
   }),
   u("own", 4, "submit-and-defend", "Submit, answer questions, exchange", {
     question: "Which of your claims survives a careful question?",
-    before: "Bring the report and the run guide.",
+    before: "Have the report and the run guide ready.",
     files: [],
-    together: "Each author asks: how do you know, who is missing, what else could explain it?",
+    together: "Ask of each claim, with a partner or alone: how do you know, who is missing, what else could explain it?",
     make: "The final package and a short response to the questions received.",
     discuss: "Which claim did you weaken, and is the work worse for it?",
     good: "Claims match the evidence, unresolved points are listed and nothing restricted is included.",
     teacher: "Assess the response to criticism alongside the report.",
-    nocode: "Oral defence works for any method.",
+    nocode: "Oral defense works for any method.",
     links: ["latex.review-claims", "latex.citations"],
   }),
 ];

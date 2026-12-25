@@ -4,11 +4,11 @@ import { tasks } from "../content/tasks.js";
 import { link } from "../content/links.js";
 import map from "../../course-map.json";
 const sheets = [
-  ["AI", "Prompt library", "/ai/03_Templates/Prompt_Library.html"],
-  ["GitHub", "Help: quick answers", "/github/help.html"],
-  ["Markdown", "Simple cheat sheet", "/markdown/cheat-sheets/simple/"],
-  ["Python", "pandas quick reference", "/python/reference/pandas.html"],
-  ["LaTeX", "Cheat sheet", "/latex/cheatsheet/"],
+  ["AI", "Cheat sheet", link("ai.cheat-sheet")],
+  ["GitHub", "Cheat sheet", link("github.cheat-sheet")],
+  ["Markdown", "Cheat sheet", link("markdown.quick-card")],
+  ["Python", "Cheat sheet", link("python.cheat-sheet")],
+  ["LaTeX", "Cheat sheet", link("latex.cheatsheet")],
 ];
 const errors = [
   ["Common errors and fixes", "/python/reference/errors.html", "Python"],
@@ -23,12 +23,12 @@ const files = [
   [".ipynb", "Notebook", link("python.first-notebook")],
   [".tex", "Paper source", link("latex.first-document")],
   [".bib", "Bibliography", link("latex.citations")],
-  [".csv", "Table of data", "/python/lessons/02-data/01-loading-data.html"],
+  [".csv", "Table of data", "/python/lessons/01-basics/03-read-a-table.html"],
   [".zip", "Project archive", "/workflows/#task-1"],
 ];
 ---
 
-<Base title="Quick reference" lede="Find an answer without reading a course.">
+<Base title="Quick reference" lede="Look up a command, an error or a word. You don’t need to have read anything first.">
   <nav class="x-actions" aria-label="Reference sections">
     <a href="#sheets">Cheat sheets</a><a href="#problems">Problems</a><a href="#errors">Errors</a><a href="#tasks">Tasks</a><a href="#words">Words</a><a href="#files">Files</a>
   </nav>

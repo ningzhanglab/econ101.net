@@ -46,7 +46,7 @@ for source, output in PAGES.items():
     prefix = re.search(r"--no:'([^']*)'", page)
     for position, (i, _) in enumerate(links, 1):
         page = page.replace("{{no:" + i + "}}", (prefix[1] if prefix else "") + str(position))
-    for key, value in {**json.loads(read("icons.json")), "logo": logo, "favicon": favicon, "css": css, "js": script}.items():
+    for key, value in {**json.loads(read("icons.json")), "logo": logo, "favicon": favicon, "css": css, "home": read("home.css"), "js": script}.items():
         page = page.replace("{{" + key + "}}", value)
     assert "{{" not in page, source
     (ROOT / output).write_text(page, encoding="utf-8")

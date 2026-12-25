@@ -18,7 +18,10 @@
       const a = document.createElement("a");
       a.href = r.u;
       a.textContent = [r.t, r.h].filter(Boolean).join(" · ");
-      li.append(a);
+      // Name the guide, then say what the page answers.
+      const guide = { ai: "AI", github: "GitHub", markdown: "Markdown", python: "Python", latex: "LaTeX" }[r.tool] || "Econ101";
+      const about = (r.s || "").trim();
+      li.append(a, " " + guide + (about ? ". " + (about.length > 140 ? about.slice(0, 140).replace(/\s+\S*$/, "") + "…" : about) : ""));
       ul.append(li);
     }
     target.append(ul);

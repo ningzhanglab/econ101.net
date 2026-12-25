@@ -1,13 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { rounds, questions, units } from "../../content/units.js";
-const weeks = ["AI and research judgement", "Tools and files", "Project rules", "Version collaboration", "Documentation", "Data quality", "Reading and changing code", "Analysis and figures", "Academic writing", "Reviewing AI work", "Reproduction", "Project presentations"];
 const unit = (round, q) => units.find((x) => x.round === round && x.q === q);
 ---
 
-<Base title="The course" wide lede="Ask the same five questions three times: of someone else’s work, of a new file, then of your own research.">
-  <p>You can start at any round. Each unit states what to bring and offers starter files. Tool lessons are linked, not repeated here. This course has not yet been taught with a class.</p>
-  <p class="x-actions"><a class="primary" href="/course/units/who-disappeared/">Try the sample unit</a><a href="/course/teach/">For teachers</a></p>
+<Base title="Practice on a whole report" wide lede="Ask the same five questions three times: of someone else’s work, of a new file, then of your own research.">
+  <h2 id="how">How it works</h2>
+  <p>The tool guides teach one skill at a time. These 15 short units put the skills together. Each one gives you a question, a small task, files if you need them, and an answer to compare with yours.</p>
+  <ul>
+    <li><strong>On your own:</strong> write your answer first, then open “What good work looks like.” Nothing is graded.</li>
+    <li><strong>New to this?</strong> Begin with <a href="/course/units/define-the-question/">the first unit</a>. It needs no software.</li>
+    <li><strong>With a class:</strong> see <a href="/course/teach/">For teachers</a>.</li>
+  </ul>
+  <p>You can start with any column. The units link to a tool lesson when you need one. They have not yet been tried with a class.</p>
   <h2 id="map">Units</h2>
   <div class="x-scroll">
     <table>
@@ -19,14 +24,4 @@ const unit = (round, q) => units.find((x) => x.round === round && x.q === q);
       </tbody>
     </table>
   </div>
-  <h2 id="formats">How much time do you have?</h2>
-  <ul class="x-list">
-    <li><strong>15 minutes</strong><span>Walk through the key changes in <a href="/start/">the story</a>.</span></li>
-    <li><strong>60 minutes</strong><span>One tool’s quick start, then repeat it with new input.</span></li>
-    <li><strong>2-hour workshop</strong><span>Add checking, one error and saving the work.</span></li>
-    <li><strong>One day</strong><span>Join two tools and review in small groups.</span></li>
-  </ul>
-  <h2 id="weeks">A 12-week outline</h2>
-  <ol>{weeks.map((w) => <li>{w}</li>)}</ol>
-  <p>Assessment is the teacher’s choice. This site collects no work and records no grades.</p>
 </Base>

@@ -13,24 +13,23 @@ const names = {
   "ai.task-brief": "Write a task brief", "ai.privacy": "Privacy and data", "markdown.data-dictionary": "Data dictionary in Markdown",
   "markdown.tables": "Markdown tables", "markdown.first-note": "Edit a first note", "github.compare": "Compare changes",
   "github.review": "Review a pull request", "github.commit-push": "Commit and push", "github.recover": "Recover earlier work",
-  "python.missing-values": "Missing values in Python", "python.select": "Select rows", "python.merge": "Combine datasets",
+  "python.missing-values": "Missing values in Python", "python.load-data": "Select rows", "python.merge": "Combine datasets",
   "python.first-notebook": "Your first notebook", "latex.review-claims": "Review your paper", "latex.tables": "Read a table",
   "latex.figures": "Insert a figure", "latex.citations": "Cite a paper",
 };
 ---
 
 <Base title={u.title} lede={u.question}>
-  <p class="x-note"><a href={"/course/" + round.id + "/"}>{round.name}</a> · {questions[u.q]}</p>
   <h2 id="question">The question</h2>
-  <p>{u.question}</p>
-  <h2 id="before">Before you meet</h2>
+  <p>Question {u.q + 1} of 5: <strong>{questions[u.q]}</strong> This page is part of <a href={"/course/" + round.id + "/"}>{round.name}</a>.</p>
+  <h2 id="before">Before you start</h2>
   <p>{u.before}</p>
   {u.files.length > 0 && <ul>{u.files.map((f) => <li><a href={"/course-files/" + f} download>{f}</a></li>)}</ul>}
-  <h2 id="together">Do it together</h2>
+  <h2 id="together">Try it</h2>
   <p>{u.together}</p>
   <h2 id="make">Make</h2>
   <p>{u.make}</p>
-  <h2 id="discuss">Discuss</h2>
+  <h2 id="discuss">Think about it</h2>
   <p>{u.discuss}</p>
   <h2 id="good">What good work looks like</h2>
   <details class="x-compare">
@@ -38,7 +37,7 @@ const names = {
     <p>{u.good}</p>
     {u.slug === "who-disappeared" && <Flow />}
   </details>
-  <h2 id="teacher">For the teacher</h2>
+  <h2 id="teacher">If you teach this</h2>
   <div data-noindex>
     <p>{u.teacher}</p>
     <p><strong>Without programming:</strong> {u.nocode}</p>

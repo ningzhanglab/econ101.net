@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.13.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.14.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -30,14 +30,15 @@ Readers are social science students and researchers with no technical background
 
 ### Home page
 
-On a desktop, readers can start without scrolling.
+On a desktop, readers can start without scrolling. The owner approved this layout in December 2026. Its styles are in `src/home.css` and reach no other page. The page is as wide as the reading pages (1324px), so the logo and the menu links stay in the same place when a reader moves between them.
 
-1. Title and one sentence.
-2. Site search, with real examples as the placeholder.
-3. Beside the search, a way in for newcomers: "$11.64. Would you publish it?" The number stays black, so the color doesn't give away the answer.
-4. **Choose a tool.** One row for each tool, with its use and two links, Start and Look it up.
-5. **Fix a problem.** Six common problems and a link to the rest.
-6. The course and the finished examples.
+1. Title, one sentence and the site search, with real examples as the placeholder.
+2. **One paper, five tools.** A finished page of a small paper. A note for each tool sits beside the line it is responsible for, joined to it by a thin blue rule, and ends with Start and Look it up. Nothing is hidden behind a click. Below 1132px the notes follow the paper. The numbers come from `case/expected.json`, and a line below says that the survey and the AI's reply are made up.
+3. **What do you see on your screen?** Eight messages or signs, each with its meaning in plain words, and a link to the rest.
+4. **What are you working on?** Four jobs, each with three pages that may belong to different tools.
+5. Cheat sheets, examples and the course.
+
+The owner turned down a blue band with a list of tabs because it was heavy and unlike the reading pages.
 
 ### Lesson page
 
@@ -60,8 +61,9 @@ On a desktop, readers can start without scrolling.
 - The contents list has no arrows and nothing to fold. Beginner and advanced pages use the same style.
 - On December 24, 2026 the owner decided that all five courses number their lessons, with the numbers on the left edge. Quick Start is 0, Beginner 1, and so on, in the order of the contents list. The build adds the numbers. Python keeps the ones its lessons and projects bring along, and the list pages that open its Quick Start and Examples have none. Overview has no number. The LaTeX and Markdown handbooks count their sections across pages, and other pages cite those numbers, so their sections keep them.
 - Never type a number in front of a title or a section heading. In a text, refer to a page or section by its name.
-- In a course, the seven chapter entries (Overview to Reference), and the optional Work with AI between Advanced and Examples, have no numbers: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
-- A plain list of lessons without parts, outside the courses, is numbered 1, 2, 3 in the contents list, and its sections have no numbers.
+- In a course, the chapter entries have no numbers. Overview, Quick Start, Beginner, Intermediate and Advanced always come first, in this order. Work with AI, Examples, Reference and any other chapter after them are optional. For the entries: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
+- On December 24, 2026 the owner set the rule for every contents list. Lessons are numbered by chapter: Quick Start 0, Beginner 1, Intermediate 2, Advanced 3, then the later chapters in order, such as Work with AI 4. Overview, Examples, Reference and Templates have no numbers. The open chapter has a gray line in front of its pages, with or without numbers: line, number, title, or line, title. The line starts at the left edge, under the chapter name. The sections of the current page have the same line, one step further in.
+- The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Story, Tools, Course and Reference. Examples are listed above Reference.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
 - To refer to a section in the text, write `{{no:section-id}}`. The build fills in the number.

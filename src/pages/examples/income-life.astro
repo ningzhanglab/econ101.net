@@ -11,17 +11,17 @@ const samples = [
 const steps = [
   ["AI", "Ask a question", "Before sharing any data, ask for a plan. “How could I describe the relationship between income and life expectancy across countries?” A good first answer suggests a scatterplot and asks which year to use.", "/conversation/", "Read the conversation"],
   ["Markdown", "Write a brief", "In README.md write “# Income and health” followed by “Compare countries in 2007. One point per country.” The # marks a heading. Keep the question and year visible for the next person.", "/markdown/start-here/practice/", "Preview a note"],
-  ["GitHub", "Save a checkpoint", "A commit records a version you can return to. Save the note with the message “Define the 2007 sample”. The linked story uses a separate wage project to demonstrate the same operation.", "/github/#step-3", "See a commit"],
+  ["GitHub", "Save a checkpoint", "A commit records a version you can return to. Save the note with the message “Define the 2007 sample”. The linked story uses a separate wage project to demonstrate the same operation.", "/github/lessons/03-your-first-project.html", "See a commit"],
   ["Python", "Read the analysis", "Select 2007 from the historical Gapminder data. Check that every row is from 2007 and that each of the 142 countries appears once. A count alone cannot detect a change of year.", "/read/", "Change the year"],
   ["Python", "Make a figure", "Plot GDP per person on a log scale and life expectancy in years. Save income-life-2007.pdf with a caption that identifies the year, units, sample and source.", "/python/lessons/03-viz/04-saving-figures.html", "See how to export"],
   ["LaTeX", "Place the figure", "Put the PDF beside your paper file. In a document with the graphicx package, use \\includegraphics{income-life-2007.pdf}. Compile and compare the figure to the original.", "/latex/insert-a-figure/", "Insert a figure"],
-  ["GitHub", "Review an AI edit", "Suppose AI replaces “is associated with” with “causes”. A cross-country plot cannot support that edit. Compare the two versions and keep the descriptive wording. Try spotting a numerical error in Mia’s review.", "/github/#step-14", "Review the changes"],
+  ["GitHub", "Review an AI edit", "Suppose AI replaces “is associated with” with “causes”. A cross-country plot cannot support that edit. Compare the two versions and keep the descriptive wording. Try spotting a numerical error in Mia’s review.", "/github/lessons/07-work-with-ai.html", "Review the changes"],
 ];
 ---
 
 <Base title="Do people live longer in richer countries?" lede="One question, seven steps, from the first prompt to the final figure.">
+  <h2 id="folder">Inside the project folder</h2>
   <div class="folder">
-    <p class="x-tag">Inside a research project</p>
     <div class="tabs">{samples.map(([id, name], i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-file={id}>{name}</button>)}</div>
     {samples.map(([id, , code, hint, url, label], i) => (
       <div data-panel={id} hidden={i !== 0}>
