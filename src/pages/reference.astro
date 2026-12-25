@@ -5,10 +5,10 @@ import { link } from "../content/links.js";
 import map from "../../course-map.json";
 const sheets = [
   ["AI", "Cheat sheet", link("ai.cheat-sheet")],
-  ["GitHub", "Cheat sheet", link("github.cheat-sheet")],
-  ["Markdown", "Cheat sheet", link("markdown.quick-card")],
-  ["Python", "Cheat sheet", link("python.cheat-sheet")],
-  ["LaTeX", "Cheat sheet", link("latex.cheatsheet")],
+  ["GitHub", "Cheat sheet (PDF)", link("github.cheat-sheet")],
+  ["Markdown", "Cheat sheet (PDF)", link("markdown.quick-card")],
+  ["Python", "Cheat sheet (PDF)", link("python.cheat-sheet")],
+  ["LaTeX", "Cheat sheet (PDF)", link("latex.printable")],
 ];
 const errors = [
   ["What does this message mean?", link("python.common-problems"), "Python"],
@@ -34,7 +34,7 @@ const files = [
   </nav>
   <p class="x-filter" hidden><label>Filter this page <input type="search" data-filter autocomplete="off" /></label> <span data-filter-status role="status"></span></p>
   <h2 id="sheets">Cheat sheets</h2>
-  <p>Open a sheet and use your browser’s Print command to keep a copy.</p>
+  <p>Sheets marked PDF have a file to download and print.</p>
   <ul class="x-list">{sheets.map(([tool, name, url]) => <li><a href={url}><strong>{tool}</strong> · {name}</a></li>)}</ul>
   <h2 id="problems">Problems and commands</h2>
   <ul class="x-list" data-noindex>{map.lookups.map((x) => <li data-terms={x.terms.join(" ")}><a href={x.url}>{x.title}</a><span>{x.summary}</span></li>)}</ul>
