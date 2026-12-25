@@ -47,10 +47,10 @@ export const tools = [
     id: "latex",
     name: "LaTeX",
     use: "Write a paper with equations, tables and citations, and fix the errors that stop it.",
-    start: all([["See your first PDF", "latex.first-document"], ["Write a paragraph", "latex.write-a-paragraph"], ["Fix your first error", "latex.first-error"]]),
+    start: all([["Make your first page", "latex.first-document"], ["Write a paragraph", "latex.write-a-paragraph"], ["Fix your first error", "latex.first-error"]]),
     can: "write a short report with an equation, a table, a figure and a list of references.",
-    deeper: all([["Tables from a data file", "latex.external-tables"], ["Manage a bibliography", "latex.bibliography"], ["Make slides", "latex.slides"]]),
-    stuck: all([["Troubleshooting", "latex.errors"], ["Commands A–Z", "latex.commands"], ["Cheat sheet", "latex.cheatsheet"]]),
+    deeper: all([["Tables from a data file", "latex.external-tables"], ["Tidy your references", "latex.bibliography"], ["Make slides", "latex.slides"]]),
+    stuck: all([["Troubleshooting", "latex.errors"], ["What does this line mean?", "latex.commands"], ["Cheat sheet", "latex.cheatsheet"]]),
     links: [["Learn", link("latex.first-document")], ["Reference", link("latex.cheatsheet")]],
   },
 ];
