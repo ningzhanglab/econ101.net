@@ -35,7 +35,7 @@ def chapters(tool):
     extra = [n.replace("-", " ").capitalize().replace(" ai", " AI") for n in paths
              if n not in ("quick", "beginner", "intermediate", "advanced") and paths[n]]
     return ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced",
-            *extra, *(n for n in ("Examples", "Reference") if n not in extra)]
+            *extra, *(["Reference"] if "Reference" not in extra else [])]
 
 
 class Handler(SimpleHTTPRequestHandler):

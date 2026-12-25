@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.14.0, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
+Version 2.14.1, December 24, 2026. The visual direction is approved by the site owner. The template kit has not been merged into econ101.net yet.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 

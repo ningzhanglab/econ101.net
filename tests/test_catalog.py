@@ -49,13 +49,14 @@ class WorkWithAI(unittest.TestCase):
     PAGES = [[p, p] for p in ("index.html", "lessons/04-models/01-a.html", "ai/ask.html", "ai/check.html", "projects/index.html", "topics/index.html")]
 
     def groups(self, paths):
-        items = [{**ITEM, "id": "python." + n, "path": f"ai/{n}.html", "level": "all"} for n in ("ask", "check")]
+        items = [{**ITEM, "id": "python." + n, "path": p, "level": "all"} for n, p in (
+            ("ask", "ai/ask.html"), ("check", "ai/check.html"), ("model", "lessons/04-models/01-a.html"), ("projects", "projects/"))]
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, "econ101.catalog.json").write_text(json.dumps({"items": items, "paths": paths}))
             return [(p, g) for p, _, g in course_order("python", Path(folder), self.PAGES)]
 
     def test_listed_pages_form_a_chapter_between_advanced_and_examples(self):
-        rows = self.groups({"work-with-ai": ["python.check", "python.ask"]})
+        rows = self.groups({"advanced": ["python.model"], "work-with-ai": ["python.check", "python.ask"], "examples": ["python.projects"]})
         self.assertEqual(rows[1:5], [("lessons/04-models/01-a.html", "Advanced"), ("ai/check.html", "Work with AI"),
                                      ("ai/ask.html", "Work with AI"), ("projects/index.html", "Examples")])
 
@@ -63,9 +64,27 @@ class WorkWithAI(unittest.TestCase):
         self.assertNotIn("Work with AI", [g for _, g in self.groups({})])
 
     def test_a_course_can_add_its_own_chapter_after_the_five_fixed_ones(self):
-        rows = self.groups({"templates": ["python.ask"], "work-with-ai": ["python.check"]})
+        rows = self.groups({"templates": ["python.ask"], "work-with-ai": ["python.check"], "advanced": ["python.model"],
+                            "examples": ["python.projects"]})
         self.assertEqual(list(dict.fromkeys(g for _, g in rows)),
                          ["Overview", "Advanced", "Templates", "Work with AI", "Examples", "Reference"])
+
+    def test_pages_the_catalog_does_not_list_close_the_reference_chapter(self):
+        rows = self.groups({"advanced": ["python.model"], "reference": ["python.check"]})
+        self.assertEqual(rows, [("index.html", "Overview"), ("lessons/04-models/01-a.html", "Advanced"), ("ai/check.html", "Reference"),
+                                ("ai/ask.html", "Reference"), ("projects/index.html", "Reference"), ("topics/index.html", "Reference")])
+
+    def test_a_page_listed_twice_stays_in_the_first_chapter(self):
+        rows = self.groups({"beginner": ["python.ask"], "reference": ["python.check", "python.ask"]})
+        self.assertEqual([r for r in rows if r[0] == "ai/ask.html"], [("ai/ask.html", "Beginner")])
+
+    def test_every_course_follows_the_same_rule(self):
+        with tempfile.TemporaryDirectory() as folder:
+            items = [{**ITEM, "id": "x.a", "path": "learn/"}, {**ITEM, "id": "x.b", "path": "deep/", "level": "advanced"}]
+            Path(folder, "econ101.catalog.json").write_text(json.dumps({"items": items, "paths": {"quick": ["x.b"], "reference": ["x.a"]}}))
+            pages = [[p, p] for p in ("index.html", "deep/index.html", "learn/index.html")]
+            for course in ("ai", "github", "markdown", "python", "latex"):
+                self.assertEqual([g for *_, g in course_order(course, Path(folder), pages)], ["Overview", "Quick Start", "Reference"])
 
     def test_unknown_page_in_the_list_stops_the_build(self):
         paths = {"quick": [], "beginner": [], "intermediate": [], "advanced": []}
@@ -111,11 +130,10 @@ class GitHubOrder(unittest.TestCase):
         self.assertEqual([(r[0], r[2]) for r in rows], [("index.html", "Overview"), ("lessons/a.html", "Quick Start"),
             ("course.html", "Quick Start"), ("lessons/b.html", "Beginner"), ("help.html", "Reference")])
 
-    def test_earlier_catalog_keeps_its_order_and_every_course_hides_forwarding_pages(self):
+    def test_every_course_hides_forwarding_pages(self):
         paths = dict(quick=["github.a"], beginner=["github.b"], intermediate=[], advanced=[])
         with tempfile.TemporaryDirectory() as folder:
             site = self.site(folder, paths, ["learn.html"])
-            self.assertEqual(catalogue("github", site)[1][0], "course.html")
             for course in ("ai", "github", "markdown", "python", "latex"):
                 self.assertNotIn("learn.html", [r[0] for r in catalogue(course, site)])
 
@@ -124,7 +142,7 @@ class GitHubOrder(unittest.TestCase):
 class AiOrderTest(unittest.TestCase):
     """The AI course's catalog sets its order, and old addresses are not listed."""
 
-    def rows(self, reference):
+    def rows(self):
         pages = {"index.html": "", "01_Setup_Guides/Privacy_And_Data.html": "",
                  "03_Templates/Cheat_Sheet.html": "", "00_Start_Here/Learn.html": '<meta http-equiv="refresh" content="0; url=../index.html">'}
         with tempfile.TemporaryDirectory() as name:
@@ -135,19 +153,15 @@ class AiOrderTest(unittest.TestCase):
             items = [dict(id=i, path=p, kind="lesson", level="all") for i, p in
                      (("ai.privacy", "01_Setup_Guides/Privacy_And_Data.html"), ("ai.cheat-sheet", "03_Templates/Cheat_Sheet.html"))]
             paths = dict(quick=[], beginner=["ai.privacy"], intermediate=[], advanced=[])
-            if reference:
-                paths["reference"] = ["ai.cheat-sheet"]
+            paths["reference"] = ["ai.cheat-sheet"]
             (folder / "econ101.catalog.json").write_text(json.dumps(dict(items=items, paths=paths)))
             return {row[0]: row[2] for row in catalogue("ai", folder)}
 
     def test_catalog_sets_the_order(self):
-        rows = self.rows(True)
+        rows = self.rows()
         self.assertEqual(rows["01_Setup_Guides/Privacy_And_Data.html"], "Beginner")
         self.assertEqual(rows["03_Templates/Cheat_Sheet.html"], "Reference")
         self.assertNotIn("00_Start_Here/Learn.html", rows)
-
-    def test_older_catalog_keeps_its_order(self):
-        self.assertEqual(self.rows(False)["01_Setup_Guides/Privacy_And_Data.html"], "Intermediate")
 
 
 class LatexOrderTest(unittest.TestCase):

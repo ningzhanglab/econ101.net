@@ -36,7 +36,7 @@ Review upstream changes, including executable lessons and licensing, then update
 
 ## Course catalogs and search
 
-A course may ship `econ101.catalog.json` (schema 1) at its repository root. Without one the course keeps its earlier behaviour. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). Overview, Quick Start, Beginner, Intermediate and Advanced open every course. Any other name in `paths`, such as `work-with-ai` or `templates`, adds an optional chapter after them. Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
+A course may ship `econ101.catalog.json` (schema 1) at its repository root. Its `paths` alone decide the contents list: every page belongs in one chapter, in reading order. A page left out goes to the end of Reference. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). Overview, Quick Start, Beginner, Intermediate and Advanced open every course. Any other name in `paths`, such as `work-with-ai` or `templates`, adds an optional chapter after them. Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
 
 The build writes search-index.json with one record per page section. Ranking lives in lesson/search-engine.js and is shared by the homepage and /search/. Reading pages use the template’s local section search. Symbols such as `#`, `.loc` and `\begin` are matched as typed. Queries never leave the browser. Add `data-noindex` to keep a block, such as teacher notes, out of the index.
 
