@@ -707,7 +707,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="what-is-good"><h2>What is “good”?</h2>
 
 <p>Extra spending is always nice, but the first dollars matter most. The logarithm has this shape:</p>
-<span id="2736d1bf"></span>
+<span id="de7bab04"></span>
 
 
 <span id="cb1"></span>
@@ -721,7 +721,7 @@ print(np.log(100) - np.log(90))</pre></div>
 
 <p><strong>You should see</strong> about <code>0.69</code> and <code>0.11</code>. Ten more dollars are worth much more when you have 10 than when you have 90. Economists call this measure of “good” <strong>utility</strong>.</p>
 <p>Now write the whole problem as one function of one choice:</p>
-<span id="c224654d"></span>
+<span id="6bf9d83e"></span>
 
 
 <span id="cb2"></span>
@@ -736,7 +736,7 @@ def total_utility(c1, y1=60, y2=40):
 
 <p><code>y1=60</code> is a <strong>default</strong>: the function uses 60 unless you say otherwise.</p>
 <p><strong>Guess first.</strong> You earn 60 today. Is it best to spend all 60?</p>
-<span id="0ef1298f"></span>
+<span id="47b81d31"></span>
 
 
 <span id="cb3"></span>
@@ -756,7 +756,7 @@ print(tomorrow(50), total_utility(50).round(4))</pre></div>
 </section>
 <section id="way-1.-try-every-whole-dollar"><h2>Way 1. Try every whole dollar</h2>
 
-<span id="60797343"></span>
+<span id="dd11dc48"></span>
 
 
 <span id="cb4"></span>
@@ -769,7 +769,7 @@ print(choices[values.argmax()])</pre></div>
 
 <p><strong>You should see</strong> <code>51</code>. <code>.argmax()</code> gives the position of the largest number.</p>
 <p>Draw it. A picture shows whether the best point is a real peak:</p>
-<span id="1ccbda57"></span>
+<span id="76703d2d"></span>
 
 
 <span id="cb5"></span>
@@ -808,7 +808,7 @@ plt.show()</pre></div>
 <li>Keep only the part between its two neighbors.</li>
 <li>Repeat.</li>
 </ol>
-<span id="71120638"></span>
+<span id="fd73bb54"></span>
 
 
 <span id="cb6"></span>
@@ -840,7 +840,7 @@ print(round(zoom_in(total_utility, 1, 98), 2))</pre></div>
 <section id="way-3.-use-a-ready-made-tool"><h2>Way 3. Use a ready-made tool</h2>
 
 <p>The tool looks for the <strong>smallest</strong> value. The largest value of f is where −f is smallest, so put a minus sign in front.</p>
-<span id="9a08832e"></span>
+<span id="b7a2bca7"></span>
 
 
 <span id="cb7"></span>
@@ -895,7 +895,7 @@ print(round(result.x, 2))</pre></div>
 <section id="check-with-the-formula"><h2>Check with the formula</h2>
 
 <p>This problem still has a formula. The best spending today is lifetime income divided by 1.95:</p>
-<span id="64841b73"></span>
+<span id="c47265b9"></span>
 
 
 <span id="cb8"></span>
@@ -918,7 +918,7 @@ print(round(60 - best, 2), round(tomorrow(best), 2))</pre></div>
 <div><label><input type="radio" name="swap"> Spend exactly 40</label><p><b>Not quite.</b> You could, but a little more today is worth more to you than the same amount tomorrow.</p></div>
 <div><label><input type="radio" name="swap"> Borrow, and spend more than 40</label><p class="ok"><b>Yes.</b> You like your spending to be about equal in both periods.</p></div></fieldset>
 
-<span id="9aa81c17"></span>
+<span id="8fcb0a62"></span>
 
 
 <span id="cb9"></span>
@@ -933,7 +933,7 @@ print(round(free, 2), round(40 - free, 2))</pre></div>
 
 <p><strong>You should see</strong> <code>50.39 -10.39</code>. You want to spend more than you earn, so you <strong>borrow</strong> 10.39.</p>
 <p>Suppose nobody lends to you. Then <code>c1</code> cannot be more than 40:</p>
-<span id="0fefb982"></span>
+<span id="adef3f5e"></span>
 
 
 <span id="cb10"></span>
@@ -965,7 +965,7 @@ print(round(80 - best, 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="a437791e"></span>
+<span id="65e12043"></span>
 
 
 <span id="cb11"></span>
@@ -984,7 +984,7 @@ print(round(80 - best, 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="8505e20d"></span>
+<span id="64dd20fa"></span>
 
 
 <span id="cb12"></span>
@@ -1003,7 +1003,7 @@ print(round(zoom_in(impatient, 1, 98), 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="c2d658cc"></span>
+<span id="c09293a7"></span>
 
 
 <span id="cb13"></span>
