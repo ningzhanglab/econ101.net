@@ -58,7 +58,7 @@ On a desktop, readers can start without scrolling.
 | Smaller heading | none | `<h3>`. Not numbered, not in the contents list. |
 
 - The contents list has no arrows and nothing to fold. Beginner and advanced pages use the same style.
-- In a course, the seven chapter entries (Overview to Reference) have no numbers: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
+- In a course, the seven chapter entries (Overview to Reference), and the optional Work with AI between Advanced and Examples, have no numbers: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
 - A plain list of lessons without parts is numbered 1, 2, 3 in the contents list, and its sections have no numbers. Use 4.1.x for advanced courses and handbooks, which readers cite and search.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.

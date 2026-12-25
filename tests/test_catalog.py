@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lesson.catalog import CatalogError, load
 from lesson.search_index import records
-from lesson.build import css
+from lesson.build import course_order, css
 
 ITEM = {
     "id": "python.missing-values", "path": "a.html#gap", "title": "Missing values", "kind": "topic",
@@ -43,6 +43,30 @@ class Catalog(unittest.TestCase):
                 self.load(items, page)
         with self.assertRaises(CatalogError):
             self.load([ITEM], schema=2)
+
+
+class WorkWithAI(unittest.TestCase):
+    PAGES = [[p, p] for p in ("index.html", "lessons/04-models/01-a.html", "ai/ask.html", "ai/check.html", "projects/index.html", "topics/index.html")]
+
+    def groups(self, paths):
+        items = [{**ITEM, "id": "python." + n, "path": f"ai/{n}.html", "level": "all"} for n in ("ask", "check")]
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "econ101.catalog.json").write_text(json.dumps({"items": items, "paths": paths}))
+            return [(p, g) for p, _, g in course_order("python", Path(folder), self.PAGES)]
+
+    def test_listed_pages_form_a_chapter_between_advanced_and_examples(self):
+        rows = self.groups({"work-with-ai": ["python.check", "python.ask"]})
+        self.assertEqual(rows[1:5], [("lessons/04-models/01-a.html", "Advanced"), ("ai/check.html", "Work with AI"),
+                                     ("ai/ask.html", "Work with AI"), ("projects/index.html", "Examples")])
+
+    def test_course_without_the_list_has_no_such_chapter(self):
+        self.assertNotIn("Work with AI", [g for _, g in self.groups({})])
+
+    def test_unknown_page_in_the_list_stops_the_build(self):
+        paths = {"quick": [], "beginner": [], "intermediate": [], "advanced": []}
+        Catalog.load(self, [ITEM], '<h2 id="gap">', paths={**paths, "work-with-ai": ["python.missing-values"]})
+        with self.assertRaises(CatalogError):
+            Catalog.load(self, [ITEM], '<h2 id="gap">', paths={**paths, "work-with-ai": ["python.nowhere"]})
 
 
 class SearchRecords(unittest.TestCase):
