@@ -114,5 +114,35 @@ class GitHubOrder(unittest.TestCase):
             self.assertIn("learn.html", [r[0] for r in catalogue("latex", site)])
 
 
+
+class AiOrderTest(unittest.TestCase):
+    """The AI course's catalog sets its order, and old addresses are not listed."""
+
+    def rows(self, reference):
+        pages = {"index.html": "", "01_Setup_Guides/Privacy_And_Data.html": "",
+                 "03_Templates/Cheat_Sheet.html": "", "00_Start_Here/Learn.html": '<meta http-equiv="refresh" content="0; url=../index.html">'}
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            for path, head in pages.items():
+                (folder / path).parent.mkdir(parents=True, exist_ok=True)
+                (folder / path).write_text(f"<head><title>{path}</title>{head}</head><h1>x</h1>")
+            items = [dict(id=i, path=p, kind="lesson", level="all") for i, p in
+                     (("ai.privacy", "01_Setup_Guides/Privacy_And_Data.html"), ("ai.cheat-sheet", "03_Templates/Cheat_Sheet.html"))]
+            paths = dict(quick=[], beginner=["ai.privacy"], intermediate=[], advanced=[])
+            if reference:
+                paths["reference"] = ["ai.cheat-sheet"]
+            (folder / "econ101.catalog.json").write_text(json.dumps(dict(items=items, paths=paths)))
+            return {row[0]: row[2] for row in catalogue("ai", folder)}
+
+    def test_catalog_sets_the_order(self):
+        rows = self.rows(True)
+        self.assertEqual(rows["01_Setup_Guides/Privacy_And_Data.html"], "Beginner")
+        self.assertEqual(rows["03_Templates/Cheat_Sheet.html"], "Reference")
+        self.assertNotIn("00_Start_Here/Learn.html", rows)
+
+    def test_older_catalog_keeps_its_order(self):
+        self.assertEqual(self.rows(False)["01_Setup_Guides/Privacy_And_Data.html"], "Intermediate")
+
+
 if __name__ == "__main__":
     unittest.main()

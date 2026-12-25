@@ -136,6 +136,25 @@ const places = (rows) =>
   '<div class="scroll"><table><thead><tr><th>Place</th><th>What you see</th></tr></thead><tbody>' +
   rows.map(([name, cell]) => "<tr><td>" + esc(name) + "</td><td>" + cell + "</td></tr>").join("") +
   "</tbody></table></div>";
+// Every lesson has a number: the chapter's place in the course, then its own. Quick Start is 0.
+// Python's lessons and projects bring their own numbers, and its two list pages have none.
+function numberOf(key, path, entries) {
+  if (key === "hub") return "";
+  if (key === "python") {
+    const m = path.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
+    if (m) return Number(m[1]) + "." + Number(m[2]);
+    const project = path.match(/^projects\/(\d+)-/);
+    if (project) return "6." + Number(project[1]);
+    if (group(key, path) !== "Reference") return "";
+  }
+  const name = group(key, path);
+  if (name === "Overview") return "";
+  const rows = entries.filter(([p]) => group(key, p) === name);
+  const course = [...new Set(entries.map(([p]) => group(key, p)))];
+  const place = key === "python" ? 7 : course.indexOf(name) - 1;
+  return place + "." + (rows.findIndex(([p]) => p === path) + 1);
+}
+const unnumbered = (t) => t.replace(/^\d+\.\d+\s+/, "");
 function chapter(key, path, entries, links, title) {
   const current = group(key, path);
   let out =
@@ -159,7 +178,7 @@ function chapter(key, path, entries, links, title) {
     }
     if (course) {
       out += '<li class="now"><b>' + esc(name) + "</b>";
-      if (rows.length === 1) {
+      if (rows.length === 1 && !numberOf(key, rows[0][0], entries)) {
         out += links + "</li>";
         continue;
       }
@@ -169,10 +188,10 @@ function chapter(key, path, entries, links, title) {
       out += '<ol class="chapters">';
     }
     for (const [p, t] of rows) {
-      const match = key === "python" && p.match(/^lessons\/(\d+)-[^/]+\/(\d+)-/);
-      const prefix = match ? '<span class="no">' + Number(match[1]) + "." + Number(match[2]) + "</span>" : "";
+      const no = numberOf(key, p, entries);
+      const prefix = no ? '<span class="no">' + no + "</span>" : "";
       const label = t === "Learn" ? "Learning paths" : p === path ? title : t;
-      const clean = match ? label.replace(/^\d+\.\d+\s+/, "") : label;
+      const clean = no ? unnumbered(label) : label;
       out += p === path
         ? '<li class="now">' + prefix + "<b>" + esc(clean) + "</b>" + links + "</li>"
         : "<li>" + prefix + link([p, clean]) + "</li>";
@@ -204,10 +223,9 @@ function fill(key, path, entries, pos) {
     path === "course.html"
       ? "GitHub practice simulator"
       : label(heading) || entries[pos][1];
-  const number =
-    key === "python" && path.startsWith("lessons/")
-      ? title.match(/^\d+\.\d+(?=\s)/)?.[0]
-      : null;
+  const number = path === "404.html" ? "" : numberOf(key, path, entries);
+  // The handbooks count their sections across pages, and other pages cite those numbers. Keep them.
+  const counted = number && !/^(handbooks\/|learn\/part-)/.test(path);
   const sections = [],
     used = new Set(reserved);
   let seq = 0;
@@ -798,7 +816,9 @@ function fill(key, path, entries, pos) {
   let intro = "";
   for (const b of blocks) {
     if (b.heading) {
-      const name = (b.step ? "Step " + b.step + ": " : "") + (headline(b.heading) || title);
+      const heading = headline(b.heading) || title;
+      // The page numbers its sections, so a number typed in front of a heading would be a second one.
+      const name = (b.step ? "Step " + b.step + ": " : "") + (counted ? heading.replace(/^\d+\.\s+(?=\S)/, "") : heading);
       const target = claim(b.slug) || claim("topic-" + ++seq);
       sections.push({ target, name, html: anchor(id(b.heading)) });
       continue;
@@ -854,7 +874,7 @@ function fill(key, path, entries, pos) {
           '</small><a href="' +
           esc(url(key, item[0])) +
           '">' +
-          esc(item[1]) +
+          esc((numberOf(key, item[0], entries) + " ").trimStart() + unnumbered(item[1])) +
           "</a></span>"
         : "<span></span>",
     )
@@ -869,13 +889,13 @@ function fill(key, path, entries, pos) {
     ? '<span class="no">' +
       number +
       "</span> " +
-      esc(title.slice(number.length).trim())
+      esc(unnumbered(title))
     : esc(title);
   const summary =
     path === "search/index.html"
       ? "Use Search this page to find a topic or a question in the index."
       : label(lead);
-  const source = number ? numbered : starter;
+  const source = counted ? numbered : starter;
   const active =
     key !== "hub"
       ? "guides"
