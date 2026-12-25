@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'5.3.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li class="now"><b>Examples</b><ol class="lessons"><li><a class="go" href="/markdown/examples/">Examples</a></li><li><a class="go" href="/markdown/start-here/exercises/">Practice exercises</a></li><li class="now"><b>AI project instructions</b><div id="links"><a href="#overview">Overview</a><a href="#finished-example">Finished example</a><a href="#blank-copy">Blank copy</a><a href="#a-common-mistake">A common mistake</a></div></li><li><a class="go" href="/markdown/examples/analysis-plan/">Analysis plan</a></li><li><a class="go" href="/markdown/examples/data-dictionary/">Data dictionary example</a></li><li><a class="go" href="/markdown/examples/interview-record/">Interview record</a></li><li><a class="go" href="/markdown/examples/project-readme/">Project README example</a></li><li><a class="go" href="/markdown/examples/reading-card/">Reading card</a></li><li><a class="go" href="/markdown/examples/research-log/">Research log example</a></li><li><a class="go" href="/markdown/start-here/practice/">Practice editor</a></li><li><a class="go" href="/markdown/templates/">Templates</a></li></ol></li><li><a class="go" href="/markdown/reference/">Reference</a></li></ol>
+<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li><a class="go" href="/markdown/learn/start/">Quick Start</a></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li class="now"><b>Examples</b><ol class="lessons"><li><span class="no">5.1</span><a class="go" href="/markdown/examples/">Examples</a></li><li><span class="no">5.2</span><a class="go" href="/markdown/start-here/exercises/">Practice exercises</a></li><li class="now"><span class="no">5.3</span><b>AI project instructions</b><div id="links"><a href="#overview">Overview</a><a href="#finished-example">Finished example</a><a href="#blank-copy">Blank copy</a><a href="#a-common-mistake">A common mistake</a></div></li><li><span class="no">5.4</span><a class="go" href="/markdown/examples/analysis-plan/">Analysis plan</a></li><li><span class="no">5.5</span><a class="go" href="/markdown/examples/data-dictionary/">Data dictionary example</a></li><li><span class="no">5.6</span><a class="go" href="/markdown/examples/interview-record/">Interview record</a></li><li><span class="no">5.7</span><a class="go" href="/markdown/examples/project-readme/">Project README example</a></li><li><span class="no">5.8</span><a class="go" href="/markdown/examples/reading-card/">Reading card</a></li><li><span class="no">5.9</span><a class="go" href="/markdown/examples/research-log/">Research log example</a></li><li><span class="no">5.10</span><a class="go" href="/markdown/start-here/practice/">Practice editor</a></li><li><span class="no">5.11</span><a class="go" href="/markdown/templates/">Templates</a></li></ol></li><li><a class="go" href="/markdown/reference/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Markdown / Examples</p>
-<h1>AI project instructions</h1>
+<h1><span class="no">5.3</span> AI project instructions</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -725,7 +729,7 @@ The new note. Then a list of every line you changed.
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/start-here/exercises/">Practice exercises</a></span><span><small>Next</small><a href="/markdown/examples/analysis-plan/">Analysis plan</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/start-here/exercises/">5.2 Practice exercises</a></span><span><small>Next</small><a href="/markdown/examples/analysis-plan/">5.4 Analysis plan</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'2.6.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><a class="go" href="/ai/01_Setup_Guides/">Setup Guides</a></li><li><a class="go" href="/ai/01_Setup_Guides/Choose_Your_Tools.html">Choose Your Tools</a></li><li><a class="go" href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></li><li><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></li><li class="now"><b>Work With Several Files</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#give-files-in-small-batches">Give files in small batches</a><a href="#ask-with-a-source-column">Ask with a source column</a><a href="#keep-a-change-summary">Keep a change summary</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><a class="go" href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></li><li><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li><a class="go" href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data Cleaning</a></li><li><a class="go" href="/ai/walkthroughs/qualitative.html">Interviews, text and surveys</a></li><li><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set Up a Coding Agent</a></li><li><a class="go" href="/ai/walkthroughs/choose-tools.html">Choose your tools</a></li><li><a class="go" href="/ai/walkthroughs/privacy.html">Privacy, IRB and data</a></li><li><a class="go" href="/ai/walkthroughs/chat-project.html">Set up a research project</a></li><li><a class="go" href="/ai/walkthroughs/sources.html">Sources and dates</a></li><li><a class="go" href="/ai/walkthroughs/literature-review.html">Literature review</a></li><li><a class="go" href="/ai/walkthroughs/writing.html">Writing, LaTeX and slides</a></li></ol></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
+<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/ai/01_Setup_Guides/">Setup Guides</a></li><li><span class="no">2.2</span><a class="go" href="/ai/01_Setup_Guides/Choose_Your_Tools.html">Choose Your Tools</a></li><li><span class="no">2.3</span><a class="go" href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></li><li><span class="no">2.4</span><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><span class="no">2.5</span><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></li><li class="now"><span class="no">2.6</span><b>Work With Several Files</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#give-files-in-small-batches">Give files in small batches</a><a href="#ask-with-a-source-column">Ask with a source column</a><a href="#keep-a-change-summary">Keep a change summary</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><span class="no">2.7</span><a class="go" href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></li><li><span class="no">2.8</span><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li><span class="no">2.9</span><a class="go" href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data Cleaning</a></li><li><span class="no">2.10</span><a class="go" href="/ai/walkthroughs/qualitative.html">Interviews, text and surveys</a></li><li><span class="no">2.11</span><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><span class="no">2.12</span><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set Up a Coding Agent</a></li><li><span class="no">2.13</span><a class="go" href="/ai/walkthroughs/choose-tools.html">Choose your tools</a></li><li><span class="no">2.14</span><a class="go" href="/ai/walkthroughs/privacy.html">Privacy, IRB and data</a></li><li><span class="no">2.15</span><a class="go" href="/ai/walkthroughs/chat-project.html">Set up a research project</a></li><li><span class="no">2.16</span><a class="go" href="/ai/walkthroughs/sources.html">Sources and dates</a></li><li><span class="no">2.17</span><a class="go" href="/ai/walkthroughs/literature-review.html">Literature review</a></li><li><span class="no">2.18</span><a class="go" href="/ai/walkthroughs/writing.html">Writing, LaTeX and slides</a></li></ol></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">AI / Intermediate</p>
-<h1>Work With Several Files</h1>
+<h1><span class="no">2.6</span> Work With Several Files</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
       
@@ -718,7 +722,7 @@ If the files disagree, show both rows. Do not choose between them.
       
       
     </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></span><span><small>Next</small><a href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">2.5 Set Up a Chat Project</a></span><span><small>Next</small><a href="/ai/walkthroughs/reading-papers.html">2.7 Read and understand a paper</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li><a class="go" href="/latex/first-document/">Quick Start</a></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><a class="go" href="/latex/learn/side-by-side-figures/">Two figures side by side</a></li><li><a class="go" href="/latex/learn/float-placement/">Where figures and tables go</a></li><li><a class="go" href="/latex/learn/align-equations/">Align equations</a></li><li><a class="go" href="/latex/learn/tables-from-software/">Tables from a data file</a></li><li><a class="go" href="/latex/learn/bibliography/">Manage a bibliography</a></li><li><a class="go" href="/latex/learn/split-files/">Split a paper into files</a></li><li><a class="go" href="/latex/learn/part-04/">Part 4. Equations in an Academic Paper</a></li><li><a class="go" href="/latex/learn/part-05/">Part 5. Small Commands and Layout Tricks You Will Use Constantly</a></li><li><a class="go" href="/latex/learn/part-06/">Part 6. Gap Check: More Small Commands Beginners Commonly Miss</a></li><li><a class="go" href="/latex/learn/part-07/">Part 7. Showing Code and Referencing Things in Your Paper</a></li><li><a class="go" href="/latex/learn/part-08/">Part 8. Tables: From First Table to Paper-Ready Table</a></li><li><a class="go" href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></li><li class="now"><b>Part 10. Cross-References, Footnotes, Links, and Citations</b><div id="links"><a href="#overview">Overview</a><a href="#labels-and-references">100. Labels and References</a><a href="#where-should-the-label-go">101. Where Should the label Go?</a><a href="#footnotes">102. Footnotes</a><a href="#urls-and-hyperlinks">103. URLs and Hyperlinks</a><a href="#citations-natbib-basics">104. Citations: natbib Basics</a><a href="#your-references-bib-file">105. Your references.bib File</a><a href="#citation-variants-you-may-need">106. Citation Variants You May Need</a></div></li></ol></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/cheatsheet/">Reference</a></li></ol>
+<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li><a class="go" href="/latex/first-document/">Quick Start</a></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/latex/learn/side-by-side-figures/">Two figures side by side</a></li><li><span class="no">2.2</span><a class="go" href="/latex/learn/float-placement/">Where figures and tables go</a></li><li><span class="no">2.3</span><a class="go" href="/latex/learn/align-equations/">Align equations</a></li><li><span class="no">2.4</span><a class="go" href="/latex/learn/tables-from-software/">Tables from a data file</a></li><li><span class="no">2.5</span><a class="go" href="/latex/learn/bibliography/">Manage a bibliography</a></li><li><span class="no">2.6</span><a class="go" href="/latex/learn/split-files/">Split a paper into files</a></li><li><span class="no">2.7</span><a class="go" href="/latex/learn/part-04/">Part 4. Equations in an Academic Paper</a></li><li><span class="no">2.8</span><a class="go" href="/latex/learn/part-05/">Part 5. Small Commands and Layout Tricks You Will Use Constantly</a></li><li><span class="no">2.9</span><a class="go" href="/latex/learn/part-06/">Part 6. Gap Check: More Small Commands Beginners Commonly Miss</a></li><li><span class="no">2.10</span><a class="go" href="/latex/learn/part-07/">Part 7. Showing Code and Referencing Things in Your Paper</a></li><li><span class="no">2.11</span><a class="go" href="/latex/learn/part-08/">Part 8. Tables: From First Table to Paper-Ready Table</a></li><li><span class="no">2.12</span><a class="go" href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></li><li class="now"><span class="no">2.13</span><b>Part 10. Cross-References, Footnotes, Links, and Citations</b><div id="links"><a href="#overview">Overview</a><a href="#labels-and-references">100. Labels and References</a><a href="#where-should-the-label-go">101. Where Should the label Go?</a><a href="#footnotes">102. Footnotes</a><a href="#urls-and-hyperlinks">103. URLs and Hyperlinks</a><a href="#citations-natbib-basics">104. Citations: natbib Basics</a><a href="#your-references-bib-file">105. Your references.bib File</a><a href="#citation-variants-you-may-need">106. Citation Variants You May Need</a></div></li></ol></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/cheatsheet/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">LaTeX / Intermediate</p>
-<h1>Part 10. Cross-References, Footnotes, Links, and Citations</h1>
+<h1><span class="no">2.13</span> Part 10. Cross-References, Footnotes, Links, and Citations</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -818,7 +822,7 @@ A related literature studies this question \citep{sample2020}.
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/learn/part-09/">Part 9. Figures and Graphics</a></span><span><small>Next</small><a href="/latex/go-deeper/">Go Deeper</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/learn/part-09/">2.12 Part 9. Figures and Graphics</a></span><span><small>Next</small><a href="/latex/go-deeper/">3.1 Go Deeper</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

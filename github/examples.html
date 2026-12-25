@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'4.1.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/course.html">Quick Start</a></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Advanced</a></li><li class="now"><b>Examples</b><ol class="lessons"><li class="now"><b>Start from a small example</b><div id="links"><a href="#overview">Overview</a><a href="#own-paper">Start your own paper project</a><a href="#one-file-edit">A coauthor changes exactly one file</a><a href="#ai-overreach">An AI changes more than you asked</a><a href="#undo-shared-wording">Take back wording you already shared</a><a href="#topic-15">A reviewed change you can inspect</a></div></li><li><a class="go" href="/github/lessons/practice.html">Practise everything</a></li></ol></li><li><a class="go" href="/github/help.html">Reference</a></li></ol>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/course.html">Quick Start</a></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Advanced</a></li><li class="now"><b>Examples</b><ol class="lessons"><li class="now"><span class="no">4.1</span><b>Start from a small example</b><div id="links"><a href="#overview">Overview</a><a href="#own-paper">Start your own paper project</a><a href="#one-file-edit">A coauthor changes exactly one file</a><a href="#ai-overreach">An AI changes more than you asked</a><a href="#undo-shared-wording">Take back wording you already shared</a><a href="#topic-15">A reviewed change you can inspect</a></div></li><li><span class="no">4.2</span><a class="go" href="/github/lessons/practice.html">Practise everything</a></li></ol></li><li><a class="go" href="/github/help.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Examples</p>
-<h1>Start from a small example</h1>
+<h1><span class="no">4.1</span> Start from a small example</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -716,7 +720,7 @@ Higher training hours are associated with higher wages in this sample.</pre></di
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span></span><span><small>Next</small><a href="/github/lessons/practice.html">Practise everything</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span></span><span><small>Next</small><a href="/github/lessons/practice.html">4.2 Practise everything</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

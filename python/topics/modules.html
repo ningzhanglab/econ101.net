@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -671,7 +675,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="write-module"><h2>Write the file</h2>
 
 <p>Normally you type this file in an editor. This cell writes it for you so the example runs anywhere.</p>
-<span id="a37eb8e2"></span>
+<span id="b3b289a7"></span>
 
 
 <span id="cb1"></span>
@@ -696,7 +700,7 @@ Path(&quot;scratch/course_tools.py&quot;).write_text(
 <section id="import-module"><h2>Import it</h2>
 
 <p>Python looks for modules beside your script and in a list of folders. Add the folder, then import. <em>These are made-up numbers.</em></p>
-<span id="9014d3fd"></span>
+<span id="771f03dd"></span>
 
 
 <span id="cb3"></span>

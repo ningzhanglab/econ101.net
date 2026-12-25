@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -671,7 +675,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="count-years"><h2>Count the years</h2>
 
 <p>How many years does a made-up balance of 100 need to reach 150 at 10% a year?</p>
-<span id="69be949f"></span>
+<span id="7fea6374"></span>
 
 
 <span id="cb1"></span>
@@ -695,7 +699,7 @@ print(years, round(balance, 2))</pre></div>
 <section id="limit"><h2>Protect against an endless loop</h2>
 
 <p>If the growth rate were zero, the condition would never change. A limit makes the failure visible. To stop a running cell in Colab, press its stop button.</p>
-<span id="cf3c308c"></span>
+<span id="a684492b"></span>
 
 
 <span id="cb3"></span>

@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'7.9.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li class="now"><b>R → Python</b><div id="links"><a href="#overview">Overview</a><a href="#translate-intentions">Translate intentions</a><a href="#a-complete-python-sequence">A complete Python sequence</a><a href="#similar-looking-operations-that-need-care">Similar-looking operations that need care</a></div></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">7.1</span><a class="go" href="/python/reference/">Reference</a></li><li><span class="no">7.2</span><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><span class="no">7.3</span><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><span class="no">7.4</span><a class="go" href="/python/topics/">Topics</a></li><li><span class="no">7.5</span><a class="go" href="/python/about.html">About this course</a></li><li><span class="no">7.6</span><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><span class="no">7.7</span><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li><span class="no">7.8</span><a class="go" href="/python/reference/python-basics.html">Python syntax reference</a></li><li class="now"><span class="no">7.9</span><b>R → Python</b><div id="links"><a href="#overview">Overview</a><a href="#translate-intentions">Translate intentions</a><a href="#a-complete-python-sequence">A complete Python sequence</a><a href="#similar-looking-operations-that-need-care">Similar-looking operations that need care</a></div></li><li><span class="no">7.10</span><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Python / Reference</p>
-<h1>R → Python</h1>
+<h1><span class="no">7.9</span> R → Python</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -737,7 +741,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="a-complete-python-sequence"><h2>A complete Python sequence</h2>
 
 <p>Load the historical country data and inspect its schema. pandas usually uses brackets for named fields rather than R’s dollar-field notation.</p>
-<span id="2a3fc45b"></span>
+<span id="c3c95aee"></span>
 
 
 <span id="cb1"></span>
@@ -761,7 +765,7 @@ print(d.head(2))</pre></div>
 
 <p>A DataFrame has both named columns and a row index. The index may be labels rather than observation numbers. For the first row by position use <code>.iloc[0]</code>; Python positions begin at zero.</p>
 <p>Create an explicit 2007 copy and log the positive income field. Count the retained sample rather than relying on the formula to silently remove observations.</p>
-<span id="5bf29d65"></span>
+<span id="86247511"></span>
 
 
 <span id="cb3"></span>
@@ -787,7 +791,7 @@ Oceania       2  80.72</pre></div>
 
 <p>All 142 countries remain. Each regional mean uses the number in its own count column. R formula aggregation and pandas grouping can treat missing fields and grouping values differently in other data; define the intended denominator explicitly rather than assuming these commands always select identical rows.</p>
 <p>Join a known unique lookup with a stated left-join contract. Do not rely on output row order as the meaning of an observation.</p>
-<span id="65e86fff"></span>
+<span id="8932e69d"></span>
 
 
 <span id="cb5"></span>
@@ -809,7 +813,7 @@ Name: count, dtype: int64</pre></div>
 
 <p>The selected table and lookup each have one row per country. <code>one_to_one</code> would be inappropriate for a repeated country panel; that join would use <code>many_to_one</code>. Check keys and matches after each sample restriction.</p>
 <p>Fit simple and region-adjusted OLS, choosing HC1 t-based approximate inference explicitly.</p>
-<span id="a377edfd"></span>
+<span id="a215aef4"></span>
 
 
 <span id="cb7"></span>
@@ -850,7 +854,7 @@ log_gdp_pc              7.203            4.631</pre></div>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/python-basics.html">Python syntax reference</a></span><span><small>Next</small><a href="/python/reference/stata-python.html">Stata → Python</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/python-basics.html">7.8 Python syntax reference</a></span><span><small>Next</small><a href="/python/reference/stata-python.html">7.10 Stata → Python</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -972,7 +976,7 @@ except FileNotFoundError as error:
 
 
 
-<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp5uy_fmr4/absent-folder/chart.png'</pre></div>
+<div class="code"><div class="codebar"><span>Python</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpnibvhcbg/absent-folder/chart.png'</pre></div>
 
 
 

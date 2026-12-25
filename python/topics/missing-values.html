@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -672,7 +676,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="do-this"><h2>Do this</h2>
 
 <p>This first calculation treats every value as a real wage.</p>
-<span id="59de1ec8"></span>
+<span id="ae4c927e"></span>
 
 
 <span id="cb1"></span>
@@ -690,7 +694,7 @@ print(people[&quot;wage&quot;].mean())</pre></div>
 
 <p><strong>You should see</strong> <code>-19.0</code>. The code ran without an error, and the answer is still wrong: (18 − 99 + 24) / 3 = −19.</p>
 <p>Now leave the code <code>-99</code> out of the calculation and count who is left.</p>
-<span id="c2761c4d"></span>
+<span id="7ce23113"></span>
 
 
 <span id="cb3"></span>
@@ -779,7 +783,7 @@ Reference result and reason
 </tbody>
 </table></div>
 <p>A blank field read with <code>read_csv</code> normally becomes <code>NaN</code>. Here the special code is invisible to <code>isna()</code>.</p>
-<span id="ed0af523"></span>
+<span id="a2379591"></span>
 
 
 <span id="cb5"></span>
@@ -796,7 +800,7 @@ Reference result and reason
 <div id="mark-as-missing">
 <h3>Keep everyone in the table</h3>
 <p>To keep every person and still calculate correctly, write a cleaned column that marks the code as missing. <code>mask</code> replaces the values where the condition is true.</p>
-<span id="e2da3d1b"></span>
+<span id="8ecc5be0"></span>
 
 
 <span id="cb7"></span>
@@ -822,7 +826,7 @@ print(len(people), people[&quot;wage_clean&quot;].count(), people[&quot;wage_cle
 <p>My pandas table has columns <code>id</code> and <code>wage</code>. The codebook says <code>-99</code> means “not reported”. Add a column <code>wage_clean</code> that treats <code>-99</code> as missing. Do not delete rows, do not change <code>wage</code> and do not fill in values. Show the code, then the number of rows, the number of reported wages and the mean.</p>
 </blockquote>
 <p>A plausible wrong answer is <code>people[&quot;wage&quot;].fillna(0).mean()</code>. It runs, but <code>fillna</code> only fills values that pandas already treats as missing, so <code>-99</code> stays.</p>
-<span id="6144fa95"></span>
+<span id="e60d7864"></span>
 
 
 <span id="cb9"></span>

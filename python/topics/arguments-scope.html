@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -671,7 +675,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="local-name"><h2>A local name</h2>
 
 <p><code>rate</code> is created inside <code>add_rate</code>, so it does not exist outside. <em>These are made-up numbers.</em></p>
-<span id="0f0c085e"></span>
+<span id="8389e785"></span>
 
 
 <span id="cb1"></span>
@@ -699,7 +703,7 @@ NameError: name 'rate' is not defined</pre></div>
 <section id="default-arguments"><h2>Default and keyword arguments</h2>
 
 <p>A <strong>default</strong> is used when the caller leaves an argument out. Naming an argument in the call makes its meaning visible.</p>
-<span id="4cf4fe94"></span>
+<span id="52624c3b"></span>
 
 
 <span id="cb3"></span>
@@ -723,7 +727,7 @@ print(round(add_rate(100, rate=0.25), 2))</pre></div>
 <section id="mutable-default"><h2>A common surprise</h2>
 
 <p>A list used as a default is created once and reused by later calls.</p>
-<span id="83006766"></span>
+<span id="349d033b"></span>
 
 
 <span id="cb5"></span>
@@ -744,7 +748,7 @@ print(remember(2))</pre></div>
 
 
 <p>Use <code>None</code> as the default and create the list inside the function.</p>
-<span id="ded5ea3f"></span>
+<span id="4eb5bea0"></span>
 
 
 <span id="cb7"></span>

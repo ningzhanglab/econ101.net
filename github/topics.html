@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'5.2.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/course.html">Quick Start</a></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Advanced</a></li><li><a class="go" href="/github/examples.html">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/github/help.html">Quick answers</a></li><li class="now"><b>Topics</b><div id="links"><a href="#overview">Overview</a><a href="#places">Places</a><a href="#recording">Recording</a><a href="#sharing">Sharing</a><a href="#proposing">Proposing</a><a href="#recovering">Recovering</a><a href="#protecting">Protecting</a></div></li><li><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library</a></li></ol></li></ol>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/course.html">Quick Start</a></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Advanced</a></li><li><a class="go" href="/github/examples.html">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">5.1</span><a class="go" href="/github/help.html">Quick answers</a></li><li class="now"><span class="no">5.2</span><b>Topics</b><div id="links"><a href="#overview">Overview</a><a href="#places">Places</a><a href="#recording">Recording</a><a href="#sharing">Sharing</a><a href="#proposing">Proposing</a><a href="#recovering">Recovering</a><a href="#protecting">Protecting</a></div></li><li><span class="no">5.3</span><a class="go" href="/github/lessons/ai-prompts.html">AI prompt library</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Reference</p>
-<h1>Topics</h1>
+<h1><span class="no">5.2</span> Topics</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -724,7 +728,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/help.html">Quick answers</a></span><span><small>Next</small><a href="/github/lessons/ai-prompts.html">AI prompt library</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/help.html">5.1 Quick answers</a></span><span><small>Next</small><a href="/github/lessons/ai-prompts.html">5.3 AI prompt library</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

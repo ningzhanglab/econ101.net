@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'1.9.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li class="now"><b>Beginner</b><ol class="lessons"><li><a class="go" href="/ai/00_Start_Here/Learn.html">Learning paths</a></li><li><a class="go" href="/ai/00_Start_Here/First_Conversation.html">What can I ask before I have data?</a></li><li><a class="go" href="/ai/00_Start_Here/What_An_AI_RA_Can_Do.html">What an AI RA Can and Can't Do</a></li><li><a class="go" href="/ai/00_Start_Here/Ground_Rules.html">Ground Rules</a></li><li><a class="go" href="/ai/00_Start_Here/Check_One_Answer.html">Which number belongs in Mia’s note?</a></li><li><a class="go" href="/ai/00_Start_Here/Limit_What_Changes.html">Only change what I asked</a></li><li><a class="go" href="/ai/00_Start_Here/Try_A_New_Passage.html">Try a new passage on your own</a></li><li><a class="go" href="/ai/walkthroughs/start.html">How to use this site</a></li><li class="now"><b>Your first hour</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-start">Before you start</a><a href="#part-1-set-up-15-minutes">Part 1: Set up (15 minutes)</a><a href="#part-2-ask-5-minutes">Part 2: Ask (5 minutes)</a><a href="#part-3-check-30-minutes">Part 3: Check (30 minutes)</a><a href="#part-4-improve-10-minutes">Part 4: Improve (10 minutes)</a><a href="#what-you-just-learned">What you just learned</a></div></li><li><a class="go" href="/ai/walkthroughs/asking-well.html">How to ask well</a></li><li><a class="go" href="/ai/walkthroughs/checking.html">Check AI output</a></li><li><a class="go" href="/ai/walkthroughs/ground-rules.html">Three ground rules</a></li><li><a class="go" href="/ai/walkthroughs/mistakes.html">What not to do</a></li></ol></li><li><a class="go" href="/ai/01_Setup_Guides/">Intermediate</a></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
+<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li class="now"><b>Beginner</b><ol class="lessons"><li><span class="no">1.1</span><a class="go" href="/ai/00_Start_Here/Learn.html">Learning paths</a></li><li><span class="no">1.2</span><a class="go" href="/ai/00_Start_Here/First_Conversation.html">What can I ask before I have data?</a></li><li><span class="no">1.3</span><a class="go" href="/ai/00_Start_Here/What_An_AI_RA_Can_Do.html">What an AI RA Can and Can't Do</a></li><li><span class="no">1.4</span><a class="go" href="/ai/00_Start_Here/Ground_Rules.html">Ground Rules</a></li><li><span class="no">1.5</span><a class="go" href="/ai/00_Start_Here/Check_One_Answer.html">Which number belongs in Mia’s note?</a></li><li><span class="no">1.6</span><a class="go" href="/ai/00_Start_Here/Limit_What_Changes.html">Only change what I asked</a></li><li><span class="no">1.7</span><a class="go" href="/ai/00_Start_Here/Try_A_New_Passage.html">Try a new passage on your own</a></li><li><span class="no">1.8</span><a class="go" href="/ai/walkthroughs/start.html">How to use this site</a></li><li class="now"><span class="no">1.9</span><b>Your first hour</b><div id="links"><a href="#overview">Overview</a><a href="#before-you-start">Before you start</a><a href="#part-1-set-up-15-minutes">Part 1: Set up (15 minutes)</a><a href="#part-2-ask-5-minutes">Part 2: Ask (5 minutes)</a><a href="#part-3-check-30-minutes">Part 3: Check (30 minutes)</a><a href="#part-4-improve-10-minutes">Part 4: Improve (10 minutes)</a><a href="#what-you-just-learned">What you just learned</a></div></li><li><span class="no">1.10</span><a class="go" href="/ai/walkthroughs/asking-well.html">How to ask well</a></li><li><span class="no">1.11</span><a class="go" href="/ai/walkthroughs/checking.html">Check AI output</a></li><li><span class="no">1.12</span><a class="go" href="/ai/walkthroughs/ground-rules.html">Three ground rules</a></li><li><span class="no">1.13</span><a class="go" href="/ai/walkthroughs/mistakes.html">What not to do</a></li></ol></li><li><a class="go" href="/ai/01_Setup_Guides/">Intermediate</a></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">AI / Beginner</p>
-<h1>Your first hour</h1>
+<h1><span class="no">1.9</span> Your first hour</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
       
@@ -824,7 +828,7 @@ you read your number?
       
       
     </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/walkthroughs/start.html">How to use this site</a></span><span><small>Next</small><a href="/ai/walkthroughs/asking-well.html">How to ask well</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/walkthroughs/start.html">1.8 How to use this site</a></span><span><small>Next</small><a href="/ai/walkthroughs/asking-well.html">1.10 How to ask well</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

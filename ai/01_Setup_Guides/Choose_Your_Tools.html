@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'2.2.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><a class="go" href="/ai/01_Setup_Guides/">Setup Guides</a></li><li class="now"><b>Choose Your Tools</b><div id="links"><a href="#overview">Overview</a><a href="#the-four-kinds-of-tool">The four kinds of tool</a><a href="#1-chat-assistant-with-projects">1. Chat assistant with projects</a><a href="#2-source-grounded-notebook">2. Source-grounded notebook</a><a href="#3-scholarly-search">3. Scholarly search</a><a href="#4-coding-agent">4. Coding agent</a><a href="#a-sensible-starting-kit">A sensible starting kit</a><a href="#specialized-research-apps">Specialized research apps</a></div></li><li><a class="go" href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></li><li><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></li><li><a class="go" href="/ai/02_RA_Workflows/06_Multiple_Files.html">Work With Several Files</a></li><li><a class="go" href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></li><li><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li><a class="go" href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data Cleaning</a></li><li><a class="go" href="/ai/walkthroughs/qualitative.html">Interviews, text and surveys</a></li><li><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set Up a Coding Agent</a></li><li><a class="go" href="/ai/walkthroughs/choose-tools.html">Choose your tools</a></li><li><a class="go" href="/ai/walkthroughs/privacy.html">Privacy, IRB and data</a></li><li><a class="go" href="/ai/walkthroughs/chat-project.html">Set up a research project</a></li><li><a class="go" href="/ai/walkthroughs/sources.html">Sources and dates</a></li><li><a class="go" href="/ai/walkthroughs/literature-review.html">Literature review</a></li><li><a class="go" href="/ai/walkthroughs/writing.html">Writing, LaTeX and slides</a></li></ol></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
+<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/ai/01_Setup_Guides/">Setup Guides</a></li><li class="now"><span class="no">2.2</span><b>Choose Your Tools</b><div id="links"><a href="#overview">Overview</a><a href="#the-four-kinds-of-tool">The four kinds of tool</a><a href="#1-chat-assistant-with-projects">Chat assistant with projects</a><a href="#2-source-grounded-notebook">Source-grounded notebook</a><a href="#3-scholarly-search">Scholarly search</a><a href="#4-coding-agent">Coding agent</a><a href="#a-sensible-starting-kit">A sensible starting kit</a><a href="#specialized-research-apps">Specialized research apps</a></div></li><li><span class="no">2.3</span><a class="go" href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></li><li><span class="no">2.4</span><a class="go" href="/ai/02_RA_Workflows/">Go Deeper</a></li><li><span class="no">2.5</span><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Chat_Project.html">Set Up a Chat Project</a></li><li><span class="no">2.6</span><a class="go" href="/ai/02_RA_Workflows/06_Multiple_Files.html">Work With Several Files</a></li><li><span class="no">2.7</span><a class="go" href="/ai/walkthroughs/reading-papers.html">Read and understand a paper</a></li><li><span class="no">2.8</span><a class="go" href="/ai/02_RA_Workflows/01_Literature_Review.html">Literature Review</a></li><li><span class="no">2.9</span><a class="go" href="/ai/02_RA_Workflows/02_Data_Cleaning.html">Data Cleaning</a></li><li><span class="no">2.10</span><a class="go" href="/ai/walkthroughs/qualitative.html">Interviews, text and surveys</a></li><li><span class="no">2.11</span><a class="go" href="/ai/02_RA_Workflows/05_Writing_And_LaTeX.html">Writing and LaTeX</a></li><li><span class="no">2.12</span><a class="go" href="/ai/01_Setup_Guides/Set_Up_A_Coding_Agent.html">Set Up a Coding Agent</a></li><li><span class="no">2.13</span><a class="go" href="/ai/walkthroughs/choose-tools.html">Choose your tools</a></li><li><span class="no">2.14</span><a class="go" href="/ai/walkthroughs/privacy.html">Privacy, IRB and data</a></li><li><span class="no">2.15</span><a class="go" href="/ai/walkthroughs/chat-project.html">Set up a research project</a></li><li><span class="no">2.16</span><a class="go" href="/ai/walkthroughs/sources.html">Sources and dates</a></li><li><span class="no">2.17</span><a class="go" href="/ai/walkthroughs/literature-review.html">Literature review</a></li><li><span class="no">2.18</span><a class="go" href="/ai/walkthroughs/writing.html">Writing, LaTeX and slides</a></li></ol></li><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">Advanced</a></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">AI / Intermediate</p>
-<h1>Choose Your Tools</h1>
+<h1><span class="no">2.2</span> Choose Your Tools</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
       
@@ -695,7 +699,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </table></div>
 
 </section>
-<section id="1-chat-assistant-with-projects"><h2>1. Chat assistant with projects</h2>
+<section id="1-chat-assistant-with-projects"><h2>Chat assistant with projects</h2>
 <p>Pick <strong>one</strong> to start. All three below can hold standing instructions and files for a group of chats.</p>
 
 <div class="scroll"><table>
@@ -729,11 +733,11 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <p><strong>If an old tutorial says &quot;make a custom GPT&quot; or &quot;make a Gem&quot;:</strong> use a project or skill instead. OpenAI retired custom GPTs for standard accounts on December 11, 2026; some Enterprise and FedRAMP workspaces with an exception keep them until February 28, 2027 (<a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">OpenAI's FAQ</a>). Google removed Gems from personal accounts on December 17, 2026; Workspace business accounts move in March 2027 and education accounts in June 2027 (<a href="https://support.google.com/gemini/answer/18560919">Google's page</a>).</p>
 <p><strong>How to choose:</strong> use the one your university licenses, if any (it often has better data protections; see <a href="Privacy_And_Data.html">Privacy and data</a>). Otherwise use the one you already like. The habits in this guide work the same in all of them.</p>
 </section>
-<section id="2-source-grounded-notebook"><h2>2. Source-grounded notebook</h2>
+<section id="2-source-grounded-notebook"><h2>Source-grounded notebook</h2>
 <p><a href="https://support.google.com/notebooklm/answer/16179559">Gemini Notebook</a> (Google; called NotebookLM until it was <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">renamed on 16 July 2026</a>) answers from the sources you add to a notebook and cites the passages it used. It is a good fit for &quot;read these 15 papers and tell me how each defines the treatment&quot; or &quot;answer from this codebook only&quot;.</p>
 <p>You can get much of the same effect in a chat project by uploading the files and instructing it to answer only from them, with page numbers.</p>
 </section>
-<section id="3-scholarly-search"><h2>3. Scholarly search</h2>
+<section id="3-scholarly-search"><h2>Scholarly search</h2>
 <p>Use a real database to <strong>find</strong> papers. Use the AI to <strong>sort, summarize and compare</strong> what you found.</p>
 
 <div class="scroll"><table>
@@ -771,7 +775,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <p>Some chat assistants also offer a web search or &quot;<a href="../00_Start_Here/Glossary.html#deep-research">deep research</a>&quot; mode that writes a cited report. Treat it as a starting list: open and check every citation.</p>
 <p>Economics and social science also use <a href="https://www.ssrn.com/">SSRN</a> for working papers, and your library's field indexes (for example EconLit, Sociological Abstracts or PsycINFO).</p>
 </section>
-<section id="4-coding-agent"><h2>4. Coding agent</h2>
+<section id="4-coding-agent"><h2>Coding agent</h2>
 <p>A coding agent works inside a project folder: it reads your files, edits code, runs it and reports back. Common ones (late 2026):</p>
 
 <div class="scroll"><table>
@@ -839,7 +843,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
       
       
     </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/01_Setup_Guides/">Setup Guides</a></span><span><small>Next</small><a href="/ai/01_Setup_Guides/Privacy_And_Data.html">Privacy and Data</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/01_Setup_Guides/">2.1 Setup Guides</a></span><span><small>Next</small><a href="/ai/01_Setup_Guides/Privacy_And_Data.html">2.3 Privacy and Data</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

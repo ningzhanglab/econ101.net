@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -667,7 +671,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 <p>Six fictional households report monthly rent and whether they live in a city. One rent is not reported and is coded <code>-1</code>. <strong>Report the mean rent for city and non-city households, with the number of households behind each mean.</strong></p>
 <p>Run this cell to create the file. In Colab it appears in the Files panel.</p>
-<span id="49eeb83a"></span>
+<span id="6ce1bec2"></span>
 
 
 <span id="cb1"></span>
@@ -707,7 +711,7 @@ Hint 2: the code
 <summary>
 Show the reference code and reason
 </summary>
-<span id="17255bbc"></span>
+<span id="7a0e608d"></span>
 
 
 <span id="cb3"></span>
@@ -756,7 +760,7 @@ table</pre></div>
 
 
 <p>City households: 3 in the table, 2 reported, mean 1000. Others: 3, 3, mean 650. <code>size</code> counts rows and <code>count</code> counts reported values. Without the recode the city mean would be 666.33, an answer that looks reasonable and is wrong.</p>
-<span id="4ccad289"></span>
+<span id="ccf984e9"></span>
 
 
 <span id="cb4"></span>

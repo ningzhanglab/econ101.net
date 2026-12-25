@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'7.8.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><a class="go" href="/python/reference/">Reference</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><a class="go" href="/python/topics/">Topics</a></li><li><a class="go" href="/python/about.html">About this course</a></li><li><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li class="now"><b>Python syntax reference</b><div id="links"><a href="#overview">Overview</a><a href="#assignment">Assignment and types</a><a href="#if">if</a><a href="#for">for</a><a href="#def">def</a><a href="#collections">Lists and dictionaries</a><a href="#import">import</a><a href="#paths">Paths</a><a href="#errors">Errors</a></div></li><li><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-values-variables.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-data/01-loading-data.html">Intermediate</a></li><li><a class="go" href="/python/lessons/04-regression/01-descriptive-statistics.html">Advanced</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li class="now"><b>Reference</b><ol class="lessons"><li><span class="no">7.1</span><a class="go" href="/python/reference/">Reference</a></li><li><span class="no">7.2</span><a class="go" href="/python/reference/cheat-sheet.html">Python cheat sheet</a></li><li><span class="no">7.3</span><a class="go" href="/python/reference/errors.html">Common errors and fixes</a></li><li><span class="no">7.4</span><a class="go" href="/python/topics/">Topics</a></li><li><span class="no">7.5</span><a class="go" href="/python/about.html">About this course</a></li><li><span class="no">7.6</span><a class="go" href="/python/reference/glossary.html">Glossary</a></li><li><span class="no">7.7</span><a class="go" href="/python/reference/pandas.html">pandas quick reference</a></li><li class="now"><span class="no">7.8</span><b>Python syntax reference</b><div id="links"><a href="#overview">Overview</a><a href="#assignment">Assignment and types</a><a href="#if">if</a><a href="#for">for</a><a href="#def">def</a><a href="#collections">Lists and dictionaries</a><a href="#import">import</a><a href="#paths">Paths</a><a href="#errors">Errors</a></div></li><li><span class="no">7.9</span><a class="go" href="/python/reference/r-python.html">R → Python</a></li><li><span class="no">7.10</span><a class="go" href="/python/reference/stata-python.html">Stata → Python</a></li></ol></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Python / Reference</p>
-<h1>Python syntax reference</h1>
+<h1><span class="no">7.8</span> Python syntax reference</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
 
@@ -666,7 +670,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="assignment"><h2>Assignment and types</h2>
 
 <p><code>name = expression</code>. A name starts with a letter or underscore and is case-sensitive.</p>
-<span id="27714b81"></span>
+<span id="43df6db1"></span>
 
 
 <span id="cb1"></span>
@@ -687,7 +691,7 @@ print(type(count).__name__, type(share).__name__, type(label).__name__, type(fla
 <section id="if"><h2>if</h2>
 
 <p><code>if condition:</code>, then optional <code>elif condition:</code> blocks and one optional <code>else:</code>. Only the first true branch runs.</p>
-<span id="e1a788c7"></span>
+<span id="0cad4cdd"></span>
 
 
 <span id="cb3"></span>
@@ -713,7 +717,7 @@ else:
 <section id="for"><h2>for</h2>
 
 <p><code>for name in collection:</code> with an indented body. <code>range(3)</code> gives 0, 1, 2. <code>enumerate</code> also gives positions.</p>
-<span id="dec57cf8"></span>
+<span id="aa14ae35"></span>
 
 
 <span id="cb5"></span>
@@ -735,7 +739,7 @@ else:
 <section id="def"><h2>def</h2>
 
 <p><code>def name(required, optional=default):</code> then a body; <code>return</code> is optional, and without it the function returns <code>None</code>.</p>
-<span id="b346ec2a"></span>
+<span id="3e51b9f6"></span>
 
 
 <span id="cb7"></span>
@@ -757,7 +761,7 @@ print(rate(1, 4), rate(1, 4, scale=1))</pre></div>
 </section>
 <section id="collections"><h2>Lists and dictionaries</h2>
 
-<span id="38ddca9d"></span>
+<span id="059cb66d"></span>
 
 
 <span id="cb9"></span>
@@ -782,7 +786,7 @@ Northland not recorded</pre></div>
 <section id="import"><h2>import</h2>
 
 <p><code>import module</code>, <code>import module as alias</code>, <code>from module import name</code>.</p>
-<span id="8509db75"></span>
+<span id="546c898f"></span>
 
 
 <span id="cb11"></span>
@@ -814,7 +818,7 @@ print(math.sqrt(9), Path(&quot;data&quot;) / &quot;file.csv&quot;)</pre></div>
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/pandas.html">pandas quick reference</a></span><span><small>Next</small><a href="/python/reference/r-python.html">R → Python</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/reference/pandas.html">7.7 pandas quick reference</a></span><span><small>Next</small><a href="/python/reference/r-python.html">7.9 R → Python</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

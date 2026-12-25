@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'3.5.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li><a class="go" href="/ai/01_Setup_Guides/">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">What AI can and can't do</a></li><li><a class="go" href="/ai/02_RA_Workflows/07_Conflicting_Sources.html">Two Passages Disagree</a></li><li><a class="go" href="/ai/02_RA_Workflows/08_Screening_And_Batch_Checks.html">Screen Many Items and Check a Sample</a></li><li><a class="go" href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></li><li class="now"><b>Coding in Stata, R and Python</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#five-prompts-that-cover-most-needs">Five prompts that cover most needs</a><a href="#know-the-modern-methods-and-let-the-ai-explain-them">Know the modern methods, and let the AI explain them</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><a class="go" href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">Recover a Task That Drifted</a></li><li><a class="go" href="/ai/walkthroughs/research-ideas.html">Ideas and identification</a></li><li><a class="go" href="/ai/walkthroughs/teaching.html">Teaching and TA work</a></li><li><a class="go" href="/ai/walkthroughs/disclosure.html">Disclosure and ethics</a></li><li><a class="go" href="/ai/walkthroughs/coding-agent.html">Coding agents (optional)</a></li><li><a class="go" href="/ai/walkthroughs/data-and-code.html">Data and code, for non-coders</a></li><li><a class="go" href="/ai/walkthroughs/replication.html">Replicate a published table</a></li></ol></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
+<p class="tool">AI</p><p class="toolq">How can I check an AI response?</p><ol class="chapters plain"><li><a class="go" href="/ai/">Overview</a></li><li><a class="go" href="/ai/00_Start_Here/">Quick Start</a></li><li><a class="go" href="/ai/00_Start_Here/Learn.html">Beginner</a></li><li><a class="go" href="/ai/01_Setup_Guides/">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/ai/walkthroughs/what-ai-can-do.html">What AI can and can't do</a></li><li><span class="no">3.2</span><a class="go" href="/ai/02_RA_Workflows/07_Conflicting_Sources.html">Two Passages Disagree</a></li><li><span class="no">3.3</span><a class="go" href="/ai/02_RA_Workflows/08_Screening_And_Batch_Checks.html">Screen Many Items and Check a Sample</a></li><li><span class="no">3.4</span><a class="go" href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></li><li class="now"><span class="no">3.5</span><b>Coding in Stata, R and Python</b><div id="links"><a href="#overview">Overview</a><a href="#hand-over-keep">Hand over / keep</a><a href="#five-prompts-that-cover-most-needs">Five prompts that cover most needs</a><a href="#know-the-modern-methods-and-let-the-ai-explain-them">Know the modern methods, and let the AI explain them</a><a href="#check">Check</a><a href="#watch-out">Watch out</a></div></li><li><span class="no">3.6</span><a class="go" href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">Recover a Task That Drifted</a></li><li><span class="no">3.7</span><a class="go" href="/ai/walkthroughs/research-ideas.html">Ideas and identification</a></li><li><span class="no">3.8</span><a class="go" href="/ai/walkthroughs/teaching.html">Teaching and TA work</a></li><li><span class="no">3.9</span><a class="go" href="/ai/walkthroughs/disclosure.html">Disclosure and ethics</a></li><li><span class="no">3.10</span><a class="go" href="/ai/walkthroughs/coding-agent.html">Coding agents (optional)</a></li><li><span class="no">3.11</span><a class="go" href="/ai/walkthroughs/data-and-code.html">Data and code, for non-coders</a></li><li><span class="no">3.12</span><a class="go" href="/ai/walkthroughs/replication.html">Replicate a published table</a></li></ol></li><li><a class="go" href="/ai/03_Templates/Examples.html">Examples</a></li><li><a class="go" href="/ai/03_Templates/Reference.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">AI / Advanced</p>
-<h1>Coding in Stata, R and Python</h1>
+<h1><span class="no">3.5</span> Coding in Stata, R and Python</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
       
@@ -749,7 +753,7 @@ run my estimation code on it, and check it recovers roughly -0.05.
       
       
     </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/02_RA_Workflows/03_Replication.html">Replication</a></span><span><small>Next</small><a href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">Recover a Task That Drifted</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/ai/02_RA_Workflows/03_Replication.html">3.4 Replication</a></span><span><small>Next</small><a href="/ai/02_RA_Workflows/09_Recovering_A_Task.html">3.6 Recover a Task That Drifted</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

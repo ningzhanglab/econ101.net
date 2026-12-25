@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'0.1.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li class="now"><b>Do I need to install Markdown?</b><div id="links"><a href="#overview">Overview</a><a href="#try-it-here-first">Try it here first</a><a href="#set-up-your-computer">Set up your computer</a><a href="#when-is-something-else-better">When is something else better?</a><a href="#common-problems">Common problems</a><a href="#try-it-yourself">Try it yourself</a></div></li><li><a class="go" href="/markdown/learn/read-the-marks/">What do these marks mean?</a></li><li><a class="go" href="/markdown/learn/fix-the-page/">Why does my page look wrong?</a></li></ol></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li><a class="go" href="/markdown/reference/">Reference</a></li></ol>
+<p class="tool">Markdown</p><p class="toolq">How can I share readable research notes?</p><ol class="chapters plain"><li><a class="go" href="/markdown/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li class="now"><span class="no">0.1</span><b>Do I need to install Markdown?</b><div id="links"><a href="#overview">Overview</a><a href="#try-it-here-first">Try it here first</a><a href="#set-up-your-computer">Set up your computer</a><a href="#when-is-something-else-better">When is something else better?</a><a href="#common-problems">Common problems</a><a href="#try-it-yourself">Try it yourself</a></div></li><li><span class="no">0.2</span><a class="go" href="/markdown/learn/read-the-marks/">What do these marks mean?</a></li><li><span class="no">0.3</span><a class="go" href="/markdown/learn/fix-the-page/">Why does my page look wrong?</a></li></ol></li><li><a class="go" href="/markdown/learn/">Beginner</a></li><li><a class="go" href="/markdown/learn/other-programs/">Intermediate</a></li><li><a class="go" href="/markdown/deep/">Advanced</a></li><li><a class="go" href="/markdown/learn/ai-text/">Work with AI</a></li><li><a class="go" href="/markdown/examples/">Examples</a></li><li><a class="go" href="/markdown/reference/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">Markdown / Quick Start</p>
-<h1>Do I need to install Markdown?</h1>
+<h1><span class="no">0.1</span> Do I need to install Markdown?</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -822,7 +826,7 @@ Is life longer in richer countries?
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/">Markdown for Research Notes</a></span><span><small>Next</small><a href="/markdown/learn/read-the-marks/">What do these marks mean?</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/markdown/">Markdown for Research Notes</a></span><span><small>Next</small><a href="/markdown/learn/read-the-marks/">0.2 What do these marks mean?</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

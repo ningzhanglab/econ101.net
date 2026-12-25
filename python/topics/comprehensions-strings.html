@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -671,7 +675,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="string-methods"><h2>Clean labels</h2>
 
 <p>String methods return new text. The original list does not change.</p>
-<span id="44edec29"></span>
+<span id="3fe85c7a"></span>
 
 
 <span id="cb1"></span>
@@ -690,7 +694,7 @@ print(raw)</pre></div>
 
 
 <p>The loop form does the same work and is easier to inspect while learning.</p>
-<span id="8cff8b83"></span>
+<span id="59f1b202"></span>
 
 
 <span id="cb3"></span>
@@ -711,7 +715,7 @@ print(clean_again == clean)</pre></div>
 </section>
 <section id="filter-items"><h2>Keep only some items</h2>
 
-<span id="c8a4c1ed"></span>
+<span id="102f8769"></span>
 
 
 <span id="cb5"></span>
@@ -732,7 +736,7 @@ print(len(ages), len(reported), reported)</pre></div>
 <section id="f-strings"><h2>Format results</h2>
 
 <p><code>:.1f</code> shows one decimal place. Formatting changes the text shown, not the stored number.</p>
-<span id="609e67e3"></span>
+<span id="3403d0bf"></span>
 
 
 <span id="cb7"></span>
@@ -751,7 +755,7 @@ print(f&quot;{len(reported)} of {len(ages)} ages reported ({share:.1f} of a whol
 </section>
 <section id="split-slice"><h2>Split, join and slice</h2>
 
-<span id="311ccd97"></span>
+<span id="134890f9"></span>
 
 
 <span id="cb9"></span>

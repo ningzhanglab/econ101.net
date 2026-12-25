@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -672,7 +676,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="do-this"><h2>Do this</h2>
 
 <p>A <strong>key</strong> is the column used to match rows of two tables. <code>how=&quot;left&quot;</code> keeps every worker, and <code>indicator=True</code> adds a column saying whether each row found a match.</p>
-<span id="c72329d0"></span>
+<span id="c576e2d5"></span>
 
 
 <span id="cb1"></span>
@@ -750,7 +754,7 @@ joined</pre></div>
 </section>
 <section id="validate"><h2>Stop when the key is not unique</h2>
 
-<span id="b9ccabf4"></span>
+<span id="131e4e08"></span>
 
 
 <span id="cb3"></span>
@@ -776,7 +780,7 @@ Duplicates in right:
 </section>
 <section id="find-duplicates"><h2>Find the repeated key</h2>
 
-<span id="688f68a5"></span>
+<span id="69387d47"></span>
 
 
 <span id="cb5"></span>
@@ -823,7 +827,7 @@ Duplicates in right:
 <section id="change-one-thing"><h2>Change one thing</h2>
 
 <p>Suppose the source confirms that 13 was entered by mistake. Keep the raw table, make a corrected copy and merge again. Predict the row count first.</p>
-<span id="a24c93c0"></span>
+<span id="d287b7d1"></span>
 
 
 <span id="cb6"></span>
@@ -850,7 +854,7 @@ Reference result and reason
 <section id="left-inner"><h2>Left or inner join?</h2>
 
 <p>An inner join keeps only matched rows. It silently removes worker 3.</p>
-<span id="d3f5fbc2"></span>
+<span id="4b6f0e5b"></span>
 
 
 <span id="cb8"></span>

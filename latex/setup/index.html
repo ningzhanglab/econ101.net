@@ -323,8 +323,12 @@ h1 .no{margin-right:.18em}
 .lessons li::before{content:none}
 .lessons .no{position:absolute;left:0}
 .lessons .now>.no{color:var(--ink);font-weight:600}
+/* From the tenth lesson on, numbers such as 1.10 need more room. */
+.lessons:has(>li:nth-child(10))>li{padding-left:42px}
 .numbered #links,.numbered .links{counter-reset:sub;margin-left:-32px}
+.numbered .lessons:has(>li:nth-child(10)) #links,.numbered .lessons:has(>li:nth-child(10)) .links{margin-left:-42px}
 .numbered :is(#links,.links) a{counter-increment:sub;position:relative;padding-left:57px}
+.numbered :is(#links,.links):has(>a:nth-child(10))>a,.numbered .lessons:has(>li:nth-child(10)) :is(#links,.links)>a{padding-left:68px}
 .numbered :is(#links,.links) a::before{content:var(--no) counter(sub);position:absolute;left:10px;font-variant-numeric:tabular-nums}
 .pager a{color:inherit}
 .brand svg{display:block;height:28px;width:auto}
@@ -617,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="numbered" style="--no:'0.2.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -631,12 +635,12 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li><a class="go" href="/latex/first-document/">See your first PDF</a></li><li class="now"><b>Setup Guide</b><div id="links"><a href="#overview">Overview</a><a href="#1-understand-the-pieces-first">1. Understand the pieces first</a><a href="#2-route-a-overleaf-no-local-setup">2. Route A: Overleaf — no local setup</a><a href="#3-route-b-lyx-visual-latex-editing">3. Route B: LyX — visual LaTeX editing</a><a href="#4-route-c-vs-code-latex-workshop-tinytex">4. Route C: VS Code + LaTeX Workshop + TinyTeX</a><a href="#5-install-tinytex">5. Install TinyTeX</a><a href="#6-verify-the-installation">6. Verify the installation</a><a href="#7-compile-your-first-file-in-vs-code">7. Compile your first file in VS Code</a><a href="#8-then-test-a-real-template">8. Then test a real template</a><a href="#9-missing-latex-packages">9. Missing LaTeX packages</a><a href="#10-tinytex-maintenance">10. TinyTeX maintenance</a><a href="#11-if-vs-code-cannot-find-tinytex">11. If VS Code cannot find TinyTeX</a><a href="#12-should-i-install-mactextex-livemiktex-instead">12. Should I install MacTeX/TeX Live/MiKTeX instead?</a><a href="#13-vs-code-quality-of-life-setup">13. VS Code quality-of-life setup</a><a href="#14-rstudio-tinytex">14. RStudio + TinyTeX</a><a href="#15-github-is-optional-at-first">15. GitHub is optional at first</a><a href="#16-public-repository-safety">16. Public-repository safety</a><a href="#17-setup-decision-tree">17. Setup decision tree</a><a href="#18-five-minute-sanity-checklist">18. Five-minute sanity checklist</a><a href="#official-setup-links">Official setup links</a></div></li></ol></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Intermediate</a></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/cheatsheet/">Reference</a></li></ol>
+<p class="tool">LaTeX</p><p class="toolq">How do I turn my draft into a paper?</p><ol class="chapters plain"><li><a class="go" href="/latex/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li><span class="no">0.1</span><a class="go" href="/latex/first-document/">See your first PDF</a></li><li class="now"><span class="no">0.2</span><b>Setup Guide</b><div id="links"><a href="#overview">Overview</a><a href="#1-understand-the-pieces-first">Understand the pieces first</a><a href="#2-route-a-overleaf-no-local-setup">Route A: Overleaf — no local setup</a><a href="#3-route-b-lyx-visual-latex-editing">Route B: LyX — visual LaTeX editing</a><a href="#4-route-c-vs-code-latex-workshop-tinytex">Route C: VS Code + LaTeX Workshop + TinyTeX</a><a href="#5-install-tinytex">Install TinyTeX</a><a href="#6-verify-the-installation">Verify the installation</a><a href="#7-compile-your-first-file-in-vs-code">Compile your first file in VS Code</a><a href="#8-then-test-a-real-template">Then test a real template</a><a href="#9-missing-latex-packages">Missing LaTeX packages</a><a href="#10-tinytex-maintenance">TinyTeX maintenance</a><a href="#11-if-vs-code-cannot-find-tinytex">If VS Code cannot find TinyTeX</a><a href="#12-should-i-install-mactextex-livemiktex-instead">Should I install MacTeX/TeX Live/MiKTeX instead?</a><a href="#13-vs-code-quality-of-life-setup">VS Code quality-of-life setup</a><a href="#14-rstudio-tinytex">RStudio + TinyTeX</a><a href="#15-github-is-optional-at-first">GitHub is optional at first</a><a href="#16-public-repository-safety">Public-repository safety</a><a href="#17-setup-decision-tree">Setup decision tree</a><a href="#18-five-minute-sanity-checklist">Five-minute sanity checklist</a><a href="#official-setup-links">Official setup links</a></div></li></ol></li><li><a class="go" href="/latex/learn/">Beginner</a></li><li><a class="go" href="/latex/learn/side-by-side-figures/">Intermediate</a></li><li><a class="go" href="/latex/go-deeper/">Advanced</a></li><li><a class="go" href="/latex/examples/">Examples</a></li><li><a class="go" href="/latex/cheatsheet/">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">LaTeX / Quick Start</p>
-<h1>Setup Guide</h1>
+<h1><span class="no">0.2</span> Setup Guide</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
                 
@@ -681,7 +685,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <p>If you only want to start writing immediately, use <strong>Overleaf</strong>. If you want a local workflow, use <strong>VS Code + LaTeX Workshop + TinyTeX</strong>.</p>
 <hr>
 </section>
-<section id="1-understand-the-pieces-first"><h2>1. Understand the pieces first</h2>
+<section id="1-understand-the-pieces-first"><h2>Understand the pieces first</h2>
 <p>A local LaTeX workflow has several separate parts:</p>
 
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">Your .tex file
@@ -698,7 +702,7 @@ Your .pdf file
 <p>Installing VS Code alone is not enough. Installing TinyTeX alone does not give you a pleasant editor. They do different jobs.</p>
 <hr>
 </section>
-<section id="2-route-a-overleaf-no-local-setup"><h2>2. Route A: Overleaf — no local setup</h2>
+<section id="2-route-a-overleaf-no-local-setup"><h2>Route A: Overleaf — no local setup</h2>
 <p>Use this route if:</p>
 <ul>
 <li>you are brand new to LaTeX;</li>
@@ -722,7 +726,7 @@ Your .pdf file
 <p>Your source files live in an online project. For sensitive research files, follow your institution's data-security rules and do not upload restricted data.</p>
 <hr>
 </section>
-<section id="3-route-b-lyx-visual-latex-editing"><h2>3. Route B: LyX — visual LaTeX editing</h2>
+<section id="3-route-b-lyx-visual-latex-editing"><h2>Route B: LyX — visual LaTeX editing</h2>
 <p>Use this route if:</p>
 <ul>
 <li>you want LaTeX-quality output but prefer a visual editor;</li>
@@ -779,7 +783,7 @@ Your .pdf file
 <p>Choose <strong>LyX</strong> if you want a visual, structured writing experience. Choose <strong>VS Code</strong> if you want to learn and control the actual <code>.tex</code> source. Both ultimately rely on LaTeX to create the PDF.</p>
 <hr>
 </section>
-<section id="4-route-c-vs-code-latex-workshop-tinytex"><h2>4. Route C: VS Code + LaTeX Workshop + TinyTeX</h2>
+<section id="4-route-c-vs-code-latex-workshop-tinytex"><h2>Route C: VS Code + LaTeX Workshop + TinyTeX</h2>
 <h3 id="step-1-install-vs-code">Step 1: Install VS Code</h3>
 <p>Download VS Code from:</p>
 <p><a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></p>
@@ -797,7 +801,7 @@ Your .pdf file
 <p>LaTeX Workshop provides build commands, syntax support, log viewing, and an integrated PDF viewer. It still needs a LaTeX distribution installed on your computer.</p>
 <hr>
 </section>
-<section id="5-install-tinytex"><h2>5. Install TinyTeX</h2>
+<section id="5-install-tinytex"><h2>Install TinyTeX</h2>
 <p>TinyTeX is a lightweight distribution based on TeX Live.</p>
 <p>Official documentation:</p>
 <p><a href="https://yihui.org/tinytex/">https://yihui.org/tinytex/</a></p>
@@ -842,7 +846,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p><a href="https://github.com/rstudio/tinytex-releases">https://github.com/rstudio/tinytex-releases</a></p>
 <hr>
 </section>
-<section id="6-verify-the-installation"><h2>6. Verify the installation</h2>
+<section id="6-verify-the-installation"><h2>Verify the installation</h2>
 <p>Open a <strong>new</strong> terminal window.</p>
 <p>Run:</p>
 
@@ -858,7 +862,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>If the commands are not found, restart your computer once before changing configuration files.</p>
 <hr>
 </section>
-<section id="7-compile-your-first-file-in-vs-code"><h2>7. Compile your first file in VS Code</h2>
+<section id="7-compile-your-first-file-in-vs-code"><h2>Compile your first file in VS Code</h2>
 <ol>
 <li>Download/unzip this repository.</li>
 <li>In VS Code choose <strong>File → Open Folder...</strong>.</li>
@@ -883,7 +887,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>If the test document builds, your basic setup works.</p>
 <hr>
 </section>
-<section id="8-then-test-a-real-template"><h2>8. Then test a real template</h2>
+<section id="8-then-test-a-real-template"><h2>Then test a real template</h2>
 <p>Open:</p>
 
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">03_LaTeX_Templates/LaTeX_Template_02_Homework.tex
@@ -901,7 +905,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>It uses a bibliography file and an example figure, so keep the whole <code>03_LaTeX_Templates</code> folder together when you copy it.</p>
 <hr>
 </section>
-<section id="9-missing-latex-packages"><h2>9. Missing LaTeX packages</h2>
+<section id="9-missing-latex-packages"><h2>Missing LaTeX packages</h2>
 <p>A package error often looks like:</p>
 
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">LaTeX Error: File `booktabs.sty' not found.
@@ -926,7 +930,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>Do not remove useful LaTeX code simply to silence a missing-package error.</p>
 <hr>
 </section>
-<section id="10-tinytex-maintenance"><h2>10. TinyTeX maintenance</h2>
+<section id="10-tinytex-maintenance"><h2>TinyTeX maintenance</h2>
 <p>You usually do not need to maintain TinyTeX frequently.</p>
 <p>For R users:</p>
 
@@ -941,7 +945,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>Do not reinstall LaTeX as your first response to every compilation error. Most errors are source-code errors, missing packages, or path problems.</p>
 <hr>
 </section>
-<section id="11-if-vs-code-cannot-find-tinytex"><h2>11. If VS Code cannot find TinyTeX</h2>
+<section id="11-if-vs-code-cannot-find-tinytex"><h2>If VS Code cannot find TinyTeX</h2>
 <p>Symptom:</p>
 
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-17">Copy code</button></div><pre id="example-17">spawn latexmk ENOENT
@@ -975,7 +979,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>Then restart VS Code.</p>
 <hr>
 </section>
-<section id="12-should-i-install-mactextex-livemiktex-instead"><h2>12. Should I install MacTeX/TeX Live/MiKTeX instead?</h2>
+<section id="12-should-i-install-mactextex-livemiktex-instead"><h2>Should I install MacTeX/TeX Live/MiKTeX instead?</h2>
 <p>You can. TinyTeX is not mandatory.</p>
 <h3 id="tinytex">TinyTeX</h3>
 <p>Good if you want:</p>
@@ -994,7 +998,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>For this repository, any normal modern LaTeX distribution should work. TinyTeX is recommended because it is relatively lightweight and works especially well for researchers who already use R or Quarto.</p>
 <hr>
 </section>
-<section id="13-vs-code-quality-of-life-setup"><h2>13. VS Code quality-of-life setup</h2>
+<section id="13-vs-code-quality-of-life-setup"><h2>VS Code quality-of-life setup</h2>
 <p>For beginners, <strong>do not copy a huge <code>settings.json</code> from the internet</strong>.</p>
 <p>Start with LaTeX Workshop defaults. Change settings only when you understand why.</p>
 <p>Useful features to learn gradually:</p>
@@ -1009,7 +1013,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>For the templates in this repository, a standard <code>latexmk</code>/pdfLaTeX workflow is a good default unless the document explicitly says otherwise.</p>
 <hr>
 </section>
-<section id="14-rstudio-tinytex"><h2>14. RStudio + TinyTeX</h2>
+<section id="14-rstudio-tinytex"><h2>RStudio + TinyTeX</h2>
 <p>If you already use RStudio, you may not need VS Code immediately.</p>
 <p>TinyTeX works especially well with:</p>
 <ul>
@@ -1032,7 +1036,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 
 <hr>
 </section>
-<section id="15-github-is-optional-at-first"><h2>15. GitHub is optional at first</h2>
+<section id="15-github-is-optional-at-first"><h2>GitHub is optional at first</h2>
 <p>Do not try to learn LaTeX, Git, GitHub, VS Code, R, and the terminal on the same day.</p>
 <h3 id="beginner-level">Beginner level</h3>
 <p>Download the repository as ZIP.</p>
@@ -1042,7 +1046,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>Learn Git commands such as <code>clone</code>, <code>pull</code>, <code>commit</code>, and <code>push</code> if your research workflow benefits from them.</p>
 <hr>
 </section>
-<section id="16-public-repository-safety"><h2>16. Public-repository safety</h2>
+<section id="16-public-repository-safety"><h2>Public-repository safety</h2>
 <p>Never commit secrets or restricted research materials.</p>
 <p>Before pushing to GitHub, check for:</p>
 <ul>
@@ -1058,7 +1062,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 <p>Use <code>.gitignore</code>, but do not rely on it blindly. Once sensitive material is committed and pushed, deleting the visible file may not remove it from Git history.</p>
 <hr>
 </section>
-<section id="17-setup-decision-tree"><h2>17. Setup decision tree</h2>
+<section id="17-setup-decision-tree"><h2>Setup decision tree</h2>
 
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-23">Copy code</button></div><pre id="example-23">Do you want zero installation?
 │
@@ -1083,7 +1087,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 
 <hr>
 </section>
-<section id="18-five-minute-sanity-checklist"><h2>18. Five-minute sanity checklist</h2>
+<section id="18-five-minute-sanity-checklist"><h2>Five-minute sanity checklist</h2>
 <p>Before debugging your document, confirm:</p>
 <ul>
 <li><label><input type="checkbox" disabled=""></label> the file ends in <code>.tex</code>;</li>
@@ -1129,7 +1133,7 @@ tinytex::install_tinytex(bundle = &quot;TinyTeX&quot;)
 
                 
               </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/first-document/">See your first PDF</a></span><span><small>Next</small><a href="/latex/learn/">Choose a path</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/latex/first-document/">0.1 See your first PDF</a></span><span><small>Next</small><a href="/latex/learn/">1.1 Choose a path</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
