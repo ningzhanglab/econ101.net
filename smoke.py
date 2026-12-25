@@ -97,6 +97,9 @@ for path in Path(".").rglob("*.html"):
     if ("downloads" in path.parts and path.name != "index.html") or str(path) in ("index.html", "github/workflows.html"):
         continue
     html = path.read_text()
+    # An old GitHub address that only sends readers on. It has no lesson to check.
+    if path.parts[0] == "github" and 'http-equiv="refresh"' in html:
+        continue
     assert template_parts(path) in kits, path
     assert '<link rel="stylesheet"' not in html and 'data-local-reader' not in html, path
     assert "<iframe" not in html, path
