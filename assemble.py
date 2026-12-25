@@ -139,8 +139,20 @@ page = Path("design-system/Econ101-Home.html").read_text()
 for part in (r"<title>.*?</title>", main):
     page, count = re.subn(part, lambda _: re.search(part, content, re.S)[0], page, count=1, flags=re.S)
     assert count == 1, part
-home.write_text(page.replace('href="https://econ101.net/', 'href="/'))
+page = page.replace('href="https://econ101.net/', 'href="/')
+summary = re.sub(r"<[^>]+>", "", re.search(r'<p class="lede">(.*?)</p>', page, re.S)[1])
+home.write_text(page.replace("</title>", f'</title>\n<meta name="description" content="{summary}">\n<link rel="canonical" href="https://econ101.net/">', 1))
 subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
+
+# Every page a reader can open, at its final address. Forwarding pages are not in books.
+urls = [
+    "https://econ101.net" + re.sub(r"\.html$", "", public_url(rel if key == "hub" else key + "/" + rel))
+    for key, rows in books.items() for rel, *_ in rows
+]
+(out / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{u}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n"
+)
 
 # Nothing that the template does not have may reach a reader.
 from lesson.strict import Kit

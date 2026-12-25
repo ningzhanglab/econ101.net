@@ -108,4 +108,8 @@ def load(tool, source, site):
     for name in PATHS + [n for n in data.get("paths", {}) if n not in PATHS]:  # the rest are optional chapters
         path = data.get("paths", {}).get(name)
         check(strings(path) and all(x in items for x in path), f"{tool}: invalid learning path {name}")
+    # Pages of an older version: still published, but not in the contents list.
+    old = data.get("archive", [])
+    listed = {x for path in data.get("paths", {}).values() for x in path}
+    check(strings(old) and all(x in items for x in old) and not listed & set(old), f"{tool}: archive must name pages outside the learning paths")
     return data

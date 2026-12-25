@@ -63,9 +63,9 @@ QUERIES = {
     "blank cells": "/python/lessons/01-basics/04-missing-values.html",
     "-99": "/python/lessons/01-basics/04-missing-values.html",
     ".loc": "/python/lessons/01-basics/03-read-a-table.html",
-    "KeyError": "/python/reference/errors.html#names-types-and-keys",
-    "#": "/markdown/cheat-sheets/simple/#1-headings",
-    "[]()": "/markdown/cheat-sheets/simple/#6-links",
+    "KeyError": "/python/reference/common-problems.html#by-message",
+    "#": "/markdown/reference/#text",
+    "[]()": "/markdown/reference/#links-and-pictures",
     "%": "/latex/cheatsheet/#special-characters",
     "\\includegraphics": "/latex/insert-a-figure/",
     "citation undefined": "/latex/learn/troubleshooting/#bibliography",
@@ -136,6 +136,41 @@ for path in Path(".").rglob("*.html"):
     else:
         assert '<p class="group"><a' not in html, path
     assert html.count('<nav class="pager"') == 1 and '<footer' not in html, path
+
+# One address and one sentence about every page for search engines, and a sitemap that lists them all.
+sitemap = re.findall(r"<loc>https://econ101\.net(/[^<]*)</loc>", Path("sitemap.xml").read_text())
+assert len(sitemap) == len(set(sitemap)) > 250
+for url in sitemap:
+    path = Path("." + url)
+    path = path / "index.html" if url.endswith("/") else Path(f"{path}.html")
+    html = path.read_text()
+    assert 'http-equiv="refresh"' not in html, path
+    assert html.count(f'<link rel="canonical" href="https://econ101.net{url}">') == 1, path
+    assert html.count('<meta name="description" content="') == 1, path
+
+# Next leads through every numbered chapter, and never to a page of an older version.
+for course in ("ai", "python", "github", "markdown", "latex"):
+    data = json.loads(Path(course, "econ101.catalog.json").read_text())
+    file = {i["id"]: re.sub(r"(^|/)$", r"\1index.html", i["path"]) for i in data["items"]}
+    apart = {"examples", "reference", "templates"}
+    core = ["quick", "beginner", "intermediate", "advanced"]
+    names = core + [n for n in data["paths"] if n not in core and n not in apart]
+    steps = [file[i] for n in names for i in data["paths"][n] if "#" not in file[i]]
+    old = {file[i] for i in data.get("archive", [])}
+    for here, there in zip(steps, steps[1:]):
+        page = Path(course, here)
+        pager = page.read_text().split('<nav class="pager"', 1)[1].split("</nav>", 1)[0]
+        link = re.search(r'<small>Next</small><a href="([^"]+)"', pager)
+        assert link, (course, here, "has no Next")
+        goal = (page.parent / link[1]).resolve()
+        goal = goal / "index.html" if goal.is_dir() else goal
+        assert goal == Path(course, there).resolve(), (course, here, link[1], there)
+    page = Path(course, file[data["paths"]["reference"][0]])
+    rail = page.read_text().split('<aside id="rail">', 1)[1].split("</aside>", 1)[0]
+    shown = [(page.parent / h).resolve() for h in re.findall(r'href="([^"#]+)"', rail)]
+    for name in old:
+        assert Path(course, name).is_file(), (course, name)
+        assert Path(course, name).resolve().parent not in shown, (course, name)
 
 # The homepage has its own content in the kit's Home layout.
 kit_home = ROOT / "design-system/Econ101-Home.html"

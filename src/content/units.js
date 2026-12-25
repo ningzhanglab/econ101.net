@@ -152,7 +152,7 @@ export const units = [
     good: "A newcomer can find the raw material, the order of steps and the reason for each exclusion.",
     teacher: "Review the record, not only the results, at each meeting.",
     nocode: "A plain text file is enough.",
-    links: ["markdown.first-note"],
+    links: ["markdown.readme-lesson"],
   }),
   u("own", 2, "keep-versions", "Keep the versions that matter", {
     question: "Could you show what changed between the draft you shared and the one you submit?",

@@ -11,7 +11,7 @@ export const tools = [
     can: "write a clear request, compare the answer with its source and test whether a reference exists.",
     deeper: all([["Read and find papers", "ai.literature-review"], ["Data and code", "ai.data-cleaning"], ["Replicate a table", "ai.replication"]]),
     stuck: all([["What went wrong?", "ai.troubleshooting"], ["Cheat sheet", "ai.cheat-sheet"]]),
-    links: [["Learn", "/ai/00_Start_Here/"], ["Reference", link("ai.cheat-sheet")]],
+    links: [["Learn", link("ai.what-is-ai")], ["Reference", link("ai.cheat-sheet")]],
   },
   {
     id: "github",
@@ -21,7 +21,7 @@ export const tools = [
     can: "save versions of your own paper, find an old one and undo a mistake.",
     deeper: all([["Write with a coauthor", "github.collaborate"], ["Share replication files", "github.replication"], ["Check what an AI changed", "github.review"]]),
     stuck: all([["Something is wrong", "github.reference"], ["Cheat sheet", "github.cheat-sheet"]]),
-    links: [["Learn", "/github/#start"], ["Reference", link("github.reference")]],
+    links: [["Learn", link("github.what-is-github")], ["Reference", link("github.reference")]],
   },
   {
     id: "markdown",
@@ -40,8 +40,8 @@ export const tools = [
     start: all([["Your first notebook", "python.first-notebook"], ["Values and variables", "python.variables"], ["Read an error message", "python.read-errors"], ["Load a data file", "python.load-data"]]),
     can: "open a data file, choose rows, deal with missing values, draw a chart and read an error message.",
     deeper: all([["Combine two tables", "python.merge"], ["Fixed effects", "python.fixed-effects"], ["Regression tables", "python.regression-table"]]),
-    stuck: all([["Common errors and fixes", "python.errors"], ["From Stata", "python.from-stata"], ["From R", "python.from-r"], ["Cheat sheet", "python.cheat-sheet"]]),
-    links: [["Learn", "/python/lessons/"], ["Reference", link("python.reference")]],
+    stuck: all([["What does this message mean?", "python.common-problems"], ["From Stata", "python.from-stata"], ["From R", "python.from-r"], ["Cheat sheet", "python.cheat-sheet"]]),
+    links: [["Learn", link("python.first-notebook")], ["Reference", link("python.reference")]],
   },
   {
     id: "latex",
