@@ -148,6 +148,12 @@ for url in sitemap:
     assert html.count(f'<link rel="canonical" href="https://econ101.net{url}">') == 1, path
     assert html.count('<meta name="description" content="') == 1, path
 
+def linked(page, href):
+    """The file a link on this page opens. Links inside the site start with a slash."""
+    goal = (Path("." + href) if href.startswith("/") else page.parent / href).resolve()
+    return goal / "index.html" if goal.is_dir() else goal
+
+
 # Next leads through every numbered chapter, and never to a page of an older version.
 for course in ("ai", "python", "github", "markdown", "latex"):
     data = json.loads(Path(course, "econ101.catalog.json").read_text())
@@ -162,15 +168,13 @@ for course in ("ai", "python", "github", "markdown", "latex"):
         pager = page.read_text().split('<nav class="pager"', 1)[1].split("</nav>", 1)[0]
         link = re.search(r'<small>Next</small><a href="([^"]+)"', pager)
         assert link, (course, here, "has no Next")
-        goal = (page.parent / link[1]).resolve()
-        goal = goal / "index.html" if goal.is_dir() else goal
-        assert goal == Path(course, there).resolve(), (course, here, link[1], there)
+        assert linked(page, link[1]) == Path(course, there).resolve(), (course, here, link[1], there)
     page = Path(course, file[data["paths"]["reference"][0]])
     rail = page.read_text().split('<aside id="rail">', 1)[1].split("</aside>", 1)[0]
-    shown = [(page.parent / h).resolve() for h in re.findall(r'href="([^"#]+)"', rail)]
+    shown = [linked(page, h) for h in re.findall(r'href="([^"#]+)"', rail)]
     for name in old:
         assert Path(course, name).is_file(), (course, name)
-        assert Path(course, name).resolve().parent not in shown, (course, name)
+        assert Path(course, name).resolve() not in shown, (course, name)
 
 # The homepage has its own content in the kit's Home layout.
 kit_home = ROOT / "design-system/Econ101-Home.html"
