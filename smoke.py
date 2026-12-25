@@ -13,6 +13,14 @@ FACTS = json.loads((ROOT / "case/expected.json").read_text())["hours35"]
 os.chdir(ROOT / "dist")
 
 
+def chapters(tool):
+    """The seven chapters, plus Work with AI only where the course lists pages for it."""
+    file = ROOT / ".courses" / tool / "econ101.catalog.json"
+    paths = json.loads(file.read_text(encoding="utf-8")).get("paths", {}) if file.is_file() else {}
+    return ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced",
+            *(["Work with AI"] if paths.get("work-with-ai") else []), "Examples", "Reference"]
+
+
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -130,14 +138,13 @@ with sync_playwright() as pw:
                 continue
             assert page.locator("#links a").count() == page.locator("main section").count() > 0, name
             if name.split("/")[0] in {"ai", "python", "github", "markdown", "latex"}:
-                groups = ["Overview", "Quick Start", "Beginner", "Intermediate",
-                          "Advanced", "Examples", "Reference"]
+                groups = chapters(name.split("/")[0])
                 for rail in ("#rail", "#drawer"):
                     rows = page.locator(rail + " .chapters > li")
                     assert rows.locator(":scope > :is(b, a.go)").all_text_contents() == groups, name
-                    assert rows.locator(":scope > a.go[href]").count() == 6, name
+                    assert rows.locator(":scope > a.go[href]").count() == len(groups) - 1, name
                     assert rows.locator(":scope > b").count() == 1, name
-                    # The seven chapter entries carry no number. Lesson numbers stay.
+                    # The chapter entries carry no number. Lesson numbers stay.
                     assert rows.evaluate_all("rs => rs.every(r => getComputedStyle(r, '::before').content === 'none')"), name
                     assert page.locator(rail + " .group a").count() == 0, name
             assert page.locator("#search").is_visible()

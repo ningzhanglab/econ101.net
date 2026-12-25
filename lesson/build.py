@@ -80,7 +80,7 @@ def course_order(key, folder, pages):
     file = folder / "econ101.catalog.json"
     data = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
     groups = ("Overview", "Quick Start", "Beginner", "Intermediate",
-              "Advanced", "Examples", "Reference")
+              "Advanced", "Work with AI", "Examples", "Reference")
     homes = {}
 
     def assign(group, paths):
@@ -93,6 +93,9 @@ def course_order(key, folder, pages):
 
     # Explicit landing pages and exceptions take precedence over reused exercises.
     assign("Overview", ["index.html"])
+    # Optional chapter: it appears only when the course's catalog lists its pages.
+    known = {item["id"]: page(item["path"]) for item in data.get("items", [])}
+    assign("Work with AI", (known[i] for i in data.get("paths", {}).get("work-with-ai", [])))
     if key == "python":
         assign("Quick Start", ["lessons/index.html"])
         # Keep numbered chapters together, including lessons used in multiple paths.
@@ -133,7 +136,6 @@ def course_order(key, folder, pages):
                              "reference/commands/index.html", "reference/glossary/index.html"])
 
     items = data.get("items", [])
-    known = {item["id"]: page(item["path"]) for item in items}
     assign("Examples", sorted(p for p, _ in pages if p.startswith(
         ("examples/", "projects/", "03_Templates/Example_"))))
     for group, name in zip(groups[1:5], ("quick", "beginner", "intermediate", "advanced")):

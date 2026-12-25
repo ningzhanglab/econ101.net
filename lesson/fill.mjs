@@ -99,7 +99,7 @@ const group = (key, path) => {
 const namesFor = (key) =>
   key === "hub"
     ? ["Econ101", "Course", "Examples", "Reference"]
-    : ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced", "Examples", "Reference"];
+    : ["Overview", "Quick Start", "Beginner", "Intermediate", "Advanced", "Work with AI", "Examples", "Reference"];
 const inline = new Set(["a", "span", "b", "strong", "button", "label", "small"]);
 // Old layouts kept neighbours apart with styles alone. Give them a visible divider.
 function apart(n, out) {
@@ -840,10 +840,10 @@ function fill(key, path, entries, pos) {
         "</section>",
     )
     .join("\n");
-  // Examples and Reference are independent of the guided sequence.
+  // Work with AI, Examples and Reference are independent of the guided sequence.
   const sequence = (p) => {
     const name = group(key, p);
-    return key !== "hub" && ["Examples", "Reference"].includes(name) ? name : "course";
+    return key !== "hub" && ["Work with AI", "Examples", "Reference"].includes(name) ? name : "course";
   };
   const pager = [entries[pos - 1], entries[pos + 1]]
     .map((item) => item && sequence(item[0]) === sequence(path) ? item : null)

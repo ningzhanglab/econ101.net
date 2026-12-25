@@ -13,6 +13,7 @@ TOOLS = ["ai", "github", "markdown", "python", "latex"]
 KINDS = ["overview", "lesson", "topic", "reference", "error", "example", "glossary"]
 LEVELS = ["beginner", "intermediate", "advanced", "all"]
 PATHS = ["quick", "beginner", "intermediate", "advanced"]
+OPTIONAL = ["work-with-ai"]
 
 
 class CatalogError(ValueError):
@@ -105,7 +106,7 @@ def load(tool, source, site):
 
     for key in items:
         visit(key, set())
-    for name in PATHS:
+    for name in PATHS + [n for n in OPTIONAL if n in data.get("paths", {})]:
         path = data.get("paths", {}).get(name)
         check(strings(path) and all(x in items for x in path), f"{tool}: invalid learning path {name}")
     return data
