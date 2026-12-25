@@ -694,7 +694,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="kind-1-the-code-stops"><h2>Kind 1: the code stops</h2>
 
-<span id="c59482c5"></span>
+<span id="37e5274e"></span>
 
 
 <span id="cb1"></span>
@@ -723,7 +723,7 @@ people = pd.DataFrame({
 <li><strong>Look at the values.</strong> Here: <code>print(people.columns)</code>. The column is called <code>city</code>.</li>
 <li><strong>Change one thing</strong> and run it again.</li>
 </ol>
-<span id="44efc52e"></span>
+<span id="6f61a757"></span>
 
 
 <span id="cb2"></span>
@@ -790,7 +790,7 @@ people = pd.DataFrame({
 
 <p><em>The next cell reads the survey from <a href="../../lessons/01-basics/03-read-a-table.html">Lesson 1.3</a>.</em></p>
 <p>Someone wants the mean wage of all workers and writes:</p>
-<span id="f82715bc"></span>
+<span id="b37b2d9f"></span>
 
 
 <span id="cb3"></span>
@@ -817,7 +817,7 @@ print(round(workers[&quot;wage_new&quot;].mean(), 2))</pre></div>
 <div id="check-it-with-a-table-you-can-do-by-hand">
 <h3>Check it with a table you can do by hand</h3>
 <p>Three people: 18, not reported, 24. The right mean is 21.</p>
-<span id="d4015874"></span>
+<span id="f1d2ae40"></span>
 
 
 <span id="cb4"></span>
@@ -830,7 +830,7 @@ print(test.mask(test == -99).mean())</pre></div>
 
 <p><strong>You should see</strong> <code>14.0</code>, then <code>21.0</code>. The first method is wrong: it treats “not reported” as a wage of zero.</p>
 <p>Use the method that passed the test:</p>
-<span id="a774f41c"></span>
+<span id="5e5c8763"></span>
 
 
 <span id="cb5"></span>
@@ -893,7 +893,7 @@ print(round(workers[&quot;wage_clean&quot;].mean(), 2))</pre></div>
 <section id="let-the-code-check-itself"><h2>Let the code check itself</h2>
 
 <p><code>assert</code> means “this must be true”. If it is true, nothing happens. If not, the code stops.</p>
-<span id="510f7d3a"></span>
+<span id="e025c225"></span>
 
 
 <span id="cb6"></span>
@@ -955,7 +955,7 @@ assert new.min() &gt; 0, "There is a wage of zero or less"</pre></div>
 Solution 1
 </summary>
 <p>The last line is <code>SyntaxError: expected ':'</code>. The first line needs a colon at the end.</p>
-<span id="2b509328"></span>
+<span id="c65ba6b6"></span>
 
 
 <span id="cb7"></span>
@@ -967,7 +967,7 @@ Solution 1
 
 </details>
 <p><strong>2. Find the silent mistake.</strong> This should count the workers who earn less than 15 dollars. It shows <code>89</code>. Why is that wrong?</p>
-<span id="2575ee5b"></span>
+<span id="a5b83150"></span>
 
 
 <span id="cb8"></span>
@@ -987,7 +987,7 @@ Hint
 Solution 2
 </summary>
 <p>It uses the raw column, so everyone with <code>-99</code> is counted as earning less than 15.</p>
-<span id="2dd05cf5"></span>
+<span id="035f048d"></span>
 
 
 <span id="cb9"></span>
@@ -1003,7 +1003,7 @@ Solution 2
 <summary>
 Solution 3
 </summary>
-<span id="6f68025a"></span>
+<span id="ae4a050e"></span>
 
 
 <span id="cb10"></span>

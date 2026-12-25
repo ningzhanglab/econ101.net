@@ -694,7 +694,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="two-countries-you-can-do-by-hand"><h2>Two countries you can do by hand</h2>
 
-<span id="3c127880"></span>
+<span id="e9de3a2f"></span>
 
 
 <span id="cb1"></span>
@@ -712,7 +712,7 @@ small = pd.DataFrame({
 
 <p><strong>Guess first.</strong> Inside each country, one more unit of income goes with how many more years of life?</p>
 <p>It is 1 year in both. Now fit one line through all six points:</p>
-<span id="af522de9"></span>
+<span id="cef76034"></span>
 
 
 <span id="cb2"></span>
@@ -727,7 +727,7 @@ print(round(simple.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="take-out-each-countrys-own-average"><h2>Take out each country’s own average</h2>
 
-<span id="0746e114"></span>
+<span id="dc7c35e4"></span>
 
 
 <span id="cb3"></span>
@@ -768,7 +768,7 @@ print(small)</pre></div>
 </tbody>
 </table></div>
 <p><code>.transform(&quot;mean&quot;)</code> calculates the mean of each group and writes it next to <strong>every row</strong> of that group. Now A and B look the same: only the changes inside each country are left.</p>
-<span id="32e5ad00"></span>
+<span id="20dd3bca"></span>
 
 
 <span id="cb4"></span>
@@ -785,7 +785,7 @@ print(round(within.params[&quot;income_within&quot;], 2))</pre></div>
 </section>
 <section id="let-the-formula-do-it"><h2>Let the formula do it</h2>
 
-<span id="4c1dcc14"></span>
+<span id="82a6c67b"></span>
 
 
 <span id="cb5"></span>
@@ -844,7 +844,7 @@ print(round(effects.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="the-real-panel"><h2>The real panel</h2>
 
-<span id="1dbb17ae"></span>
+<span id="d9b6fd68"></span>
 
 
 <span id="cb6"></span>
@@ -863,7 +863,7 @@ assert not world.duplicated([&quot;country&quot;, &quot;year&quot;]).any()</pre>
 
 <p><code>.duplicated([ ])</code> finds rows that repeat, and <code>not ... .any()</code> means “there are none”. The check says: no country appears twice in the same year.</p>
 <p><strong>Guess first.</strong> Incomes and life expectancy both rose in most countries. What will happen to the slope when we add country effects? And when we also add year effects?</p>
-<span id="b7f4b87b"></span>
+<span id="bf5a2e77"></span>
 
 
 <span id="cb7"></span>
@@ -948,7 +948,7 @@ print(round(only_year.params["log_gdp"], 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="f1e349be"></span>
+<span id="a6f83742"></span>
 
 
 <span id="cb8"></span>
@@ -967,7 +967,7 @@ print(round(only_year.params[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="6e518ad7"></span>
+<span id="b903efa5"></span>
 
 
 <span id="cb9"></span>
@@ -990,7 +990,7 @@ print(round(by_hand.params[&quot;log_gdp_within&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="6cc7fd32"></span>
+<span id="a67b2882"></span>
 
 
 <span id="cb10"></span>

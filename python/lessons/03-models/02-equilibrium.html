@@ -696,7 +696,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 <p>Demand is 100 − 2p. Supply is 20 + 2p. Set them equal: 80 = 4p, so p = <strong>20</strong>.</p>
 <p>Now write the same thing as a <strong>gap</strong>: demand minus supply.</p>
-<span id="ae80970d"></span>
+<span id="f869e698"></span>
 
 
 <span id="cb1"></span>
@@ -747,7 +747,7 @@ print(gap_line(10), gap_line(20), gap_line(30))</pre></div>
 <section id="now-a-market-you-cannot-solve-by-hand"><h2>Now a market you cannot solve by hand</h2>
 
 <p>Demand falls quickly at first and then more slowly: 100·e^(−0.1p). Supply is still 20 + 2p.</p>
-<span id="2d428aae"></span>
+<span id="ebfc1339"></span>
 
 
 <span id="cb2"></span>
@@ -766,7 +766,7 @@ def gap(p):
 
 
 <p>Always draw it first:</p>
-<span id="1b870439"></span>
+<span id="fcf08b36"></span>
 
 
 <span id="cb3"></span>
@@ -801,7 +801,7 @@ plt.show()</pre></div>
 </section>
 <section id="way-1.-try-many-prices"><h2>Way 1. Try many prices</h2>
 
-<span id="7b724358"></span>
+<span id="6f628908"></span>
 
 
 <span id="cb4"></span>
@@ -826,7 +826,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 <li>If the gap there is positive, the answer is higher. Move the low end up. Otherwise move the high end down.</li>
 <li>Repeat until the range is tiny.</li>
 </ol>
-<span id="418cdd03"></span>
+<span id="28719074"></span>
 
 
 <span id="cb5"></span>
@@ -848,7 +848,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 <p><code>while</code> repeats as long as the condition is true. The <strong>tolerance</strong> says how small is small enough.</p>
 <p>First test it on the market you know:</p>
-<span id="2b83ac69"></span>
+<span id="cc1f1893"></span>
 
 
 <span id="cb6"></span>
@@ -858,7 +858,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 
 <p><strong>You should see</strong> <code>(19.999999925494194, 26)</code>: a price of 20, apart from a tiny difference that the tolerance allows, and 26 rounds. Now the new market:</p>
-<span id="2e1f8a05"></span>
+<span id="7c531acf"></span>
 
 
 <span id="cb7"></span>
@@ -887,7 +887,7 @@ print(
 </section>
 <section id="way-3.-use-a-ready-made-tool"><h2>Way 3. Use a ready-made tool</h2>
 
-<span id="6586dc03"></span>
+<span id="57fa8519"></span>
 
 
 <span id="cb8"></span>
@@ -910,7 +910,7 @@ print(round(brentq(gap, 0, 30), 4))</pre></div>
 <div><label><input type="radio" name="tax"> It rises by less than 3</label><p class="ok"><b>Yes.</b> Buyers and sellers share the tax. The next lines show how.</p></div>
 <div><label><input type="radio" name="tax"> It does not change, because sellers pay the tax</label><p><b>Not quite.</b> Sellers hand over the money, but they supply less at the old price. So the price rises.</p></div></fieldset>
 
-<span id="50267b26"></span>
+<span id="a9891830"></span>
 
 
 <span id="cb9"></span>
@@ -978,7 +978,7 @@ print(round(brentq(___, 0, 30), 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="7a7deb25"></span>
+<span id="4235b196"></span>
 
 
 <span id="cb10"></span>
@@ -997,7 +997,7 @@ print(round(brentq(gap_new, 0, 30), 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="3862d0ae"></span>
+<span id="48bab541"></span>
 
 
 <span id="cb11"></span>
@@ -1022,7 +1022,7 @@ print(
 <summary>
 Solution 3
 </summary>
-<span id="08cf7324"></span>
+<span id="3e9fe7ec"></span>
 
 
 <span id="cb12"></span>
