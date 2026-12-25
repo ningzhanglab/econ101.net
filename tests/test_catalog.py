@@ -150,5 +150,29 @@ class AiOrderTest(unittest.TestCase):
         self.assertEqual(self.rows(False)["01_Setup_Guides/Privacy_And_Data.html"], "Intermediate")
 
 
+class LatexOrderTest(unittest.TestCase):
+    """The LaTeX course adds a Templates chapter between Examples and Reference."""
+
+    def test_templates_is_a_chapter_only_when_the_catalog_lists_it(self):
+        pages = {"index.html": "", "read/index.html": "", "project/index.html": "", "templates/index.html": "",
+                 "setup/index.html": "", "topics/index.html": '<meta http-equiv="refresh" content="0; url=../">'}
+        items = [dict(id="latex." + p.split("/")[0], path=p.replace("index.html", ""), kind="lesson", level="all")
+                 for p in pages if "/" in p and p != "topics/index.html"]
+        paths = dict(quick=[], beginner=["latex.read"], intermediate=[], advanced=[], examples=["latex.project"],
+                     templates=["latex.templates"], reference=["latex.setup"])
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            for path, head in pages.items():
+                (folder / path).parent.mkdir(parents=True, exist_ok=True)
+                (folder / path).write_text(f"<head><title>{path}</title>{head}</head>")
+            def rows():
+                (folder / "econ101.catalog.json").write_text(json.dumps(dict(items=items, paths=paths)))
+                return [(row[0].split("/")[0], row[2]) for row in catalogue("latex", folder)]
+            self.assertEqual(rows(), [("index.html", "Overview"), ("read", "Beginner"), ("project", "Examples"),
+                                      ("templates", "Templates"), ("setup", "Reference")])
+            del paths["templates"]
+            self.assertNotIn("Templates", [group for _, group in rows()])
+
+
 if __name__ == "__main__":
     unittest.main()
