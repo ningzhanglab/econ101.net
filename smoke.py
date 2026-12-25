@@ -34,7 +34,7 @@ errors = []
 PAGES = (
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
-    "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows", "ai/03_Templates",
+    "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows/01_Literature_Review.html", "ai/03_Templates",
     "python", "python/lessons/02-data/06-combining.html", "python/reference", "github", "latex", "markdown",
 )
 # What a reader types, and a page that must be among the first three answers.
@@ -97,8 +97,13 @@ for path in Path(".").rglob("*.html"):
     if ("downloads" in path.parts and path.name != "index.html") or str(path) in ("index.html", "github/workflows.html"):
         continue
     html = path.read_text()
-    # An old GitHub address that only sends readers on. It has no lesson to check.
-    if path.parts[0] == "github" and 'http-equiv="refresh"' in html:
+    # An old GitHub or AI address that only sends readers on. It must lead to a real page.
+    if path.parts[0] in {"github", "ai"} and 'http-equiv="refresh"' in html:
+        target = re.search(r'http-equiv="refresh" content="0; ?url=([^"#]+)', html)
+        assert target, path
+        goal = path.parent / target[1]
+        goal = goal / "index.html" if goal.is_dir() else goal
+        assert goal.is_file() and 'http-equiv="refresh"' not in goal.read_text(), (path, target[1])
         continue
     assert template_parts(path) in kits, path
     assert '<link rel="stylesheet"' not in html and 'data-local-reader' not in html, path
