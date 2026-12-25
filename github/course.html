@@ -621,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'0.1.'">
+<body id="top" class="numbered" style="--no:'0.6.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,96 +635,36 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li class="now"><span class="no">0.1</span><b>GitHub practice simulator</b><div id="links"><a href="#overview">Overview</a><a href="#chapter-0">Which draft did you send?</a><a href="#chapter-1">GitHub is not just one app.</a><a href="#chapter-2">Make your first project, one click at a time.</a><a href="#chapter-3">A change doesn't have to go straight into main.</a><a href="#chapter-4">Let AI help. You still approve.</a><a href="#chapter-5">You know more than you think.</a></div></li></ol></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li><a class="go" href="/github/lessons/07-work-with-ai.html">Advanced</a></li><li><a class="go" href="/github/examples.html">Examples</a></li><li><a class="go" href="/github/help.html">Reference</a></li></ol>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li class="now"><b>Quick Start</b><ol class="lessons"><li><span class="no">0.1</span><a class="go" href="/github/lessons/01-what-is-github.html">Why use GitHub?</a></li><li><span class="no">0.2</span><a class="go" href="/github/lessons/read-a-project.html">Read someone else’s project</a></li><li><span class="no">0.3</span><a class="go" href="/github/lessons/02-get-set-up.html">Create an account</a></li><li><span class="no">0.4</span><a class="go" href="/github/lessons/install-github-desktop.html">Install GitHub Desktop</a></li><li><span class="no">0.5</span><a class="go" href="/github/lessons/03-your-first-project.html">Save your first version</a></li><li class="now"><span class="no">0.6</span><b>GitHub practice simulator</b><div id="links"><a href="#overview">Overview</a><a href="#chapter-2">Make your first project</a><a href="#chapter-4">An AI says “Done.” What do you do?</a></div></li></ol></li><li><a class="go" href="/github/lessons/04-save-and-sync.html">Beginner</a></li><li><a class="go" href="/github/lessons/invite-a-coauthor.html">Intermediate</a></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Advanced</a></li><li><a class="go" href="/github/lessons/ai-in-your-folder.html">Work with AI</a></li><li><a class="go" href="/github/examples.html">Examples</a></li><li><a class="go" href="/github/lessons/i-want-to.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
 <p class="crumbs">GitHub / Quick Start</p>
-<h1><span class="no">0.1</span> GitHub practice simulator</h1>
+<h1><span class="no">0.6</span> GitHub practice simulator</h1>
 </header>
 <section id="overview"><h2>Overview</h2>
-<span id="main"></span>
-  <div><div><span>Interactive practice · safe simulation</span><button id="resetCourse">↻ Reset course</button> </div></div>
+  <p>Two exercises with pretend buttons. Nothing here touches your files or your GitHub account.</p>
 
   </section>
-<section id="chapter-0"><h2>Which draft did you send?</h2><span id="title-0"></span><span id="lesson-1"></span><p>You have five drafts of a paper. Compare the filenames below with a project history that records what changed.</p>
+<section id="chapter-2"><h2>Make your first project</h2><span id="title-2"></span><span id="lesson-3"></span><p>Make a small note, read what changed, commit it and publish it. Then change it once more and push.</p>
     
-    <div><div>CHOOSE A STARTING POINT</div><h3>Try a change in a practice project</h3><p>Edit a fictional research note and check what you saved. Your real files stay untouched.</p><div><span>✓ No installation needed to explore</span><span>✓ Safe, simulated buttons</span><span>✓ Around 15–20 minutes</span></div><p>Want the big picture? Follow <a href="index.html">one project from start to finish</a>.</p><div><button type="button" data-go="2">Try the clickable practice →</button> <button type="button" data-go="1">Start with the basics →</button> </div></div>
-    <div>
-      <div><div>WITHOUT A CLEAR HISTORY</div><h3>Which file is the right one?</h3><div><span></span><span>paper_final.docx</span></div><div><span></span><span>paper_final_new.docx</span></div><div><span></span><span>paper_final_NEW2.docx</span></div><p>It's hard to remember what changed and which version was approved.</p></div>
-      <div><div>WITH A GITHUB PROJECT</div><h3>One project, saved checkpoints</h3><div><span></span><span><strong>Today</strong> · Added variable explanations</span></div><div><span></span><span><strong>Yesterday</strong> · Checked the result table</span></div><div><span></span><span><strong>Monday</strong> · Created the first draft</span></div><button id="showDiff">See an example of “what changed” ↓</button> <div id="introDiff" hidden=""><div><div>− Wages rose by 1 percent.</div><div>+ In this toy example, wages rose by 4%.</div></div><p>GitHub shows the difference between saved versions. It does not decide whether the research claim is true.</p></div></div>
-    </div>
-    <div><span>A REAL-LIFE EXAMPLE</span><h3>You're writing a small economics paper.</h3><p>You write the first draft. A classmate edits a paragraph. An AI assistant suggests a clearer definition for an unemployment-rate variable. GitHub helps you see <strong>who changed what</strong> and whether to keep that change.</p><div><div><div></div><strong>History</strong><p>See earlier checkpoints.</p></div><div><div></div><strong>Branch</strong><p>Try something without replacing your approved work.</p></div><div><div></div><strong>Review</strong><p>Decide whether to accept a proposed edit.</p></div></div></div>
-    <div><span aria-hidden="true"></span><div><strong>Remember one idea:</strong> GitHub helps you review how a project changes. Start with one small text file; you can learn the extra features later.</div></div>
-    <div><strong>When should you NOT use GitHub?</strong> Google Docs is often easier for simultaneous Word-style editing. GitHub is especially helpful for text files, project history, documentation, scripts, and controlled collaboration. Don't put private research data in a public repository.</div>
-  
-
-  </section>
-<section id="chapter-1"><h2>GitHub is not just one app.</h2><span id="title-1"></span><span id="lesson-2"></span><p>You will work in three different places. Select each one below to see what it does.</p>
-    
-    <div><div>
-      <button data-place="0"><span></span><span><b>1. Your project folder</b><small>Actual files on your computer</small></span></button> 
-      <button data-place="1"><span></span><span><b>2. GitHub Desktop</b><small>The app that tracks and shares your changes</small></span></button> 
-      <button data-place="2"><span></span><span><b>3. GitHub.com</b><small>Your shared project on the website</small></span></button> 
-      <div>Important: You write and edit files with a text editor, <strong>not</strong> inside GitHub Desktop.</div>
-    </div><div id="placeDetail" aria-live="polite"><div>1 / YOUR COMPUTER</div><h3>Project folder</h3><p>Your notes, tables, research plan, and README live here. Open the files in any plain-text editor to make changes.</p><div>Documents / my-econ-notes / README.md</div></div></div>
-    <div><span aria-hidden="true"></span><div><strong>Three different jobs:</strong> Edit in your folder, review and sync in GitHub Desktop, and share or review on GitHub.com.</div></div>
-    <div><h3>Your everyday routine</h3><div><span>Edit a file</span>→<span>Review changes</span>→<span>Commit = save checkpoint</span>→<span>Push = upload</span></div><p>If a teammate updates GitHub.com, <strong>Pull</strong> brings those online changes into your local project.</p></div>
-  
-
-  </section>
-<section id="chapter-2"><h2>Make your first project, one click at a time.</h2><span id="title-2"></span><span id="lesson-3"></span><p>Follow the buttons below as if you were using GitHub Desktop. You'll create a small note, see what changed, save it, and practice publishing. Nothing here uploads or changes real files.</p>
-    
-    <div> <strong>Safe practice mode.</strong> This is an interactive illustration, not the actual GitHub Desktop app. After practicing, repeat these steps in <a href="https://desktop.github.com/">GitHub Desktop ↗</a>.</div>
-    <div role="group" aria-label="Instructions for your computer"><strong>My computer:</strong><button type="button" data-platform="mac" aria-pressed="true">Mac</button> <button type="button" data-platform="windows" aria-pressed="false">Windows</button> <span>Choose to see the matching instructions.</span></div>
+    <div role="group" aria-label="Instructions for your computer"><strong>My computer:</strong> <button type="button" data-platform="mac" aria-pressed="true">Mac</button> <button type="button" data-platform="windows" aria-pressed="false">Windows</button> <span>Choose to see the matching instructions.</span></div>
     <div id="simSteps" aria-label="Simulator progress"></div>
     <div><div><div><span>GitHub Desktop <span>/ interactive practice</span></span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div id="simBody" aria-live="polite"></div></div><span id="simHelp"></span>
-<h3>Step 1: Make a project</h3><p>A repository is like a folder with a history. Start by creating one for your research notes.</p>
+
 </div>
-    <div><span aria-hidden="true"></span><div><strong>Your goal:</strong> Make one small edit, check what changed, save with Commit, then Publish. Later edits use Push rather than Publish.</div></div>
-    <p>Official instructions: <a href="https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop">Creating your first repository in GitHub Desktop ↗</a>.</p>
+    <p>Ready for the real one? <a href="lessons/install-github-desktop.html">Install GitHub Desktop</a>, then <a href="lessons/03-your-first-project.html">save your first version</a>.</p>
   
 
   </section>
-<section id="chapter-3"><h2>A change doesn't have to go straight into main.</h2><span id="title-3"></span><span id="lesson-4"></span><p><strong>Main</strong> is usually the accepted version of your project. Click through four steps to see how a classmate can safely suggest an improvement.</p>
+<section id="chapter-4"><h2>An AI says “Done.” What do you do?</h2><span id="title-4"></span><span id="lesson-5"></span><p>You asked it to explain the columns of a small, made-up table of data. Read the lines it really changed. Would you accept them?</p>
     
-    <div>
-      <button data-collab="0"><span>STEP 01</span><strong> Issue</strong><small>Describe the task</small></button> 
-      <button data-collab="1"><span>STEP 02</span><strong> Branch</strong><small>Work separately</small></button> 
-      <button data-collab="2"><span>STEP 03</span><strong> Pull Request</strong><small>Review the change</small></button> 
-      <button data-collab="3"><span>STEP 04</span><strong> Merge</strong><small>Accept the change</small></button> 
-    </div>
-    <div id="collabDisplay" aria-live="polite"></div>
-    <div><span aria-hidden="true"></span><div><strong>You remain in control.</strong> Issue = task; Branch = separate workspace; Pull Request = ask for review; Merge = accept a change.</div></div>
-    <div><strong>Real teaching example:</strong> We created an <a href="https://github.com/ningzhanglab/Github-for-Beginners/issues/3">Issue #3 ↗</a> and a <a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4 ↗</a> for a fictional economics dataset. You can view them, but you don't need to open them to understand this lesson.</div>
+    <div id="agentReview" aria-live="polite"></div>
+    <p>More about this in <a href="lessons/07-work-with-ai.html">Check what an AI changed</a></p>
   
 
   </section>
-<section id="chapter-4"><h2>Let AI help. You still approve.</h2><span id="title-4"></span><span id="lesson-5"></span><p>AI can draft explanations and propose file changes. The important part is making the task small and checking what it changed.</p>
-    
-    <div><h3>Where is your AI assistant working?</h3><p>This exercise uses data_dictionary.md. Mia’s illustrated guide uses dictionary.md. Check the requested name each time. A chat reply alone changes no files.</p><h3>Choose a work location</h3><div><button data-mode="local"> My computer</button> <button data-mode="cloud"> On GitHub</button> <button data-mode="chat"> Only in chat</button> </div><div id="agentModeText" aria-live="polite"></div><div>A COPY-READY AGENT INSTRUCTION</div><div id="agentPrompt">Explain the columns in my sample economics dataset. Only edit the data dictionary on a separate branch. Do not change the CSV, publish secrets, or merge anything. Report the files changed and what you checked. If you cannot edit the repository, return a draft instead.</div><div><button id="copyPrompt">Copy the instruction</button> <span id="copyStatus" role="status"></span></div></div>
-    <div><span aria-hidden="true"></span><div><strong>Before accepting AI work:</strong> Compare the actual files and lines changed. A completion message alone isn't proof.</div></div>
-    <div><span>A TINY INTERACTIVE REVIEW EXERCISE</span><h3>An agent says “Done.” What should you do?</h3><p>It was asked to explain the dataset columns. Examine the *actual proposed file changes* below. Would you accept this work?</p><div id="agentReview" aria-live="polite"></div></div>
-  
-
-  </section>
-<section id="chapter-5"><h2>You know more than you think.</h2><span id="title-5"></span><span id="lesson-6"></span><p>Before trying GitHub Desktop on your own, review the words that matter and answer a quick question.</p>
-    
-    <label for="termSearch"><strong>Search a plain-English definition</strong></label><input id="termSearch" type="search" placeholder="Try “commit”, “branch”, “push”…"><div id="glossary"></div>
-    <div><span>ONE-MINUTE CHECK</span><h3>Your AI assistant proposes a change to an economics table. What should you do first?</h3>
-      <label><input type="radio" name="quiz" value="a"> Merge immediately because the assistant says it finished.</label>
-      <label><input type="radio" name="quiz" value="b"> Review which files and lines changed, and check the result.</label>
-      <label><input type="radio" name="quiz" value="c"> Delete the earlier version so you cannot get confused.</label>
-      <div><button id="checkQuiz">Check my answer</button> <span id="quizResponse" role="status" aria-live="polite"></span></div>
-    </div>
-    <div><div>NOW TRY IT FOR REAL</div><h3>Make your own tiny practice repository.</h3><p>Install GitHub Desktop, start a repository named <strong>my-first-notes</strong>, edit README.md, commit the change, and publish privately. Start simple; you can learn branches and agent workflows once that feels comfortable.</p><div><a href="https://desktop.github.com/">Get GitHub Desktop ↗</a><a href="index.html#step-1">Full beginner instructions ↗</a></div></div>
-  
-
-  
-
-
-</section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/">GitHub for Research: follow one project from start to finish</a></span><span><small>Next</small><a href="/github/learn.html">1.1 Learning paths</a></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/03-your-first-project.html">0.5 Save your first version</a></span><span><small>Next</small><a href="/github/lessons/04-save-and-sync.html">1.1 Your daily routine</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

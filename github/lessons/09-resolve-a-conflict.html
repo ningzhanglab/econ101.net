@@ -621,7 +621,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 @media print{.play{break-inside:avoid}.js .play .needjs,.play .btns{display:none}.js .play .nojs{display:block}.js .play .stack{display:block}.js .play .stack>li{visibility:visible;margin-bottom:16px}.js .play .calc:not(.on){display:grid}}
 </style>
 </head>
-<body id="top" class="numbered" style="--no:'3.2.'">
+<body id="top" class="numbered" style="--no:'2.3.'">
 <a class="skip" href="#lesson">Skip to text</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
@@ -635,137 +635,100 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/course.html">Quick Start</a></li><li><a class="go" href="/github/learn.html">Beginner</a></li><li><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/github/lessons/07-work-with-ai.html">Lesson 7: Work with an AI assistant</a></li><li class="now"><span class="no">3.2</span><b>Resolve a conflict</b><div id="links"><a href="#overview">Overview</a><a href="#make-the-conflict">Make the conflict</a><a href="#resolve-it">Resolve it</a><a href="#conflicts-in-shared-work">Conflicts in shared work</a><a href="#check-yourself">Check yourself</a></div></li><li><span class="no">3.3</span><a class="go" href="/github/lessons/10-keep-things-out.html">Lesson 10: Keep things out of a project</a></li><li><span class="no">3.4</span><a class="go" href="/github/lessons/11-trace-and-share.html">Lesson 11: Trace a result and share a package</a></li></ol></li><li><a class="go" href="/github/examples.html">Examples</a></li><li><a class="go" href="/github/help.html">Reference</a></li></ol>
+<p class="tool">GitHub</p><p class="toolq">What changed and who can see it?</p><ol class="chapters plain"><li><a class="go" href="/github/">Overview</a></li><li><a class="go" href="/github/lessons/01-what-is-github.html">Quick Start</a></li><li><a class="go" href="/github/lessons/04-save-and-sync.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/github/lessons/invite-a-coauthor.html">Invite a coauthor</a></li><li><span class="no">2.2</span><a class="go" href="/github/lessons/06-work-with-other-people.html">Write with a coauthor</a></li><li class="now"><span class="no">2.3</span><b>Resolve a conflict</b><div id="links"><a href="#message">What the message means</a><a href="#back">Not sure? Go back first</a><a href="#solve">Choose the sentence you want</a><a href="#read">Read it once more before you push</a><a href="#trouble">When it goes wrong</a><a href="#try">Try it</a></div></li><li><span class="no">2.4</span><a class="go" href="/github/lessons/05-branches-and-pull-requests.html">Try an idea on a branch</a></li><li><span class="no">2.5</span><a class="go" href="/github/lessons/open-a-pull-request.html">Open a pull request</a></li><li><span class="no">2.6</span><a class="go" href="/github/lessons/check-a-pull-request.html">Check a pull request</a></li></ol></li><li><a class="go" href="/github/lessons/11-trace-and-share.html">Advanced</a></li><li><a class="go" href="/github/lessons/ai-in-your-folder.html">Work with AI</a></li><li><a class="go" href="/github/examples.html">Examples</a></li><li><a class="go" href="/github/lessons/i-want-to.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
-<p class="crumbs">GitHub / Advanced</p>
-<h1><span class="no">3.2</span> Resolve a conflict</h1>
-</header>
-<section id="overview"><h2>Overview</h2>
+<p class="crumbs">GitHub / Intermediate</p>
+<h1><span class="no">2.3</span> Resolve a conflict</h1>
+<p class="lede">GitHub Desktop stops and shows you both versions. Nothing is broken, and nothing is lost. It is asking you a question that only an author can answer: which sentence do you want?</p></header>
+<section id="message"><h2>What the message means</h2>
 
-
-
-
-
-
-<p>To make a conflict on purpose in a practice project, choose the right text and finish the merge.</p>
-<p>Time: <b>15 minutes</b> · You need: <b>GitHub Desktop and <a href="05-branches-and-pull-requests.html">Lesson 5</a>. No account or internet connection</b> · <a href="../help.html#wrong">Something looks different?</a></p>
-
-<div class="steps obj"><p class="lab">By the end you can</p><ul><li>Read the conflict markers</li><li>Choose the text and finish the merge</li></ul></div>
-
-
-<p>A <b>conflict</b> happens when two branches changed the same line and Desktop cannot know which one you mean. Nothing is broken. It is asking you to decide.</p>
-</section>
-<section id="make-the-conflict"><h2>Make the conflict</h2>
-<h3 id="step-1-start-a-fresh-practice-project">Step 1: Start a fresh practice project</h3>
-<p> <b>In GitHub Desktop</b></p>
-<p><b>Do this:</b> <b>File → New repository…</b>, name it <code>conflict-practice</code>, tick <b>Initialize this repository with a README</b>. In its folder, save a file <code>notes.md</code> with the one line below, then commit it to <code>main</code>.</p>
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-1">Copy code</button></div><pre id="example-1">Unemployment fell from 5.0% to 4.5%.</pre></div>
-<p><b>You'll see:</b> <b>History</b> lists your commit.</p>
-<h3 id="step-2-change-the-line-on-a-branch">Step 2: Change the line on a branch</h3>
-<p> <b>In GitHub Desktop</b></p>
-<p><b>Do this:</b> <b>Current Branch → New branch</b>, name it <code>clearer-units</code>. Change the line to the one below, save and commit.</p>
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-2">Copy code</button></div><pre id="example-2">Unemployment fell 0.5 percentage points (5.0% to 4.5%).</pre></div>
-<p><b>You'll see:</b> the commit button named <code>clearer-units</code>.</p>
-<h3 id="step-3-change-the-same-line-on-main">Step 3: Change the same line on main</h3>
-<p> <b>In GitHub Desktop</b></p>
-<p><b>Do this:</b> switch to <code>main</code>. The file shows the first sentence again. Change it to the line below, save and commit.</p>
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-3">Copy code</button></div><pre id="example-3">Unemployment fell from 5.0% to 4.5% in 2025.</pre></div>
-<p><b>You'll see:</b> two branches, each with its own version of line 1.</p>
-<h3 id="step-4-merge-the-branch-into-main">Step 4: Merge the branch into main</h3>
-
-
-
-<div class="def"><small>Definition</small><b>Conflict</b><p>Two edits to the same lines that GitHub can’t combine by itself</p></div>
-
-
-
-<p> <b>In GitHub Desktop</b></p>
-<p><b>Do this:</b> with <code>main</code> selected, open <b>Current Branch</b> and click <b>Choose a branch to merge into main</b> at the bottom. Pick <code>clearer-units</code>, then <b>Create a merge commit</b>.</p>
-<p><b>You'll see:</b> <b>Resolve conflicts before merging</b>, listing <code>notes.md</code>.</p>
-<blockquote>
-<p> <b>Watch out:</b> Not ready to decide? Click <b>Abort merge</b>. Both branches stay as they were.</p>
-</blockquote>
-
+<p>Mia and Sam both start from “We study 142 countries.” Mia changes a word, Sam adds the year, and neither knows about the other.</p>
+<div class="wide two"><div><p class="lab">Mia’s computer</p><pre>We compare 142 countries.</pre></div><div><p class="lab">Sam’s version, already on GitHub</p><pre>We study 142 countries in 2007.</pre></div></div>
+<p>Mia tries to push, and sees “Newer Commits on Remote”. This only means that Sam was first. She selects <b>Fetch</b>, then <b>Pull origin</b>. Now a window opens with the title “Resolve conflicts before Merge”.</p>
+<p>Both versions are committed, so both are in the history. You can take your time.</p>
+<div class="def"><small>Definition</small><b>Conflict</b><p>Two people changed the same place, or lines right next to each other. The computer can’t know which one is right, so it asks.</p></div>
 
 
 
 </section>
-<section id="resolve-it"><h2>Resolve it</h2>
-<h3 id="step-5-read-the-two-versions">Step 5: Read the two versions</h3>
+<section id="back"><h2>Not sure? Go back first</h2>
+
+<p>You don’t have to solve it now. In the window, select <b>Abort Merge</b>. Your file goes back to the way you had it, and Sam’s version is still on GitHub. Nobody else notices anything.</p>
+<p>This is a good choice when you need to ask your coauthor. When you are ready, select <b>Pull origin</b>, and the same window opens again.</p>
 
 
 
+</section>
+<section id="solve"><h2>Choose the sentence you want</h2>
 
-Conflict markers<dl><dt>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</dt><dd>Your current branch starts</dd><dt>=======</dt><dd>The line between the two</dd><dt>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</dt><dd>The incoming branch ends</dd></dl>
-
-
-
-
-<p> <b>In your project folder</b></p>
-<p><b>Do this:</b> open <code>notes.md</code> in your editor.</p>
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-Unemployment fell from 5.0% to 4.5% in 2025.
+<p>At the end of this part, the file has one sentence that you both agree with. Your coauthor sees it only after you push.</p>
+<ol>
+<li><b>In the window.</b> Next to the file name, select the button that opens your editor, such as <b>Open in Visual Studio Code</b>. If you don’t have an editor there, open the file from the project folder with TextEdit or Notepad.</li>
+<li><b>In the editor.</b> Look for the line that starts with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>. You should see both sentences:
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+We compare 142 countries.
 =======
-Unemployment fell 0.5 percentage points (5.0% to 4.5%).
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; clearer-units</pre></div>
-<p><b>You'll see:</b> the top part is the branch you are on; the bottom part is the branch coming in.</p>
-
-
-
-
-<h3 id="step-6-keep-the-right-text">Step 6: Keep the right text</h3>
-
-
-
-
-<p>The computer cannot tell which sentence is right. That is your judgment.</p>
-
-
-
-
-<p> <b>In your project folder</b></p>
-<p><b>Do this:</b> replace all five lines with one sentence that keeps both improvements, then save.</p>
-<div class="code"><div class="codebar"><span>Example</span><button data-copy="example-5">Copy code</button></div><pre id="example-5">In 2025, unemployment fell 0.5 percentage points (5.0% to 4.5%).</pre></div>
-<p><b>You'll see:</b> no <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> or <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> left in the file.</p>
-<blockquote>
-<p> <b>Watch out:</b> On a shared project, ask the author of the other version before you drop their words.</p>
-</blockquote>
-<div class="box widget" data-widget="conflict">
-<div class="lbl">Try it: choose what the file should say</div>
-<pre data-p="file" tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-Unemployment fell from 5.0% to 4.5% in 2025.
-=======
-Unemployment fell 0.5 percentage points (5.0% to 4.5%).
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; clearer-units</code></pre>
-<p class="acts"><button type="button" data-a="main">Keep main</button> · <button type="button" data-a="branch">Keep clearer-units</button> · <button type="button" data-a="both">Combine both</button> · <button type="button" data-a="reset">Start again</button></p>
-<p class="say" role="status">Five lines: two versions and three markers.</p>
-</div>
-
-
-
-<h3 id="step-7-finish-the-merge">Step 7: Finish the merge</h3>
-<p> <b>In GitHub Desktop</b></p>
-<p><b>Do this:</b> return to Desktop and click <b>Continue merge</b>.</p>
-<p><b>You'll see:</b> a merge commit in <b>History</b>, and your sentence in the file.</p>
-</section>
-<section id="conflicts-in-shared-work"><h2>Conflicts in shared work</h2>
-<p>A conflict can also appear when you <b>Pull</b>. The steps are the same: read both versions, decide, save, continue. A pull request may say it has conflicts on GitHub.com; bring <code>main</code> into your branch in Desktop, resolve there, and push. Files such as Word documents, PDFs and images have no line markers: Desktop asks you to choose one whole version, so open both first.</p>
-<p><b>In one line</b>Read both, decide, remove the markers, continue.</p>
-</section>
-<section id="check-yourself"><h2>Check yourself</h2>
-<details><summary>You clicked Continue merge with a marker line still in the file. Is the merge fine?</summary>
-<p>No. Markers are ordinary text and would be committed. Remove them and commit the correction.</p>
-</details>
-<p><b>Quick check</b></p><fieldset class="quiz"><legend>You are not ready to decide. What can you click?</legend><div><label><input type="radio" name="q-check-yourself"> Continue merge</label><p><b>Not quite.</b> Abort merge leaves both branches as they were.</p></div><div><label><input type="radio" name="q-check-yourself"> Abort merge</label><p class="ok"><b>Yes.</b> Abort merge leaves both branches as they were.</p></div><div><label><input type="radio" name="q-check-yourself"> Discard changes</label><p><b>Not quite.</b> Abort merge leaves both branches as they were.</p></div></fieldset>
-
-<p></p>
+We study 142 countries in 2007.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; d2c7ff0…</pre>
+Your version is above the line of equals signs. The version from GitHub is below it. The letters and numbers at the end will be different on your screen.</li>
+<li><b>Write the sentence you want.</b> You can keep one, or make one out of both. Here you can take Mia’s word and Sam’s year:
+<pre>We compare 142 countries in 2007.</pre></li>
+<li><b>Delete the three lines with the signs,</b> and any sentence you don’t need. Then save.</li>
+<li><b>Back in GitHub Desktop.</b> You should see “No conflicts remaining” next to the file. If there is still a conflict, search the file for <code>&lt;&lt;&lt;</code>. There may be another one further down.</li>
+<li><b>Select Continue Merge.</b><br>You should see “Successfully merged” at the top.</li>
+</ol>
+<p><b>You can stop here,</b> but your coauthor doesn’t have the new sentence yet. Read the next part before you push.</p>
 
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/07-work-with-ai.html">3.1 Lesson 7: Work with an AI assistant</a></span><span><small>Next</small><a href="/github/lessons/10-keep-things-out.html">3.3 Lesson 10: Keep things out of a project</a></span></nav>
+<section id="read"><h2>Read it once more before you push</h2>
+
+<p>GitHub Desktop compares lines. It doesn’t know what they say. If you change a number in the text and Sam changes another line further down, the two changes are put together without a question, even when they no longer agree.</p>
+<div class="diff"><div class="codebar"><span>draft.md, put together without a conflict</span></div><pre><span class="ln del"><b>-</b>We compare 142 countries in 2007.</span><span class="ln add"><b>+</b>We compare 140 countries in 2007.</span><span class="ln"><b> </b></span><span class="ln"><b> </b>See Table 1.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>Table 1. Averages by continent.</span><span class="ln add"><b>+</b>Table 1. Averages, 142 countries.</span></pre></div>
+<p class="cap">Mia changed the first line. Sam changed the last one. There was no conflict, but the draft now gives two numbers.</p>
+<ol>
+<li><b>Open the file</b> and read the whole paragraph, not only the line you fixed.</li>
+<li><b>Check the numbers.</b> Do the text, the tables and the figures still agree?</li>
+<li><b>In GitHub Desktop,</b> select <b>Push origin</b>. If you had to correct something, commit it first.</li>
+<li><b>Tell your coauthor</b> what you decided, and ask them to pull.</li>
+</ol>
+
+
+
+</section>
+<section id="trouble"><h2>When it goes wrong</h2>
+
+<details><summary>Continue Merge is gray</summary><p>A file still has the lines with the signs in it, or it isn’t saved. Search each file for <code>&lt;&lt;&lt;</code>, delete what is left, and save.</p></details>
+<details><summary>I closed the window</summary><p>That is fine. In the message at the top of GitHub Desktop, select <b>View conflicts</b>, and it opens again.</p></details>
+<details><summary>It is a Word file</summary><p>GitHub Desktop can’t put two Word files together. First make a copy of your version outside the project folder. Then use the small arrow next to the file to choose which whole file to keep. Add the missing changes by hand in Word.</p></details>
+<details><summary>I see a button called “Resolve with Copilot”</summary><p>It offers to let an AI choose the sentence. You don’t need it. If you do use it, read the result as carefully as you would read a coauthor’s change. It can’t know which number is in your data. <a href="ai-in-github-desktop.html">More about these buttons</a></p></details>
+<details><summary>I see a message about changes that would be overwritten</summary><p>You have changes that aren’t committed yet. Your files haven’t been touched. Commit your changes first, then pull again.</p></details>
+
+
+
+</section>
+<section id="try"><h2>Try it</h2>
+
+<p>This is optional, but it helps. After you have made a conflict on purpose and solved it, the real one is much less frightening. You need no partner. Use your practice project, never a real paper.</p>
+<ol>
+<li><b>On your computer.</b> Add the line <code>We study 142 countries.</code> to <code>README.md</code> and save. Commit it, and push it.</li>
+<li><b>On GitHub, you play Sam.</b> Open <code>README.md</code> and select the pencil. Change the line to <code>We study 142 countries in 2007.</code> Select <b>Commit changes…</b>, choose to commit directly to <code>main</code>, and confirm.</li>
+<li><b>On your computer again, without pulling.</b> Change the same line to <code>We compare 142 countries.</code> Save it, and commit it.</li>
+<li><b>Select Push origin.</b> You should see “Newer Commits on Remote”. Select <b>Fetch</b>, then <b>Pull origin</b>. If the button already says “Pull origin”, just select it.</li>
+<li><b>The window opens.</b> Select <b>Abort Merge</b> once, and check that your sentence is still there. Then pull again, and solve it with the steps above.</li>
+</ol>
+<fieldset class="quiz"><legend>The text says 140 countries in your version and 142 in Sam’s. Which one do you keep?</legend>
+<div><label><input type="radio" name="quiz"> Mine, because I know why I wrote it</label><p><b>Not yet.</b> Sam may have a reason too. The conflict tells you that you disagree, not who is right.</p></div>
+<div><label><input type="radio" name="quiz"> The newer one</label><p><b>Not quite.</b> The later change isn’t always the correct one.</p></div>
+<div><label><input type="radio" name="quiz"> Neither, until I have counted the countries in the data</label><p class="ok"><b>Yes.</b> Select Abort Merge, check the data, and come back with the right number.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>A conflict is a question, not an accident. If you aren’t sure of the answer, go back and ask.</p>
+
+
+</section>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/github/lessons/06-work-with-other-people.html">2.2 Write with a coauthor</a></span><span><small>Next</small><a href="/github/lessons/05-branches-and-pull-requests.html">2.4 Try an idea on a branch</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>
@@ -1192,4 +1155,4 @@ $$("[data-guess]").forEach(w=>{const D=conf(w),r=$("input",w),gv=$(".gv",w),cmp=
  go.onclick=()=>look(+r.value);skip.onclick=()=>look(null);r.style.setProperty("--p","50%")});
 }
 </script>
-<script defer src="/github/activities.js"></script></body></html>
+</body></html>

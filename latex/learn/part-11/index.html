@@ -1330,10 +1330,10 @@ Figure~\ref{fig:heterogeneity} reports estimates by ...
 <div class="code"><div class="codebar"><span>LaTeX</span><button data-copy="example-27">Copy code</button></div><pre id="example-27">\clearpage
 \appendix
 
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{A\arabic{figure}}
+\counterwithin{table}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
 
 \section{Additional Results}
 
@@ -1346,7 +1346,7 @@ Figure~\ref{fig:heterogeneity} reports estimates by ...
 </pre></div>
 
 <p><strong>What appears in the PDF</strong> · <a href="../../files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf#page=90">page 90</a></p>
-<p>The first appendix table is numbered <strong>Table A1</strong>; the next is <strong>Table A2</strong>. The first appendix figure is <strong>Figure A1</strong>.</p>
+<p>The first appendix table is numbered <strong>Table A1</strong>; the next is <strong>Table A2</strong>. The first appendix figure is <strong>Figure A1</strong>. In a second appendix, numbering starts again with <strong>Table B1</strong>.</p>
 <p><b>Common mistake</b></p><p>If your journal class already controls appendix numbering, follow the journal template instead of overriding it manually.</p>
 </section>
 <section id="appendix-numbering-by-section-a-1-a-2-b-1"><h2>130. Appendix Numbering by Section: A.1, A.2, B.1, ...</h2>
