@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lesson.catalog import CatalogError, load
 from lesson.search_index import records
-from lesson.build import course_order, css
+from lesson.build import catalogue, course_order, css
 
 ITEM = {
     "id": "python.missing-values", "path": "a.html#gap", "title": "Missing values", "kind": "topic",
@@ -84,6 +84,34 @@ class Stylesheet(unittest.TestCase):
     def test_element_selector_replaced_without_touching_body_classes(self):
         self.assertIn(".m-branch .body {", css)
         self.assertNotIn(".:host", css)
+
+
+class GitHubOrder(unittest.TestCase):
+    PAGES = ["course.html", "help.html", "index.html", "learn.html", "lessons/a.html", "lessons/b.html"]
+
+    def site(self, folder, paths, forward=()):
+        for page in self.PAGES:
+            file = Path(folder, page)
+            file.parent.mkdir(exist_ok=True)
+            meta = '<meta http-equiv="refresh" content="0; url=index.html">' if page in forward else ""
+            file.write_text(f"<title>{page}</title>{meta}")
+        items = [dict(id="github." + p.split("/")[-1][:-5], path=p, kind="lesson", level="all") for p in self.PAGES]
+        Path(folder, "econ101.catalog.json").write_text(json.dumps(dict(items=items, paths=paths)))
+        return Path(folder)
+
+    def test_full_catalog_decides_the_order_and_hides_forwarding_pages(self):
+        paths = dict(quick=["github.a", "github.course"], beginner=["github.b"], intermediate=[], advanced=[], examples=[], reference=["github.help"])
+        with tempfile.TemporaryDirectory() as folder:
+            rows = catalogue("github", self.site(folder, paths, ["learn.html"]))
+        self.assertEqual([(r[0], r[2]) for r in rows], [("index.html", "Overview"), ("lessons/a.html", "Quick Start"),
+            ("course.html", "Quick Start"), ("lessons/b.html", "Beginner"), ("help.html", "Reference")])
+
+    def test_earlier_catalog_and_other_courses_are_unchanged(self):
+        paths = dict(quick=["github.a"], beginner=["github.b"], intermediate=[], advanced=[])
+        with tempfile.TemporaryDirectory() as folder:
+            site = self.site(folder, paths, ["learn.html"])
+            self.assertEqual(catalogue("github", site)[1][0], "course.html")
+            self.assertIn("learn.html", [r[0] for r in catalogue("latex", site)])
 
 
 if __name__ == "__main__":
