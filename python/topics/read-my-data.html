@@ -780,7 +780,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="a-messy-example-step-by-step"><h2>A messy example, step by step</h2>
 
 <p>This cell writes a small messy file. The number it shows is only the number of characters.</p>
-<span id="c41e4157"></span>
+<span id="f59bd368"></span>
 
 
 <span id="cb1"></span>
@@ -803,7 +803,7 @@ Path(&quot;messy.csv&quot;).write_text(
 
 
 <p><strong>Step 1. Open it.</strong> There are two title lines, a <code>;</code> between the columns, and IDs that start with zero.</p>
-<span id="f6142160"></span>
+<span id="f6abab2f"></span>
 
 
 <span id="cb2"></span>
@@ -818,7 +818,7 @@ print(raw.columns.tolist())</pre></div>
 
 <p><strong>You should see</strong> <code>(5, 4)</code> and <code>['id', 'Sector ', 'income', 'start']</code>. There is a space after <code>Sector</code>, which would give you a <code>KeyError</code> later.</p>
 <p><strong>Step 2. Make the column names simple.</strong></p>
-<span id="fafbddfe"></span>
+<span id="d2ba94e8"></span>
 
 
 <span id="cb3"></span>
@@ -829,7 +829,7 @@ data.columns = data.columns.str.strip().str.lower()</pre></div>
 
 
 <p><strong>Step 3. Find rows that appear twice.</strong></p>
-<span id="fcae762f"></span>
+<span id="cfd5186c"></span>
 
 
 <span id="cb4"></span>
@@ -842,7 +842,7 @@ print(len(data))</pre></div>
 
 <p><strong>You should see</strong> <code>1</code>, then <code>4</code>. Two rows for one person are not always a mistake: they may be two years or two jobs. Ask <strong>what is one row?</strong> before you delete anything.</p>
 <p><strong>Step 4. Clean the text.</strong></p>
-<span id="f8493de3"></span>
+<span id="1fd8a963"></span>
 
 
 <span id="cb5"></span>
@@ -854,7 +854,7 @@ print(data[&quot;sector&quot;].value_counts())</pre></div>
 
 <p><strong>You should see</strong> two sectors with two people each.</p>
 <p><strong>Step 5. Turn text into numbers, and count what was lost.</strong></p>
-<span id="de7eebfd"></span>
+<span id="997e128e"></span>
 
 
 <span id="cb6"></span>
@@ -868,7 +868,7 @@ print(data.loc[data[&quot;income_clean&quot;].isna(), &quot;income&quot;].tolist
 
 <p><strong>You should see</strong> <code>['unknown']</code>. <code>errors=&quot;coerce&quot;</code> turns everything that is not a number into a missing value, <strong>without a message</strong>. So always print what was lost. Here it is fine. If you see <code>12OO</code>, with letters instead of zeros, correct it.</p>
 <p><strong>Step 6. Deal with the codes.</strong> The codebook says that <code>-9</code> means “not reported”.</p>
-<span id="b99674c0"></span>
+<span id="89dbc948"></span>
 
 
 <span id="cb7"></span>
@@ -882,7 +882,7 @@ print(data[&quot;income_clean&quot;].count(), data[&quot;income_clean&quot;].mea
 
 <p><strong>You should see</strong> <code>2 1050.0</code>: two people reported an income.</p>
 <p><strong>Step 7. Read the dates.</strong></p>
-<span id="0bcd89dc"></span>
+<span id="5d92e1f4"></span>
 
 
 <span id="cb8"></span>
@@ -896,7 +896,7 @@ print(data.loc[data[&quot;start_date&quot;].isna(), &quot;start&quot;].tolist())
 
 <p><strong>You should see</strong> <code>['2022-02-30']</code>, a day that does not exist. In <code>format</code>, <code>%Y</code> is the year, <code>%m</code> the month and <code>%d</code> the day. Always write it yourself: <code>03/04/2024</code> can be March or April.</p>
 <p><strong>Step 8. Save a clean copy under a new name.</strong></p>
-<span id="8c0d39c6"></span>
+<span id="2b463428"></span>
 
 
 <span id="cb9"></span>
