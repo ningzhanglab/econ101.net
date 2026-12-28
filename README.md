@@ -1,73 +1,104 @@
-# Econ101
+# Econ101 · One paper, five tools
 
-Static textbook for social scientists. The main site owns the story, the course, reference pages, search and navigation. Edit full lessons in the course repositories. Only the five public repositories in courses.json are fetched. The full AI guide lives at /ai/ and the interactive project primer at /conversation/. Do not import private course materials or secrets.
+[Read the story](https://econ101.net/start/) · [Choose a tool](https://econ101.net/guides/) · [Search the guides](https://econ101.net/search/) · [Teach a class](https://econ101.net/course/teach/)
 
-## Build from a clean checkout
+An AI assistant reports an average hourly wage of **$11.64**. Would you put that number in a paper?
 
-Use Node 22, Python 3.12 with venv (3.10 or newer is required), git, Quarto 1.11.9 and poppler-utils. Run:
+In [Mia’s simulated survey](https://econ101.net/start/), 267 people are aged 25 to 55 and work at least 35 hours a week. Only 246 reported a wage. The assistant counted the other 21 responses, coded `-99`, as actual wages. Among the people who reported a wage, the average is **$21.09**. Now the paper needs to say whose wages that number describes.
+
+[Econ101](https://econ101.net/) is a practical guide for social science researchers, students and instructors. You can start without coding experience. The goal is to understand enough of an AI-generated answer, script or document to check the work, change it and explain your decisions to someone else.
+
+## Start with the task in front of you
+
+Each guide stands on its own. The story shows how the tools fit together, and the guides use their own examples.
+
+| I want to… | Guide | Quick reference | Source |
+| --- | --- | --- | --- |
+| Ask a clear question and check the answer against a source | [AI](https://econ101.net/ai/) | [AI cheat sheet](https://econ101.net/ai/03_Templates/Cheat_Sheet.html) | [AI repository](https://github.com/ningzhanglab/For-Beginner-AI-as-RA-setup) |
+| Show a coauthor what changed between two drafts | [GitHub](https://econ101.net/github/) | [GitHub cheat sheet (PDF)](https://econ101.net/github/lessons/cheat-sheet.html) | [GitHub repository](https://github.com/ningzhanglab/Github-for-Beginners) |
+| Write a readable research log or data dictionary | [Markdown](https://econ101.net/markdown/) | [Syntax quick card (PDF)](https://econ101.net/markdown/reference/quick-card/) | [Markdown repository](https://github.com/ningzhanglab/Markdown-for-Beginners) |
+| Read a script, check missing values and reproduce a figure | [Python](https://econ101.net/python/) | [Python cheat sheet (PDF)](https://econ101.net/python/reference/cheat-sheet.html) | [Python repository](https://github.com/ningzhanglab/Python-for-Beginners) |
+| Edit a paper with equations, figures and citations | [LaTeX](https://econ101.net/latex/) | [LaTeX cheat sheet (PDF)](https://econ101.net/latex/cheatsheet/print/) | [LaTeX repository](https://github.com/ningzhanglab/LaTeX-for-Beginners) |
+
+- **New to a tool?** Read **Overview**, then try **Quick Start**. Continue with **Beginner**, **Intermediate** or **Advanced** whenever you need more depth.
+- **Already using it?** Paste an error such as `KeyError: 'wage'` or `Undefined control sequence` into [Search](https://econ101.net/search/). You can also search for syntax such as `.loc` or `\begin`. Searches run in your browser.
+- **Want to try an example?** Try [a first conversation with AI](https://econ101.net/conversation/), use the [GitHub simulator](https://econ101.net/github/course.html) or explore [income and life expectancy](https://econ101.net/examples/income-life/).
+
+## Use Econ101 in a methods course
+
+The [15 practice units](https://econ101.net/course/) return to five questions.
+
+> What did I ask? What are the rules? What changed? Where did it come from? What can I claim?
+
+Work through them in three rounds or pick one round for a workshop.
+
+1. [Check a finished report](https://econ101.net/course/check/) and correct what it leaves out.
+2. [Analyze a new file](https://econ101.net/course/analyze/) and keep a record of your decisions.
+3. [Apply the checks to your own research](https://econ101.net/course/own/) and prepare work someone else can rerun.
+
+The [first unit](https://econ101.net/course/units/define-the-question/) needs no software installation. Each unit includes an answer for comparison. Nothing is graded. The [teaching notes](https://econ101.net/course/teach/) suggest ways to use the materials in class.
+
+---
+
+## Contributing
+
+This repository builds the main site and maintains the shared reading template. **Edit individual lessons in the five source repositories linked above.** Each one also publishes its own GitHub Pages site.
+
+| Change | Edit here |
+| --- | --- |
+| Homepage and opening story | [Homepage](src/pages/index.astro) and [story](src/pages/start.astro) |
+| Tool descriptions and entry points | [Tool guide links](src/content/tools.js) |
+| Practice units and starter files | [Units](src/content/units.js) and [downloads](public/course-files/) |
+| Cross-tool tasks and glossary | [Tasks](src/content/tasks.js) and [terms](src/content/terms.js) |
+| Curated search answers and fallback links | [Course map](course-map.json) |
+| Simulated survey and expected results | [Generator](case/generate.py) and [expected values](case/expected.json) |
+| Lesson text, chapter order and search aliases | The relevant course repository and its `econ101.catalog.json` |
+
+### Editing guidelines
+
+Start with a research question. Give readers a small example they can try without signing in and a way to check the result. Label simulated data and prewritten AI replies. Preserve source credits, licenses, existing URLs and anchors. Keep private materials and credentials out of the build.
+
+Each catalog’s `paths` lists lesson IDs in reading order. The five opening chapters are shared. Later chapters such as **Work with AI**, **Examples** and **Reference** vary by guide. A page listed twice appears in the first matching chapter. Unlisted pages fall back to Reference. Use `archive` for older editions that should remain searchable without cluttering the current contents list. Check catalog IDs, routes, anchors and prerequisites when moving content.
+
+Keep margin notes next to the passage they explain. In hand-written hub content, place `<aside class="x-side">` immediately before that paragraph.
+
+Use the [approved components](design-system/README.md) within the existing template. Keep teaching interactions in the lesson body. Fix a single lesson in its source or importer. **Only the project owner can authorize changes to the design, page structure or navigation behavior.** See [AGENTS.md](AGENTS.md) and the [template specification](design-system/SPEC.md).
+
+## Build and check the site locally
+
+Use a fresh checkout on Linux or macOS with Git, Node.js 22, Python 3.12 with `venv`, Quarto 1.11.9 and Poppler tools (`poppler-utils` on Ubuntu). The first build needs network access. Review the [course revisions](courses.json) before running it. Preparation executes teaching notebooks and course build scripts.
+
+From the repository root, run the build and browser checks used by the [integrated workflow](.github/workflows/preview.yml).
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 npm ci
-python3 -m unittest discover -s tests
-python3 prepare.py
+python -m unittest discover -s tests -v
+python prepare.py
 npm run build
-npm run preview
-python3 -m pip install playwright && python3 -m playwright install chromium
-python3 smoke.py
+python -m pip install playwright
+python -m playwright install chromium
+python smoke.py
 ```
 
-Preparation stages a fresh .courses directory. It executes the pinned public Python notebooks, builds each MkDocs textbook in its own environment, and stages the AI site and GitHub simulator. Reuse the staging directory for layout edits. Start from a clean checkout after changing pins.
+Run `npm run preview` to browse the result. Stop the preview with Ctrl+C. For changes to the main site, reuse the staged courses in `.courses/` and rerun `npm run build` and `python smoke.py`. If the course revisions change, start with a clean staging directory. Running `prepare.py` over an existing course directory will stop the build.
 
-## Update a course
+- **Survey changes** — Run `python case/generate.py --check` to verify the reported numbers. The site build also runs this check.
+- **Search** — [Index generation](lesson/search_index.py) creates section records. The homepage and search page share the [ranking code](lesson/search-engine.js). Use `data-noindex` to exclude a block from site search.
+- **Component review** — Run `python design-system/build.py`, open `design-system/Econ101-Library.html` locally and run `python design-system/tests/check.py`. Keep the gallery out of the published lessons.
 
-Review upstream changes, including executable lessons and licensing, then update the corresponding full main commit in courses.json by pull request. Run the integrated build. No live fetch happens on a student visit. Local file targets, hub anchors and every hand-written course link are checked before packaging.
+## How updates reach readers
 
-## Where content lives
+| Site | What triggers an update | What gets published |
+| --- | --- | --- |
+| [Econ101](https://econ101.net/) | A push to `main`, a manual run on `main` or the daily build scheduled for 04:13 UTC | The checked site with the latest public course revisions resolved at build time |
+| Each standalone guide | A push to its own `main`, a manual run on `main` or its daily build | That guide with the latest verified [shared template release](https://econ101.net/design-release/release.json) |
 
-| Content | File |
-| --- | --- |
-| Story | src/pages/start.astro |
-| Course units | src/content/units.js |
-| Tool order and landing links | src/content/tools.js |
-| Cross-tool tasks, glossary | src/content/tasks.js, src/content/terms.js |
-| Deep links by ID and curated search answers | course-map.json |
-| Simulated survey and its numbers | case/generate.py, case/expected.json |
-| Downloadable starter files | public/course-files/ |
+A lesson change can reach the independent guide before it reaches Econ101. To refresh the main site sooner, run **Integrated textbook** on `main` in GitHub Actions. To refresh a standalone guide after a template release, start a new run in that guide’s repository.
 
-## Course catalogs and search
+### Maintainer notes
 
-A course may ship `econ101.catalog.json` (schema 1) at its repository root. Its `paths` alone decide the contents list: every page belongs in one chapter, in reading order. A page left out goes to the end of Reference. A catalog with a bad ID, route, anchor or prerequisite stops the build (lesson/catalog.py). Overview, Quick Start, Beginner, Intermediate and Advanced open every course. If a course has a cheat sheet as a PDF, its page is called "Cheat sheet (PDF)", comes first in Reference and starts with the download. A course without a PDF does not mention printing. Pages of an older version go under `archive`: they stay online and in search, but appear in the contents list only while they are read. Any other name in `paths`, such as `work-with-ai` or `templates`, adds an optional chapter after them. Catalog entries override the fallback links in course-map.json and add aliases and literals to search.
-
-The build writes search-index.json with one record per page section. Ranking lives in lesson/search-engine.js and is shared by the homepage and /search/. Reading pages use the template’s local section search. Symbols such as `#`, `.loc` and `\begin` are matched as typed. Queries never leave the browser. For search engines, every page has one address (canonical) and a description, and the build writes sitemap.xml. The importer takes the line under a title from the page, or from the catalog summary. Add `data-noindex` to keep a block, such as teacher notes, out of the index.
-
-## Editorial conventions
-
-Use English and introduce the research task before introducing syntax. Keep the first example accessible without a login. Preserve optional advanced material. Show a small change and a way to independently check it. Label prewritten AI replies and simulated data. Keep data sources and original course terms attached. Do not add reading times, invented objectives or generic margin cards.
-
-Hand-written margin notes use `<aside class="x-side">` before the paragraph they sit beside. Interactive pieces are in src/components (Switch, People, Flow, Quiz); their numbers come from case/expected.json.
-
-Keep old routes and anchors. The income and life expectancy walkthrough lives at /examples/income-life/. Check `case/generate.py --check` after touching any number.
-
-## Cloudflare Pages
-
-A push to main or a manual main build runs all checks. Only after success, a separate job pushes the contents of the tested econ101 artifact to deploy. Pull requests build a preview only. Generated files have independent history. Edit main through pull requests and never edit deploy by hand.
-
-In Pages select deploy as the production branch, enable automatic production deployments, leave the root directory and build command blank and serve the repository root (/). The legacy main homepage remains a fallback. Check /start/, /course/, /reference/, /ai/ and /search/ after switching. To refresh the deployment, run Integrated textbook on main. To roll back, restore the previous working deployment in Pages, then revert the source change on main.
-
-## Approved reading design (2.8.3, practice components 2.10.0, navigation 2.11.0, components for every tool 2.12.0, lesson numbers in every course 2.13.0, homepage 2.14.0, one path through the numbered chapters and space below notes 2.15.0)
-
-The canonical kit lives in [design-system](design-system/). The five standalone examples are generated locally. Run `python3 design-system/build.py`, then open `design-system/Econ101-Library.html` for all 46 components. With Playwright and Chromium installed, run `python3 design-system/tests/check.py`. Keep the original specification as a record of the supplied kit. Its pre-integration audit describes the previous site.
-
-The homepage uses the kit’s Home page. Its text lives in src/pages/index.astro, in the kit’s markup, and assemble.py puts it into the compiled page. Its styles live in design-system/src/home.css. When the markup changes, change design-system/src/home.html too; smoke.py compares them. For every reading page, lesson/fill.mjs takes the compiled Starter or Lesson-Numbered page and supplies its content. No page loads the legacy reader. Do not publish the component gallery as course material.
-
-Keep course navigation, footers, theme controls and styles out of the imported body. Keep learning activities in place. For examples see the simulation in /github/course.html, the scatterplot in /read/ and the two definitions in src/pages/start.astro. Check the interactions with python3 smoke.py. The five standalone course repositories are maintained separately.
-
-Fix individual content problems in the corresponding article or importer. Shared design changes require explicit owner approval.
-
-## Standalone releases
-
-The approved design stays in design-system. The hub and each course use lesson/fill.mjs. A successful main build publishes a deterministic bundle under /design-release/ containing only the templates, documentation, fonts, licenses and rendering utilities. No private repository access is required. Treat the version as immutable. Increment design-system/VERSION when updating any bundled file, including the importer. Never reuse a version with different bytes.
-
-Course builds include their own snapshot and validate it on pull requests. Daily and main builds resolve the public manifest and verify the digest before running the standalone renderer. Run python econ101.py --sync after a native build to refresh a pinned snapshot for review. The five scheduled builds are staggered from 07:07 to 07:47 UTC. Python, LaTeX and Markdown keep their Pages publishers. AI and GitHub export static build artifacts without enabling hosting.
-
-The integrated production workflow resolves the configured public main branches before staging. It records the exact inputs in /course-versions.json. Pull requests and local builds use courses.json. To reproduce a deployment, use its recorded course-versions.json as courses.json and check out the hub revision in the deploy commit message. A failed build leaves the previous deployment intact.
+- **Reproduce a build.** Local builds and pull requests use the commits pinned in [courses.json](courses.json). Production resolves the five public `main` branches and records the result in [course-versions.json](https://econ101.net/course-versions.json). To reproduce a release, check out the hub revision named in the corresponding `deploy` commit and use that release’s recorded versions as your local `courses.json`.
+- **Publish and roll back.** Submit source changes to `main` by pull request. A PR builds a preview only. After checks pass on `main`, the workflow copies the tested files to `deploy`. Cloudflare Pages serves that branch from the repository root with automatic deployments enabled and the build command and root directory left blank. Never edit `deploy` by hand. To roll back, restore the previous working deployment in Pages and revert the source change.
+- **Release the shared template.** The hub and standalone guides share [the renderer](lesson/fill.mjs). When any file included by [the packager](lesson/package_design.py) changes, increment [VERSION](design-system/VERSION). Each version identifies one immutable bundle. Course builds verify the published digest. To refresh a course’s local snapshot, run `python econ101.py --sync` in that repository after its native build and commit both snapshot files together.
