@@ -693,7 +693,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="from-a-loop-to-an-array"><h2>From a loop to an array</h2>
 
 <p>Three people get a raise of 10 percent.</p>
-<span id="13cc30f0"></span>
+<span id="ada7f806"></span>
 
 
 <span id="cb1"></span>
@@ -707,7 +707,7 @@ print((wages * 1.1).round(1))</pre></div>
 
 <p><strong>You should see</strong> <code>[19.8 33.  26.4]</code>. There is no loop in your code. NumPy, the tool for arrays, does the calculation for every number.</p>
 <p><strong>Careful:</strong> a normal list behaves differently.</p>
-<span id="57479837"></span>
+<span id="f1181a69"></span>
 
 
 <span id="cb2"></span>
@@ -723,7 +723,7 @@ print(np.array([18, 30, 24]) * 2)</pre></div>
 <section id="shape-rows-first-then-columns"><h2>Shape: rows first, then columns</h2>
 
 <p>Three households buy bread and milk.</p>
-<span id="3b7fadaf"></span>
+<span id="33afe8b5"></span>
 
 
 <span id="cb3"></span>
@@ -747,7 +747,7 @@ print(quantities.shape, prices.shape)</pre></div>
 <p><strong>Question:</strong> how much does each household spend?</p>
 <p><strong>Guess first.</strong> Household 1 buys 2 breads at 3 dollars and 1 milk at 5 dollars.</p>
 <p><strong>Way 1. By hand, with a loop.</strong></p>
-<span id="91a43194"></span>
+<span id="78dc7364"></span>
 
 
 <span id="cb4"></span>
@@ -761,7 +761,7 @@ print(quantities.shape, prices.shape)</pre></div>
 
 <p><strong>You should see</strong> <code>11</code>, <code>15</code> and <code>22</code>. Counting starts at 0, so <code>[0]</code> is bread and <code>[1]</code> is milk.</p>
 <p><strong>Way 2. Multiply, then add across.</strong></p>
-<span id="4007a468"></span>
+<span id="28298b7d"></span>
 
 
 <span id="cb5"></span>
@@ -774,7 +774,7 @@ print(cost.sum(axis=1))</pre></div>
 
 <p><strong>You should see</strong> a table with the cost of each good, then <code>[11 15 22]</code>. <code>axis=1</code> adds across the columns, so you get one number for each row. <code>axis=0</code> adds down the rows and gives one number for each good.</p>
 <p><strong>Way 3. Matrix multiplication.</strong></p>
-<span id="dd2f733a"></span>
+<span id="70c13318"></span>
 
 
 <span id="cb6"></span>
@@ -834,7 +834,7 @@ A @ B     multiply and add up, row by column</pre>
 
 <p>In <a href="../../lessons/02-research/03-regression.html">Lesson 2.3</a> four people with 12, 14, 16 and 18 years of education earned 15, 19, 23 and 27 dollars. The slope was 2 and the intercept was -9. You can now calculate this yourself.</p>
 <p>First put the x values in a table with a column of ones for the intercept:</p>
-<span id="4fcf2650"></span>
+<span id="c4130255"></span>
 
 
 <span id="cb7"></span>
@@ -850,7 +850,7 @@ print(X @ np.array([-9, 2]))</pre></div>
 
 <p><strong>You should see</strong> <code>(4, 2)</code>, then <code>[15. 19. 23. 27.]</code>: exactly the four wages. So <code>X @ (intercept, slope)</code> gives the <strong>predicted</strong> wages.</p>
 <p>A regression turns this around: it looks for the two numbers that bring the predictions as close as possible to the real wages. In your econometrics course you met the formula (X′X)⁻¹X′y. In Python:</p>
-<span id="656c8e0c"></span>
+<span id="8e1a955b"></span>
 
 
 <span id="cb8"></span>
@@ -863,7 +863,7 @@ print(b.round(2))</pre></div>
 <p><strong>You should see</strong> <code>[-9.  2.]</code>. <code>X.T</code> turns rows into columns. <code>solve(A, c)</code> finds the b for which <code>A @ b</code> equals <code>c</code>.</p>
 <p><em>The next cell reads the survey from <a href="../../lessons/01-basics/03-read-a-table.html">Lesson 1.3</a>.</em></p>
 <p>Now do it with the 246 people from the Intermediate lessons:</p>
-<span id="debb901e"></span>
+<span id="a8a31b2e"></span>
 
 
 <span id="cb9"></span>
@@ -914,7 +914,7 @@ print(quantities ___ new_prices)</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="1d3c2f82"></span>
+<span id="f9aac1bc"></span>
 
 
 <span id="cb10"></span>
@@ -931,7 +931,7 @@ print(quantities @ new_prices)</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="8e42d650"></span>
+<span id="34069c7a"></span>
 
 
 <span id="cb11"></span>
@@ -951,7 +951,7 @@ print(quantities @ shops)</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="a22ce6f4"></span>
+<span id="a2cab723"></span>
 
 
 <span id="cb12"></span>

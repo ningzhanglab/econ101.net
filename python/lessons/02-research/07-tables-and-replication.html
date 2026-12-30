@@ -698,7 +698,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <li>Use it for each model.</li>
 <li>Put the rows in one table and save it.</li>
 </ol>
-<span id="1bf97244"></span>
+<span id="a08a3ca3"></span>
 
 
 <span id="cb1"></span>
@@ -733,7 +733,7 @@ def table_row(result, country_fe, year_fe):
 
 
 <p><code>f&quot;{number:.2f}&quot;</code> turns a number into text with two decimals. It keeps the zero in <code>9.70</code>, which <code>round</code> would drop.</p>
-<span id="adbc3722"></span>
+<span id="e64f8b4f"></span>
 
 
 <span id="cb2"></span>
@@ -807,7 +807,7 @@ print(table)</pre></div>
 </section>
 <section id="save-it"><h2>Save it</h2>
 
-<span id="cdd42d25"></span>
+<span id="85ca4d29"></span>
 
 
 <span id="cb3"></span>
@@ -866,7 +866,7 @@ print(pd.read_csv(&quot;table2.csv&quot;, index_col=0).shape)</pre></div>
 
 <div class="steps"><p class="lab">Do these two results agree?</p><ol><li>Compare the number of rows. If it differs, stop: you have a different sample.</li><li>Compare the slope. If it differs, look at the variables: the logarithm, the units, the controls.</li><li>Compare the standard error. If only this differs, look at the kind of standard error.</li></ol><p class="ans">The first difference tells you where to look.</p></div>
 
-<span id="9024d3d3"></span>
+<span id="0a027801"></span>
 
 
 <span id="cb4"></span>
@@ -883,7 +883,7 @@ print(round(again.bse[&quot;log_gdp&quot;], 2))</pre></div>
 
 
 <p><strong>You should see</strong> <code>142</code>, <code>7.2</code> and <code>0.33</code>. All three agree. Let the code remember it:</p>
-<span id="d6e94895"></span>
+<span id="3a7d5a06"></span>
 
 
 <span id="cb5"></span>
@@ -902,7 +902,7 @@ assert abs(again.bse[&quot;log_gdp&quot;] - 0.33) &lt; 0.005</pre></div>
 <p>The paper is Mankiw, Romer and Weil (1992), <a href="https://mankiw.scholars.harvard.edu/publications/contribution-empirics-economic-growth"><em>A Contribution to the Empirics of Economic Growth</em></a>. It asks why some countries are richer than others. We redo one column of its <strong>Table I</strong>: 98 countries that do not depend on oil.</p>
 <p><strong>What the authors compare.</strong> Countries that invest more should be richer. Countries whose population grows faster should be poorer, because the same machines are shared by more people.</p>
 <p><strong>Step 1. Read the data.</strong> The code reads a public copy of the numbers, so you need an internet connection.</p>
-<span id="1e755eb2"></span>
+<span id="34861bf9"></span>
 
 
 <span id="cb6"></span>
@@ -919,7 +919,7 @@ print(len(growth), len(no_oil))</pre></div>
 
 <p><strong>You should see</strong> <code>121 98</code>. The paper also has 98 countries, so the sample agrees.</p>
 <p><strong>Step 2. Build the same variables.</strong> The file gives percentages, such as <code>24.1</code>. The paper uses shares, such as <code>0.241</code>, so divide by 100.</p>
-<span id="20e86c7b"></span>
+<span id="38533415"></span>
 
 
 <span id="cb7"></span>
@@ -934,7 +934,7 @@ no_oil[&quot;log_popgrowth&quot;] = np.log(
 
 <p>The <code>0.05</code> comes from the paper. The authors assume it for two things together: better technology each year, and machines that wear out.</p>
 <p><strong>Step 3. Run the regression.</strong> The paper uses ordinary standard errors, so no <code>cov_type</code> here.</p>
-<span id="b49bc469"></span>
+<span id="d18051ca"></span>
 
 
 <span id="cb8"></span>
@@ -987,7 +987,7 @@ print(round(paper.rsquared_adj, 2))</pre></div>
 </table></div>
 <p><strong>Is that good enough?</strong> Yes. The main result is the same, and the largest gap is 0.05, far smaller than its standard error of 1.59. The public file keeps only one decimal, such as <code>2.6</code> percent. We tested it: rounding of that size can move the numbers this much. It is a likely reason, not a proven one, so write it that way.</p>
 <p><strong>Step 5. Change one thing.</strong> The authors then add education: the share of working-age people in secondary school. <strong>Guess first:</strong> will the number for investment go up or down?</p>
-<span id="3b97d68e"></span>
+<span id="887a1254"></span>
 
 
 <span id="cb9"></span>
@@ -1049,7 +1049,7 @@ print(round(result.bse["log_gdp"], 2))</pre><script type="application/json">{"me
 <summary>
 Solution 1
 </summary>
-<span id="0d050d41"></span>
+<span id="75546307"></span>
 
 
 <span id="cb10"></span>
@@ -1066,7 +1066,7 @@ Solution 1
 Solution 2
 </summary>
 <p>The number of rows and the slope agree, so the data and the model are the same. Only the standard error differs.</p>
-<span id="c538fd78"></span>
+<span id="d8450f92"></span>
 
 
 <span id="cb11"></span>
@@ -1083,7 +1083,7 @@ print(round(ordinary.bse[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="29e2df5d"></span>
+<span id="5262147a"></span>
 
 
 <span id="cb12"></span>
