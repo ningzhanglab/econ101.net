@@ -670,7 +670,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="start"><h2>Start</h2>
 
 <p>Run this cell first if you want to try the examples.</p>
-<span id="fcabe8ac"></span>
+<span id="cc225e17"></span>
 
 
 <span id="cb1"></span>
@@ -689,7 +689,7 @@ world[&quot;log_gdp&quot;] = np.log(world[&quot;gdp_pc&quot;])</pre></div>
 
 
 <p><strong>The basic line</strong></p>
-<span id="6a9df8cf"></span>
+<span id="0f998784"></span>
 
 
 <span id="cb2"></span>
@@ -772,7 +772,7 @@ print(round(result.params[&quot;log_gdp&quot;], 2))</pre></div>
 <li>When the formula itself contains double quotes, put single quotes around it, as in the example below.</li>
 <li>In Stata, <code>region</code> must first become numbers: <code>encode region, generate(r)</code>, then use <code>ib3.r</code>. The 3 is the code for Asia here. Check the codes with <code>label list</code>.</li>
 </ul>
-<span id="ef6c6eca"></span>
+<span id="af723aa3"></span>
 
 
 <span id="cb3"></span>
@@ -792,7 +792,7 @@ curve = smf.ols(
 
 
 <p><strong>Only some rows</strong></p>
-<span id="58e57284"></span>
+<span id="2668328f"></span>
 
 
 <span id="cb4"></span>
@@ -803,7 +803,7 @@ asia = smf.ols(&quot;life_exp ~ log_gdp&quot;, data=only_asia).fit()</pre></div>
 
 
 <p><strong>With weights</strong></p>
-<span id="ebfc66bd"></span>
+<span id="9a63c32e"></span>
 
 
 <span id="cb5"></span>
@@ -848,7 +848,7 @@ asia = smf.ols(&quot;life_exp ~ log_gdp&quot;, data=only_asia).fit()</pre></div>
 </tr>
 </tbody>
 </table></div>
-<span id="e105f328"></span>
+<span id="e730b133"></span>
 
 
 <span id="cb6"></span>
@@ -864,7 +864,7 @@ print(round(result.bse[&quot;log_gdp&quot;], 3))</pre></div>
 
 <p><strong>You should see</strong> <code>0.357</code>. <code>use_t=True</code> gives the same confidence interval and p-value as <code>regress</code> in Stata. The coefficient and the standard error are the same with or without it.</p>
 <p>The group column must have the same rows as the model. If there are missing values, remove those rows first:</p>
-<span id="63bdc003"></span>
+<span id="536efff6"></span>
 
 
 <span id="cb7"></span>
@@ -940,7 +940,7 @@ print(round(result.bse[&quot;log_gdp&quot;], 3))</pre></div>
 </tbody>
 </table></div>
 <p><strong>Several models side by side</strong></p>
-<span id="f322a060"></span>
+<span id="65b297ea"></span>
 
 
 <span id="cb8"></span>
@@ -967,7 +967,7 @@ print(table.round(2))</pre></div>
 <section id="test-and-predict"><h2>Test and predict</h2>
 
 <p><strong>Are several coefficients zero together?</strong></p>
-<span id="4ae9fd06"></span>
+<span id="874ab275"></span>
 
 
 <span id="cb9"></span>
@@ -978,7 +978,7 @@ print(table.round(2))</pre></div>
 
 <p><strong>Change:</strong> the names, written exactly as in <code>result.params.index</code>. In Stata: <code>test</code>.</p>
 <p><strong>Predict for a new case</strong></p>
-<span id="fa88cbd5"></span>
+<span id="3ebaa966"></span>
 
 
 <span id="cb10"></span>

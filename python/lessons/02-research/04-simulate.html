@@ -698,7 +698,7 @@ education  →  higher wage   (this is the effect we want)</pre>
 <section id="make-people"><h2>Make people</h2>
 
 <p>A computer can draw random numbers. Try it:</p>
-<span id="06197ca2"></span>
+<span id="661629de"></span>
 
 
 <span id="cb1"></span>
@@ -714,7 +714,7 @@ print(rng.normal(size=3).round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[ 0.3  -1.04  0.75]</code>. These numbers are spread around 0. The number 42 is the <strong>seed</strong>, the starting point. With the same seed, everyone gets the same “random” numbers. Any number will do.</p>
 <p>Now build 200 people. <strong>We decide that one more year of education adds exactly 1.50 dollars.</strong></p>
-<span id="cbadd33f"></span>
+<span id="644dcb41"></span>
 
 
 <span id="cb2"></span>
@@ -772,7 +772,7 @@ print(people.head().round(2))</pre></div>
 <section id="leave-ability-out"><h2>Leave ability out</h2>
 
 <p><strong>Guess first.</strong> The true effect is 1.50. Will the regression give 1.50, more, or less?</p>
-<span id="9227706b"></span>
+<span id="411463ac"></span>
 
 
 <span id="cb3"></span>
@@ -796,7 +796,7 @@ print(round(full.params[&quot;years&quot;], 2))</pre></div>
 <li>Do this 1,000 times.</li>
 <li>Look at the average slope of each model.</li>
 </ol>
-<span id="6ac262d2"></span>
+<span id="9a05bce8"></span>
 
 
 <span id="cb4"></span>
@@ -831,7 +831,7 @@ print(
 <p class="say a">We put 1.50 into the data, and the regression finds <span class="live">2.51</span>. Education gets credit that belongs to ability.</p>
 <p class="say b">We put 1.50 into the data, and the regression finds <span class="live">1.50</span>. Single samples still vary.</p>
 
-<span id="07082bc3"></span>
+<span id="5ddea26c"></span>
 
 
 <span id="cb5"></span>
@@ -876,7 +876,7 @@ plt.show()</pre></div>
 <div><label><input type="radio" name="more"> The slope stays near 2.5, but varies less</label><p class="ok"><b>Yes.</b> You become more certain of the wrong number.</p></div>
 <div><label><input type="radio" name="more"> Nothing changes at all</label><p><b>Not quite.</b> The average stays, but the slopes of the samples lie closer together.</p></div></fieldset>
 
-<span id="d73ac5f4"></span>
+<span id="7ad4413e"></span>
 
 
 <span id="cb6"></span>
@@ -963,7 +963,7 @@ print(
 <summary>
 Solution 1
 </summary>
-<span id="658d4a71"></span>
+<span id="663dee14"></span>
 
 
 <span id="cb7"></span>
@@ -979,7 +979,7 @@ Solution 1
 <summary>
 Solution 2
 </summary>
-<span id="ae4402ba"></span>
+<span id="e944597a"></span>
 
 
 <span id="cb8"></span>
@@ -1012,7 +1012,7 @@ print(round(np.mean(slopes), 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="0cd3b3d5"></span>
+<span id="f355aa3f"></span>
 
 
 <span id="cb9"></span>
