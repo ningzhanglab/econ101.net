@@ -920,6 +920,7 @@ function fill(key, path, entries, pos) {
   const sequence = (p) => {
     const name = group(key, p);
     if (key !== "hub" && shelf(key).archive.has(p)) return "archive " + p;
+    if (key === "hub" && name === "About") return name;
     return key !== "hub" && name !== "Overview" && noNumbers.includes(name) ? name : "course";
   };
   const pager = [entries[pos - 1], entries[pos + 1]]

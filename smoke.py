@@ -137,6 +137,11 @@ for path in Path(".").rglob("*.html"):
         assert '<p class="group"><a' not in html, path
     assert html.count('<nav class="pager"') == 1 and '<footer' not in html, path
 
+# About stands alone: it has no Previous or Next, and the page before it does not lead on to it.
+for name in ("about", "search"):
+    turn = Path(name, "index.html").read_text().split('<nav class="pager"', 1)[1].split("</nav>", 1)[0]
+    assert "/about/" not in turn and (name != "about" or "<a" not in turn), name
+
 # One address and one sentence about every page for search engines, and a sitemap that lists them all.
 sitemap = re.findall(r"<loc>https://econ101\.net(/[^<]*)</loc>", Path("sitemap.xml").read_text())
 assert len(sitemap) == len(set(sitemap)) > 250
