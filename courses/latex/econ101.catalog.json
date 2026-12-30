@@ -1,0 +1,1825 @@
+{
+ "schema": 1,
+ "tool": "latex",
+ "items": [
+  {
+   "id": "latex.overview",
+   "path": "index.html",
+   "source": "course/index.md",
+   "title": "How do I write a paper in LaTeX?",
+   "kind": "overview",
+   "level": "all",
+   "summary": "What each page helps you with, and seven rules that explain most of LaTeX.",
+   "topics": [
+    "start"
+   ],
+   "aliases": [
+    "is latex for me",
+    "what is latex"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.first-document",
+   "path": "first-document/",
+   "source": "course/lesson-0-get-started.md",
+   "title": "How do I make my first page?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Write two sentences in the browser, compile them and download the PDF.",
+   "topics": [
+    "document"
+   ],
+   "aliases": [
+    "getting started",
+    "hello world",
+    "first pdf",
+    "compile"
+   ],
+   "literals": [
+    "\\documentclass",
+    "\\begin{document}",
+    ".tex",
+    "latexmk"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.read-a-file",
+   "path": "lessons/read-a-file/",
+   "source": "course/lesson-1.1-read-a-file.md",
+   "title": "How do I read a .tex file?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Two halves, then sections, formulas, tables and figures: how to find your way in any .tex file.",
+   "topics": [],
+   "aliases": [
+    "structure of a tex file",
+    "read a paper"
+   ],
+   "literals": [
+    "\\begin{document}",
+    "\\end{document}"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.read-a-command",
+   "path": "lessons/read-a-command/",
+   "source": "course/lesson-1.2-read-a-command.md",
+   "title": "How do I read one command?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Which parts of a command you copy, choose or make up yourself.",
+   "topics": [],
+   "aliases": [
+    "braces and brackets",
+    "what is a package"
+   ],
+   "literals": [
+    "{ }",
+    "[ ]"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.begin-and-end",
+   "path": "lessons/begin-and-end/",
+   "source": "course/lesson-1.3-begin-and-end.md",
+   "title": "How do \\begin and \\end pair up?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "What you open, you close: braces, environments and the errors when one is missing.",
+   "topics": [],
+   "aliases": [
+    "environment",
+    "nested environments"
+   ],
+   "literals": [
+    "\\begin",
+    "\\end"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.first-error",
+   "path": "learn/first-error/",
+   "source": "course/lesson-1.4-find-an-error.md",
+   "title": "How do I find the cause of an error?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Five steps from the first message to the line you have to repair.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "debugging",
+    "read the log"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.write-a-paragraph",
+   "path": "write-a-paragraph/",
+   "source": "course/lesson-1.5-text-and-symbols.md",
+   "title": "How do I write text and special symbols?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Paragraphs, bold, quotation marks, footnotes and the signs that need a backslash.",
+   "topics": [
+    "text"
+   ],
+   "aliases": [
+    "new paragraph",
+    "special characters",
+    "percent sign"
+   ],
+   "literals": [
+    "\\section",
+    "%",
+    "\\%",
+    "&",
+    "_",
+    "\\textbf",
+    "\\emph",
+    "\\footnote",
+    "\\url"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.titles-and-sections",
+   "path": "lessons/titles-and-sections/",
+   "source": "course/lesson-1.6-titles-and-sections.md",
+   "title": "How do I write titles, sections and a table of contents?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Title, abstract, sections, table of contents, margins and line spacing.",
+   "topics": [],
+   "aliases": [
+    "table of contents",
+    "margins",
+    "line spacing",
+    "abstract"
+   ],
+   "literals": [
+    "\\section",
+    "\\maketitle",
+    "\\tableofcontents",
+    "\\title"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.lists-quotes-code",
+   "path": "lessons/lists-quotes-code/",
+   "source": "course/lesson-1.7-lists-quotes-code.md",
+   "title": "How do I write lists, quotations and code?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Bullets, numbered questions, long quotations and program code.",
+   "topics": [],
+   "aliases": [
+    "bullet list",
+    "block quotation",
+    "interview quote",
+    "program code"
+   ],
+   "literals": [
+    "\\item",
+    "itemize",
+    "enumerate",
+    "lstlisting"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.equations",
+   "path": "read-an-equation/",
+   "source": "course/lesson-1.8-write-a-formula.md",
+   "title": "How do I write a formula?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Subscripts, fractions, Greek letters and a regression model with a number.",
+   "topics": [
+    "math"
+   ],
+   "aliases": [
+    "subscript",
+    "greek letters",
+    "math mode"
+   ],
+   "literals": [
+    "\\begin{equation}",
+    "$",
+    "_",
+    "^",
+    "\\frac"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.align",
+   "path": "learn/align-equations/",
+   "source": "course/lesson-1.9-derivations-and-matrices.md",
+   "title": "How do I write derivations, cases and matrices?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Line up a derivation, define cases and write a matrix.",
+   "topics": [
+    "math"
+   ],
+   "aliases": [
+    "multi line equation",
+    "equals signs",
+    "cases"
+   ],
+   "literals": [
+    "\\begin{align}",
+    "&=",
+    "amsmath",
+    "\\notag"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.tables",
+   "path": "read-a-table/",
+   "source": "course/lesson-1.10-make-a-table.md",
+   "title": "How do I make a table?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Columns, rows and three lines: descriptive statistics and a regression table.",
+   "topics": [
+    "tables"
+   ],
+   "aliases": [
+    "regression table",
+    "columns"
+   ],
+   "literals": [
+    "\\begin{tabular}",
+    "\\toprule",
+    "\\midrule",
+    "&",
+    "\\\\"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.figures",
+   "path": "insert-a-figure/",
+   "source": "course/lesson-1.11-insert-a-figure.md",
+   "title": "How do I insert a figure?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Insert a PDF or PNG with a width, a title and a note.",
+   "topics": [
+    "images"
+   ],
+   "aliases": [
+    "insert image",
+    "add a picture",
+    "graphics"
+   ],
+   "literals": [
+    "\\includegraphics",
+    "\\begin{figure}",
+    "\\caption",
+    "graphicx"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.cross-references",
+   "path": "learn/cross-references/",
+   "source": "course/lesson-1.12-numbers.md",
+   "title": "How do I make numbers update themselves?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Name tables, figures and equations, and refer to them by number.",
+   "topics": [
+    "references"
+   ],
+   "aliases": [
+    "cross reference",
+    "table number",
+    "equation number"
+   ],
+   "literals": [
+    "\\label",
+    "\\ref",
+    "\\eqref",
+    "??",
+    "\\cref"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.citations",
+   "path": "cite-a-paper/",
+   "source": "course/lesson-1.13-cite-a-paper.md",
+   "title": "How do I cite a paper?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Cite with author and year, and let LaTeX make the reference list.",
+   "topics": [
+    "citations"
+   ],
+   "aliases": [
+    "add a citation",
+    "reference list"
+   ],
+   "literals": [
+    "\\citet",
+    "\\citep",
+    "references.bib"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.find-the-answer",
+   "path": "lessons/find-the-answer/",
+   "source": "course/lesson-1.14-find-the-answer.md",
+   "title": "How do I find the answer myself?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Search, read a package manual and make a small example that shows the problem.",
+   "topics": [],
+   "aliases": [
+    "minimal example",
+    "package manual"
+   ],
+   "literals": [
+    "texdoc"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.packages",
+   "path": "learn/packages/",
+   "source": "course/lesson-2.1-read-a-preamble.md",
+   "title": "What are all those lines at the top?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Sort the settings at the top of a template into four groups, and decide what you can delete.",
+   "topics": [
+    "documentclass",
+    "packages"
+   ],
+   "aliases": [
+    "preamble",
+    "margins"
+   ],
+   "literals": [
+    "\\usepackage",
+    "\\documentclass",
+    "geometry",
+    "hyperref",
+    "\\PassOptionsToPackage"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.side-by-side",
+   "path": "learn/side-by-side-figures/",
+   "source": "course/lesson-2.2-arrange-figures.md",
+   "title": "How do I arrange several figures?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Pictures side by side or in a grid, coefficient plots and where figures go.",
+   "topics": [
+    "images"
+   ],
+   "aliases": [
+    "two figures side by side",
+    "subfigures",
+    "panels",
+    "figures next to each other"
+   ],
+   "literals": [
+    "subcaption",
+    "\\begin{subfigure}",
+    "\\hfill",
+    "\\subref"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.regression-table",
+   "path": "lessons/regression-table/",
+   "source": "course/lesson-2.3-regression-table.md",
+   "title": "How do I make a good regression table?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Panels, grouped columns, decimal points in line and notes below the table.",
+   "topics": [],
+   "aliases": [
+    "standard errors",
+    "table notes",
+    "panel a"
+   ],
+   "literals": [
+    "threeparttable",
+    "siunitx"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.external-tables",
+   "path": "learn/tables-from-software/",
+   "source": "course/lesson-2.4-tables-from-software.md",
+   "title": "Can my tables update themselves?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Export tables from Stata, R or Python so that new results reach the paper.",
+   "topics": [
+    "tables"
+   ],
+   "aliases": [
+    "import csv",
+    "stata table",
+    "r table",
+    "python table"
+   ],
+   "literals": [
+    "\\pgfplotstabletypeset",
+    "\\input",
+    "esttab"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.bibliography",
+   "path": "learn/bibliography/",
+   "source": "course/lesson-2.5-manage-references.md",
+   "title": "How do I tidy my references?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Export entries, repair them and change the citation style.",
+   "topics": [
+    "citations"
+   ],
+   "aliases": [
+    "bibtex",
+    "references file",
+    "fake citation"
+   ],
+   "literals": [
+    "\\bibliography",
+    "\\bibliographystyle",
+    "@article",
+    "bibtex",
+    "natbib"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.long-content",
+   "path": "learn/long-content/",
+   "source": "course/lesson-2.6-too-wide.md",
+   "title": "What if it does not fit?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Wide tables and long formulas: cut, break, turn, and only then shrink.",
+   "topics": [
+    "math",
+    "tables"
+   ],
+   "aliases": [
+    "table too wide",
+    "equation too long",
+    "table over two pages"
+   ],
+   "literals": [
+    "multline",
+    "longtable",
+    "\\resizebox",
+    "lscape"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.macros",
+   "path": "learn/macros/",
+   "source": "course/lesson-2.7-your-own-commands.md",
+   "title": "How do I make my own commands?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Give a symbol or a phrase a short name, and read the commands of others.",
+   "topics": [
+    "macros"
+   ],
+   "aliases": [
+    "shortcut",
+    "custom command"
+   ],
+   "literals": [
+    "\\newcommand",
+    "\\renewcommand",
+    "\\ensuremath"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.multi-file",
+   "path": "learn/split-files/",
+   "source": "course/lesson-2.8-take-over-a-paper.md",
+   "title": "How do I take over someone else’s paper?",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Find the main file, follow the parts and check a paper before you hand it in.",
+   "topics": [
+    "multi-file"
+   ],
+   "aliases": [
+    "several files",
+    "chapters",
+    "include file"
+   ],
+   "literals": [
+    "\\input",
+    "\\include"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.propositions",
+   "path": "lessons/propositions-and-proofs/",
+   "source": "course/lesson-3.1-propositions-and-proofs.md",
+   "title": "How do I write hypotheses, propositions and proofs?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Numbered hypotheses, propositions and proofs.",
+   "topics": [],
+   "aliases": [
+    "theorem",
+    "proof",
+    "hypothesis"
+   ],
+   "literals": [
+    "\\newtheorem",
+    "\\begin{proof}"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.slides",
+   "path": "learn/beamer/",
+   "source": "course/lesson-3.2-make-slides.md",
+   "title": "How do I make slides?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Slides that show one point after the other, with backup slides.",
+   "topics": [
+    "slides"
+   ],
+   "aliases": [
+    "presentation",
+    "talk"
+   ],
+   "literals": [
+    "beamer",
+    "\\begin{frame}",
+    "[fragile]"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.appendix",
+   "path": "lessons/number-an-appendix/",
+   "source": "course/lesson-3.3-number-an-appendix.md",
+   "title": "How do I number an appendix?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Tables A1 and A2, an online appendix and references between two files.",
+   "topics": [],
+   "aliases": [
+    "online appendix",
+    "table a1"
+   ],
+   "literals": [
+    "\\appendix"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.journal-formats",
+   "path": "learn/journal-formats/",
+   "source": "course/lesson-3.4-journal-format.md",
+   "title": "How do I change to a journal’s format?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Move a paper into a journal's template and remove your name for review.",
+   "topics": [
+    "submission"
+   ],
+   "aliases": [
+    "submission",
+    "double spacing",
+    "anonymous"
+   ],
+   "literals": [
+    "\\doublespacing",
+    "setspace"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.answer-reviewers",
+   "path": "lessons/answer-reviewers/",
+   "source": "course/lesson-3.5-answer-reviewers.md",
+   "title": "How do I answer the reviewers?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "A reply letter that quotes each comment and shows what changed.",
+   "topics": [],
+   "aliases": [
+    "response letter",
+    "referee report",
+    "revise and resubmit"
+   ],
+   "literals": [
+    "latexdiff"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.draw-diagrams",
+   "path": "lessons/draw-diagrams/",
+   "source": "course/lesson-3.6-draw-diagrams.md",
+   "title": "How do I draw causal graphs, timelines and game trees?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Causal graphs, timelines and game trees from points and arrows.",
+   "topics": [],
+   "aliases": [
+    "dag",
+    "causal graph",
+    "timeline",
+    "game tree"
+   ],
+   "literals": [
+    "tikzpicture",
+    "\\draw"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.thesis",
+   "path": "lessons/organize-a-thesis/",
+   "source": "course/lesson-3.7-organize-a-thesis.md",
+   "title": "How do I organize a thesis?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "One file for each chapter, one main file and your university's template.",
+   "topics": [],
+   "aliases": [
+    "dissertation",
+    "chapters"
+   ],
+   "literals": [
+    "\\include"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.write-together",
+   "path": "lessons/write-together/",
+   "source": "course/lesson-3.8-write-together.md",
+   "title": "How do we write together?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Divide the work, comment, keep versions and get the same PDF on every computer.",
+   "topics": [],
+   "aliases": [
+    "coauthors",
+    "version control",
+    "reproducible builds"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.short-report",
+   "path": "project/",
+   "source": "course/project-0-overview.md",
+   "title": "Project: write a complete paper",
+   "kind": "example",
+   "level": "all",
+   "summary": "A six-page paper on income and life expectancy, in six steps.",
+   "topics": [],
+   "aliases": [
+    "sample paper",
+    "complete example",
+    "short report",
+    "final task"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-set-up",
+   "path": "project/set-up/",
+   "source": "course/project-1-set-up.md",
+   "title": "Step 1. Set up the paper",
+   "kind": "example",
+   "level": "all",
+   "summary": "Folder, settings, title and five empty sections that compile.",
+   "topics": [],
+   "aliases": [
+    "project step 1"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-introduction",
+   "path": "project/introduction/",
+   "source": "course/project-2-introduction.md",
+   "title": "Step 2. Write the introduction",
+   "kind": "example",
+   "level": "all",
+   "summary": "The question, why it matters and what others have found.",
+   "topics": [],
+   "aliases": [
+    "project step 2"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-data",
+   "path": "project/data/",
+   "source": "course/project-3-data.md",
+   "title": "Step 3. Describe the data",
+   "kind": "example",
+   "level": "all",
+   "summary": "Describe the sample with one table and one figure.",
+   "topics": [],
+   "aliases": [
+    "project step 3"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-method",
+   "path": "project/method/",
+   "source": "course/project-4-method.md",
+   "title": "Step 4. Explain the method",
+   "kind": "example",
+   "level": "all",
+   "summary": "One equation, and an explanation of every symbol in it.",
+   "topics": [],
+   "aliases": [
+    "project step 4"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-results",
+   "path": "project/results/",
+   "source": "course/project-5-results.md",
+   "title": "Step 5. Show the results",
+   "kind": "example",
+   "level": "all",
+   "summary": "A table that updates itself, a coefficient plot and careful words.",
+   "topics": [],
+   "aliases": [
+    "project step 5"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.project-finish",
+   "path": "project/finish/",
+   "source": "course/project-6-finish.md",
+   "title": "Step 6. Finish",
+   "kind": "example",
+   "level": "all",
+   "summary": "Conclusion, appendix, abstract and a check of the whole paper.",
+   "topics": [],
+   "aliases": [
+    "project step 6"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.practice-homework",
+   "path": "practice/homework/",
+   "source": "course/practice-homework.md",
+   "title": "Practice: write a homework answer",
+   "kind": "example",
+   "level": "all",
+   "summary": "Write a page with formulas and a table, from an empty file.",
+   "topics": [],
+   "aliases": [
+    "homework exercise"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.practice-paper",
+   "path": "practice/read-a-paper/",
+   "source": "course/practice-read-a-paper.md",
+   "title": "Practice: work with a paper you have never seen",
+   "kind": "example",
+   "level": "all",
+   "summary": "Read, repair and change a paper that somebody else wrote.",
+   "topics": [],
+   "aliases": [
+    "repair a paper"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.templates",
+   "path": "templates/",
+   "source": "course/lookup-templates.md",
+   "title": "Templates",
+   "kind": "example",
+   "level": "all",
+   "summary": "Homework, papers, slides, a reply to reviewers, a thesis and a paper in Chinese.",
+   "topics": [
+    "examples"
+   ],
+   "aliases": [
+    "overleaf template",
+    "starter files"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.cheatsheet",
+   "path": "cheatsheet/",
+   "source": "course/lookup-i-want-to.md",
+   "title": "I want to ...",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Find a task and copy the line: text, formulas, tables, figures and citations.",
+   "topics": [
+    "reference"
+   ],
+   "aliases": [
+    "quick reference",
+    "print"
+   ],
+   "literals": [
+    "\\%"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.errors",
+   "path": "learn/troubleshooting/",
+   "source": "course/lookup-something-went-wrong.md",
+   "title": "Something went wrong",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Look up a message, or what looks wrong on the page.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "error",
+    "fix",
+    "not working"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.commands",
+   "path": "reference/what-does-this-mean/",
+   "source": "course/lookup-what-does-this-mean.md",
+   "title": "What does this line mean?",
+   "kind": "reference",
+   "level": "all",
+   "summary": "What a sign or a line does, and what happens without it.",
+   "topics": [],
+   "aliases": [
+    "commands",
+    "explain a line"
+   ],
+   "literals": [
+    "~",
+    "[htbp]",
+    "\\centering",
+    "@{}"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.symbols",
+   "path": "reference/symbols/",
+   "source": "course/lookup-symbols.md",
+   "title": "Math symbols",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Greek letters, marks, comparisons, sets, arrows and what to type for them.",
+   "topics": [],
+   "aliases": [
+    "greek letters",
+    "math symbols"
+   ],
+   "literals": [
+    "\\alpha",
+    "\\mathbb"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.printable",
+   "path": "cheatsheet/print/",
+   "source": "course/lookup-cheat-sheets.md",
+   "title": "Cheat sheet (PDF)",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Two PDF sheets, with 2 and 12 pages.",
+   "topics": [],
+   "aliases": [
+    "cheat sheet pdf",
+    "print"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.setup",
+   "path": "setup/",
+   "source": "course/lookup-installation.md",
+   "title": "Installation problems",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Missing packages, tlmgr messages, VS Code and old PDFs.",
+   "topics": [
+    "setup"
+   ],
+   "aliases": [
+    "install latex",
+    "overleaf",
+    "vs code",
+    "tinytex"
+   ],
+   "literals": [
+    "latexmk: command not found",
+    "spawn latexmk ENOENT"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.from-word",
+   "path": "reference/from-word/",
+   "source": "course/lookup-from-word.md",
+   "title": "Move from Word to LaTeX",
+   "kind": "reference",
+   "level": "all",
+   "summary": "What each part of a Word file becomes, by hand or with a program.",
+   "topics": [],
+   "aliases": [
+    "convert word",
+    "pandoc"
+   ],
+   "literals": [
+    ".docx"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.chinese",
+   "path": "reference/chinese/",
+   "source": "course/lookup-chinese.md",
+   "title": "Write in Chinese",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The class ctexart, XeLaTeX and fonts.",
+   "topics": [],
+   "aliases": [
+    "chinese",
+    "xelatex"
+   ],
+   "literals": [
+    "ctexart",
+    "ctex"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.review-claims",
+   "path": "review-your-paper/",
+   "source": "course/lookup-check-ai.md",
+   "title": "Check what AI writes",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Check numbers, references and words before you use them.",
+   "topics": [
+    "writing"
+   ],
+   "aliases": [
+    "check ai",
+    "ai edit",
+    "check claims",
+    "proofread"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.glossary",
+   "path": "reference/glossary/",
+   "source": "course/lookup-glossary.md",
+   "title": "Words you will meet",
+   "kind": "glossary",
+   "level": "all",
+   "summary": "Short meanings, from argument to warning.",
+   "topics": [
+    "reference"
+   ],
+   "aliases": [
+    "definitions"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-undefined-control-sequence",
+   "path": "learn/troubleshooting/#undefined-control-sequence",
+   "title": "Undefined control sequence",
+   "kind": "error",
+   "level": "all",
+   "summary": "A misspelled command or missing package.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "unknown command"
+   ],
+   "literals": [
+    "Undefined control sequence",
+    "! Undefined control sequence."
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-runaway-argument",
+   "path": "learn/troubleshooting/#runaway-argument",
+   "title": "Runaway argument",
+   "kind": "error",
+   "level": "all",
+   "summary": "A missing closing brace or end.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "missing brace"
+   ],
+   "literals": [
+    "Runaway argument?",
+    "File ended while scanning",
+    "Missing } inserted"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-missing-dollar",
+   "path": "learn/troubleshooting/#missing-dollar",
+   "title": "Missing $ inserted",
+   "kind": "error",
+   "level": "all",
+   "summary": "Math symbol used in ordinary text.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [],
+   "literals": [
+    "Missing $ inserted"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-file-not-found",
+   "path": "learn/troubleshooting/#file-not-found",
+   "title": "File not found",
+   "kind": "error",
+   "level": "all",
+   "summary": "A wrong image or input path.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "figure file not found",
+    "missing image"
+   ],
+   "literals": [
+    "File `' not found",
+    "not found: using draft setting"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-missing-package",
+   "path": "learn/troubleshooting/#missing-package",
+   "title": "A .sty file is not found",
+   "kind": "error",
+   "level": "all",
+   "summary": "A package is not installed.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "missing package"
+   ],
+   "literals": [
+    ".sty' not found",
+    "tlmgr install"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-extra-alignment-tab",
+   "path": "learn/troubleshooting/#extra-alignment-tab",
+   "title": "Extra alignment tab",
+   "kind": "error",
+   "level": "all",
+   "summary": "Too many & in a row.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [],
+   "literals": [
+    "Extra alignment tab has been changed to \\cr"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-environment-undefined",
+   "path": "learn/troubleshooting/#environment-undefined",
+   "title": "Environment undefined",
+   "kind": "error",
+   "level": "all",
+   "summary": "A misspelled environment or missing package.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [],
+   "literals": [
+    "Environment undefined",
+    "LaTeX Error: Environment"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-environment-mismatch",
+   "path": "learn/troubleshooting/#environment-mismatch",
+   "title": "\\begin ended by \\end",
+   "kind": "error",
+   "level": "all",
+   "summary": "Environment names do not match.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "mismatched environment"
+   ],
+   "literals": [
+    "ended by \\end",
+    "\\end{"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-option-clash",
+   "path": "learn/troubleshooting/#option-clash",
+   "title": "Option clash",
+   "kind": "error",
+   "level": "all",
+   "summary": "A package loaded twice with different options.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "package conflict"
+   ],
+   "literals": [
+    "Option clash for package"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-citation-undefined",
+   "path": "learn/troubleshooting/#citation-undefined",
+   "title": "Citation undefined",
+   "kind": "error",
+   "level": "all",
+   "summary": "A question mark where a citation belongs.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "citation undefined",
+    "citation question mark"
+   ],
+   "literals": [
+    "Citation undefined",
+    "undefined citations"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-reference-undefined",
+   "path": "learn/troubleshooting/#reference-undefined",
+   "title": "Reference undefined",
+   "kind": "error",
+   "level": "all",
+   "summary": "Two question marks instead of a number.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "reference undefined",
+    "question marks"
+   ],
+   "literals": [
+    "??",
+    "undefined references"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-missing-text",
+   "path": "learn/troubleshooting/#missing-text",
+   "title": "Part of a sentence disappeared",
+   "kind": "error",
+   "level": "all",
+   "summary": "An unescaped percent sign started a comment.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "text disappeared",
+    "missing text"
+   ],
+   "literals": [
+    "%"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.error-overfull",
+   "path": "learn/troubleshooting/#overfull-hbox",
+   "title": "Overfull hbox",
+   "kind": "error",
+   "level": "all",
+   "summary": "Something sticks into the margin.",
+   "topics": [
+    "errors"
+   ],
+   "aliases": [
+    "text in the margin"
+   ],
+   "literals": [
+    "Overfull \\hbox"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook",
+   "path": "learn/",
+   "title": "The handbook",
+   "kind": "reference",
+   "level": "all",
+   "summary": "15 parts and 171 short sections, to read on the web or as one PDF.",
+   "topics": [],
+   "aliases": [
+    "handbook",
+    "book"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-01",
+   "path": "learn/part-01/",
+   "title": "Handbook Part 1. Start Here: How LaTeX Works",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-02",
+   "path": "learn/part-02/",
+   "title": "Handbook Part 2. Text, Punctuation, and Document Structure",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-03",
+   "path": "learn/part-03/",
+   "title": "Handbook Part 3. Math from Zero: Syntax You Will Reuse",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-04",
+   "path": "learn/part-04/",
+   "title": "Handbook Part 4. Equations in an Academic Paper",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-05",
+   "path": "learn/part-05/",
+   "title": "Handbook Part 5. Small Commands and Layout Tricks You Will Use Constantly",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-06",
+   "path": "learn/part-06/",
+   "title": "Handbook Part 6. Gap Check: More Small Commands Beginners Commonly Miss",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-07",
+   "path": "learn/part-07/",
+   "title": "Handbook Part 7. Showing Code and Referencing Things in Your Paper",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-08",
+   "path": "learn/part-08/",
+   "title": "Handbook Part 8. Tables: From First Table to Paper-Ready Table",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-09",
+   "path": "learn/part-09/",
+   "title": "Handbook Part 9. Figures and Graphics",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-10",
+   "path": "learn/part-10/",
+   "title": "Handbook Part 10. Cross-References, Footnotes, Links, and Citations",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-11",
+   "path": "learn/part-11/",
+   "title": "Handbook Part 11. Research Paper-Writing Patterns You Will Actually Reuse",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-12",
+   "path": "learn/part-12/",
+   "title": "Handbook Part 12. Appendices, Project Organization, and Reuse",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-13",
+   "path": "learn/part-13/",
+   "title": "Handbook Part 13. Common Mistakes and Debugging",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-14",
+   "path": "learn/part-14/",
+   "title": "Handbook Part 14. Complete Beginner Templates",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.handbook-part-15",
+   "path": "learn/part-15/",
+   "title": "Handbook Part 15. Quick Reference for Daily Use",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The web text of this handbook part.",
+   "topics": [
+    "handbook"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.faq",
+   "path": "about/faq/",
+   "title": "FAQ",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Overleaf or your computer, engines, and how to report a mistake.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.contributing",
+   "path": "about/contributing/",
+   "title": "Contributing",
+   "kind": "reference",
+   "level": "all",
+   "summary": "How to suggest or make a change.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.changelog",
+   "path": "about/changelog/",
+   "title": "Changelog",
+   "kind": "reference",
+   "level": "all",
+   "summary": "What changed, and when.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "latex.license",
+   "path": "about/license/",
+   "title": "License",
+   "kind": "reference",
+   "level": "all",
+   "summary": "You may copy, change and share everything here.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  }
+ ],
+ "paths": {
+  "quick": [
+   "latex.first-document"
+  ],
+  "beginner": [
+   "latex.read-a-file",
+   "latex.read-a-command",
+   "latex.begin-and-end",
+   "latex.first-error",
+   "latex.write-a-paragraph",
+   "latex.titles-and-sections",
+   "latex.lists-quotes-code",
+   "latex.equations",
+   "latex.align",
+   "latex.tables",
+   "latex.figures",
+   "latex.cross-references",
+   "latex.citations",
+   "latex.find-the-answer"
+  ],
+  "intermediate": [
+   "latex.packages",
+   "latex.side-by-side",
+   "latex.regression-table",
+   "latex.external-tables",
+   "latex.bibliography",
+   "latex.long-content",
+   "latex.macros",
+   "latex.multi-file"
+  ],
+  "advanced": [
+   "latex.propositions",
+   "latex.slides",
+   "latex.appendix",
+   "latex.journal-formats",
+   "latex.answer-reviewers",
+   "latex.draw-diagrams",
+   "latex.thesis",
+   "latex.write-together"
+  ],
+  "examples": [
+   "latex.short-report",
+   "latex.project-set-up",
+   "latex.project-introduction",
+   "latex.project-data",
+   "latex.project-method",
+   "latex.project-results",
+   "latex.project-finish",
+   "latex.practice-homework",
+   "latex.practice-paper"
+  ],
+  "templates": [
+   "latex.templates"
+  ],
+  "reference": [
+   "latex.printable",
+   "latex.cheatsheet",
+   "latex.errors",
+   "latex.commands",
+   "latex.symbols",
+   "latex.setup",
+   "latex.from-word",
+   "latex.chinese",
+   "latex.review-claims",
+   "latex.glossary",
+   "latex.handbook",
+   "latex.handbook-part-01",
+   "latex.handbook-part-02",
+   "latex.handbook-part-03",
+   "latex.handbook-part-04",
+   "latex.handbook-part-05",
+   "latex.handbook-part-06",
+   "latex.handbook-part-07",
+   "latex.handbook-part-08",
+   "latex.handbook-part-09",
+   "latex.handbook-part-10",
+   "latex.handbook-part-11",
+   "latex.handbook-part-12",
+   "latex.handbook-part-13",
+   "latex.handbook-part-14",
+   "latex.handbook-part-15",
+   "latex.faq",
+   "latex.contributing",
+   "latex.changelog",
+   "latex.license"
+  ]
+ }
+}
