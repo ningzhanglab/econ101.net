@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.15.0, December 25, 2026. The visual direction is approved by the site owner. Every page of econ101.net and of the five standalone courses uses this kit.
+Version 2.16.0, December 30, 2026. The visual direction is approved by the site owner. Every page of econ101.net and of the five standalone courses uses this kit.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -63,7 +63,7 @@ The owner turned down a blue band with a list of tabs because it was heavy and u
 - Never type a number in front of a title or a section heading. In a text, refer to a page or section by its name.
 - In a course, the chapter entries have no numbers. Overview, Quick Start, Beginner, Intermediate and Advanced always come first, in this order. Work with AI, Examples, Reference and any other chapter after them are optional. For the entries: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
 - On December 24, 2026 the owner set the rule for every contents list. Lessons are numbered by chapter: Quick Start 0, Beginner 1, Intermediate 2, Advanced 3, then the later chapters in order, such as Work with AI 4. Overview, Examples, Reference and Templates have no numbers. The open chapter has a gray line in front of its pages, with or without numbers: line, number, title, or line, title. The line starts at the left edge, under the chapter name. The sections of the current page have the same line, one step further in.
-- The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Story, Tools, Course and Reference. Examples are listed above Reference.
+- The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Story, Tools, Course, Reference and About. Examples are listed above Reference. On December 30, 2026 the owner moved About out of Reference and into the top bar.
 - A course may name pages from an older version under `archive` in its catalog. They keep their address and appear in the contents list only while they are read.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
@@ -152,7 +152,8 @@ Each color has one meaning.
 | Under 860px | Phone layout |
 
 - The header stays at the top of the screen.
-- The phone menu holds Story, Tools, Course, Reference and the contents of the current course.
+- From 860 to 899px the links in the top bar are 16px apart instead of 24px, so that all five fit.
+- The phone menu holds Story, Tools, Course, Reference, About and the contents of the current course.
 - Panels are separated by a light gray background, with no border and no shadow.
 - When the contents list is longer than the screen, it scrolls to keep the current section in view.
 

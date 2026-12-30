@@ -100,11 +100,13 @@ const group = (key, path) => {
       ? "Course"
       : /^(examples|read|conversation)/.test(path)
         ? "Examples"
-        : /^(workflows|reference|glossary|search|about)/.test(path)
+        : /^(workflows|reference|glossary|search)/.test(path)
           ? "Reference"
-          : path.startsWith("guides/")
-            ? "Tools"
-            : "Story";
+          : path.startsWith("about/")
+            ? "About"
+            : path.startsWith("guides/")
+              ? "Tools"
+              : "Story";
   return "Reference";
 };
 // Every course opens with these five chapters. Its catalog decides which others follow (course_order in lesson/build.py).
@@ -954,9 +956,11 @@ function fill(key, path, entries, pos) {
         ? "course"
         : ["Examples", "Reference"].includes(group(key, path))
           ? "reference"
-          : path.startsWith("guides/")
-            ? "guides"
-            : "start";
+          : path.startsWith("about/")
+            ? "about"
+            : path.startsWith("guides/")
+              ? "guides"
+              : "start";
   const prefix = source
     .slice(0, source.indexOf('<p class="tool">'))
     .replace(

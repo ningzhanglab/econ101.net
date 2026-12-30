@@ -221,6 +221,7 @@
           ["/guides/", "Tools"],
           ["/course/", "Course"],
           ["/reference/", "Reference"],
+          ["/about/", "About"],
         ]
       : pages
           .slice(0, 3)

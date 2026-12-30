@@ -284,6 +284,10 @@ html{scroll-behavior:smooth}
 @media (min-width:860px) and (max-width:1099px) {
 #focus span,#print span{display:none}
 }
+/* Five links and the search box only just fit here. */
+@media (min-width:860px) and (max-width:899px) {
+.site{gap:var(--s2)}
+}
 @media (prefers-reduced-motion:reduce) {
 summary::before{transition:none}
 }

@@ -14,7 +14,7 @@ os.chdir(ROOT / "dist")
 
 
 # What the main site lists: the chapter being read. Examples and Reference go together.
-HUB = (["Story"], ["Tools"], ["Course"], ["Examples", "Reference"])
+HUB = (["Story"], ["Tools"], ["Course"], ["Examples", "Reference"], ["About"])
 # Chapter names start at the left edge, and so does the line in front of the open chapter's pages.
 # Behind it, every number or title starts at the same place, and so does the line in front of the sections.
 EDGE = """list => { const x = (e) => e.getBoundingClientRect().left, edge = x(list), off = [];
@@ -184,7 +184,7 @@ assert "<link rel=\"stylesheet\"" not in Path("index.html").read_text()
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for width in (320, 390, 768, 1024, 1150, 1440):
+    for width in (320, 390, 768, 860, 1024, 1150, 1440):
         print("Checking width", width, flush=True)
         page = browser.new_page(viewport={"width": width, "height": 920}, reduced_motion="reduce")
         page.set_default_timeout(5000)
@@ -207,7 +207,7 @@ with sync_playwright() as pw:
                         assert apart or a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1, (width, a, b)
                 if width < 860:
                     page.click("#menu")
-                    assert page.locator("#drawer a").count() == 4
+                    assert page.locator("#drawer a").count() == 5
                 continue
             assert page.locator("#links a").count() == page.locator("main section").count() > 0, name
             if name.split("/")[0] in {"ai", "python", "github", "markdown", "latex"}:

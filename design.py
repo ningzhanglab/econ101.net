@@ -79,7 +79,7 @@ def navigation(active, current=None):
     )
     bar = f"""<div class="econ-nav" data-pagefind-ignore>
     <div class="ec-row"><a class="ec-logo" href="/"><img width="33" height="33" alt="" src="/logo.svg">Econ101</a>
-    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></div>
+    <div role="navigation" aria-label="Main" class="ec-main"><a href="/start/">Story</a><a href="/guides/">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a><a href="/about/">About</a></div>
     <a class="ec-search" href="/search/"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Search</a></div>
     <div class="ec-tools" role="navigation" aria-label="Course switcher">{links}</div></div>"""
     if current:
