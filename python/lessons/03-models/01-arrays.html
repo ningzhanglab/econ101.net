@@ -308,6 +308,10 @@ html{scroll-behavior:smooth}
 @media (min-width:860px) and (max-width:1099px) {
 #focus span,#print span{display:none}
 }
+/* Five links and the search box only just fit here. */
+@media (min-width:860px) and (max-width:899px) {
+.site{gap:var(--s2)}
+}
 @media (prefers-reduced-motion:reduce) {
 summary::before{transition:none}
 }
@@ -633,7 +637,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
 <a class="brand" href="/" aria-label="Econ101 home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.5 128.6 45.8" aria-hidden="true"><rect x="2" y="10.8" width="22" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="23.1" width="14" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="35.4" width="22" height="6.6" rx="1.1" fill="#17558f"/><path fill="#15202b" d="M 27.2 33.5V 23.4A6.6 6.6 0 0 1 33.8 16.8H 46.8V 23.4H 33.8V 33.5zM 27.2 35.4A6.6 6.6 0 0 0 33.8 42H 46.8V 35.4zM 49.4 33.5V 23.4A6.6 6.6 0 0 1 56 16.8H 65.4A6.6 6.6 0 0 1 72 23.4H 56V 33.5zM 49.4 35.4A6.6 6.6 0 0 0 56 42H 65.4A6.6 6.6 0 0 0 72 35.4V 25.3H 65.4V 35.4zM 74.8 42V 16.8H 90.8A6.6 6.6 0 0 1 97.4 23.4H 81.4V 42zM 90.8 25.3H 97.4V 42H 90.8z"/><path fill="#17558f" d="M 103.3 20.1V 8.38L 100 10.47V 6.6L 103.7 3.5H 107.2V 20.1zM 109.1 7.4A3.9 3.9 0 0 1 113 3.5H 117.6A3.9 3.9 0 0 1 121.5 7.4V 16.2A3.9 3.9 0 0 1 117.6 20.1H 113A3.9 3.9 0 0 1 109.1 16.2zM 113 7.4V 16.2H 117.6V 7.4zM 126.7 20.1V 8.38L 123.4 10.47V 6.6L 127.1 3.5H 130.6V 20.1z"/></svg></a>
-<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></nav>
+<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
 <div class="tools">
 <button id="menu" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 <button id="search" aria-label="Search this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search this page</span></button>
@@ -689,7 +693,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="from-a-loop-to-an-array"><h2>From a loop to an array</h2>
 
 <p>Three people get a raise of 10 percent.</p>
-<span id="db98d35f"></span>
+<span id="13cc30f0"></span>
 
 
 <span id="cb1"></span>
@@ -703,7 +707,7 @@ print((wages * 1.1).round(1))</pre></div>
 
 <p><strong>You should see</strong> <code>[19.8 33.  26.4]</code>. There is no loop in your code. NumPy, the tool for arrays, does the calculation for every number.</p>
 <p><strong>Careful:</strong> a normal list behaves differently.</p>
-<span id="e093653b"></span>
+<span id="57479837"></span>
 
 
 <span id="cb2"></span>
@@ -719,7 +723,7 @@ print(np.array([18, 30, 24]) * 2)</pre></div>
 <section id="shape-rows-first-then-columns"><h2>Shape: rows first, then columns</h2>
 
 <p>Three households buy bread and milk.</p>
-<span id="3d830a5b"></span>
+<span id="3b7fadaf"></span>
 
 
 <span id="cb3"></span>
@@ -743,7 +747,7 @@ print(quantities.shape, prices.shape)</pre></div>
 <p><strong>Question:</strong> how much does each household spend?</p>
 <p><strong>Guess first.</strong> Household 1 buys 2 breads at 3 dollars and 1 milk at 5 dollars.</p>
 <p><strong>Way 1. By hand, with a loop.</strong></p>
-<span id="db99a6d2"></span>
+<span id="91a43194"></span>
 
 
 <span id="cb4"></span>
@@ -757,7 +761,7 @@ print(quantities.shape, prices.shape)</pre></div>
 
 <p><strong>You should see</strong> <code>11</code>, <code>15</code> and <code>22</code>. Counting starts at 0, so <code>[0]</code> is bread and <code>[1]</code> is milk.</p>
 <p><strong>Way 2. Multiply, then add across.</strong></p>
-<span id="2ea4c6f5"></span>
+<span id="4007a468"></span>
 
 
 <span id="cb5"></span>
@@ -770,7 +774,7 @@ print(cost.sum(axis=1))</pre></div>
 
 <p><strong>You should see</strong> a table with the cost of each good, then <code>[11 15 22]</code>. <code>axis=1</code> adds across the columns, so you get one number for each row. <code>axis=0</code> adds down the rows and gives one number for each good.</p>
 <p><strong>Way 3. Matrix multiplication.</strong></p>
-<span id="a497ba90"></span>
+<span id="dd2f733a"></span>
 
 
 <span id="cb6"></span>
@@ -830,7 +834,7 @@ A @ B     multiply and add up, row by column</pre>
 
 <p>In <a href="../../lessons/02-research/03-regression.html">Lesson 2.3</a> four people with 12, 14, 16 and 18 years of education earned 15, 19, 23 and 27 dollars. The slope was 2 and the intercept was -9. You can now calculate this yourself.</p>
 <p>First put the x values in a table with a column of ones for the intercept:</p>
-<span id="44a7b747"></span>
+<span id="4fcf2650"></span>
 
 
 <span id="cb7"></span>
@@ -846,7 +850,7 @@ print(X @ np.array([-9, 2]))</pre></div>
 
 <p><strong>You should see</strong> <code>(4, 2)</code>, then <code>[15. 19. 23. 27.]</code>: exactly the four wages. So <code>X @ (intercept, slope)</code> gives the <strong>predicted</strong> wages.</p>
 <p>A regression turns this around: it looks for the two numbers that bring the predictions as close as possible to the real wages. In your econometrics course you met the formula (X′X)⁻¹X′y. In Python:</p>
-<span id="acf37ca6"></span>
+<span id="656c8e0c"></span>
 
 
 <span id="cb8"></span>
@@ -859,7 +863,7 @@ print(b.round(2))</pre></div>
 <p><strong>You should see</strong> <code>[-9.  2.]</code>. <code>X.T</code> turns rows into columns. <code>solve(A, c)</code> finds the b for which <code>A @ b</code> equals <code>c</code>.</p>
 <p><em>The next cell reads the survey from <a href="../../lessons/01-basics/03-read-a-table.html">Lesson 1.3</a>.</em></p>
 <p>Now do it with the 246 people from the Intermediate lessons:</p>
-<span id="a9b67ce2"></span>
+<span id="debb901e"></span>
 
 
 <span id="cb9"></span>
@@ -910,7 +914,7 @@ print(quantities ___ new_prices)</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="f93ab07d"></span>
+<span id="1d3c2f82"></span>
 
 
 <span id="cb10"></span>
@@ -927,7 +931,7 @@ print(quantities @ new_prices)</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="1f181a9c"></span>
+<span id="8e42d650"></span>
 
 
 <span id="cb11"></span>
@@ -947,7 +951,7 @@ print(quantities @ shops)</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="e52d8409"></span>
+<span id="a22ce6f4"></span>
 
 
 <span id="cb12"></span>

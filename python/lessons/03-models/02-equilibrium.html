@@ -308,6 +308,10 @@ html{scroll-behavior:smooth}
 @media (min-width:860px) and (max-width:1099px) {
 #focus span,#print span{display:none}
 }
+/* Five links and the search box only just fit here. */
+@media (min-width:860px) and (max-width:899px) {
+.site{gap:var(--s2)}
+}
 @media (prefers-reduced-motion:reduce) {
 summary::before{transition:none}
 }
@@ -633,7 +637,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
 <a class="brand" href="/" aria-label="Econ101 home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.5 128.6 45.8" aria-hidden="true"><rect x="2" y="10.8" width="22" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="23.1" width="14" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="35.4" width="22" height="6.6" rx="1.1" fill="#17558f"/><path fill="#15202b" d="M 27.2 33.5V 23.4A6.6 6.6 0 0 1 33.8 16.8H 46.8V 23.4H 33.8V 33.5zM 27.2 35.4A6.6 6.6 0 0 0 33.8 42H 46.8V 35.4zM 49.4 33.5V 23.4A6.6 6.6 0 0 1 56 16.8H 65.4A6.6 6.6 0 0 1 72 23.4H 56V 33.5zM 49.4 35.4A6.6 6.6 0 0 0 56 42H 65.4A6.6 6.6 0 0 0 72 35.4V 25.3H 65.4V 35.4zM 74.8 42V 16.8H 90.8A6.6 6.6 0 0 1 97.4 23.4H 81.4V 42zM 90.8 25.3H 97.4V 42H 90.8z"/><path fill="#17558f" d="M 103.3 20.1V 8.38L 100 10.47V 6.6L 103.7 3.5H 107.2V 20.1zM 109.1 7.4A3.9 3.9 0 0 1 113 3.5H 117.6A3.9 3.9 0 0 1 121.5 7.4V 16.2A3.9 3.9 0 0 1 117.6 20.1H 113A3.9 3.9 0 0 1 109.1 16.2zM 113 7.4V 16.2H 117.6V 7.4zM 126.7 20.1V 8.38L 123.4 10.47V 6.6L 127.1 3.5H 130.6V 20.1z"/></svg></a>
-<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a></nav>
+<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
 <div class="tools">
 <button id="menu" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 <button id="search" aria-label="Search this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search this page</span></button>
@@ -689,7 +693,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 <p>Demand is 100 − 2p. Supply is 20 + 2p. Set them equal: 80 = 4p, so p = <strong>20</strong>.</p>
 <p>Now write the same thing as a <strong>gap</strong>: demand minus supply.</p>
-<span id="22290954"></span>
+<span id="9ae784af"></span>
 
 
 <span id="cb1"></span>
@@ -740,7 +744,7 @@ print(gap_line(10), gap_line(20), gap_line(30))</pre></div>
 <section id="now-a-market-you-cannot-solve-by-hand"><h2>Now a market you cannot solve by hand</h2>
 
 <p>Demand falls quickly at first and then more slowly: 100·e^(−0.1p). Supply is still 20 + 2p.</p>
-<span id="04456fa4"></span>
+<span id="ce3ebae1"></span>
 
 
 <span id="cb2"></span>
@@ -759,7 +763,7 @@ def gap(p):
 
 
 <p>Always draw it first:</p>
-<span id="b3baf22e"></span>
+<span id="81ab8898"></span>
 
 
 <span id="cb3"></span>
@@ -794,7 +798,7 @@ plt.show()</pre></div>
 </section>
 <section id="way-1.-try-many-prices"><h2>Way 1. Try many prices</h2>
 
-<span id="d7497129"></span>
+<span id="d7e4aaae"></span>
 
 
 <span id="cb4"></span>
@@ -819,7 +823,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 <li>If the gap there is positive, the answer is higher. Move the low end up. Otherwise move the high end down.</li>
 <li>Repeat until the range is tiny.</li>
 </ol>
-<span id="7bd239a9"></span>
+<span id="43ef2ef8"></span>
 
 
 <span id="cb5"></span>
@@ -841,7 +845,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 <p><code>while</code> repeats as long as the condition is true. The <strong>tolerance</strong> says how small is small enough.</p>
 <p>First test it on the market you know:</p>
-<span id="af182646"></span>
+<span id="bfb0f47f"></span>
 
 
 <span id="cb6"></span>
@@ -851,7 +855,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 
 <p><strong>You should see</strong> <code>(19.999999925494194, 26)</code>: a price of 20, apart from a tiny difference that the tolerance allows, and 26 rounds. Now the new market:</p>
-<span id="86a598b8"></span>
+<span id="779a11e0"></span>
 
 
 <span id="cb7"></span>
@@ -880,7 +884,7 @@ print(
 </section>
 <section id="way-3.-use-a-ready-made-tool"><h2>Way 3. Use a ready-made tool</h2>
 
-<span id="22be2689"></span>
+<span id="7c99b069"></span>
 
 
 <span id="cb8"></span>
@@ -903,7 +907,7 @@ print(round(brentq(gap, 0, 30), 4))</pre></div>
 <div><label><input type="radio" name="tax"> It rises by less than 3</label><p class="ok"><b>Yes.</b> Buyers and sellers share the tax. The next lines show how.</p></div>
 <div><label><input type="radio" name="tax"> It does not change, because sellers pay the tax</label><p><b>Not quite.</b> Sellers hand over the money, but they supply less at the old price. So the price rises.</p></div></fieldset>
 
-<span id="85440211"></span>
+<span id="be08857c"></span>
 
 
 <span id="cb9"></span>
@@ -971,7 +975,7 @@ print(round(brentq(___, 0, 30), 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="b9a6f9be"></span>
+<span id="6c378b2b"></span>
 
 
 <span id="cb10"></span>
@@ -990,7 +994,7 @@ print(round(brentq(gap_new, 0, 30), 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="b11f4c5e"></span>
+<span id="54ce99be"></span>
 
 
 <span id="cb11"></span>
@@ -1015,7 +1019,7 @@ print(
 <summary>
 Solution 3
 </summary>
-<span id="330a1b95"></span>
+<span id="edbf304c"></span>
 
 
 <span id="cb12"></span>
