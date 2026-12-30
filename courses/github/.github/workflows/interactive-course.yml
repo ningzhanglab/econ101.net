@@ -1,0 +1,77 @@
+name: Test beginner websites
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - help.html
+      - course.html
+      - learn.html
+      - topics.html
+      - examples.html
+      - workflows.html
+      - econ101.catalog.json
+      - lessons/**
+      - pages/**
+      - examples/**
+      - assets/**
+      - tools/**
+      - tests/**
+      - README.md
+      - '0*/**'
+      - .github/workflows/interactive-course.yml
+  pull_request:
+    paths:
+      - index.html
+      - help.html
+      - course.html
+      - learn.html
+      - topics.html
+      - examples.html
+      - workflows.html
+      - econ101.catalog.json
+      - lessons/**
+      - pages/**
+      - examples/**
+      - assets/**
+      - tools/**
+      - tests/**
+      - README.md
+      - '0*/**'
+      - .github/workflows/interactive-course.yml
+jobs:
+  interactive-test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install tools
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check the generated pages are up to date
+        run: |
+          node tools/build-guide.cjs
+          generated="index.html help.html course.html learn.html topics.html examples.html econ101.catalog.json lessons assets"
+          git add --intent-to-add -- $generated
+          git diff --exit-code -- $generated || (echo "::error::Generated files are out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
+      - name: Test the Desktop simulator
+        if: always()
+        run: node tests/course.spec.cjs
+      - name: Test links, old addresses and the page list
+        if: always()
+        run: node tests/pages.spec.cjs
+      - name: Save screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beginner-website-screenshots
+          path: |
+            artifacts/*.png
+            artifacts/*.pdf
+          if-no-files-found: ignore
+          retention-days: 14
