@@ -1,0 +1,285 @@
+{
+ "lessons/01-basics/06-importing-libraries.html": [
+  {
+   "type": "term",
+   "title": "Library",
+   "text": "Code other people wrote that you bring into your session with import."
+  },
+  {
+   "type": "myth",
+   "title": "Installing a package also imports it.",
+   "text": "Installing puts it on the computer. Each new session still needs import."
+  },
+  {
+   "type": "link",
+   "title": "Import your own module",
+   "href": "topics/modules.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/02-data/08-dates-time-series.html": [
+  {
+   "type": "term",
+   "title": "Date format",
+   "text": "The stated order of year, month and day used to read a text date."
+  },
+  {
+   "type": "think",
+   "title": "Is 03/04/2020 in March or April?",
+   "text": "It depends on the source. State the format instead of letting software guess."
+  },
+  {
+   "type": "myth",
+   "title": "Change between rows is change per year.",
+   "text": "Only if the rows are one year apart. This panel has gaps of five years."
+  }
+ ],
+ "lessons/03-viz/03-groups-small-multiples.html": [
+  {
+   "type": "term",
+   "title": "Small multiples",
+   "text": "The same chart repeated once per group, on shared scales."
+  },
+  {
+   "type": "myth",
+   "title": "Colour is enough to tell groups apart.",
+   "text": "Add a marker, line style or label so it also works in grey or for colour-blind readers."
+  },
+  {
+   "type": "think",
+   "title": "Why share the axes?",
+   "text": "So that a higher point means a higher value in every panel."
+  }
+ ],
+ "lessons/03-viz/04-saving-figures.html": [
+  {
+   "type": "term",
+   "title": "Resolution (dpi)",
+   "text": "Dots per inch of a PNG. PDF lines stay sharp at any size."
+  },
+  {
+   "type": "myth",
+   "title": "Saving after show() always works.",
+   "text": "It can save an empty image. Save from the figure object."
+  },
+  {
+   "type": "think",
+   "title": "What travels with a saved figure?",
+   "text": "A caption with the sample, period, units and source."
+  }
+ ],
+ "lessons/05-workflow/02-folders-paths-scripts.html": [
+  {
+   "type": "term",
+   "title": "Relative path",
+   "text": "A file location written from a starting folder."
+  },
+  {
+   "type": "think",
+   "title": "A script works on your computer only. What is a likely cause?",
+   "text": "A full path such as /Users/you/… or a file kept outside the project."
+  },
+  {
+   "type": "link",
+   "title": "Import your own module",
+   "href": "topics/modules.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/05-workflow/03-public-data.html": [
+  {
+   "type": "term",
+   "title": "Data version",
+   "text": "The dated or numbered release you used. Sources get revised."
+  },
+  {
+   "type": "myth",
+   "title": "A successful request returned the data you wanted.",
+   "text": "Check the content, the number of rows and whether totals such as “World” are mixed with countries."
+  },
+  {
+   "type": "link",
+   "title": "Stop on broken data",
+   "href": "topics/data-checks.html",
+   "text": "See also"
+  }
+ ],
+ "topics/index.html": [
+  {
+   "type": "link",
+   "title": "What does this message mean?",
+   "href": "reference/common-problems.html",
+   "text": "Have an error message?"
+  },
+  {
+   "type": "link",
+   "title": "Cheat sheet",
+   "href": "reference/cheat-sheet.html",
+   "text": "Forgot the syntax?"
+  }
+ ],
+ "topics/missing-values.html": [
+  {
+   "type": "think",
+   "title": "Before running: what is the mean of 18, -99 and 24?",
+   "text": "-19. pandas treats the code as a real number."
+  },
+  {
+   "type": "myth",
+   "title": "fillna removes the problem.",
+   "text": "fillna only fills values already marked as missing. -99 is not."
+  },
+  {
+   "type": "link",
+   "title": "Full lesson",
+   "href": "lessons/01-basics/04-missing-values.html",
+   "text": "2.4 Missing values"
+  }
+ ],
+ "topics/duplicate-keys.html": [
+  {
+   "type": "term",
+   "title": "many_to_one",
+   "text": "A check that each key appears once in the table being added."
+  },
+  {
+   "type": "think",
+   "title": "Three workers, one region listed twice. How many rows after a left join?",
+   "text": "Four: that worker is copied once."
+  },
+  {
+   "type": "link",
+   "title": "Full lesson",
+   "href": "lessons/02-research/01-combine-tables.html",
+   "text": "2.6 Combining datasets"
+  }
+ ],
+ "topics/arguments-scope.html": [
+  {
+   "type": "term",
+   "title": "Scope",
+   "text": "Where a name can be used. Names made inside a function stay inside it."
+  },
+  {
+   "type": "myth",
+   "title": "A default list starts empty on every call.",
+   "text": "It is created once and reused. Use None and make the list inside."
+  },
+  {
+   "type": "link",
+   "title": "Writing functions",
+   "href": "lessons/01-basics/06-loops-and-functions.html",
+   "text": "Lesson 1.4"
+  }
+ ],
+ "topics/comprehensions-strings.html": [
+  {
+   "type": "term",
+   "title": "f-string",
+   "text": "Text starting with f that fills in values written inside braces."
+  },
+  {
+   "type": "think",
+   "title": "When is a plain for loop better?",
+   "text": "When the step needs several lines or checks."
+  },
+  {
+   "type": "link",
+   "title": "Loops",
+   "href": "lessons/01-basics/06-loops-and-functions.html",
+   "text": "Lesson 1.3"
+  }
+ ],
+ "topics/loops-while.html": [
+  {
+   "type": "term",
+   "title": "Stopping condition",
+   "text": "The test that must eventually become false."
+  },
+  {
+   "type": "think",
+   "title": "A cell never finishes. What do you do?",
+   "text": "Interrupt the kernel, then check that the tested value changes inside the loop."
+  },
+  {
+   "type": "link",
+   "title": "for loops",
+   "href": "lessons/01-basics/06-loops-and-functions.html",
+   "text": "Lesson 1.3"
+  }
+ ],
+ "topics/exceptions.html": [
+  {
+   "type": "term",
+   "title": "Exception",
+   "text": "An error raised while code runs. You can handle the ones you expect."
+  },
+  {
+   "type": "myth",
+   "title": "except: with nothing after it makes code robust.",
+   "text": "It hides mistakes you did not expect. Name the exception."
+  },
+  {
+   "type": "link",
+   "title": "What does this message mean?",
+   "href": "reference/common-problems.html",
+   "text": "See also"
+  }
+ ],
+ "topics/modules.html": [
+  {
+   "type": "term",
+   "title": "Module",
+   "text": "A .py file whose functions another file can import."
+  },
+  {
+   "type": "think",
+   "title": "You edit the file but the notebook runs the old function. Why?",
+   "text": "The module was already imported. Restart the kernel."
+  },
+  {
+   "type": "link",
+   "title": "Project folders",
+   "href": "lessons/05-workflow/02-folders-paths-scripts.html",
+   "text": "Reference"
+  }
+ ],
+ "topics/data-checks.html": [
+  {
+   "type": "term",
+   "title": "Assertion",
+   "text": "A statement that stops the run when it is false."
+  },
+  {
+   "type": "think",
+   "title": "What is worth checking before an analysis?",
+   "text": "Unique keys, allowed ranges, missing values and row counts."
+  },
+  {
+   "type": "link",
+   "title": "Checking suggested code",
+   "href": "work-with-ai/03-trust-the-result.html",
+   "text": "Lesson 4.3"
+  }
+ ],
+ "reference/common-problems.html": [
+  {
+   "type": "term",
+   "title": "Error name",
+   "text": "The word before the colon on the last line. Search for it."
+  },
+  {
+   "type": "think",
+   "title": "No error, but the number looks wrong?",
+   "text": "Check the sample, the units and missing-value codes."
+  }
+ ],
+ "reference/python-basics.html": [
+  {
+   "type": "link",
+   "title": "Cheat sheet",
+   "href": "reference/cheat-sheet.html",
+   "text": "Want one printable page?"
+  }
+ ]
+}

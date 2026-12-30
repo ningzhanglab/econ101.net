@@ -1,0 +1,35 @@
+# Local system and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+# Private keys. Note: macOS Keynote presentations also use the .key extension,
+# so this line silently ignores slide decks. If the project keeps Keynote files,
+# re-include their folder below (e.g. !slides/*.key) or export decks to PDF.
+*.key
+
+# Python environments and local execution state
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.jupyter/
+.cache/
+
+# Generated website, notebook downloads, and practice files
+_site/
+_site-review/
+.quarto/
+_freeze/
+downloads/
+scratch/
+*_files/
+
+**/*.quarto_ipynb
