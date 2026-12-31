@@ -85,6 +85,45 @@ QUERIES = {
 }
 
 
+def check_research_practice(page, base):
+    page.goto(base + "ai/walkthroughs/build-a-skill.html")
+    tabs = page.locator(".tabs").filter(has=page.locator('input[name="unit-rule"]'))
+    assert tabs.locator(".pa").is_visible() and not tabs.locator(".pb").is_visible()
+    tabs.locator("label").last.click()
+    assert tabs.locator(".pb").is_visible() and not tabs.locator(".pa").is_visible()
+    assert "cannot verify" in tabs.locator(".pb").inner_text()
+
+    for route, key in (
+        ("github/lessons/review-a-skill.html", "review-unit"),
+        ("markdown/learn/ai-request/", "quiz"),
+        ("python/work-with-ai/04-test-before-code.html", "age-boundary"),
+    ):
+        page.goto(base + route)
+        quiz = page.locator("main fieldset.quiz").filter(has=page.locator(f'input[name="{key}"]'))
+        assert quiz.count() == 1 and quiz.locator("input:checked").count() == 0, route
+        for i in (0, 2, 1):
+            quiz.locator("label").nth(i).click()
+            assert quiz.locator("p:visible").count() == 1, route
+            assert quiz.locator("p.ok").is_visible() == (i == 1), route
+
+    page.goto(base + "latex/review-your-paper/")
+    row = page.locator("[data-walk]").filter(has_text="Select a cell in the draft row")
+    for index, value in ((1, "0.42"), (2, "0.08")):
+        row.locator(".token").nth(index).click()
+        assert value in row.locator(".explain").inner_text()
+
+    page.goto(base + "python/topics/residual-vs-step.html")
+    slider = page.locator("#solver-round")
+    for n in range(1, 18):
+        if n > 1:
+            slider.press("ArrowRight")
+        shortage = 10 / 2**n
+        assert page.locator('[data-show="count"]').inner_text() == str(n)
+        assert page.locator('[data-show="gap"]').inner_text() == f"{shortage:.7f} units"
+        note = page.locator('[data-show="note"]').inner_text()
+        assert ("Both checks pass." in note) == (shortage <= 0.0001)
+
+
 def results(page):
     return page.locator("[data-search-results] a").evaluate_all(
         "els => els.slice(0, 3).map(a => a.getAttribute('href'))"
@@ -289,6 +328,7 @@ with sync_playwright() as pw:
         if width not in (390, 1440):
             page.close()
             continue
+        check_research_practice(page, base)
         page.goto(base)
         if width == 390:
             page.click("#menu")

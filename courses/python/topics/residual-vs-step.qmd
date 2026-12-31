@@ -16,6 +16,8 @@ $$p_{t+1}=p_t+r f(p_t).$$
 
 ```{python}
 def solve(rate, price_tol=0.0001, goods_tol=0.0001, limit=100):
+    if type(limit) is not int or limit < 1:
+        raise ValueError("limit must be a positive integer")
     price = 0.0
     for n in range(1, limit + 1):
         new = price + rate * (10 - price)
@@ -34,6 +36,18 @@ for result in (first, slow, faster):
 ```
 
 Read the returned values in order. The step tells you how far the price moved. The residual tells you how far the market is from clearing. The two tolerances happen to have equal numbers here but measure different things. Use a positive iteration limit.
+
+Set $r=0.5$. Each price update removes half the shortage. Drag the slider to find the first round when the shortage falls below $0.0001$ units. Check the price step separately.
+
+```{=html}
+<div data-econ-kit>
+<div class="work" data-follow><label class="lab" for="solver-round">Round at the faster rate <output data-show="count">1</output></label>
+<input type="range" id="solver-round" min="1" max="17" value="1"><div class="ends"><span>1</span><span>17</span></div>
+<span class="figure" data-show="gap">5.0000000 units</span><span data-show="note">Price step 5.0000000 dollars. Both checks still fail.</span><script type="application/json">{"show": {"count": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"], "gap": ["5.0000000 units", "2.5000000 units", "1.2500000 units", "0.6250000 units", "0.3125000 units", "0.1562500 units", "0.0781250 units", "0.0390625 units", "0.0195312 units", "0.0097656 units", "0.0048828 units", "0.0024414 units", "0.0012207 units", "0.0006104 units", "0.0003052 units", "0.0001526 units", "0.0000763 units"], "note": ["Price step 5.0000000 dollars. Both checks still fail.", "Price step 2.5000000 dollars. Both checks still fail.", "Price step 1.2500000 dollars. Both checks still fail.", "Price step 0.6250000 dollars. Both checks still fail.", "Price step 0.3125000 dollars. Both checks still fail.", "Price step 0.1562500 dollars. Both checks still fail.", "Price step 0.0781250 dollars. Both checks still fail.", "Price step 0.0390625 dollars. Both checks still fail.", "Price step 0.0195312 dollars. Both checks still fail.", "Price step 0.0097656 dollars. Both checks still fail.", "Price step 0.0048828 dollars. Both checks still fail.", "Price step 0.0024414 dollars. Both checks still fail.", "Price step 0.0012207 dollars. Both checks still fail.", "Price step 0.0006104 dollars. Both checks still fail.", "Price step 0.0003052 dollars. Both checks still fail.", "Price step 0.0001526 dollars. Both checks still fail.", "Price step 0.0000763 dollars. Both checks pass."]}}</script></div>
+</div>
+```
+
+At round 16 the shortage is about 0.000153 units. At round 17 it falls to about 0.000076 units. Both tests now pass. Compare that run with the slower rule below.
 
 | Rate | Rounds | Price in dollars | Last step in dollars | Residual in units | Reason |
 |---|---:|---:|---:|---:|---|

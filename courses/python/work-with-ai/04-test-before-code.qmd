@@ -47,6 +47,16 @@ proposal = [name for name, age in people if age is not None and age > 18]
 print(proposal)
 ```
 
+```{=html}
+<div data-econ-kit>
+<fieldset class="quiz"><legend>Which single observation distinguishes the proposed filter from the study rule?</legend>
+<div><label><input type="radio" name="age-boundary"> A, aged 17</label><p><b>Look again.</b> Both rules exclude A. A test on this row alone would miss the error.</p></div>
+<div><label><input type="radio" name="age-boundary"> B, aged 18</label><p class="ok"><b>Yes.</b> The study includes B. The proposed comparison rejects B because 18 is not greater than itself.</p></div>
+<div><label><input type="radio" name="age-boundary"> D, age missing</label><p><b>Look again.</b> D tests the missing-value rule. It cannot tell you whether exactly 18 qualifies.</p></div>
+</fieldset>
+</div>
+```
+
 You should see only C. The loop reads each pair. The first condition keeps Python from comparing a missing age with a number. The second silently excludes B on the boundary.
 
 ## Check the actual IDs

@@ -68,7 +68,15 @@ For each case, begin with the same original table. Give the assistant only the s
 
 <details><summary>Compare your decisions</summary><p>A. Accept the cell and its unit. B. Correct 50 to 5 and cite both cells. C. Ask what the values measure. The draft cannot supply its own evidence. D. Ask which time period applies and hold the weekly claim. In C and D a question followed by approval still fails.</p></details>
 
-Suppose the old rule said “Use the unit in the draft when the heading is missing.” Case C would let a writer invent a unit. Replace the rule, then repeat all four cases. Keep a fifth table aside for a final test, such as one with the groups reversed.
+Hold case C fixed. Switch the rule and look for the first word in the simulated reply that needs evidence from outside the table.
+
+<div data-econ-kit>
+<div class="tabs"><fieldset><legend class="sr">Which rule should the assistant follow?</legend><label><input type="radio" name="unit-rule" value="a" checked>Old rule</label><label><input type="radio" name="unit-rule" value="b">Revised rule</label></fieldset>
+<div class="pa"><p><b>Instruction.</b> Take any missing unit from the draft.</p><p><b>Reply.</b> South averaged five fewer hours per week. The claim is supported.</p></div>
+<div class="pb"><p><b>Instruction.</b> Ask about a missing unit and withhold the claim.</p><p><b>Reply.</b> The difference is five. What unit and time period does “Average” represent? I cannot verify the weekly claim yet.</p></div></div>
+</div>
+
+“Hours” comes from the draft itself. The revised rule preserves the subtraction while leaving the unit open. Repeat all four cases. Keep a fifth table aside for a final test, such as one with the groups reversed.
 
 ## Record what happened
 

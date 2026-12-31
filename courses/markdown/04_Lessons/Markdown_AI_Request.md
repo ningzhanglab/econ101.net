@@ -117,7 +117,15 @@ Do not infer a preference from travel time.
 Return two bullets in the original order.
 ```
 
-Before reading the reply, write the second bullet yourself. After the question mark there should be nothing. [Compare the proposed edit](Markdown_AI_Changes.md) or [open a complete instruction file](../07_Examples/ai-instructions.md).
+<!-- quiz -->
+**Which second bullet respects the interview record and the request?**
+
+- Would you move closer? No.: **Look again.** Silence gives no evidence of a refusal.
+- Would you move closer?: **Yes.** The question stays and the answer stays blank.
+- Would you move closer? Probably, given the commute.: **Look again.** A travel time tells you nothing definite about a preference.
+<!-- /quiz -->
+
+Keep the question and leave its answer empty. If you need to distinguish a skipped question from a missing record, check the interview protocol first. [Compare the proposed edit](Markdown_AI_Changes.md) or [open a complete instruction file](../07_Examples/ai-instructions.md).
 
 ## Before you paste something in
 

@@ -133,6 +133,10 @@ Training & 0.08 & 0.42 \\
 \end{tabular}
 ```
 
+<div data-econ-kit>
+<div class="work" data-walk><p class="lab">Select a cell in the draft row to check it against the source</p><div class="tokens"><button class="token" data-explain="The term matches. Read the two column headings before checking the values.">Training</button><button class="token" data-explain="This cell sits under Estimate. The source gives 0.42 here. The draft copied the standard error.">&amp; 0.08</button><button class="token" data-explain="This cell sits under Standard error. The source gives 0.08 here. The draft copied the coefficient.">&amp; 0.42</button></div><p class="explain" aria-live="polite"></p></div>
+</div>
+
 Count the column separators. They are correct. Read each number under its heading. The estimate and standard error have traded places. The corrected row is `Training & 0.42 & 0.08 \\`. In the PDF check the caption for units and sample, and follow the table reference and citation key back to their sources.
 
 ## Related pages

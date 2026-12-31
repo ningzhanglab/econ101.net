@@ -8,7 +8,7 @@ export const tasks = [
     not: "If the README omits a step, mark it unknown. Inspect the scripts for reads and writes before proposing an order. A numbered filename cannot prove a run succeeded.",
     files: "README.md — clean.py reads data/raw/survey.csv.\ndata/raw/survey.csv\ncode/clean.py\ncode/tables.py\noutput/table1.csv",
     links: [["Inspect a package", "/research/recipes/inspect-a-package/"], ["Record the steps", "markdown.lists-lesson"]],
-    prompt: "Given only these file names and the README excerpt, list confirmed inputs and outputs, cite each line and mark everything else unknown. Do not run code.",
+    prompt: "The README says clean.py reads data/raw/survey.csv. The other files are code/tables.py and output/table1.csv. List confirmed inputs and outputs, cite the evidence and mark everything else unknown. Do not run code.",
   },
   {
     name: "Understand unfamiliar code",
@@ -24,7 +24,7 @@ export const tasks = [
     see: "For example, you have the survey questions. Keep the original wording. Draft an empty table with one row per group. Check that both questions refer to the same week.",
     not: "If one question asks about a usual week and the other asks about last week, record the mismatch. Leave the comparison open.",
     links: [["Start a project", "/research/recipes/start-a-project/"], ["Write a request", "markdown.ai-request"], ["Commit a note", "github.first-project"]],
-    prompt: "Read project.md. List the evidence available for each comparison and any incompatible definitions. Leave unsupported cells blank. Do not edit the survey.",
+    prompt: "I will paste project.md below. If it is missing, ask for it first. List the evidence available for each comparison and any incompatible definitions. Leave unsupported cells blank. Do not edit the survey.",
   },
   {
     name: "Move a chart into a paper",
