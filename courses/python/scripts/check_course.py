@@ -101,7 +101,7 @@ def check_tutorial(root=ROOT):
         assert text.count("<details>") == text.count("</details>") - text.count('<details class="'), f"Unclosed solution: {page}"
         assert "Draft for review" not in text and "Before publishing" not in text, f"Draft note left: {page}"
         if page in lessons:
-            for link in ["https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/",
+            for link in ["https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/",
                          "https://ningzhanglab.github.io/Python-for-Beginners/downloads/"]:
                 assert link + notebook_name(page) in text, f"Missing notebook link: {page}"
         for code in re.findall(r"^```\{python\}\n(.*?)^```", text, re.MULTILINE | re.DOTALL):

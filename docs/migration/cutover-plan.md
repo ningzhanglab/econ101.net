@@ -1,5 +1,7 @@
 # Cutover and rollback
 
+The cutover took place on 2026-12-30 with merge commit `1f55fa3`. The deployment before it was `deploy` a2f1df5.
+
 **Merging this branch into `main` publishes the site.** The workflow on `main` copies the build that passed to `deploy`, and Cloudflare Pages serves it. No Cloudflare or DNS setting changes.
 
 ## Before

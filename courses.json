@@ -29,7 +29,7 @@
     "build": ["python scripts/build.py"],
     "requirements": "requirements.txt",
     "site": "_site",
-    "data": "https://raw.githubusercontent.com/ningzhanglab/Python-for-Beginners/main/",
+    "data": "https://raw.githubusercontent.com/ningzhanglab/econ101.net/main/courses/python/",
     "checks": ["python -m unittest discover -s tests -v"]
   },
   "latex": {

@@ -3,7 +3,7 @@
 clear all
 set more off
 
-import delimited using "https://raw.githubusercontent.com/ningzhanglab/Python-for-Beginners/main/data/gapminder.csv", clear varnames(1)
+import delimited using "https://raw.githubusercontent.com/ningzhanglab/econ101.net/main/courses/python/data/gapminder.csv", clear varnames(1)
 generate double log_gdp = ln(gdp_pc)
 encode country, generate(id)
 

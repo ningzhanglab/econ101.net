@@ -5,7 +5,7 @@ execute:
 ---
 
 ::: {.lesson-tools}
-[Open in Colab](https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/2.1-combine-tables.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/2.1-combine-tables.ipynb){.btn .btn-primary}
 [Download notebook](https://ningzhanglab.github.io/Python-for-Beginners/downloads/2.1-combine-tables.ipynb){.btn .btn-outline-secondary}
 :::
 
@@ -122,7 +122,7 @@ The table has 142 countries, every five years from 1952 to 2007.
 ```{python}
 base = (
     "https://raw.githubusercontent.com/ningzhanglab/"
-    "Python-for-Beginners/main/data/"
+    "econ101.net/main/courses/python/data/"
 )
 world = pd.read_csv(base + "gapminder.csv").drop(
     columns="region"

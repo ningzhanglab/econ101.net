@@ -5,7 +5,7 @@ execute:
 ---
 
 ::: {.lesson-tools}
-[Open in Colab](https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/1.4-missing-values.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/1.4-missing-values.ipynb){.btn .btn-primary}
 [Download notebook](https://ningzhanglab.github.io/Python-for-Beginners/downloads/1.4-missing-values.ipynb){.btn .btn-outline-secondary}
 :::
 
@@ -144,7 +144,7 @@ This is the survey from [Lesson 1.3](03-read-a-table.qmd). The next cell reads i
 ```{python}
 base = (
     "https://raw.githubusercontent.com/ningzhanglab/"
-    "Python-for-Beginners/main/data/"
+    "econ101.net/main/courses/python/data/"
 )
 survey = pd.read_csv(base + "education-wages.csv")
 workers = survey.loc[survey["employed"] == 1].copy()

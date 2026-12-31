@@ -41,9 +41,14 @@ Random cell IDs, temporary folder names and dates in sitemaps are ignored in the
 | Rollback | Reverting the merge in a test copy restored the old `main` exactly |
 | Checks that must fail | A removed page, a removed anchor and an outdated generated page each stopped the run |
 
+## On GitHub and in production
+
+- The first run on the pull request failed: Playwright 1.56 does not support Ubuntu 26.04, which `ubuntu-latest` now is. With 1.66.1 every job passed, including TeX Live and Windows.
+- The Linux build was compared with production before the merge. Only the differences above appeared, besides two stylesheet file names that change with the build.
+- Merged as `1f55fa3` and published as `deploy` a36a070. Afterwards all 391 pages with their anchors and all 707 files of the inventory opened on econ101.net, and search and the exercises worked at phone and desktop width.
+
 ## Not checked
 
-- **The workflows have not run on GitHub.** Nothing was pushed. They passed a syntax check (actionlint). The Linux build, the TeX Live container and the Windows job run for the first time on the pull request.
 - Opening the notebooks in Google Colab itself, the editors' screens, and a screen reader.
 - Cloudflare's own settings.
 
@@ -53,5 +58,4 @@ Random cell IDs, temporary folder names and dates in sitemaps are ignored in the
 | --- | --- | --- |
 | `textbook.js` in the Python and Markdown courses is not up to date with its generator | Before | None on econ101.net, which uses the template instead |
 | Lesson 2.7 reads a dataset from Rdatasets | Before | The build fails when that site is down |
-| Colab and data links lead to the old Python repository | Before | An edited lesson would differ from its Colab copy. Fixed by [step 2](compatibility.md#retire-them-in-four-steps) |
 | `design-system/README.md` and `SPEC.md` mention the five repositories | Before | Text only. They belong to the design release, so changing them needs a new version |

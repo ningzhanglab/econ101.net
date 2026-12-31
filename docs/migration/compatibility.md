@@ -18,8 +18,8 @@ They were not changed. Keep them: they hold the issues, pull requests and old li
 | `github.com/ningzhanglab/<repo>/…` (files, issues, commits, clones) | Works while the repository exists. Shows the last version before the move |
 | `ningzhanglab.github.io/<repo>/…` pages | Work today. Later forward page by page, sections included (step 3) |
 | `ningzhanglab.github.io/<repo>/…` files, such as PDFs, notebooks and `requirements.txt` | Cannot forward. The forwarding edition keeps a copy at the old address |
-| `raw.githubusercontent.com/…/Python-for-Beginners/main/data/` | Cannot forward. Used by the published notebooks, and by copies that readers saved. **Keep this repository online for good** |
-| Colab links to `Python-for-Beginners` | Cannot forward. They open the notebooks of the old repository until step 2 |
+| `raw.githubusercontent.com/…/Python-for-Beginners/main/data/` | Cannot forward. Used by notebooks that readers saved before the move. **Keep this repository online for good** |
+| Colab links to `Python-for-Beginners` | Cannot forward. Old bookmarks open the last version before the move |
 
 All 34 notebook and data files behind these last two kinds were online on 2026-12-30.
 
@@ -33,13 +33,7 @@ Each step needs the owner's approval, and each can wait.
 > **This course has moved.** Read it at [econ101.net/python](https://econ101.net/python/). Its source is now in [ningzhanglab/econ101.net](https://github.com/ningzhanglab/econ101.net/tree/main/courses/python), with its full history. Please report problems [there](https://github.com/ningzhanglab/econ101.net/issues). This repository stays online so that old links keep working.
 ```
 
-**2. Move the Python data and Colab addresses.** Do this in the first pull request after the cutover, and before anyone edits a Python lesson. Otherwise Colab opens an old version of the lesson. From the repository root:
-
-```sh
-git ls-files -z courses.json courses/python | grep -zvE 'courses/python/(records/|CHANGELOG)' | xargs -0 perl -pi -e 's#Python-for-Beginners/main/#econ101.net/main/courses/python/#g; s#ningzhanglab/Python-for-Beginners/blob/main/#ningzhanglab/econ101.net/blob/main/courses/python/#g'
-```
-
-It changes 59 files. The course built and passed its build checks with this change on 2026-12-30. It cannot be part of the migration itself: the new addresses exist only once `courses/python` is on `main`.
+**2. Move the Python data and Colab addresses.** Done right after the cutover. The lessons, notebooks and project files now name `courses/python` in this repository. The old addresses stay in notebooks that readers saved earlier.
 
 **3. Forward the old Pages sites.** `scripts/make_forwards.py` turns the last edition of a course into forwarding pages and keeps its files. Publish the result in place of the old site, one repository at a time, and open a few deep links. A script keeps the section (`#…`) of the address. Without JavaScript, a reader lands at the top of the right page. The old daily build must be switched off in the same change, or it publishes the old site again.
 

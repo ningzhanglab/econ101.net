@@ -51,7 +51,7 @@ Were more urbanized economies also more connected in 2019? The World Bank snapsh
 
 ## Sources and limits
 
-These are **2019 observations in snapshots retrieved 2026-11-11**, not current statistics. World Bank geography includes countries and territories. Each economy receives equal weight; neither project estimates the average person's behaviour. The [data dictionary and provenance](https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md) records raw API requests, hashes, definitions, transformations, missingness and source licenses.
+These are **2019 observations in snapshots retrieved 2026-11-11**, not current statistics. World Bank geography includes countries and territories. Each economy receives equal weight; neither project estimates the average person's behaviour. The [data dictionary and provenance](https://github.com/ningzhanglab/econ101.net/blob/main/courses/python/data/README.md) records raw API requests, hashes, definitions, transformations, missingness and source licenses.
 
 The indicator metadata explicitly identifies CC BY 4.0 with the World Bank's additional terms. Credit the World Bank and original providers: national/OECD/World Bank accounts and UN/national/Eurostat fertility sources in 6.1; the International Telecommunication Union and UN Population Division in 6.2. The course's original presentation remains unlicensed pending the owner's decision.
 
