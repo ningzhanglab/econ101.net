@@ -103,3 +103,5 @@ The optional Python file `practice/market.py` reproduces this example. The [Pyth
 Practice files · [market.py](../practice/market.py)
 
 [Check the remaining shortage after a solver stops](https://econ101.net/python/topics/residual-vs-step.html).
+
+Next, [let a coauthor rebuild one result](handoff.md). If the program runs but the figure differs, [trace the first disagreement](../recipes/reconcile-results.md).

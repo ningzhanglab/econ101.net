@@ -102,3 +102,5 @@ The repository also has a separate **invented** input with 600 and 840 seconds. 
 [Check the evidence behind a run](../handbook/verify.md) · [Read a published replication package with AI](https://econ101.net/ai/walkthroughs/replication.html)
 
 Practice files · [wait-study/README.md](../practice/wait-study/README.md) · [wait-study/clean.py](../practice/wait-study/clean.py) · [wait-study/table.py](../practice/wait-study/table.py) · [wait-study/table1.csv](../practice/wait-study/table1.csv) · [invented/visits.csv](../practice/invented/visits.csv)
+
+Have the original inputs but get a different number? [Check selection and weights separately](reconcile-results.md).

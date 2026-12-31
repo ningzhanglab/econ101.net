@@ -19,6 +19,7 @@ related:
 - research.recipe.review-a-skill
 - research.recipe.test-before-code
 - research.recipe.audit-a-table
+- research.recipe.reconcile-results
 downloads: []
 ---
 
@@ -40,6 +41,7 @@ Pick the file or decision you need today. Every recipe includes a small input, a
 
 - [Write a test before AI writes the code](test-before-code.md). Catch the right count with the wrong people. Optional Python included.
 - [Check a sentence against a table](audit-a-table.md). Keep the supported comparison and calculate an overall average.
+- [Reconcile a result with the paper](reconcile-results.md). Check whether each plant or each worker gets equal weight. Run the supplied script or work by hand.
 
 ## Bring your own task
 

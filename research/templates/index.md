@@ -10,7 +10,7 @@ aliases: [project templates, decision log]
 literals: [project.md, evaluation.csv]
 requires: []
 related: [research.recipe.start-a-project, research.handbook.decisions, research.skill.index]
-downloads: [practice/project.md, practice/brief-worked.md, practice/decision.md, practice/evaluation.csv, practice/version.txt]
+downloads: [practice/project.md, practice/brief-worked.md, practice/decision.md, practice/evaluation.csv, practice/version.txt, practice/run-record.md]
 ---
 
 # Research templates
@@ -28,6 +28,8 @@ Download the [project brief](../practice/project.md). Write the deadline, the ev
 Use the [decision record](../practice/decision.md) when two definitions disagree. For example, changing the definition of a completed interview can change the sample. Record which rule applies, who approved it and which results need to be run again.
 
 [Practice resolving two interview rules](../handbook/decisions.md).
+
+Download a [run record](../practice/run-record.md) for one table cell. Save the target, inputs, commands, disagreements and unverified steps. [Practice a clean handoff](../handbook/handoff.md).
 
 ## Hand off a tested Skill
 

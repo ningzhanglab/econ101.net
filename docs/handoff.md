@@ -24,13 +24,19 @@
 |---|---|
 | [任务清单](../src/content/tasks.js) | 原有七个任务按顺序保留。前三个分别练习辨认复现证据、预测边界记录、写一页项目说明。第八个区分患者和就诊人次。第九个从一次失败开始，修改规则再复测。任务书签由数组顺序生成，新增任务应追加。 |
 | [工具入口](../src/content/tools.js) 和 [方法课](../src/content/units.js) | 从 Tools 直达操作。方法课保留原有十五个单元的地址，要求交代预期结果、决定来源、首次不一致和 AI 参与步骤的核查。 |
-| [Research](../research/) | Handbook 串起启动、暂停、验证。Recipes 可独立使用，现有六项涵盖启动、读复现包、先写测试、核对表格、制作与审查 Skill。Templates 和 Skills 提供可带走的材料。新增跨课链接，避免在两处维护同一份代码。 |
+| [Research](../research/) | Handbook 串起启动、暂停、验证与交接。七篇 Recipes 可独立使用，新任务从样本与权重排查复现差异。Templates 和 Skills 提供可带走的材料。新增跨课链接，避免在两处维护同一份代码。 |
 | [AI](../courses/ai/website/pages/build-a-skill.md) | 区分一次请求、项目规则、可复用 Skill 和程序检查。用有单位、算错差值、缺单位、注释冲突四种材料比较行为。保留未见样本，模拟回答与实测分开。 |
 | [GitHub](../courses/github/pages/lessons/review-a-skill.html) | 从 Issue 到分支、差异、评审、复测和恢复。能指出哪行修改会让缺少单位的结论被接受，并写出退回理由。 |
 | [Python 入门](../courses/python/work-with-ai/04-test-before-code.qmd) | 先写名单再看代码。年龄恰好达到门槛应保留，缺失需复核。尝试人数相同的错误名单、非法年龄和重复地区键。配套 [Notebook](../courses/python/notebooks/4.4-test-before-code.ipynb) 可以独立运行。 |
 | [Python 进阶](../courses/python/topics/residual-vs-step.qmd) | 价格调整很慢时，第一步仅移动 $10^{-5}$ 美元，超额需求仍有 $9.99999$ 单位。分别设置两种容差。换计量单位后，检查相同的经济标准是否仍然成立。 |
 | [Markdown](../courses/markdown/04_Lessons/Markdown_AI_Request.md) | 保留输入、限制、输出，检查 AI 有没有把空白改成确定答案。沿用已有课程。 |
 | [LaTeX](../courses/latex/course/lookup-check-ai.md) | 观察 $\alpha_i$ 变成 $\alpha$ 后模型的含义，再找出表中换位的数字。编译检查和内容核对分别做。 |
+
+## 进阶课与可移交成果
+
+- [固定效应课](../courses/python/lessons/02-research/06-fixed-effects.qmd) 先给一个各国收入都变、双向去均值后却全是零的反例。再用历史面板核对同一批样本，保留的组内对数收入变异约为 $51.6\%$，重新估计的斜率约为 $1.45$。不平衡面板应拒绝该快捷算法。
+- [复现差异](../research/recipes/reconcile-results.md) 用虚构工厂数据把三件事分开。原程序重跑得到 $22$，等权平均工厂比率得到 $20$，保留工人权重并加入试点得到 $17$。后两者回答不同问题。运行 `python research/practice/output-study/reproduce.py` 检查原口径。
+- [团队交接](../research/handbook/handoff.md) 对比两种行顺序，检查录取人数而非只查分母。将失败记录、代码版本、已验证范围和待决事项写入 [运行记录](../research/practice/run-record.md)。未实际运行的步骤标为未测试。
 
 ## 复查交互练习
 
@@ -71,7 +77,7 @@ git status --short
 
 先请新手解释为什么要学一个工具，请助研从报错找一个可用步骤，请研究者指出一个自动测试没抓住的错误。记录第一次点击、卡点和实际判断。以下是待测建议，尚无用户试用结论。
 
-1. 优先补现有 Python 固定效应、迭代与动态规划课。分别展示组内无变化、不同初值、速度与精度取舍。只在有独立交付物时才拆页。
-2. 复现任务按证据区分重跑原脚本、根据论文独立实现、修改假设做扩展。选一张目标表，交付差异记录和从空目录启动的说明。
+1. 继续补 Python 迭代与动态规划课，比较不同初值、速度与精度取舍。只在有独立交付物时才拆页。
+2. 将虚构复现练习扩展到许可明确的公开论文，用独立实现核对作者程序，并单列扩展假设。
 3. 团队使用 Skill 时，先用未见样例验证，记录模型、输入、提交版本和失败案例。若有人需要跨项目安装，再增加版本发布、兼容和恢复教程。
 4. 其余候选包括文献版本与页码、两篇材料的证据矩阵、助研交接、审稿回复和数据更新。根据试用中反复出现的问题选择。已有教程能解答时先补搜索和入口。

@@ -38,6 +38,8 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 |---|---|
 | Start a project and decide when AI should ask for help | [Workflow](handbook/index.md) |
 | Practice checking an analysis from question to report | [Methods · 15 units](/course/) |
+| My number differs from a paper | [Check the sample and weights](recipes/reconcile-results.md) |
+| A collaborator needs to rerun a result | [Hand off one table](handbook/handoff.md) |
 | Finish a particular task today | [Recipes](recipes/index.md) |
 | Give a collaborator a project brief or decision record | [Templates](templates/index.md) |
 | Turn a repeated check into instructions you can test | [Skills](skills/index.md) |
@@ -47,5 +49,7 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 Suppose you now receive 73 sign-in rows. Two people each signed twice. Everyone else signed once, and each sign-in belongs to an attendee. What can you say?
 
 <details><summary>Compare your answer</summary><p>There are 71 distinct people on the sign-in sheet. Each double signature adds one extra row. Call them recorded attendees. To claim that only 71 people attended, you would also need to know that everyone signed in.</p></details>
+
+If the count is clear but a regression changes when you add controls, [check what variation remains after fixed effects](/python/lessons/02-research/06-fixed-effects.html#check-the-remaining-variation).
 
 Ready to try a different question? [Start with the library records](handbook/start.md) or [choose one methods exercise](/course/units/define-the-question/).

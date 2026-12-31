@@ -51,6 +51,8 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
+    "research/handbook/handoff", "research/recipes/reconcile-results",
+    "python/lessons/02-research/06-fixed-effects.html",
     "ai/walkthroughs/build-a-skill.html", "github/lessons/review-a-skill.html",
     "python/work-with-ai/04-test-before-code.html", "python/topics/residual-vs-step.html",
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
@@ -63,6 +65,8 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "research handoff": "/research/handbook/handoff/",
+    "replication mismatch": "/research/recipes/reconcile-results/",
     "build a skill": "/ai/walkthroughs/build-a-skill.html",
     "agent stop point": "/research/handbook/decisions/",
     "when should AI ask me": "/research/handbook/decisions/",
@@ -86,6 +90,23 @@ QUERIES = {
 
 
 def check_research_practice(page, base):
+    for route, group, answer in (
+        ("research/handbook/handoff/", "quiz-handoff", 2),
+        ("research/recipes/reconcile-results/", "quiz-weights", 1),
+    ):
+        page.goto(base + route)
+        labels = page.locator(f'fieldset.quiz label:has(input[name="{group}"])')
+        assert labels.count() == 3 and not page.locator("fieldset.quiz input:checked").count()
+        labels.first.click()
+        assert not page.locator("fieldset.quiz p.ok").is_visible()
+        labels.nth(answer).click()
+        assert page.locator("fieldset.quiz p.ok").is_visible()
+        assert page.locator('main a[href$="/run-record.md"]').count() == 1
+
+    page.goto(base + "research/")
+    page.click('main a[href$="#check-the-remaining-variation"]')
+    assert page.locator("#check-the-remaining-variation").is_visible()
+
     page.goto(base + "ai/walkthroughs/build-a-skill.html")
     tabs = page.locator(".tabs").filter(has=page.locator('input[name="unit-rule"]'))
     assert tabs.locator(".pa").is_visible() and not tabs.locator(".pb").is_visible()
