@@ -25,9 +25,14 @@ Newton’s method uses the slope at the starting price to predict where the gap 
 
 ~~~{=html}
 <div data-econ-kit>
-<div class="work" data-follow><label class="lab" for="newton-start">Starting price <output data-show="count">0</output></label>
+<div class="work" data-follow data-solver><label class="lab" for="newton-start">Starting price <output data-show="count">0</output></label>
 <input type="range" id="newton-start" min="0" max="8" value="0"><div class="ends"><span>0</span><span>40</span></div>
-<span class="figure" data-show="answer">6.6667</span><span data-show="note">First proposal is inside the bracket. Check the remaining gap.</span><script type="application/json">{"show": {"count": [0, 5, 10, 15, 20, 25, 30, 35, 40], "answer": ["6.6667", "8.8006", "9.4344", "8.4566", "6.1433", "3.0947", "-0.0341", "-2.7851", "-4.9663"], "note": ["First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "Outside the bracket. Switch to a bracketed step.", "Outside the bracket. Switch to a bracketed step.", "Outside the bracket. Switch to a bracketed step."]}}</script></div>
+<span class="figure" data-show="answer">6.6667</span><span data-show="note">First proposal is inside the bracket. Check the remaining gap.</span><script type="application/json">{"show": {"count": [0, 5, 10, 15, 20, 25, 30, 35, 40], "answer": ["6.6667", "8.8006", "9.4344", "8.4566", "6.1433", "3.0947", "-0.0341", "-2.7851", "-4.9663"], "note": ["First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "First proposal is inside the bracket. Check the remaining gap.", "Outside the bracket. Switch to a bracketed step.", "Outside the bracket. Switch to a bracketed step.", "Outside the bracket. Switch to a bracketed step."]}}</script>
+<div hidden data-trace>
+<p>Accepted steps. If the proposal leaves the current bracket, take its midpoint instead. Stop when the absolute gap falls below 0.001 goods.</p>
+<table><thead><tr><th>Step</th><th>Price</th><th>Gap</th></tr></thead><tbody></tbody></table>
+<p aria-live="polite"></p>
+</div></div>
 </div>
 ~~~
 

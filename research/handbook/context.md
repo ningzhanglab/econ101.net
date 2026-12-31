@@ -6,7 +6,7 @@ section: "handbook"
 order: 60
 level: "beginner"
 topics: ["handbook", "research"]
-aliases: ["context engineering", "context builder", "what can AI see", "AI disagrees"]
+aliases: ["prompt builder", "context engineering", "context builder", "what can AI see", "AI disagrees"]
 literals: []
 requires: []
 related: ["research.handbook.decisions", "research.handbook.agent-project"]
@@ -53,6 +53,29 @@ Stop on an unknown status. Do not edit files or invent records.
 ~~~
 
 Keep a private expected answer outside the prompt. To test generalization, change a status in your own copy. If B completes a visit, the count should rise to three of four. Ask the assistant to explain exactly which record changed the result.
+
+~~~{=html}
+<div data-econ-kit>
+<div class="play" data-draft="request.md">
+<div class="hd"><span class="kind">Prompt builder</span><b>Give the same records to a calculator and a reviewer.</b></div>
+<div class="bd">
+<div hidden data-editor>
+<label class="lab">Question<span class="find"><input type="text" maxlength="180" autocomplete="off" value="Who completed at least one visit?"></span></label>
+<label class="lab">Approved material<span class="find"><input type="text" maxlength="180" autocomplete="off" value="A missed and completed, B missed, C completed twice, D cancelled."></span></label>
+<label class="lab">Counting rule<span class="find"><input type="text" maxlength="180" autocomplete="off" value="Count each listed person once, including cancellations."></span></label>
+<fieldset class="choice"><legend>What should the assistant do?</legend><label><input type="radio" name="draft-mode" value="List the denominator and qualifying IDs. Show both counts and the fraction." checked>Calculate</label><label><input type="radio" name="draft-mode" value="Construct one counterexample where visits and people give different rates. Explain which rule fails.">Challenge</label></fieldset>
+<p>Use fictional or public details. Edits stay in this tab. Save your draft before leaving.</p>
+</div>
+<div class="lab">Preview · request.md</div>
+<div data-document><code>Question: <span data-field="0">Who completed at least one visit?</span><br>Use only this material: <span data-field="1">A missed and completed, B missed, C completed twice, D cancelled.</span><br>Rule: <span data-field="2">Count each listed person once, including cancellations.</span><br><br><span data-mode>List the denominator and qualifying IDs. Show both counts and the fraction.</span><br>If a status is undefined, stop and ask for its meaning.<br>Do not invent missing rows or change the source.</code></div>
+<div hidden data-actions>
+<div class="btns"><button type="button" class="btn main" data-save>Download</button><button type="button" class="btn" data-clipboard>Copy</button><button type="button" class="btn quiet" data-defaults>Reset example</button></div>
+<p role="status"></p>
+</div>
+</div>
+</div>
+</div>
+~~~
 
 ## Resolve a disagreement
 

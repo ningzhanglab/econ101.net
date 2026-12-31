@@ -51,7 +51,7 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
-    "research/handbook/context", "research/handbook/numerical-checks",
+    "research/handbook/start", "research/handbook/context", "research/handbook/numerical-checks",
     "research/handbook/agent-project", "research/handbook/research-design",
     "research/recipes/compare-designs", "research/recipes/package-a-study",
     "research/recipes/changed-regression", "research/recipes/respond-to-review",
@@ -107,6 +107,38 @@ QUERIES = {
 }
 
 
+def check_drafts(page, base):
+    for route, filename, phrase in (
+        ("handbook/start", "project.md", "Deduplicate"),
+        ("handbook/context", "request.md", "counterexample"),
+        ("skills", "SKILL.md", "Draft a correction"),
+    ):
+        page.goto(base + "research/" + route + "/")
+        box = page.locator("main [data-draft]")
+        preview = box.locator("[data-document]")
+        original = preview.inner_text()
+        field = box.locator('input[type="text"]').first
+        field.fill("  ")
+        assert box.locator("[data-save]").is_disabled()
+        assert box.locator("[data-clipboard]").is_disabled()
+        field.fill("人数 <b>test</b>")
+        box.locator(".choice label").last.click()
+        draft = preview.inner_text()
+        assert "人数 <b>test</b>" in draft and phrase in draft
+        assert not preview.locator("b").count()
+        box.locator("[data-clipboard]").click()
+        page.wait_for_function("document.querySelector('[data-draft] [role=status]').textContent.length > 0")
+        with page.expect_download() as event:
+            box.locator("[data-save]").click()
+        file = event.value
+        assert file.suggested_filename == filename
+        assert file.path().read_text(encoding="utf-8") == draft + "\n"
+        if filename == "SKILL.md":
+            assert draft.startswith("---\nname: check-table-claim\ndescription:")
+        box.locator("[data-defaults]").click()
+        assert preview.inner_text() == original
+
+
 def check_research_practice(page, base):
     page.goto(base + "research/handbook/context/")
     tabs = page.locator("main .tabs").filter(has=page.locator('input[name="context"]'))
@@ -122,6 +154,10 @@ def check_research_practice(page, base):
         assert result.inner_text() == first
         control.press("End")
         assert result.inner_text() == last
+
+    trace = page.locator("[data-trace] tbody")
+    assert trace.locator("tr").nth(1).locator("td").first.inner_text() == "Bisect"
+    assert abs(float(trace.locator("tr").last.locator("td").last.inner_text())) < 0.001
 
     for route, group, answer, download in (
         ("research/handbook/agent-project/", "quiz-agent-project", 1, "research-project.zip"),
@@ -387,6 +423,7 @@ with sync_playwright() as pw:
         if width not in (390, 1440):
             page.close()
             continue
+        check_drafts(page, base)
         check_research_practice(page, base)
         page.goto(base)
         if width == 390:
