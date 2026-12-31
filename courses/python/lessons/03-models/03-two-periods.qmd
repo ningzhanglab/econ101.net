@@ -18,6 +18,7 @@ execute:
 - Write a choice as a number that you want to make as large as possible.
 - Find the best choice in three ways.
 - See what happens when a limit stops you.
+- Test whether a search missed a better choice near a threshold.
 
 ## Why it matters
 
@@ -294,6 +295,25 @@ You should see 20.0, 40.0, 50.68 and 60.94. The limit matters for 20 and 40, whe
 **Different methods give slightly different answers.** Near the top the hill is flat, so tiny differences do not matter. Large differences do: draw the function.
 
 *Look things up any time: [What does this message mean?](../../reference/common-problems.qmd) · [How do I solve this model?](../../reference/algorithms.qmd)*
+
+## When a local search misses a better choice
+
+Imagine a fictional bonus for spending close to 79. A fixed bonus creates a narrow second peak. An assistant claims the ordinary two-period optimum remains best because the search interval became extremely small. Can the search miss a whole peak?
+
+```{python}
+def with_bonus(c):
+    return total_utility(c) + np.where(np.abs(c - 79) <= 0.25, 1.0, 0.0)
+
+local = zoom_in(with_bonus, 1, 98)
+fine = np.linspace(1, 98, 9701)
+best = fine[with_bonus(fine).argmax()]
+print(round(local, 2), round(best, 2))
+assert with_bonus(best) > with_bonus(local)
+```
+
+The first coarse grid misses the entire bonus band. Zooming in near 50.68 then excludes it forever. The fine grid finds 78.75. Compare utility at the ordinary optimum, the two thresholds and the feasible endpoints. Utility without the bonus falls past the ordinary optimum, so the left edge of the bonus band is the best choice inside it.
+
+For actual tax or benefit schedules, identify thresholds from the rules before choosing an optimizer. If AI suggests a smooth method, ask which step relies on smoothness and which boundary values it checked. A fine grid alone can still miss a narrower interval.
 
 ## Remember
 

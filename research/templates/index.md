@@ -10,7 +10,7 @@ aliases: [project templates, decision log]
 literals: [project.md, evaluation.csv]
 requires: []
 related: [research.recipe.start-a-project, research.handbook.decisions, research.skill.index]
-downloads: [practice/project.md, practice/brief-worked.md, practice/decision.md, practice/evaluation.csv, practice/version.txt, practice/run-record.md]
+downloads: [practice/project.md, practice/brief-worked.md, practice/decision.md, practice/evaluation.csv, practice/version.txt, practice/run-record.md, practice/research-project.zip, practice/literature-matrix.csv, practice/analysis-plan.md, practice/response.md]
 ---
 
 # Research templates
@@ -22,6 +22,16 @@ Save a copy in your project. Replace examples with information you are allowed t
 Download the [project brief](../practice/project.md). Write the deadline, the evidence in hand and the decision the assistant must leave to you. Give a colleague only this file. Can they tell what to do next?
 
 [Compare a completed brief](../practice/brief-worked.md) or [turn notes into a brief](../recipes/start-a-project.md).
+
+## Start from a working copy
+
+Download the [research project ZIP](../practice/research-project.zip). It contains six fictional visits, a Python script, tests, a paper, a reusable Skill, project instructions and an optional, disabled GitHub workflow. Start with the README. [Give an agent one change](../handbook/agent-project.md) or [update all outputs](../recipes/refresh-tables.md).
+
+## Prepare a paper
+
+- [Literature matrix](../practice/literature-matrix.csv) · [Trace one claim](../recipes/read-a-paper.md)
+- [Analysis plan](../practice/analysis-plan.md) · [Challenge a comparison](../handbook/research-design.md)
+- [Response to a referee](../practice/response.md) · [Check open requests](../recipes/respond-to-review.md)
 
 ## Record a decision
 

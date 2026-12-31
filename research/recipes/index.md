@@ -21,6 +21,16 @@ related:
 - research.recipe.audit-a-table
 - research.recipe.reconcile-results
 - research.recipe.rebuild-a-published-result
+- research.recipe.changed-regression
+- research.recipe.compare-designs
+- research.recipe.notebook-to-project
+- research.recipe.package-a-study
+- research.recipe.read-a-codebase
+- research.recipe.read-a-paper
+- research.recipe.refresh-tables
+- research.recipe.respond-to-review
+- research.recipe.test-a-function
+- research.recipe.verify-a-citation
 downloads: []
 ---
 
@@ -28,10 +38,23 @@ downloads: []
 
 Pick the file or decision you need today. Every recipe includes a small input, an example of what can go wrong and a result you can check without using AI.
 
+## Read and plan
+
+- [Read a paper with AI](read-a-paper.md). Extract evidence into a literature matrix.
+- [Verify a citation](verify-a-citation.md). Match the version, population and statistic to your sentence.
+- [Compare research designs](compare-designs.md). Distinguish the effect of an invitation from the effect of attending.
+
 ## Plan or inspect a project
 
 - [Turn meeting notes into a project brief](start-a-project.md). Separate registrations from attendance and write a defensible interim update.
 - [Inspect a replication package](inspect-a-package.md). Trace a reported mean to a missing source file before running anything.
+
+## Understand and test code
+
+- [Read unfamiliar code](read-a-codebase.md). Trace a table back to its input.
+- [Move a notebook into a project](notebook-to-project.md). Remove a hidden dependency.
+- [Test an AI-written function](test-a-function.md). Keep a failing example with the repair.
+- [Find out why a regression changed](changed-regression.md). Freeze the sample before comparing coefficients.
 
 ## Make a reusable research assistant
 
@@ -45,6 +68,12 @@ Pick the file or decision you need today. Every recipe includes a small input, a
 - [Check a sentence against a table](audit-a-table.md). Keep the supported comparison and calculate an overall average.
 - [Reconcile a result with the paper](reconcile-results.md). Check whether each plant or each worker gets equal weight. Run the supplied script or work by hand.
 - [Rebuild two rows from Card and Krueger](rebuild-a-published-result.md). Separate a match from an unresolved difference in a published study.
+
+## Write and share
+
+- [Update a paper after the data change](refresh-tables.md). Check the CSV, LaTeX fragment and prose together.
+- [Prepare a journal package](package-a-study.md). Rebuild a result from the exact archive.
+- [Respond to a referee](respond-to-review.md). Match each request to a change and its location.
 
 ## Bring your own task
 

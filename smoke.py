@@ -51,6 +51,15 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
+    "research/handbook/context", "research/handbook/numerical-checks",
+    "research/handbook/agent-project", "research/handbook/research-design",
+    "research/recipes/compare-designs", "research/recipes/package-a-study",
+    "research/recipes/changed-regression", "research/recipes/respond-to-review",
+    "research/recipes/read-a-paper", "research/recipes/verify-a-citation",
+    "research/recipes/read-a-codebase", "research/recipes/notebook-to-project",
+    "research/recipes/test-a-function", "research/recipes/refresh-tables",
+    "python/lessons/02-research/04-simulate.html", "python/lessons/02-research/05-standard-errors.html",
+    "python/lessons/03-models/02-equilibrium.html", "python/lessons/03-models/03-two-periods.html",
     "research/skills/review-a-release", "research/recipes/rebuild-a-published-result",
     "python/lessons/04-dynamic/02-saving.html",
     "research/handbook/handoff", "research/recipes/reconcile-results",
@@ -67,6 +76,11 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "context builder": "/research/handbook/context/",
+    "coefficient changed": "/research/recipes/changed-regression/",
+    "hidden state": "/research/recipes/notebook-to-project/",
+    "response letter": "/research/recipes/respond-to-review/",
+    "speed vs accuracy": "/research/handbook/numerical-checks/",
     "skill release": "/research/skills/review-a-release/",
     "card krueger": "/research/recipes/rebuild-a-published-result/",
     "research handoff": "/research/handbook/handoff/",
@@ -94,7 +108,25 @@ QUERIES = {
 
 
 def check_research_practice(page, base):
+    page.goto(base + "research/handbook/context/")
+    tabs = page.locator("main .tabs").filter(has=page.locator('input[name="context"]'))
+    for i, panel in enumerate(("pa", "pb", "pc")):
+        tabs.locator("label").nth(i).click()
+        assert tabs.locator("." + panel).is_visible()
+        assert tabs.locator(".pa:visible,.pb:visible,.pc:visible").count() == 1
+    page.goto(base + "research/handbook/numerical-checks/")
+    for key, first, last in (("newton-start", "6.6667", "-4.9663"), ("monte-carlo", "0.2000", "0.0125")):
+        control = page.locator("#" + key)
+        result = page.locator("main [data-follow]").filter(has=control).locator('[data-show="answer"]')
+        control.press("Home")
+        assert result.inner_text() == first
+        control.press("End")
+        assert result.inner_text() == last
+
     for route, group, answer, download in (
+        ("research/handbook/agent-project/", "quiz-agent-project", 1, "research-project.zip"),
+        ("research/recipes/compare-designs/", "quiz-design", 1, "analysis-plan.md"),
+        ("research/recipes/package-a-study/", "quiz-package", 1, "research-project.zip"),
         ("research/skills/review-a-release/", "quiz-release", 1, "check_review.py"),
         ("research/recipes/rebuild-a-published-result/", "quiz-paper", 1, "rebuild.py"),
         ("research/handbook/handoff/", "quiz-handoff", 2, "run-record.md"),

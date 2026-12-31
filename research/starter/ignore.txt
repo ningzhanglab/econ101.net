@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+outputs/
+data/processed/
+data/raw/*
+!data/raw/visits.csv
+.env
+*.aux
+*.log
+*.pdf

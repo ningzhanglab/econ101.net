@@ -36,7 +36,10 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 
 | What are you trying to do? | Where to start |
 |---|---|
+| Decide what an assistant needs to see | [Build a request](handbook/context.md) |
 | Start a project and decide when AI should ask for help | [Workflow](handbook/index.md) |
+| Try an agent on a working project | [Download and test the starter](handbook/agent-project.md) |
+| Decide how precise a calculation needs to be | [Try two numerical experiments](handbook/numerical-checks.md) |
 | Practice checking an analysis from question to report | [Methods · 15 units](/course/) |
 | My number differs from a paper | [Check the sample and weights](recipes/reconcile-results.md) |
 | A collaborator needs to rerun a result | [Hand off one table](handbook/handoff.md) |
