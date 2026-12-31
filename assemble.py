@@ -123,6 +123,10 @@ for round_ in ("check", "analyze", "own"):
         for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
     ]
 taught += [p + "/index.html" for p in ("course/teach", "examples", "examples/income-life", "conversation", "read", "reference", "workflows", "glossary", "search", "about")]
+# The reader accepts an explicit chapter in the third column of a book entry.
+for row in books["hub"]:
+    if row[0].startswith("research/"):
+        row.append("Examples" if row[0].startswith("research/recipes/") else "Reference")
 for section, after in (("recipes", "read"), ("handbook", "workflows")):
     at = taught.index(after + "/index.html") + 1
     taught[at:at] = ["research/" + item["path"] + "index.html"
