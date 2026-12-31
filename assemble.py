@@ -170,6 +170,11 @@ summary = re.sub(r"<[^>]+>", "", re.search(r'<p class="lede">(.*?)</p>', page, r
 home.write_text(page.replace("</title>", f'</title>\n<meta name="description" content="{summary}">\n<link rel="canonical" href="https://econ101.net/">', 1))
 subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
 
+# Research activities belong to the hub. Keep the standalone kit unchanged.
+(out / "exercises.js").write_text(
+    Path("public/exercises.js").read_text() + "\n" + Path("lesson/research-tools.js").read_text()
+)
+
 # Every page a reader can open, at its final address. Forwarding pages are not in books.
 urls = [
     "https://econ101.net" + re.sub(r"\.html$", "", public_url(rel if key == "hub" else key + "/" + rel))
