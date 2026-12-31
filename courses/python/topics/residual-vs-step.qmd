@@ -1,0 +1,84 @@
+---
+title: "The solver stopped. How close am I to the solution?"
+execute:
+  output: false
+---
+
+## Quick answer
+
+Check the last price change and the excess demand at the new price. A tiny move can leave nearly the entire shortage in place. If you know an exact solution, also compare the computed price with it.
+
+## Try a market with a known answer
+
+All numbers are invented. At price $p$ in dollars, excess demand is $f(p)=10-p$ units of goods. Setting demand equal to supply gives $p^*=10$. Begin at zero. With adjustment rate $r$ dollars per unit, the next price is
+
+$$p_{t+1}=p_t+r f(p_t).$$
+
+```{python}
+def solve(rate, price_tol=0.0001, goods_tol=0.0001, limit=100):
+    price = 0.0
+    for n in range(1, limit + 1):
+        new = price + rate * (10 - price)
+        step = abs(new - price)
+        residual = abs(10 - new)
+        price = new
+        if step <= price_tol and residual <= goods_tol:
+            return price, n, step, residual, "both checks passed"
+    return price, n, step, residual, "iteration limit"
+
+first = solve(0.000001, limit=1)
+slow = solve(0.000001)
+faster = solve(0.5)
+for result in (first, slow, faster):
+    print(result)
+```
+
+Read the returned values in order. The step tells you how far the price moved. The residual tells you how far the market is from clearing. The two tolerances happen to have equal numbers here but measure different things. Use a positive iteration limit.
+
+| Rate | Rounds | Price in dollars | Last step in dollars | Residual in units | Reason |
+|---|---:|---:|---:|---:|---|
+| 0.000001 | 1 | 0.00001 | 0.00001 | 9.99999 | Limit |
+| 0.000001 | 100 | 0.00100 | 0.00001 | 9.99900 | Limit |
+| 0.5 | 17 | 9.99992 | 0.00008 | 0.00008 | Both checks passed |
+
+```{python}
+#| include: false
+from math import isclose
+for result, expected in zip((first, slow, faster), (
+    (0.00001, 1, 0.00001, 9.99999, "iteration limit"),
+    (0.00100, 100, 0.00001, 9.99900, "iteration limit"),
+    (9.99992, 17, 0.00008, 0.00008, "both checks passed"),
+)):
+    assert result[1] == expected[1] and result[-1] == expected[-1]
+    for k in (0, 2, 3):
+        assert round(result[k], 5) == expected[k]
+assert first[2] < 0.0001 < first[3]
+assert abs(slow[0] - 10) > 9
+assert isclose(faster[0], 10, abs_tol=0.0001, rel_tol=0)
+```
+
+## Why the first answer is misleading
+
+At zero the shortage is ten units. Multiplying by one millionth raises the price by only 0.00001 dollars. A program that checks the step alone would stop immediately. The shortage at that price is still 9.99999 units. At the limit report an unfinished run, even if the price looks stable on screen.
+
+## Does a small residual guarantee a good price?
+
+Try measuring goods in thousands of units. Hold the price fixed at nine dollars. How much closer does that put the market to equilibrium?
+
+```{python}
+price = 9
+gap = 10 - price
+print(gap, gap / 1000, abs(price - 10))
+```
+
+You should see 1 unit, 0.001 thousand units and a one-dollar price error. The root did not move. To keep the same economic standard, divide the goods tolerance by 1,000 too. If you also update prices with the rescaled gap, multiply the adjustment rate by 1,000 to keep each price step unchanged.
+
+```{python}
+#| include: false
+assert (gap, gap / 1000, abs(price - 10)) == (1, 0.001, 1)
+assert 0.5 * gap == 500 * (gap / 1000)
+```
+
+Here the original residual and the price error happen to have equal numerical values because of the unit slope. With a flatter demand curve a small shortage can coexist with a large price error. Ask AI to report the units, stopping reason and last two checks. Decide how much unmet demand matters for your question.
+
+[Diagnose a run that never settles](not-converging.qmd) · [Learn how repeated updates work](../lessons/03-models/04-iterate.qmd).

@@ -45,6 +45,7 @@ Read these on the [course website](https://ningzhanglab.github.io/Github-for-Beg
 - [Use an AI on GitHub](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-on-github.html)
 - [Copilot in GitHub Desktop](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-in-github-desktop.html)
 - [Write a request for an AI](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-prompts.html)
+- [Review a change to a research Skill](https://ningzhanglab.github.io/Github-for-Beginners/lessons/review-a-skill.html)
 
 ## Examples
 

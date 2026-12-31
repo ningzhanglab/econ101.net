@@ -14,3 +14,5 @@ Copy a page, replace everything in `[square brackets]` and delete what you do no
 New to this? The [cheat sheet](Cheat_Sheet.md) has a short request that is enough for most tasks. To see finished work, open the [examples](Examples.md).
 
 The templates are plain text. The signs `#` and `-` mark headings and lists. The [Markdown course](https://econ101.net/markdown/) explains them.
+
+[Build a table review Skill](https://econ101.net/ai/walkthroughs/build-a-skill.html) when a request has stable inputs, repeatable steps and an answer you can check.

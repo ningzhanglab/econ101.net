@@ -1,0 +1,161 @@
+---
+title: "4.4 What should I test before AI writes the code?"
+execute:
+  output: false
+---
+
+::: {.lesson-tools}
+[Open in Colab](https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/4.4-test-before-code.ipynb){.btn .btn-primary}
+[Download notebook](https://econ101.net/python/downloads/4.4-test-before-code.ipynb){.btn .btn-outline-secondary}
+:::
+
+**Before this page:** You can do the first check on paper. To run the examples, start with [checking Python results](../lessons/01-basics/07-errors-and-checks.qmd). All records and AI replies here are fictional.
+
+## You will learn
+
+- Write the expected answer before you ask for code.
+- Catch a wrong sample even when the row count looks right.
+- Stop a merge when a lookup key identifies two rows.
+
+## Write down the answer first
+
+A study includes people aged **18 or older** on the interview date. One ID must represent one person. A blank age needs review. Reject repeated IDs and ages other than nonnegative whole years or the missing marker `None`.
+
+| ID | Age |
+|---|---:|
+| A | 17 |
+| B | 18 |
+| C | 19 |
+| D | missing |
+
+Write the three lists before looking at the proposed code. Keep your answer separate. If the implementation writes its own expected answer, it can repeat the same error twice.
+
+```{.text label="Request"}
+Write a function that returns the eligible, underage and review
+IDs in input order. Include age 18. Send missing ages to review.
+Reject repeated IDs and invalid ages. Leave the input unchanged.
+Explain the boundary and stop if the age definition is unclear.
+```
+
+## Test the boundary
+
+Here is a simulated AI suggestion. Read `>` as “strictly greater than.” Predict the result.
+
+```{python}
+people = [("A", 17), ("B", 18), ("C", 19), ("D", None)]
+proposal = [name for name, age in people if age is not None and age > 18]
+print(proposal)
+```
+
+You should see only C. The loop reads each pair. The first condition keeps Python from comparing a missing age with a number. The second silently excludes B on the boundary.
+
+## Check the actual IDs
+
+The expected answer comes from reading the table. Each list has a different job. The comparison below checks every ID and its position, so a duplicate cannot disappear as it would in a set.
+
+```{python}
+expected = (["B", "C"], ["A"], ["D"])
+before = people.copy()
+
+def classify(rows):
+    eligible, underage, review = [], [], []
+    seen = set()
+    for name, age in rows:
+        if name in seen:
+            raise ValueError("duplicate ID")
+        seen.add(name)
+        if age is None:
+            review.append(name)
+        elif type(age) is not int or age < 0:
+            raise ValueError("invalid age")
+        elif age >= 18:
+            eligible.append(name)
+        else:
+            underage.append(name)
+    return eligible, underage, review
+
+actual = classify(people)
+assert actual == expected
+assert people == before
+print(actual)
+```
+
+You should see `(['B', 'C'], ['A'], ['D'])`. The set remembers IDs already seen. Each `append` adds one ID to its list. Checking the exact type excludes values such as `True` that Python otherwise treats like integers. An assertion stops execution if the statement after it is false. A shallow copy suffices here because each input row is an immutable pair of simple values.
+
+```{python}
+#| include: false
+assert proposal == ["C"]
+assert len(["A", "C"]) == len(expected[0])
+for wrong in (proposal, ["A", "C"], ["B", "B", "C"]):
+    assert wrong != expected[0]
+for rows, message in [
+    (people + [("B", 22)], "duplicate ID"),
+    ([("X", -1)], "invalid age"),
+    ([("X", 18.5)], "invalid age"),
+    ([("X", True)], "invalid age"),
+]:
+    try:
+        classify(rows)
+    except ValueError as error:
+        assert str(error) == message
+    else:
+        raise AssertionError("bad input accepted")
+```
+
+## Test a join before trusting a table
+
+Imagine adding a region name to each person. Many people can have the same code. Each code must have one meaning in the lookup table. Ask the assistant to show repeated keys, affected IDs and unmatched rows before it joins anything.
+
+```{python}
+import pandas as pd
+
+left = pd.DataFrame({"id": ["A", "B", "C"], "code": [7, 7, 9]})
+right = pd.DataFrame({"code": [7, 7], "region": ["East", "West"]})
+repeated = right.loc[right["code"].duplicated(keep=False), "code"].unique()
+affected = left.loc[left["code"].isin(repeated), "id"].tolist()
+unmatched = (~left["code"].isin(right["code"])).sum()
+print(repeated, affected, unmatched)
+
+try:
+    left.merge(right, on="code", how="left", validate="many_to_one")
+except pd.errors.MergeError:
+    print("Stop and request a unique region key.")
+else:
+    raise AssertionError("Expected the duplicate key to stop the merge.")
+```
+
+You should see code 7, people A and B, one unmatched record and a stop message. The duplicate check marks both copies. The tilde reverses the membership test, so the sum counts people with no match. The merge checks uniqueness on the right. Without that rule A and B would each appear twice. Deleting the second lookup row would choose East without evidence.
+
+```{python}
+#| include: false
+assert repeated.tolist() == [7] and affected == ["A", "B"] and unmatched == 1
+assert len(left.merge(right, how="left", on="code")) == 5
+```
+
+## Practice
+
+1. A new script returns A and C. Which test passes, and which fails?
+
+<details><summary>Solution 1</summary>
+<p>The count is two. Comparing the list with B and C catches the substitution. Ask for the first line where the two selections differ.</p>
+</details>
+
+2. A data provider sends age 18 as text. Should you silently convert it?
+
+<details><summary>Solution 2</summary>
+<p>This contract rejects text. Check how missing values and units are encoded before agreeing on a conversion. Preserve the original column and test the new rule separately.</p>
+</details>
+
+3. An approved lookup now contains only one row for code 7. Can you report a region for everyone?
+
+<details><summary>Solution 3</summary>
+<p>The uniqueness check can pass with code 9 still missing. Check the unmatched count separately. Report C as unresolved until you have its region.</p>
+</details>
+
+## Common problems
+
+If the correct people appear in a different order, first decide whether order matters. When it does not, sort both lists before comparing. Keep the duplicate check. If input rows contain mutable objects, save an independent copy of those objects as well.
+
+## Remember
+
+Save the expected IDs, the observed mismatch and the rule that resolved it. Keep the failing example and run it again after the next edit. [Review the full result](03-trust-the-result.qmd) or [check a join](../lessons/02-research/01-combine-tables.qmd).

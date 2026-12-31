@@ -24,8 +24,14 @@ def lesson_pages(root=ROOT):
     return [page for part in PARTS for page in sorted((root / "lessons" / part).glob("*.qmd"))]
 
 
+def notebook_pages(root=ROOT):
+    return lesson_pages(root) + [root / "work-with-ai/04-test-before-code.qmd"]
+
+
 def notebook_name(page):
     """lessons/01-basics/02-read-a-line.qmd -> 1.2-read-a-line.ipynb"""
+    if page.parent.name == "work-with-ai":
+        return f"4.{int(page.stem[:2])}-{page.stem[3:]}.ipynb"
     part, number, name = int(page.parent.name[:2]), int(page.stem[:2]), page.stem[3:]
     if part == 4:  # Two folders make up Advanced, so its second half goes on from 3.5.
         part, number = 3, number + 4
@@ -90,7 +96,7 @@ def notebook(page, root=ROOT):
 
 
 def check_notebooks(root=ROOT):
-    pages = {notebook_name(page): page for page in lesson_pages(root)}
+    pages = {notebook_name(page): page for page in notebook_pages(root)}
     found = {path.name for path in (root / "notebooks").glob("*.ipynb")}
     assert found == set(pages), f"Run scripts/make_notebooks.py --sync: {sorted(found ^ set(pages))}"
     for name, page in pages.items():
@@ -105,7 +111,7 @@ def main():
     if parser.parse_args().sync:
         folder = ROOT / "notebooks"
         folder.mkdir(exist_ok=True)
-        names = {notebook_name(page): page for page in lesson_pages()}
+        names = {notebook_name(page): page for page in notebook_pages()}
         for old in folder.glob("*.ipynb"):
             if old.name not in names:
                 old.unlink()

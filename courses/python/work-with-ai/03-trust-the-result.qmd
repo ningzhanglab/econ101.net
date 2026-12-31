@@ -246,3 +246,5 @@ Test a fall as well: from 100 to 80 should be −20. And decide what should happ
 - The number in your paper is yours, not the AI's.
 
 *Look things up any time: [What does this message mean?](../reference/common-problems.qmd) · [How do I write it?](../reference/patterns.qmd) · [Does this fit my own data?](../topics/read-my-data.qmd)*
+
+[Write a test before asking for code](04-test-before-code.qmd). Can two samples have the same size but different people?

@@ -10,7 +10,9 @@ page-layout: full
 
 :::: {.reading-grid}
 ::: {.intro}
-Python for economics students who have never written code. Learn the basics well enough to work without AI, then go as deep as your research needs. Come back whenever you want to look something up.
+Python lets you repeat a calculation and inspect exactly which observations it used. If a study includes ages 18 and up, which of 17, 18 and 19 belong? Write your answer before asking AI for a filter. Then run it and compare.
+
+[Check the people a filter keeps](work-with-ai/04-test-before-code.qmd) · [Check why a solver stopped](topics/residual-vs-step.qmd)
 
 [Start learning](lessons/00-start/01-get-python-running.qmd){.btn .btn-primary}
 

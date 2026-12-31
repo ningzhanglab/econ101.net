@@ -38,7 +38,7 @@
 <ul><li><a href="troubleshooting.html">What went wrong?</a></li><li><a href="../03_Templates/Reference.html">ChatGPT and Claude</a></li><li><a href="../03_Templates/Cheat_Sheet.html">Cheat sheet</a></li><li><a href="../00_Start_Here/Glossary.html">Words explained</a></li><li><a href="../03_Templates/Examples.html">Examples</a></li><li><a href="../03_Templates/index.html">Templates</a></li><li><a href="../03_Templates/Prompt_Library.html">Prompt library</a></li><li><a href="../03_Templates/Task_Brief.html">Task brief</a></li><li><a href="../03_Templates/RA_Project_Instructions.html">Project instructions</a></li><li><a href="../03_Templates/AGENTS_Template.html">AGENTS.md template</a></li><li><a href="../03_Templates/Verification_Checklist.html">Checklist</a></li><li><a href="../03_Templates/AI_Use_Log.html">AI use log</a></li></ul>
 <p class="nav-section">More research uses</p>
 <p class="nav-subsection">More research uses</p>
-<ul><li><a href="checking.html">Check in detail</a></li><li><a href="research-ideas.html">Ideas and design</a></li><li><a href="qualitative.html">Interviews and surveys</a></li><li><a href="replication.html" aria-current="page">Replicate a table</a></li><li><a href="teaching.html">Teaching</a></li></ul>
+<ul><li><a href="checking.html">Check in detail</a></li><li><a href="research-ideas.html">Ideas and design</a></li><li><a href="qualitative.html">Interviews and surveys</a></li><li><a href="replication.html" aria-current="page">Replicate a table</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="build-a-skill.html">Build a Skill</a></li></ul>
 <p class="nav-subsection">Resources</p>
 <ul><li><a href="worked-example.html">Mia's week</a></li><li><a href="sources.html">Sources and dates</a></li></ul>
 </nav>
@@ -59,7 +59,7 @@
         <a href="../03_Templates/Reference.html">Reference</a>
         <a href="../03_Templates/Examples.html">Examples</a>
       </nav>
-      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#where-replication-packages-live">Where replication packages live</a></li><li><a href="#hand-over-keep">Hand over / keep</a></li><li><a href="#replication-rules">Replication rules</a></li><li><a href="#steps">Steps</a></li><li><a href="#check">Check</a></li><li><a href="#watch-out">Watch out</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#where-replication-packages-live">Where replication packages live</a></li><li><a href="#hand-over-keep">Hand over / keep</a></li><li><a href="#replication-rules">Replication rules</a></li><li><a href="#label-the-evidence">Label the evidence</a></li><li><a href="#steps">Steps</a></li><li><a href="#check">Check</a></li><li><a href="#watch-out">Watch out</a></li></ol></nav>
       <div class="content">
 <aside class="callout warn"><p class="callout-label">Before you share</p><p>Check that you are allowed to share the material with this service. <a href="../01_Setup_Guides/Privacy_And_Data.html">May I share this?</a></p></aside>
 <p><strong>Goal:</strong> reproduce one main table of a published paper from its replication package, and document every difference honestly.</p>
@@ -108,6 +108,9 @@
 - Never edit the package's original data files.
 </code></pre></div>
 <aside class="callout warn"><p class="callout-label">Why this matters</p><p>An AI asked to "make Table 2 match" may succeed by changing the sample, dropping a control or switching the clustering. You'd have a matching table and a meaningless replication. The rules turn that into a reported difference, which is what you want.</p></aside>
+<h2 id="label-the-evidence">Label the evidence</h2>
+<p>Keep three lines in your notes. A <strong>rerun</strong> uses the authors’ inputs and code. An <strong>independent check</strong> derives a number separately, for example by hand from the raw rows. A <strong>sensitivity check</strong> changes one assumption and labels the result separately. If the original data are missing, label a run on invented rows a practice run. Leave reproduction of the original number unverified.</p>
+<p><a href="https://econ101.net/research/recipes/inspect-a-package/" rel="noopener">Inspect a small package</a> or <a href="build-a-skill.html">make a repeated table check reusable</a>.</p>
 <h2 id="steps">Steps</h2>
 <section class="step" id="step-download-the-package-and-keep-an-untouched-copy"><h3>Download the package and keep an untouched copy</h3><div class="step-body"><p>Download and unzip the package into its own folder. Make a copy called <code>original</code> and never open files from it in an editor; work only in the other copy. (If you use Git, commit only permitted code and documentation and store the original separately.)</p></div></section>
 <section class="step" id="step-read-the-readme-yourself"><h3>Read the README yourself</h3><div class="step-body"><p>Read it end to end before asking the AI anything. Note: software and versions, data sources and whether any must be requested, the run order, and expected run time.</p></div></section>

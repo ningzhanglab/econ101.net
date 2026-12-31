@@ -40,6 +40,20 @@ Two things. The 21 people without a wage are gone. And *we do not claim a cause*
 </details>
 <!-- /versions -->
 
+## Did a blank turn into a finding?
+
+A fictional interview contains the question “Would you move closer?” with no reply. The instruction says to leave unanswered questions blank. Compare the original line with a simulated edit.
+
+```markdown
+- Would you move closer?
+```
+
+```markdown
+- Would you move closer? No.
+```
+
+The bullet still renders correctly. The added word would turn an unknown preference into a refusal. Restore the blank. Then check the other question, the number 20 and its unit, minutes. [Read the full request](Markdown_AI_Request.md).
+
 ## Five things to compare
 
 1. **Numbers.** Is each one the same as in your source?

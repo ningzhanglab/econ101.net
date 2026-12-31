@@ -1,0 +1,45 @@
+<!-- title: Review a change to a research Skill -->
+<p class="lede">A shorter checklist can approve a claim that the old one caught. Find the line that changed the decision, then write a review a coauthor can act on.</p>
+
+<section id="issue">
+<h2>Start with the issue</h2>
+<p>Mia and Sam check tables for a paper on income and life expectancy. They save repeated instructions in a file called <code>SKILL.md</code>. This fictional review works on paper. You need no account.</p>
+<p><b>Issue.</b> Shorten the heading. Keep the rule that the assistant must ask about missing units. The test is a table headed “Average” with North 30 and South 25. The draft says “South averaged five fewer years.”</p>
+<p>On a practice copy, <a href="open-a-pull-request.html">propose the change</a> from a separate branch, such as <code>short-heading</code>. Keep the original version available. Include the issue, the file you intended to change and the behavior you expect to stay the same.</p>
+</section>
+<section id="diff">
+<h2>Read the two changes separately</h2>
+<p>The pull request says “Shorten heading.” A minus marks an old line and a plus marks its replacement. Which pair would you keep?</p>
+<pre>- Instructions for reviewing a table
++ Table review
+
+- If the unit is absent, ask and wait.
++ If the unit is absent, take it from the draft.</pre>
+<details><summary>Compare decisions</summary><p>The first pair meets the issue. The second lets the draft serve as evidence for its own claim. Ask for a revision before merging. Changing a rule can affect every later table.</p></details>
+</section>
+<section id="test">
+<h2>Try the same input on both versions</h2>
+<p>First use “Mean years” as the heading. Both versions can report a five-year gap. A reviewer checking only that example could approve the change.</p>
+<p>Now remove “years” from the heading and leave the draft unchanged. Predict the result before looking at these simulated replies.</p>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Simulated reply</th><th>Decision</th></tr></thead>
+<tbody><tr><td>Original</td><td>The difference is 5. What is the unit?</td><td>Pass. It withheld the unit.</td></tr>
+<tr><td>Proposed</td><td>The five-year gap is correct.</td><td>Fail. The unit comes only from the draft.</td></tr></tbody>
+</table></div>
+<p>To test your own revision, use the same model and fresh conversations. Save both inputs and actual replies. Keep the expected answers separate. Ask another person to judge the evidence.</p>
+</section>
+<section id="review">
+<h2>Request a change or approve?</h2>
+<p>Write a comment that names the line, the failing input and what would let you approve it.</p>
+<pre>Please keep the shorter heading. Restore the rule to ask
+when the unit is missing. With North 30 and South 25 under
+“Average”, the new version approves years without evidence.
+Please rerun both examples and attach the replies.</pre>
+<p>After Sam restores the rule, read the new diff and check the replies. If the labeled example still works, the unlabeled one asks and waits, and no other files changed, approve the heading edit. Otherwise describe the remaining failure. <a href="check-a-pull-request.html">Review the final pull request</a>.</p>
+</section>
+<section id="version">
+<h2>Keep the version you actually tested</h2>
+<p>In the change log, record the issue, the full commit identifier (SHA), the examples, the reviewer and any untested behavior. A tag gives a release a readable name. Keep the commit identifier too. A link to <code>main</code> can show different instructions tomorrow.</p>
+<p>If a later version fails, return the team to the last tested commit and rerun the failing example. On a shared branch propose a new commit that reverses the faulty change. Preserve later work and the review history.</p>
+<p><a href="07-work-with-ai.html">Review AI edits</a> · <a href="ai-on-github.html">Set limits for the task</a> · <a href="ai-prompts.html">Write a request</a> · <a href="https://econ101.net/ai/walkthroughs/build-a-skill.html">Build a Skill</a> · <a href="https://econ101.net/research/recipes/review-a-skill/">Try another review</a></p>
+</section>

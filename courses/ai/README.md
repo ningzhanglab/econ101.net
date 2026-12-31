@@ -1,16 +1,16 @@
 # AI as Your Research Assistant
 
-New to AI? Start here. This course explains in plain English what ChatGPT and Claude are, how to use them safely, and how to check what they say.
+An assistant says a paper supports your claim. Which sentence would you check first? Try this example before choosing a tool. You need no account.
 
 **[Start here: What is AI?](00_Start_Here/What_An_AI_RA_Can_Do.md)**
 
 [Learning path](00_Start_Here/README.md) · [What went wrong?](00_Start_Here/Troubleshooting.md) · [Cheat sheet](03_Templates/Cheat_Sheet.md). You need no account and no programming experience to begin.
 
-> **You** · Is this reference real?
+> **Fictional abstract** · Teen employment fell in the year the minimum wage rose.
 >
-> **AI · Simulated reply** · Yes, I am sure.
->
-> **Check** it yourself. An AI can sound sure and be wrong.
+> **Simulated AI summary** · Raising the minimum wage caused teen employment to fall.
+
+Which word adds a claim? **Caused.** The abstract gives the timing. To argue that the policy caused the fall, you would also need evidence about what would have happened without it. Ask the assistant to quote the supporting sentence and mark anything it inferred.
 
 ## Getting Started
 
@@ -22,6 +22,8 @@ New here? Read these four pages first. They take about an hour.
 - [Ask and check](00_Start_Here/Check_One_Answer.md)
 
 ## Go Deeper
+
+Repeating the same review? [Build and test a Skill](https://econ101.net/ai/walkthroughs/build-a-skill.html) with two answers to check and two cases where the assistant must ask first.
 
 Then choose what you need. You can skip the rest.
 

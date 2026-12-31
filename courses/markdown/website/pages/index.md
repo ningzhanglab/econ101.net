@@ -8,7 +8,11 @@ hide: [toc, navigation]
 
 # Markdown for Research Notes
 
-**Short answer:** Markdown is a simple way to write formatted text, and AI assistants use it all the time. An assistant can write it for you. You still need to see whether the result is right.
+Give an assistant three instructions. Can you tell which one it missed? Markdown lets you put the source, the limits and the requested output on separate lines.
+
+**Try it.** “Use these interview notes. Leave unanswered items blank. Return a list.” A simulated draft fills in a missing reply with “No.” Which rule disappeared? Blank means we have no answer. “No” records an answer the participant never gave.
+
+[Write the request](learn/ai-request.md) · [Compare the edit](learn/ai-changes.md)
 
 [Start with page one](learn/start.md){ .primary } [Practice editor](start-here/practice.md) · [Look something up](reference/index.md) · [Cheat sheet](reference/quick-card.md)
 
