@@ -720,7 +720,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="step-1.-all-possible-choices"><h2>Step 1. All possible choices</h2>
 
-<span id="314fe4d4"></span>
+<span id="afd415f1"></span>
 
 
 <span id="cb1"></span>
@@ -736,7 +736,7 @@ savings = np.linspace(0, 6, 200)</pre></div>
 
 <p>The list starts at 0, because the household cannot borrow. It has 200 possible amounts.</p>
 <p>We need the spending for <strong>every</strong> amount of savings now and <strong>every</strong> amount kept. That is a table with 200 rows and 200 columns. Look at a tiny version first:</p>
-<span id="68c25ad9"></span>
+<span id="a0af1f51"></span>
 
 
 <span id="cb2"></span>
@@ -780,7 +780,7 @@ print(now - keep)</pre></div>
 </table></div>
 <p><code>.reshape(-1, 1)</code> stands the list upright, so that each amount gets its own <strong>row</strong>. NumPy then fills in the whole table.</p>
 <p>Now the real one:</p>
-<span id="c897b203"></span>
+<span id="9882fdb7"></span>
 
 
 <span id="cb3"></span>
@@ -800,7 +800,7 @@ print(spending.shape, possible.sum())</pre></div>
 </section>
 <section id="step-2.-repeat-until-stable"><h2>Step 2. Repeat until stable</h2>
 
-<span id="dd3d32ae"></span>
+<span id="3e074dfa"></span>
 
 
 <span id="cb4"></span>
@@ -863,7 +863,7 @@ print(rounds)</pre></div>
 <section id="step-3.-look-at-the-rule"><h2>Step 3. Look at the rule</h2>
 
 <p><code>choice</code> holds the position of the best savings for next period.</p>
-<span id="36e165cd"></span>
+<span id="e5315298"></span>
 
 
 <span id="cb5"></span>
@@ -896,7 +896,7 @@ plt.show()</pre></div>
 </section>
 <section id="step-4.-follow-one-household"><h2>Step 4. Follow one household</h2>
 
-<span id="c68a13d7"></span>
+<span id="acca226b"></span>
 
 
 <span id="cb6"></span>
@@ -920,7 +920,7 @@ print(path.index(0))</pre></div>
 
 <p>You cannot look up the whole answer. You can still test parts of it.</p>
 <p><strong>Check 1. A case you can do by hand.</strong> A household without savings spends its income of 0.9 forever. The value of that is log(0.9) ÷ (1 − 0.95):</p>
-<span id="10ad96e5"></span>
+<span id="20bcd2c6"></span>
 
 
 <span id="cb7"></span>
@@ -931,7 +931,7 @@ print(path.index(0))</pre></div>
 
 <p><strong>You should see</strong> <code>-2.107 -2.107</code>.</p>
 <p><strong>Check 2. Does it make sense?</strong> Spending must be positive. Whoever has more should not keep less.</p>
-<span id="163ae5cc"></span>
+<span id="89537665"></span>
 
 
 <span id="cb8"></span>
@@ -944,7 +944,7 @@ assert (np.diff(choice) &gt;= 0).all()</pre></div>
 
 <p><code>spending[np.arange(200), choice]</code> takes one number from each row: the best one. <code>np.diff</code> gives the difference between neighbors. <strong>You should see</strong> nothing, so both checks pass.</p>
 <p><strong>Check 3. Is the grid large enough?</strong> The household never chooses the highest amount on the list, 6, so the limit does not disturb the answer:</p>
-<span id="c763c344"></span>
+<span id="c3d6c65d"></span>
 
 
 <span id="cb9"></span>
@@ -967,7 +967,7 @@ print(round(best_spending[___], 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="a6d07a74"></span>
+<span id="372b8e87"></span>
 
 
 <span id="cb10"></span>
@@ -984,7 +984,7 @@ print(round(best_spending[position], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="2b96ef24"></span>
+<span id="4c822a99"></span>
 
 
 <span id="cb11"></span>
@@ -1015,7 +1015,7 @@ print(periods_until_empty(0.045))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="12d99b6c"></span>
+<span id="c1521e32"></span>
 
 
 <span id="cb12"></span>
