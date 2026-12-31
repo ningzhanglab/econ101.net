@@ -1,6 +1,6 @@
 ---
 id: research.handbook.index
-title: Research with AI
+title: Research workflow with AI
 description: Choose where to begin a research project with an AI assistant.
 section: handbook
 order: 10
@@ -19,7 +19,7 @@ related:
 downloads: []
 ---
 
-# Research with AI
+# Research workflow with AI
 
 An assistant can draft an analysis in seconds. Before you use it, decide what the evidence should count, which choices need your judgment and how you would catch a plausible error.
 

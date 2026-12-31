@@ -109,12 +109,17 @@
         "examples/",
         "conversation/",
         "read/",
+        "research/index",
+        "research/handbook/",
         "course/index",
         "course/check/",
         "course/analyze/",
         "course/own/",
         "course/teach/",
         "course/units/",
+        "research/recipes/",
+        "research/templates/",
+        "research/skills/",
         "reference/",
         "workflows/",
         "glossary/",
@@ -169,8 +174,8 @@
     for (const [p, t] of pages) {
       let label =
         key === "hub"
-          ? p.startsWith("course/")
-            ? "Course"
+          ? /^(research|course)\//.test(p)
+            ? "Research"
             : p.startsWith("examples/") || /^(read|conversation)\//.test(p)
               ? "Examples"
               : /^(reference|workflows|glossary|search)\//.test(p)
@@ -217,9 +222,9 @@
     }
     const menu = integrated
       ? [
-          ["/start/", "Story"],
+          ["/start/", "Start"],
           ["/guides/", "Tools"],
-          ["/course/", "Course"],
+          ["/research/", "Research"],
           ["/reference/", "Reference"],
           ["/about/", "About"],
         ]

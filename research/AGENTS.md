@@ -1,11 +1,13 @@
 # Research: rules for this folder
 
-Read the repository's [AGENTS.md](../AGENTS.md) first. The handbook appears under Reference and recipes under Examples. Both are linked from Reference. Keep the existing top navigation.
+Read the repository's [AGENTS.md](../AGENTS.md) first. The Research tab opens research/index.md. Its chapters are Overview, Workflow, Methods, Recipes, Templates and Skills. Keep the shortcuts from Reference and Examples.
 
 ## What goes where
 
 | Part | Question it answers | Source | Address |
 | --- | --- | --- | --- |
+| Overview | Where should I start? | `research/index.md` | `/research/` |
+| Skills | How do I write and test reusable instructions? | `research/skills/` | `/research/skills/` |
 | Methods | How do I check, plan and carry out an analysis? 15 units, already published | [src/content/units.js](../src/content/units.js) and `src/pages/course/` | `/course/` (keep) |
 | Handbook | How do I run a research project with AI, from question to replication? Read in order | `research/handbook/` | `/research/handbook/` |
 | Recipes | How do I do this one task now? Each page stands alone | `research/recipes/` | `/research/recipes/` |
@@ -24,7 +26,7 @@ One Markdown file for each page. Its name is the last part of its address. The f
 id: research.recipe.compare-two-drafts   # permanent, never reused
 title: Compare two drafts of a table
 description: See which numbers changed between two versions.  # 38 to 220 characters
-section: recipes           # handbook, recipes or templates
+section: recipes           # overview, handbook, recipes, templates or skills
 order: 30                  # place in its section, in steps of 10
 level: beginner            # beginner, intermediate, advanced or all
 topics: [replication, github]
@@ -39,6 +41,6 @@ These are the fields of the course catalogs, so [lesson/catalog.py](../lesson/ca
 
 ## Publish a page
 
-Add a Markdown file in handbook or recipes. Keep the title in sync with its first heading. Link other pages with relative Markdown paths. Declare each practice file in downloads. Only listed practice files are published. Templates are reserved for a future release.
+Add a Markdown file in handbook, recipes, templates or skills. Keep the title in sync with its first heading. Link other pages with relative Markdown paths. Declare each practice file in downloads. Only listed practice files are published.
 
 The integrated build uses lesson/research.py to render Markdown, package practice files and generate the catalog. assemble.py places each section in reading order. Run npm run build, python scripts/check_addresses.py dist --record and npm test. Commit the updated inventory along with the source.

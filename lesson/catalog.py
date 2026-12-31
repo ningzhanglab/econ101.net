@@ -71,7 +71,7 @@ def load(tool, source, site=None):
     items, routes, pages = {}, set(), {}
     for item in data["items"]:
         ident = item.get("id", "")
-        prefix = r"research\.(?:recipe|handbook|template)" if tool == "research" else tool
+        prefix = r"research\.(?:overview|recipe|handbook|template|skill)" if tool == "research" else tool
         check(re.fullmatch(prefix + r"\.[a-z0-9]+(?:-[a-z0-9]+)*", ident) and ident not in items, f"{tool}: invalid or duplicate ID {ident}")
         items[ident] = item
         for key in ["title", "path", "summary"]:

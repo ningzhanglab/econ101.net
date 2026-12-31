@@ -1,6 +1,6 @@
 # Econ101 Design Specification
 
-Version 2.16.1, December 30, 2026. The visual direction is approved by the site owner. Every page of econ101.net and of the five standalone courses uses this kit.
+Version 2.17.0, December 30, 2026. The visual direction is approved by the site owner. Every page of econ101.net and of the five standalone courses uses this kit.
 
 This document covers appearance and interaction. Values live in `src/tokens.css`. If this document and that file disagree, fix whichever is wrong in the same change.
 
@@ -36,7 +36,7 @@ On a desktop, readers can start without scrolling. The owner approved this layou
 2. **One paper, five tools.** A finished page of a small paper. A note for each tool sits beside the line it is responsible for, joined to it by a thin blue rule, and ends with Start and Look it up. Nothing is hidden behind a click. Below 1132px the notes follow the paper. The numbers come from `case/expected.json`, and a line below says that the survey and the AI's reply are made up.
 3. **What do you see on your screen?** Eight messages or signs, each with its meaning in plain words, and a link to the rest.
 4. **What are you working on?** Four jobs, each with three pages that may belong to different tools.
-5. Cheat sheets, examples and the course.
+5. Cheat sheets, examples and Research.
 
 The owner turned down a blue band with a list of tabs because it was heavy and unlike the reading pages.
 
@@ -63,7 +63,7 @@ The owner turned down a blue band with a list of tabs because it was heavy and u
 - Never type a number in front of a title or a section heading. In a text, refer to a page or section by its name.
 - In a course, the chapter entries have no numbers. Overview, Quick Start, Beginner, Intermediate and Advanced always come first, in this order. Work with AI, Examples, Reference and any other chapter after them are optional. For the entries: use `<ol class="chapters plain">`. A number belongs to a lesson, never to the chapter around it.
 - On December 24, 2026 the owner set the rule for every contents list. Lessons are numbered by chapter: Quick Start 0, Beginner 1, Intermediate 2, Advanced 3, then the later chapters in order, such as Work with AI 4. Overview, Examples, Reference and Templates have no numbers. The open chapter has a gray line in front of its pages, with or without numbers: line, number, title, or line, title. The line starts at the left edge, under the chapter name. The sections of the current page have the same line, one step further in.
-- The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Story, Tools, Course, Reference and About. Examples are listed above Reference. On December 30, 2026 the owner moved About out of Reference and into the top bar. It is not part of the reading order, so it has no Previous or Next, and no page leads on to it.
+- The main site is not a course. Its list shows only the chapter being read, with the line in front of its pages, because the top bar already has Start, Tools, Research, Reference and About. Research opens at /research/ and lists Overview, Workflow, Methods, Recipes, Templates and Skills in that order. Methods retains /course/ and all unit addresses. Examples are listed above Reference. On December 30, 2026 the owner moved About out of Reference and into the top bar. It is not part of the reading order, so it has no Previous or Next, and no page leads on to it.
 - A course may name pages from an older version under `archive` in its catalog. They keep their address and appear in the contents list only while they are read.
 - Stop at three levels. If a lesson seems to need 4.1.1.1, split it into two lessons.
 - Set the lesson number once, on `<body class="numbered" style="--no:'4.1.'">`.
@@ -153,7 +153,7 @@ Each color has one meaning.
 
 - The header stays at the top of the screen.
 - From 860 to 899px the links in the top bar are 16px apart instead of 24px, so that all five fit.
-- The phone menu holds Story, Tools, Course, Reference, About and the contents of the current course.
+- The phone menu holds Start, Tools, Research, Reference, About and the contents of the current course.
 - Panels are separated by a light gray background, with no border and no shadow.
 - When the contents list is longer than the screen, it scrolls to keep the current section in view.
 

@@ -13,10 +13,12 @@ import yaml
 from .catalog import PATHS, load
 
 SOURCE = Path("research")
-SECTIONS = ("handbook", "recipes")
+SECTIONS = ("overview", "handbook", "recipes", "templates", "skills")
 
 
 def address(source):
+    if source == "index.md":
+        return ""
     return re.sub(r"(^|/)index$", r"\1", source[:-3]).rstrip("/") + "/"
 
 
@@ -54,7 +56,8 @@ def build(out):
     downloads.mkdir(parents=True, exist_ok=True)
     items, practice, order = [], set(), set()
     for section in SECTIONS:
-        for file in sorted((SOURCE / section).glob("*.md")):
+        pages = [SOURCE / "index.md"] if section == "overview" else sorted((SOURCE / section).glob("*.md"))
+        for file in pages:
             source = file.relative_to(SOURCE).as_posix()
             _, header, text = file.read_text(encoding="utf-8").split("---\n", 2)
             meta = yaml.safe_load(header)
@@ -64,7 +67,7 @@ def build(out):
                     or title != "# " + meta["title"] or not 38 <= len(meta["description"]) <= 220):
                 raise ValueError(f"{file}: check section, order, title and description")
             order.add(position)
-            item = dict(meta, path=address(source), summary=meta["description"], legacy=[],
+            item = dict(meta, path=address(source) or "index.html", summary=meta["description"], legacy=[],
                         kind="overview" if file.stem == "index" else "lesson" if section == "handbook" else "example")
             items.append(item)
             for name in meta["downloads"]:
@@ -74,7 +77,7 @@ def build(out):
             content = render(source, body, meta["downloads"])
             if file.stem == "index":
                 content += '<p><a href="/course-files/research/practice.zip" download>Download all practice files (ZIP)</a></p>'
-            page = folder / item["path"] / "index.html"
+            page = folder / address(source) / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
             heading = escape(meta["title"])
             page.write_text(f'<!doctype html><html lang="en"><head><title>{heading} | Econ101</title></head>'
@@ -88,7 +91,7 @@ def build(out):
             shutil.copyfile(SOURCE / name, target)
             archive.write(target, name)
 
-    items.sort(key=lambda i: (i["section"], i["order"]))
+    items.sort(key=lambda i: (SECTIONS.index(i["section"]), i["order"]))
     paths = {key: [i["id"] for i in items if i["level"] == key or
                    (key == "quick" and i["kind"] == "overview")] for key in PATHS}
     catalog = dict(schema=1, tool="research", items=items, paths=paths)

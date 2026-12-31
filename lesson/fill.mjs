@@ -97,7 +97,7 @@ const group = (key, path) => {
   if (placed.has(key + "/" + path)) return placed.get(key + "/" + path);
   if (key === "hub")
     return path.startsWith("course/")
-      ? "Course"
+      ? "Methods"
       : /^(examples|read|conversation)/.test(path)
         ? "Examples"
         : /^(workflows|reference|glossary|search)/.test(path)
@@ -106,7 +106,7 @@ const group = (key, path) => {
             ? "About"
             : path.startsWith("guides/")
               ? "Tools"
-              : "Story";
+              : "Start";
   return "Reference";
 };
 // Every course opens with these five chapters. Its catalog decides which others follow (course_order in lesson/build.py).
@@ -200,6 +200,8 @@ function describe(line) {
   return end > 60 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + "…";
 }
 const unnumbered = (t) => t.replace(/^\d+\.\d+\s+/, "");
+const researchChapters = ["Overview", "Workflow", "Methods", "Recipes", "Templates", "Skills"];
+const isResearch = (path) => /^(research|course)\//.test(path);
 function chapter(key, path, entries, links, title) {
   const current = group(key, path);
   let out =
@@ -214,7 +216,9 @@ function chapter(key, path, entries, links, title) {
   // Only the active chapter contains lessons. The main site is not a course: its list shows only the chapter being
   // read, because the top bar has the rest. Examples and Reference go together, since the top bar has only Reference.
   const pair = ["Examples", "Reference"];
-  const shown = key !== "hub" ? chaptersOf(key, entries) : pair.includes(current) ? pair : [current];
+  const shown = key !== "hub" ? chaptersOf(key, entries)
+    : isResearch(path) ? researchChapters
+    : pair.includes(current) ? pair : [current];
   // On the main site the logo leads home, and a question of the course appears only while it is read.
   const shut = (p) =>
     p !== path && (key === "hub" ? p === "index.html" || p.startsWith("course/units/") : shelf(key).archive.has(p));
@@ -953,8 +957,8 @@ function fill(key, path, entries, pos) {
   const active =
     key !== "hub"
       ? "guides"
-      : path.startsWith("course/")
-        ? "course"
+      : isResearch(path)
+        ? "research"
         : ["Examples", "Reference"].includes(group(key, path))
           ? "reference"
           : path.startsWith("about/")

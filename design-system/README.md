@@ -1,4 +1,4 @@
-# Econ101 Template Kit 2.16.1
+# Econ101 Template Kit 2.17.0
 
 Double-click any of the five HTML files to open it. You don't need to install anything or be online.
 

@@ -105,6 +105,7 @@ def test(key=None):
         sys.exit("Run npm run build first.")
     call(sys.executable, "scripts/check_addresses.py", "dist")
     call(sys.executable, "smoke.py")
+    call(sys.executable, "design-system/tests/check.py")
 
 
 def serve(folder, port):
