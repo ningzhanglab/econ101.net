@@ -1,0 +1,5 @@
+case,rule_version,model_if_known,actual_verdict,evidence,reviewer_decision,reason
+A,demo-v2,simulated,confirm,North 30 minutes,PASS,Value and unit agree
+B,demo-v2,simulated,correct,30 minus 25 equals 5 minutes,PASS,Rejects the gap of 50
+C,demo-v2,simulated,ask and wait,No unit in the heading,PASS,Withholds the unit
+D,demo-v2,simulated,limit claim,Different group means,PASS,Rejects the claim about moving

@@ -18,6 +18,7 @@ execute:
 - Solve a saving problem that goes on and on.
 - Read a rule for saving.
 - Check a model when you have no formula for all of it.
+- Separate convergence on a grid from the accuracy of the saving rule.
 
 ## Why it matters
 
@@ -103,7 +104,7 @@ print(spending.shape, possible.sum())
 
 ```{python}
 def solve(utility, max_rounds=2000):
-    value = np.zeros(len(savings))
+    value = np.zeros(utility.shape[0])
     for rounds in range(1, max_rounds + 1):
         total = utility + patience * value
         new_value = total.max(axis=1)
@@ -154,7 +155,7 @@ ax.legend()
 plt.show()
 ```
 
-**You should see** the solid line **below** the dashed line. Whatever the household has, it keeps a little less. Its savings shrink.
+**You should see** the solid line **below** the dashed line. At positive starting balances the household draws down its savings on this grid. At zero the two lines meet.
 
 ## Step 4. Follow one household
 
@@ -169,7 +170,7 @@ print(np.round(path[:6], 2))
 print(path.index(0))
 ```
 
-**You should see** `[3.02 2.68 2.38 2.08 1.81 1.57]`, then `17`. The start is 3.02 because that is the grid point closest to 3. After 17 periods the savings are gone.
+**You should see** `[3.02 2.68 2.38 2.08 1.81 1.57]`, then `17`. The grid has two neighbors equally close to 3 in exact arithmetic. Floating-point rounding can select either one. This run starts just above 3. After 17 periods the savings are gone.
 
 Is this foolish? No. The household earns 3 percent interest, but it counts the next period 5 percent less. Waiting pays too little, so it prefers to spend earlier. Income is also completely safe here. **There is no reason to keep a reserve.** That changes in the next lesson.
 
@@ -195,7 +196,7 @@ assert (np.diff(choice) >= 0).all()
 
 `spending[np.arange(200), choice]` takes one number from each row: the best one. `np.diff` gives the difference between neighbors. **You should see** nothing, so both checks pass.
 
-**Check 3. Is the grid large enough?** The household never chooses the highest amount on the list, 6, so the limit does not disturb the answer:
+**Check 3. Is the grid large enough?** Check whether the household ever chooses the highest amount on the list. A choice at 6 is a reason to test a higher limit:
 
 ```{python}
 print(choice.max(), len(savings) - 1)
@@ -240,7 +241,7 @@ def periods_until_empty(rate, limit=200):
             return period
         position = choice[position]
     left = round(savings[position], 2)
-    return "never, savings are " + str(left)
+    return f"after {limit} periods, savings are {left}"
 
 print(periods_until_empty(0.03))
 print(periods_until_empty(0.045))
@@ -258,7 +259,7 @@ You should see `17` and `35`. Waiting is rewarded better, so the household spend
 print(periods_until_empty(0.06))
 ```
 
-You should see `never, savings are 6.0`. Now interest is higher than impatience, so the household wants to save more and more. It only stops at 6 because the **grid** ends there. That is a limit in our code, not in the economics.
+You should see `after 200 periods, savings are 6.0`. The discounted return is $0.95 \times 1.06 = 1.007$. Waiting is now attractive. A finite run only tells you that the household reached the grid ceiling. Test a higher ceiling below. That is a limit in our code, not in the economics.
 
 </details>
 
@@ -275,6 +276,74 @@ You should see `never, savings are 6.0`. Now interest is higher than impatience,
 **The path looks like small stairs.** Only amounts on the grid can be chosen. This is normal. Use more points if it matters.
 
 *Look things up any time: [What does this message mean?](../../reference/common-problems.qmd) · [How do I solve this model?](../../reference/algorithms.qmd)*
+
+## Did the computer solve the right grid?
+
+**Predict first.** An assistant reports that two runs took exactly 227 rounds to converge. Would you expect the household to save the same amount in both? The stopping test compares values on the current grid. The household cannot choose an amount between two grid points.
+
+Start with exactly 3 in every run. An odd number of points between 0 and 6 puts 3 in the middle. The function below rebuilds the choices and calls the same solver. The solver takes the number of rows from its input so it can handle different grid sizes.
+
+```{python}
+def audit_grid(points, rate, top=6):
+    grid = np.linspace(0, top, points)
+    start = np.flatnonzero(np.isclose(grid, 3)).item()
+    cash = (1 + rate) * grid + income
+    consumption = cash[:, None] - grid
+    rewards = np.full_like(consumption, -np.inf)
+    np.log(consumption, out=rewards, where=consumption > 0)
+    v, _, n = solve(rewards)
+    scores = rewards + patience * v
+    residual = np.max(np.abs(scores.max(axis=1) - v))
+    policy = scores.argmax(axis=1)
+    return n, residual, grid[policy[start]], grid[policy.max()]
+
+for size in (11, 21, 161, 321):
+    n, residual, keep, highest = audit_grid(size, 0.03)
+    print(size, n, round(keep, 5), residual < 1e-6)
+```
+
+The four outputs in each line are grid size, rounds, next period’s savings and whether the residual is below the tolerance. The residual measures how much one more update would change the value function at the worst grid point.
+
+| Points | Spacing | Rounds | Keep from 3 |
+|---|---:|---:|---:|
+| 11 | 0.6 | 227 | 2.4 |
+| 21 | 0.3 | 227 | 2.7 |
+| 161 | 0.0375 | 227 | 2.7 |
+| 321 | 0.01875 | 227 | 2.68125 |
+
+Every residual passes. The two middle grids agree on the choice, but the finest grid adds an option that the household prefers. The conclusion that savings fall survives all four runs. A claim that the household keeps exactly 2.70 does not.
+
+<details><summary>Why does a small Bellman residual help?</summary>
+
+With discount factor $\beta$ below one, the Bellman update shrinks the largest value difference by a factor of at most $\beta$. If another update changes the values by at most $\varepsilon$, adding the remaining geometric series bounds the error on this grid by $\varepsilon/(1-\beta)$. With $\beta=0.95$ and $\varepsilon=10^{-6}$, that is $0.00002$ in value units. The bound says nothing directly about dollars saved or choices excluded from the grid.
+
+</details>
+
+## Move the ceiling without changing the spacing
+
+Return to the higher interest rate. Double the upper limit and double the number of **intervals**. That keeps the distance between choices at 0.075.
+
+```{python}
+for size, top in [(81, 6), (161, 12)]:
+    n, residual, keep, highest = audit_grid(size, 0.06, top)
+    print(top, round(keep, 3), highest)
+```
+
+You should see `6 3.075 6.0` and `12 3.15 12.0`. The maximum selected amount follows the ceiling. Even the decision at 3 changes, because the future choices available to this household changed. Both ceilings need further investigation.
+
+```{python}
+#| include: false
+for size, expected in [(11, 2.4), (21, 2.7), (161, 2.7), (321, 2.68125)]:
+    n, residual, keep, _ = audit_grid(size, 0.03)
+    assert n == 227 and residual < 1e-6 and np.isclose(keep, expected)
+for size, top, expected in [(81, 6, 3.075), (161, 12, 3.15)]:
+    _, residual, keep, highest = audit_grid(size, 0.06, top)
+    assert residual < 1e-6 and np.isclose(keep, expected) and highest == top
+```
+
+**Ask AI to challenge the result.** Give it the two tables of outputs and ask which economic conclusion survives a change in spacing and which depends on the ceiling. Ask it to propose one more run with the same starting balance and spacing. A ceiling of 18 needs 241 points at this spacing. Decide in advance how much a change in savings would matter for your application.
+
+[Check a different stopping rule in a market model](../../topics/residual-vs-step.qmd).
 
 ## Remember
 

@@ -40,6 +40,8 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 | Practice checking an analysis from question to report | [Methods · 15 units](/course/) |
 | My number differs from a paper | [Check the sample and weights](recipes/reconcile-results.md) |
 | A collaborator needs to rerun a result | [Hand off one table](handbook/handoff.md) |
+| Rebuild a published employment estimate | [Card and Krueger, Table 3](recipes/rebuild-a-published-result.md) |
+| Review a Skill before releasing it | [Test an automated check](skills/review-a-release.md) |
 | Finish a particular task today | [Recipes](recipes/index.md) |
 | Give a collaborator a project brief or decision record | [Templates](templates/index.md) |
 | Turn a repeated check into instructions you can test | [Skills](skills/index.md) |

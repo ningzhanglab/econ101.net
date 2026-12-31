@@ -51,6 +51,8 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
+    "research/skills/review-a-release", "research/recipes/rebuild-a-published-result",
+    "python/lessons/04-dynamic/02-saving.html",
     "research/handbook/handoff", "research/recipes/reconcile-results",
     "python/lessons/02-research/06-fixed-effects.html",
     "ai/walkthroughs/build-a-skill.html", "github/lessons/review-a-skill.html",
@@ -65,6 +67,8 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "skill release": "/research/skills/review-a-release/",
+    "card krueger": "/research/recipes/rebuild-a-published-result/",
     "research handoff": "/research/handbook/handoff/",
     "replication mismatch": "/research/recipes/reconcile-results/",
     "build a skill": "/ai/walkthroughs/build-a-skill.html",
@@ -90,9 +94,11 @@ QUERIES = {
 
 
 def check_research_practice(page, base):
-    for route, group, answer in (
-        ("research/handbook/handoff/", "quiz-handoff", 2),
-        ("research/recipes/reconcile-results/", "quiz-weights", 1),
+    for route, group, answer, download in (
+        ("research/skills/review-a-release/", "quiz-release", 1, "check_review.py"),
+        ("research/recipes/rebuild-a-published-result/", "quiz-paper", 1, "rebuild.py"),
+        ("research/handbook/handoff/", "quiz-handoff", 2, "run-record.md"),
+        ("research/recipes/reconcile-results/", "quiz-weights", 1, "run-record.md"),
     ):
         page.goto(base + route)
         labels = page.locator(f'fieldset.quiz label:has(input[name="{group}"])')
@@ -101,7 +107,7 @@ def check_research_practice(page, base):
         assert not page.locator("fieldset.quiz p.ok").is_visible()
         labels.nth(answer).click()
         assert page.locator("fieldset.quiz p.ok").is_visible()
-        assert page.locator('main a[href$="/run-record.md"]').count() == 1
+        assert page.locator(f'main a[href$="/{download}"]').count() == 1
 
     page.goto(base + "research/")
     page.click('main a[href$="#check-the-remaining-variation"]')

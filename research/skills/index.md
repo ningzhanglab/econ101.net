@@ -30,3 +30,5 @@ Save the reply in your [evaluation sheet](../practice/evaluation.csv) before ope
 Read the [proposed change](../practice/change.diff). Which case would catch a mistake if you accepted it? Write your own review before looking at the [sample comment](../practice/review.md). Then [walk through the GitHub review](../recipes/review-a-skill.md) and save the [version you tested](../practice/version.txt).
 
 For a larger collection, explore [Econ Agent Skills](https://github.com/ningzhanglab/Econ-Agent-Skills). Pick one task and write down what a good answer should do before you try it.
+
+[Should we release this research Skill?](review-a-release.md) Test an evidence log locally, connect it to a pull request and catch a false approval.

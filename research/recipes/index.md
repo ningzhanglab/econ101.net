@@ -20,6 +20,7 @@ related:
 - research.recipe.test-before-code
 - research.recipe.audit-a-table
 - research.recipe.reconcile-results
+- research.recipe.rebuild-a-published-result
 downloads: []
 ---
 
@@ -36,15 +37,17 @@ Pick the file or decision you need today. Every recipe includes a small input, a
 
 - [Build a table-review Skill](build-a-skill.md). Save instructions and create four tests, including a case that needs a question.
 - [Review a Skill change](review-a-skill.md). Spot the line that changes what the assistant can approve and write a precise GitHub review.
+- [Test a Skill release](../skills/review-a-release.md). Make a review log pass even when a verdict is wrong.
 
 ## Check code or a paper
 
 - [Write a test before AI writes the code](test-before-code.md). Catch the right count with the wrong people. Optional Python included.
 - [Check a sentence against a table](audit-a-table.md). Keep the supported comparison and calculate an overall average.
 - [Reconcile a result with the paper](reconcile-results.md). Check whether each plant or each worker gets equal weight. Run the supplied script or work by hand.
+- [Rebuild two rows from Card and Krueger](rebuild-a-published-result.md). Separate a match from an unresolved difference in a published study.
 
 ## Bring your own task
 
-All examples are invented. Use only materials you have permission to share. Keep an original copy and write down one outcome that would make you reject the assistant's work.
+The employment exercise uses a published paper and public records. The other practice scenarios are invented. Use only materials you have permission to share. Keep an original copy and write down one outcome that would make you reject the assistant's work.
 
 If the difficulty is deciding what to delegate or how strong the evidence is, open the [Research Workflow Handbook](../handbook/index.md).

@@ -33,7 +33,7 @@ An assistant can draft an analysis in seconds. Before you use it, decide what th
 | My code ran twice with the same answer | [Check the evidence](verify.md) | A record of what the run establishes |
 | A coauthor needs to rerun my table | [Prepare a clean handoff](handoff.md) | A tested command and the decisions behind one result |
 
-Need to finish a task right away? [Open the research recipes](../recipes/index.md). Each works on its own. All examples are fictional. The AI replies are written for teaching. No account or software installation is required to read or try the questions.
+Need to finish a task right away? [Open the research recipes](../recipes/index.md). Each works on its own. Handbook scenarios are fictional. One linked recipe uses a published employment study. The AI replies are written for teaching. No account or software installation is required to read or try the questions.
 
 ## Try one decision now
 

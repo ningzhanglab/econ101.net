@@ -115,3 +115,5 @@ Someone reading a file on GitHub has not necessarily loaded it into an assistant
 Practice files · [change.diff](../practice/change.diff) · [review.md](../practice/review.md) · [version.txt](../practice/version.txt)
 
 [Review the proposed change line by line](https://econ101.net/github/lessons/review-a-skill.html).
+
+[Run an automated review check](../skills/review-a-release.md) and test what a passing log can hide.

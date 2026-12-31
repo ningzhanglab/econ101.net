@@ -88,3 +88,5 @@ Do not overwrite either result. Label anything you did not run.
 Keep the first differing step in a [run record](../practice/run-record.md). A useful review comment is “Both programs select the same plants. One averages two plant ratios. The table gives each worker equal weight. Keep the plant average under a separate heading.”
 
 [Inspect a package with missing files](inspect-a-package.md) · [Hand the result to a coauthor](../handbook/handoff.md) · [Check whether a merge duplicated people](/python/topics/duplicate-keys.html)
+
+Ready for a published result? [Compare two samples in Card and Krueger’s Table 3](rebuild-a-published-result.md).
