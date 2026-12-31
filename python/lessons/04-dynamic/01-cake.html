@@ -669,7 +669,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/3.5-cake.ipynb">Open in Colab</a> · <a href="/python/downloads/3.5-cake.ipynb">Download notebook</a></p>
+<p><a href="https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/3.5-cake.ipynb">Open in Colab</a> · <a href="/python/downloads/3.5-cake.ipynb">Download notebook</a></p>
 
 
 <p><em>All numbers are made up.</em></p>
@@ -698,7 +698,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="by-hand-four-slices-two-days"><h2>By hand: four slices, two days</h2>
 
 <p>On the last day the choice is easy: eat everything that is left. So on the first day you only choose how much to <strong>leave</strong>.</p>
-<span id="69683bcd"></span>
+<span id="969fb3a7"></span>
 
 
 <span id="cb1"></span>
@@ -809,7 +809,7 @@ for leave in [1, 2, 3]:
 <section id="now-a-real-cake"><h2>Now a real cake</h2>
 
 <p>The cake has size 10 and you can cut it as finely as 0.01.</p>
-<span id="7196b0c3"></span>
+<span id="1809c635"></span>
 
 
 <span id="cb2"></span>
@@ -821,7 +821,7 @@ print(sizes[:4], len(sizes))</pre></div>
 
 <p><strong>You should see</strong> <code>[0.   0.01 0.02 0.03] 1001</code>. This list of possible sizes is called a <strong>grid</strong>. The position in the list tells you the size: position 250 is size 2.5.</p>
 <p><strong>The last day.</strong> Eat everything. So the value of each size is just its logarithm:</p>
-<span id="a7265399"></span>
+<span id="fe77615c"></span>
 
 
 <span id="cb3"></span>
@@ -834,7 +834,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[-inf  0.    2.3 ]</code>. Having nothing to eat is infinitely bad here, which is why size 0 gets <code>-inf</code>. <code>np.full</code> makes a list filled with one number, and <code>[1:]</code> means “from position 1 to the end”.</p>
 <p><strong>One day earlier.</strong> For every size, try every smaller amount you could leave, and keep the best:</p>
-<span id="27a6946c"></span>
+<span id="11952f20"></span>
 
 
 <span id="cb4"></span>
@@ -884,7 +884,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 </section>
 <section id="work-backwards"><h2>Work backwards</h2>
 
-<span id="32105bbd"></span>
+<span id="2120b819"></span>
 
 
 <span id="cb5"></span>
@@ -932,7 +932,7 @@ for days_left in [2, 3, 4, 5]:
 <section id="walk-forwards"><h2>Walk forwards</h2>
 
 <p>We now know what to do in every situation. Follow the plan for five days:</p>
-<span id="5964bbc7"></span>
+<span id="3010025c"></span>
 
 
 <span id="cb6"></span>
@@ -972,7 +972,7 @@ print(np.round(eaten, 2), round(sum(eaten), 2))</pre></div>
 <section id="check-with-the-formula"><h2>Check with the formula</h2>
 
 <p>This small problem has a formula. With <code>n</code> days left, eat this share of the cake: (1 − 0.9) ÷ (1 − 0.9ⁿ).</p>
-<span id="eea7c878"></span>
+<span id="e0bf363c"></span>
 
 
 <span id="cb7"></span>
@@ -1003,7 +1003,7 @@ Hint
 <summary>
 Solution 1
 </summary>
-<span id="a41bcd14"></span>
+<span id="f96ced6f"></span>
 
 
 <span id="cb8"></span>
@@ -1020,7 +1020,7 @@ print(round(sizes[position] - sizes[plans[0][position]], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="e1ca74a1"></span>
+<span id="916522c0"></span>
 
 
 <span id="cb9"></span>
@@ -1039,7 +1039,7 @@ print(round(10 - sizes[leave[1000]], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="da984c3d"></span>
+<span id="f69c61cb"></span>
 
 
 <span id="cb10"></span>

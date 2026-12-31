@@ -669,7 +669,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/2.1-combine-tables.ipynb">Open in Colab</a> · <a href="/python/downloads/2.1-combine-tables.ipynb">Download notebook</a></p>
+<p><a href="https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/2.1-combine-tables.ipynb">Open in Colab</a> · <a href="/python/downloads/2.1-combine-tables.ipynb">Download notebook</a></p>
 
 
 <p><em>The first tables are made up. The country data are real historical data.</em></p>
@@ -691,7 +691,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="start-with-two-small-tables"><h2>Start with two small tables</h2>
 
-<span id="2f324bae"></span>
+<span id="44d699cb"></span>
 
 
 <span id="cb1"></span>
@@ -710,7 +710,7 @@ regions = pd.DataFrame({
 
 
 <p><strong>Guess first.</strong> The second table has no Brazil. What will happen to it?</p>
-<span id="10ef489d"></span>
+<span id="ff8f7d3a"></span>
 
 
 <span id="cb2"></span>
@@ -806,7 +806,7 @@ print(joined)</pre></div>
 <section id="see-the-table-grow"><h2>See the table grow</h2>
 
 <p>Now Japan is in the second table twice, by mistake.</p>
-<span id="0150340b"></span>
+<span id="144febf3"></span>
 
 
 <span id="cb3"></span>
@@ -842,13 +842,13 @@ print(len(income), len(longer))</pre></div>
 <section id="now-use-real-countries"><h2>Now use real countries</h2>
 
 <p>The table has 142 countries, every five years from 1952 to 2007.</p>
-<span id="d580e227"></span>
+<span id="b83c6943"></span>
 
 
 <span id="cb4"></span>
 <span id="cb4-1"></span><span id="cb4-2"></span><span id="cb4-3"></span><span id="cb4-4"></span><span id="cb4-5"></span><span id="cb4-6"></span><span id="cb4-7"></span><span id="cb4-8"></span><span id="cb4-9"></span><span id="cb4-10"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-4">Copy code</button></div><pre id="example-4">base = (
     &quot;https://raw.githubusercontent.com/ningzhanglab/&quot;
-    &quot;Python-for-Beginners/main/data/&quot;
+    &quot;econ101.net/main/courses/python/data/&quot;
 )
 world = pd.read_csv(base + &quot;gapminder.csv&quot;).drop(
     columns=&quot;region&quot;
@@ -863,7 +863,7 @@ print(world.shape, lookup.shape)</pre></div>
 <p>The address is long, so it is written in two pieces. Python joins them into one text.</p>
 <p><strong>You should see</strong> <code>(1704, 5) (142, 2)</code>. The file already contains the region. <code>drop</code> removes it here so that you can practice adding it.</p>
 <p>First ask: <strong>what is one row?</strong> In <code>world</code> it is one country <strong>in one year</strong>. In <code>lookup</code> it is one country. So many rows on the left match one row on the right.</p>
-<span id="ae4ebdae"></span>
+<span id="0688e456"></span>
 
 
 <span id="cb5"></span>
@@ -883,7 +883,7 @@ print(panel[&quot;region&quot;].isna().sum())</pre></div>
 <section id="long-and-wide-tables"><h2>Long and wide tables</h2>
 
 <p><code>panel</code> is <strong>long</strong>: each country has one row per year. That is what most regressions need. To compare years side by side, a <strong>wide</strong> table is easier to read.</p>
-<span id="e4850d6b"></span>
+<span id="3a9d6b20"></span>
 
 
 <span id="cb6"></span>
@@ -930,7 +930,7 @@ print(wide.round(1))</pre></div>
 </table></div>
 <p><code>.isin([ ])</code> means “is one of these”. In <code>pivot</code>, <code>index</code> becomes the rows, <code>columns</code> becomes the columns and <code>values</code> fills the table.</p>
 <p>To go back to long:</p>
-<span id="25aff8e3"></span>
+<span id="38400f42"></span>
 
 
 <span id="cb7"></span>
@@ -956,7 +956,7 @@ print(wide_gdp.round(0))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="ebff6dc5"></span>
+<span id="109f9902"></span>
 
 
 <span id="cb8"></span>
@@ -975,7 +975,7 @@ print(wide_gdp.round(0))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="a5e7b33b"></span>
+<span id="f44485ac"></span>
 
 
 <span id="cb9"></span>
@@ -992,7 +992,7 @@ print(both)</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="cf6ddd3f"></span>
+<span id="f0ad7116"></span>
 
 
 <span id="cb10"></span>

@@ -669,7 +669,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 
 
-<p><a href="https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/2.5-standard-errors.ipynb">Open in Colab</a> · <a href="/python/downloads/2.5-standard-errors.ipynb">Download notebook</a></p>
+<p><a href="https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/2.5-standard-errors.ipynb">Open in Colab</a> · <a href="/python/downloads/2.5-standard-errors.ipynb">Download notebook</a></p>
 
 
 <p><em>The country data are real historical data.</em></p>
@@ -691,7 +691,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="the-data"><h2>The data</h2>
 
-<span id="0071041f"></span>
+<span id="ce1e2e8d"></span>
 
 
 <span id="cb1"></span>
@@ -701,7 +701,7 @@ import statsmodels.formula.api as smf
 
 base = (
     &quot;https://raw.githubusercontent.com/ningzhanglab/&quot;
-    &quot;Python-for-Beginners/main/data/&quot;
+    &quot;econ101.net/main/courses/python/data/&quot;
 )
 world = pd.read_csv(base + &quot;gapminder.csv&quot;)
 world[&quot;log_gdp&quot;] = np.log(world[&quot;gdp_pc&quot;])
@@ -717,7 +717,7 @@ print(len(world), world[&quot;country&quot;].nunique())</pre></div>
 <section id="a-trick-that-should-not-work"><h2>A trick that should not work</h2>
 
 <p>Take one year, 2007, with one row per country.</p>
-<span id="d050e989"></span>
+<span id="d158404e"></span>
 
 
 <span id="cb2"></span>
@@ -739,7 +739,7 @@ print(
 <div><label><input type="radio" name="paste"> The slope stays, and the standard error gets much smaller</label><p class="ok"><b>Yes.</b> The model counts every copy as new evidence.</p></div>
 <div><label><input type="radio" name="paste"> Both get smaller</label><p><b>Not quite.</b> The points are in the same places, so the best line is the same.</p></div></fieldset>
 
-<span id="e96be014"></span>
+<span id="44679749"></span>
 
 
 <span id="cb3"></span>
@@ -757,7 +757,7 @@ print(
 <p><code>pd.concat([in2007] * 12)</code> puts 12 copies of the table under each other.</p>
 <p><strong>You should see</strong> <code>1704</code>, then <code>7.2 0.13</code>. The slope is the same, but the standard error is less than a third of what it was. The model believes that it has 1,704 separate pieces of evidence. It has 142.</p>
 <p>Tell the model which rows belong together:</p>
-<span id="bc922b62"></span>
+<span id="01951bc9"></span>
 
 
 <span id="cb4"></span>
@@ -857,7 +857,7 @@ model.fit(
 <div class="row"><aside class="side"><small>Used to Stata?</small><p><code>HC1</code> is <code>, robust</code>. Clustering is <code>, vce(cluster id)</code>, where <code>id</code> is a number for each country.</p></aside>
 <p>Now use all 12 years. The rows for one country are not copies, but they are similar: Japan in 2002 looks a lot like Japan in 2007.</p></div>
 
-<span id="20003571"></span>
+<span id="b4641a52"></span>
 
 
 <span id="cb5"></span>
@@ -936,7 +936,7 @@ print(round(r.bse[___], 3))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="27d9f71e"></span>
+<span id="30fb24f0"></span>
 
 
 <span id="cb6"></span>
@@ -962,7 +962,7 @@ Solution 2
 <summary>
 Solution 3
 </summary>
-<span id="b2d56d06"></span>
+<span id="0fafcd0f"></span>
 
 
 <span id="cb7"></span>
