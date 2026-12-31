@@ -1,6 +1,6 @@
 # Research: rules for this folder
 
-Read the repository's [AGENTS.md](../AGENTS.md) first. Nothing in this folder is published yet. It sets the boundaries for a Research section, so that its first pages do not need a new structure.
+Read the repository's [AGENTS.md](../AGENTS.md) first. The handbook appears under Reference and recipes under Examples. Both are linked from Reference. Keep the existing top navigation.
 
 ## What goes where
 
@@ -32,13 +32,13 @@ aliases: [what changed in my table]      # words that readers search for
 literals: [git diff]                     # symbols and commands, exactly as typed
 requires: [github.compare]               # IDs in any catalog
 related: [research.recipe.log-decisions]
-downloads: [templates/decision-log.md]
+downloads: [practice/decision.md]
 ```
 
 These are the fields of the course catalogs, so [lesson/catalog.py](../lesson/catalog.py) can check them and search can use them. Reading time, if it is ever shown, is computed from the text and never typed in. Showing it needs the owner's approval.
 
-## Before the first page is published
+## Publish a page
 
-1. The owner approves the section's place in the site navigation. The header, sidebar and page layout are part of the approved template.
-2. Add `research` to the tools in `lesson/catalog.py`, generate its catalog from the front matter, and give its pages a place in the reading order in `assemble.py`.
-3. Add its addresses to the inventory with `python scripts/check_addresses.py dist --record`.
+Add a Markdown file in handbook or recipes. Keep the title in sync with its first heading. Link other pages with relative Markdown paths. Declare each practice file in downloads. Only listed practice files are published. Templates are reserved for a future release.
+
+The integrated build uses lesson/research.py to render Markdown, package practice files and generate the catalog. assemble.py places each section in reading order. Run npm run build, python scripts/check_addresses.py dist --record and npm test. Commit the updated inventory along with the source.

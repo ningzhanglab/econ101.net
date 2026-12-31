@@ -58,10 +58,13 @@ for name in courses:
 
 from lesson.build import catalogue, bundle
 from lesson.catalog import load
+from lesson.research import build as build_research
 from lesson.search_index import records
 
 # Tool catalogs are optional. A broken one stops the release here.
 catalogs = {name: load(name, Path(".courses") / name, out / name) for name in courses}
+
+catalogs["research"] = build_research(out)
 
 def public_url(rel):
     return "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
@@ -99,7 +102,7 @@ for block in re.finditer(r'<div id="([^"]+)">\s*<dt>(.*?)<small>(.*?)</small></d
 for name, data in catalogs.items():
     for item in data["items"] if data else []:
         index.append(
-            dict(u=public_url(name + "/" + item["path"]), t=item["title"], h="", tool=name,
+            dict(u=public_url(name + "/" + item["path"]), t=item["title"], h="", tool="hub" if name == "research" else name,
                  kind=item["kind"], x=item["summary"] + " " + " ".join(item["topics"]),
                  s=item["summary"], a=item["aliases"], l=item["literals"], c=1)
         )
@@ -120,6 +123,14 @@ for round_ in ("check", "analyze", "own"):
         for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
     ]
 taught += [p + "/index.html" for p in ("course/teach", "examples", "examples/income-life", "conversation", "read", "reference", "workflows", "glossary", "search", "about")]
+# The reader accepts an explicit chapter in the third column of a book entry.
+for row in books["hub"]:
+    if row[0].startswith("research/"):
+        row.append("Examples" if row[0].startswith("research/recipes/") else "Reference")
+for section, after in (("recipes", "read"), ("handbook", "workflows")):
+    at = taught.index(after + "/index.html") + 1
+    taught[at:at] = ["research/" + item["path"] + "index.html"
+                     for item in catalogs["research"]["items"] if item["section"] == section]
 unplaced = [p[0] for p in books["hub"] if p[0] not in taught]
 if unplaced:
     raise SystemExit("Give these hub pages a place in the reading order: " + ", ".join(unplaced))

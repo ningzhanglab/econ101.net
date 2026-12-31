@@ -50,6 +50,7 @@ errors = []
 
 PAGES = (
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
+    "research/handbook", "research/handbook/verify", "research/recipes", "research/recipes/build-a-skill",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
     "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows/01_Literature_Review.html", "ai/03_Templates",
     "python", "python/lessons/02-research/01-combine-tables.html", "python/work-with-ai/01-ask-for-code.html",
@@ -262,6 +263,18 @@ with sync_playwright() as pw:
         if width not in (390, 1440):
             page.close()
             continue
+        page.goto(base + "reference/")
+        page.click('main a[href="/research/recipes/"]')
+        page.click('main a[href="/research/recipes/build-a-skill/"]')
+        quiz = page.locator("main fieldset.quiz")
+        assert quiz.locator("label").count() == 3
+        quiz.locator("label").nth(1).click()
+        assert quiz.locator("p.ok").is_visible()
+        assert page.locator("main button[data-copy]").count() >= 1
+        assert page.locator('main a[href$="/SKILL.md"]').count() == 1
+        if width == 390:
+            page.click("#menu")
+            assert page.locator('#drawer a[href="/research/recipes/"]').is_visible()
         page.goto(base + "start/")
         page.click("#search")
         page.fill("#query", "wage")

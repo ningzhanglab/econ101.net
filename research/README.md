@@ -2,7 +2,7 @@
 
 [Read the handbook](handbook/index.md) · [Pick a recipe](recipes/index.md) · [Practice files](practice/)
 
-For interactive questions, [download the offline edition](https://raw.githubusercontent.com/ningzhanglab/econ101.net/main/research/Research-with-AI.html) and open the saved HTML file in a browser. GitHub's Markdown preview may show all feedback at once. The HTML is a snapshot of the first edition. Edit the Markdown for future site pages. Website navigation is pending.
+For interactive questions, [download the offline edition](https://raw.githubusercontent.com/ningzhanglab/econ101.net/main/research/Research-with-AI.html) and open the saved HTML file in a browser. GitHub's Markdown preview may show all feedback at once. The HTML is a snapshot of the first edition. Edit the Markdown for the [handbook](https://econ101.net/research/handbook/) and [recipes](https://econ101.net/research/recipes/).
 
 All examples use fictional data. Try the [four cases](practice/cases.md) before reading the [answer key](practice/expected.md). The evaluation sheet starts untested. The sample Skill is a teaching exercise, separate from [Econ Agent Skills](https://github.com/ningzhanglab/Econ-Agent-Skills).
 
