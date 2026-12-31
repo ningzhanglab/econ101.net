@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "tool": "research",
+  "items": [
+    {
+      "id": "research.handbook.index",
+      "title": "Research with AI",
+      "description": "Choose where to begin a research project with an AI assistant.",
+      "section": "handbook",
+      "order": 10,
+      "level": "all",
+      "topics": [
+        "ai",
+        "workflow"
+      ],
+      "aliases": [
+        "research workflow"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.start",
+        "research.handbook.decisions",
+        "research.handbook.verify"
+      ],
+      "downloads": [],
+      "path": "handbook/",
+      "summary": "Choose where to begin a research project with an AI assistant.",
+      "legacy": [],
+      "kind": "overview"
+    },
+    {
+      "id": "research.handbook.start",
+      "title": "Start a research project with AI",
+      "description": "Define what counts before asking an assistant to analyze a file.",
+      "section": "handbook",
+      "order": 20,
+      "level": "beginner",
+      "topics": [
+        "ai",
+        "measurement"
+      ],
+      "aliases": [
+        "count distinct readers"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.decisions",
+        "research.recipe.start-a-project"
+      ],
+      "downloads": [
+        "practice/project.md"
+      ],
+      "path": "handbook/start/",
+      "summary": "Define what counts before asking an assistant to analyze a file.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.decisions",
+      "title": "When should an AI agent stop and ask?",
+      "description": "Set limits for an agent when two interview rules disagree.",
+      "section": "handbook",
+      "order": 30,
+      "level": "beginner",
+      "topics": [
+        "ai",
+        "decisions"
+      ],
+      "aliases": [
+        "when to stop and ask"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.verify",
+        "research.recipe.review-a-skill"
+      ],
+      "downloads": [
+        "practice/decision.md"
+      ],
+      "path": "handbook/decisions/",
+      "summary": "Set limits for an agent when two interview rules disagree.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.verify",
+      "title": "What have I actually verified?",
+      "description": "Test a repeated result against a counterexample and check convergence.",
+      "section": "handbook",
+      "order": 40,
+      "level": "intermediate",
+      "topics": [
+        "replication",
+        "python"
+      ],
+      "aliases": [
+        "small steps large residual"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.test-before-code",
+        "research.recipe.audit-a-table"
+      ],
+      "downloads": [
+        "practice/market.py"
+      ],
+      "path": "handbook/verify/",
+      "summary": "Test a repeated result against a counterexample and check convergence.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.recipe.index",
+      "title": "Research recipes",
+      "description": "Find a task by its input and the result you need to check.",
+      "section": "recipes",
+      "order": 10,
+      "level": "all",
+      "topics": [
+        "ai",
+        "workflow"
+      ],
+      "aliases": [
+        "research recipes"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.start-a-project",
+        "research.recipe.inspect-a-package",
+        "research.recipe.build-a-skill",
+        "research.recipe.review-a-skill",
+        "research.recipe.test-before-code",
+        "research.recipe.audit-a-table"
+      ],
+      "downloads": [],
+      "path": "recipes/",
+      "summary": "Find a task by its input and the result you need to check.",
+      "legacy": [],
+      "kind": "overview"
+    },
+    {
+      "id": "research.recipe.start-a-project",
+      "title": "Turn meeting notes into a one-page project",
+      "description": "Separate registrations from attendance and draft a project brief from notes.",
+      "section": "recipes",
+      "order": 20,
+      "level": "beginner",
+      "topics": [
+        "planning",
+        "ai"
+      ],
+      "aliases": [
+        "meeting notes"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.start"
+      ],
+      "downloads": [
+        "practice/project.md",
+        "practice/brief-worked.md"
+      ],
+      "path": "recipes/start-a-project/",
+      "summary": "Separate registrations from attendance and draft a project brief from notes.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.inspect-a-package",
+      "title": "Inspect a replication package before running it",
+      "description": "Trace a reported wait time to a missing input before running code.",
+      "section": "recipes",
+      "order": 30,
+      "level": "beginner",
+      "topics": [
+        "replication",
+        "python"
+      ],
+      "aliases": [
+        "missing replication data"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.verify"
+      ],
+      "downloads": [
+        "practice/wait-study/README.md",
+        "practice/wait-study/clean.py",
+        "practice/wait-study/table.py",
+        "practice/wait-study/table1.csv",
+        "practice/invented/visits.csv"
+      ],
+      "path": "recipes/inspect-a-package/",
+      "summary": "Trace a reported wait time to a missing input before running code.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.build-a-skill",
+      "title": "Turn a repeated table check into a Skill",
+      "description": "Write reusable table review instructions and evaluate four test cases.",
+      "section": "recipes",
+      "order": 40,
+      "level": "intermediate",
+      "topics": [
+        "ai",
+        "skills"
+      ],
+      "aliases": [
+        "make a research skill"
+      ],
+      "literals": [
+        "SKILL.md"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.review-a-skill",
+        "research.recipe.audit-a-table"
+      ],
+      "downloads": [
+        "practice/skills/table-reviewer/SKILL.md",
+        "practice/cases.md",
+        "practice/expected.md",
+        "practice/evaluation.csv"
+      ],
+      "path": "recipes/build-a-skill/",
+      "summary": "Write reusable table review instructions and evaluate four test cases.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.review-a-skill",
+      "title": "Review a change to a research Skill",
+      "description": "Review a proposed rule change on GitHub and record a tested version.",
+      "section": "recipes",
+      "order": 50,
+      "level": "intermediate",
+      "topics": [
+        "github",
+        "skills"
+      ],
+      "aliases": [
+        "review a pull request"
+      ],
+      "literals": [
+        "git diff"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.build-a-skill",
+        "research.handbook.decisions"
+      ],
+      "downloads": [
+        "practice/change.diff",
+        "practice/review.md",
+        "practice/version.txt"
+      ],
+      "path": "recipes/review-a-skill/",
+      "summary": "Review a proposed rule change on GitHub and record a tested version.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.test-before-code",
+      "title": "Write a test before AI writes the code",
+      "description": "Catch boundary errors by checking exactly which people a filter selects.",
+      "section": "recipes",
+      "order": 60,
+      "level": "beginner",
+      "topics": [
+        "python",
+        "testing"
+      ],
+      "aliases": [
+        "test AI code"
+      ],
+      "literals": [
+        "python practice/eligibility.py"
+      ],
+      "requires": [],
+      "related": [
+        "research.handbook.verify"
+      ],
+      "downloads": [
+        "practice/eligibility.py"
+      ],
+      "path": "recipes/test-before-code/",
+      "summary": "Catch boundary errors by checking exactly which people a filter selects.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.audit-a-table",
+      "title": "Check a sentence against a results table",
+      "description": "Check the units, population and interpretation of a reported difference.",
+      "section": "recipes",
+      "order": 70,
+      "level": "beginner",
+      "topics": [
+        "tables",
+        "writing"
+      ],
+      "aliases": [
+        "weighted group mean"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.build-a-skill",
+        "research.handbook.verify"
+      ],
+      "downloads": [],
+      "path": "recipes/audit-a-table/",
+      "summary": "Check the units, population and interpretation of a reported difference.",
+      "legacy": [],
+      "kind": "example"
+    }
+  ],
+  "paths": {
+    "quick": [
+      "research.handbook.index",
+      "research.recipe.index"
+    ],
+    "beginner": [
+      "research.handbook.start",
+      "research.handbook.decisions",
+      "research.recipe.start-a-project",
+      "research.recipe.inspect-a-package",
+      "research.recipe.test-before-code",
+      "research.recipe.audit-a-table"
+    ],
+    "intermediate": [
+      "research.handbook.verify",
+      "research.recipe.build-a-skill",
+      "research.recipe.review-a-skill"
+    ],
+    "advanced": []
+  }
+}

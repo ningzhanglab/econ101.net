@@ -1,0 +1,6 @@
+Skill: table-reviewer
+Source: https://github.com/OWNER/REPO/blob/COMMIT/skills/table-reviewer/SKILL.md
+Commit: [full identifier]
+Reviewed behavior: [what the assistant actually did]
+Limit: [which cases have not been tried]
+Return to: [last reviewed commit if the rule regresses]
