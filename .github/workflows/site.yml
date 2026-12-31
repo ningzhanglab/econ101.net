@@ -1,4 +1,9 @@
 name: Integrated textbook
+
+# A pull request checks the courses that it touches and builds the whole site as a preview.
+# A push to main, a manual run on main and the daily run check everything from nothing, then
+# publish the files that passed. scripts/run.py holds the commands, so all of this runs locally too.
+
 on:
   push:
     branches: [main]
@@ -6,10 +11,32 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '13 4 * * *'
+
 permissions:
   contents: read
+
 jobs:
-  preview:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      courses: ${{ steps.pick.outputs.courses }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: pick
+        name: Choose the courses to check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            courses=$(python3 scripts/changed_courses.py HEAD^1)
+          else
+            courses=$(python3 -c "import json; print(json.dumps(list(json.load(open('courses.json')))))")
+          fi
+          echo "courses=$courses" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+  site:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -28,28 +55,125 @@ jobs:
           version: 1.11.9
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm ci
-      - run: python -m unittest discover -s tests -v
-      - name: Resolve public course revisions for production
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: python lesson/refresh_courses.py
-      - run: python prepare.py
+      - run: python -m pip install -r requirements.txt && python -m playwright install chromium
+      # Pull requests only. prepare.py compares every source file, rule and tool version
+      # with the ones behind a stored result and builds the course again when one differs.
+      - uses: actions/cache@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: |
+            .build
+            .courses
+          key: courses-${{ runner.os }}-${{ hashFiles('courses/**', 'courses.json', 'prepare.py', 'scripts/course_data/**') }}
+          restore-keys: courses-${{ runner.os }}-
+      - run: npm run check
       - run: npm run build
-      - run: python -m pip install playwright && python -m playwright install chromium
-      - run: python smoke.py
-      - name: Package approved course renderer and record exact revisions
-        run: |
-          python lesson/package_design.py dist/design-release
-          cp courses.json dist/course-versions.json
-          echo "Design package" >> "$GITHUB_STEP_SUMMARY"
-          cat dist/design-release/release.json >> "$GITHUB_STEP_SUMMARY"
-          cat courses.json >> "$GITHUB_STEP_SUMMARY"
+      - run: npm test
+      - name: Record what was built
+        run: cat dist/design-release/release.json dist/course-versions.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: econ101
           path: dist/
 
+  course:
+    needs: plan
+    if: needs.plan.outputs.courses != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        course: ${{ fromJSON(needs.plan.outputs.courses) }}
+    name: ${{ matrix.course }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: quarto-dev/quarto-actions/setup@v2.2.0
+        if: matrix.course == 'python'
+        with:
+          version: 1.11.9
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+        if: matrix.course == 'latex'
+      - run: npm ci
+      - run: python -m pip install -r requirements.txt && python -m playwright install chromium
+      - run: npm run check -- --course ${{ matrix.course }}
+      - run: npm run test -- --course ${{ matrix.course }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ matrix.course }}
+          path: |
+            .build/*/build.log
+            .build/*/src/artifacts/
+            .build/*/src/website/previews/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  latex:
+    name: LaTeX documents and examples
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.courses), 'latex')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y poppler-utils
+      - name: Compile every handbook, cheat sheet and template
+        working-directory: courses/latex
+        run: |
+          for file in 00_Start_Here/*.tex 01_LaTeX_Handbooks/*.tex 02_LaTeX_Cheat_Sheets/*.tex 03_LaTeX_Templates/*.tex; do
+            echo "::group::$file"
+            (cd "$(dirname "$file")" && latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode "$(basename "$file")")
+            echo "::endgroup::"
+          done
+      - name: Check the teaching examples
+        working-directory: courses/latex
+        run: python3 scripts/check_examples.py
+
+  windows:
+    name: Python setup on Windows
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.courses), 'python')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      # Exercise explicit UTF-8 file handling even on older Windows defaults.
+      PYTHONUTF8: "0"
+    defaults:
+      run:
+        working-directory: courses/python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+      - name: Create the documented learner environment
+        run: |
+          uv venv --python 3.12
+          uv pip sync requirements.txt
+          uv pip check
+          .venv\Scripts\python --version
+      - name: Check course sources and portable analysis on Windows
+        run: |
+          .venv\Scripts\python scripts/check_course.py
+          .venv\Scripts\python -m unittest discover -s tests -v
+
   publish:
-    needs: preview
+    needs: [site, course, latex, windows]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: write

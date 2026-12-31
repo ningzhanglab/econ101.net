@@ -1,0 +1,27 @@
+name: External links
+
+# Once a week, open the external links in the Markdown course. A broken link (404, or a site
+# that no longer exists) fails the run, which makes GitHub notify the repository owner. Sites
+# that refuse automated requests (403/429) are listed as warnings only.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python website/check_links.py
+        working-directory: courses/markdown
