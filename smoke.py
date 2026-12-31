@@ -14,7 +14,8 @@ os.chdir(ROOT / "dist")
 
 
 # What the main site lists: the chapter being read. Examples and Reference go together.
-HUB = (["Story"], ["Tools"], ["Course"], ["Examples", "Reference"], ["About"])
+RESEARCH = ["Overview", "Workflow", "Methods", "Recipes", "Templates", "Skills"]
+HUB = (["Start"], ["Tools"], RESEARCH, ["Examples", "Reference"], ["About"])
 # Chapter names start at the left edge, and so does the line in front of the open chapter's pages.
 # Behind it, every number or title starts at the same place, and so does the line in front of the sections.
 EDGE = """list => { const x = (e) => e.getBoundingClientRect().left, edge = x(list), off = [];
@@ -50,7 +51,7 @@ errors = []
 
 PAGES = (
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
-    "research/handbook", "research/handbook/verify", "research/recipes", "research/recipes/build-a-skill",
+    "research", "research/templates", "research/skills", "research/handbook", "research/handbook/verify", "research/recipes", "research/recipes/build-a-skill",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
     "course/units/who-disappeared", "course/teach", "ai", "ai/02_RA_Workflows/01_Literature_Review.html", "ai/03_Templates",
     "python", "python/lessons/02-research/01-combine-tables.html", "python/work-with-ai/01-ask-for-code.html",
@@ -201,6 +202,9 @@ with sync_playwright() as pw:
             page.goto(base + (name if name.endswith(".html") or not name else name + "/"))
             page.evaluate("document.fonts.ready")
             assert page.evaluate("document.documentElement.scrollWidth") <= width, (name, width)
+            nav = page.locator("nav.site a")
+            assert nav.all_text_contents() == ["Start", "Tools", "Research", "Reference", "About"], name
+            assert nav.nth(2).get_attribute("href") == "/research/", name
             if not name:
                 assert page.locator(".find input").is_visible()
                 # Five notes beside the paper, each with a way to start and a way to look things up.
@@ -240,6 +244,10 @@ with sync_playwright() as pw:
                     labels = rows.locator(":scope > :is(b, a.go)").all_text_contents()
                     assert labels in HUB, (name, labels)
                     assert rows.locator(":scope > b").count() == 1, name
+                    if name.split("/")[0] in ("research", "course"):
+                        assert labels == RESEARCH, (name, labels)
+                        assert page.locator('nav.site a[aria-current="true"]').inner_text() == "Research", name
+                        assert rows.locator(":scope > a.go").count() == 5, name
                     if name.startswith("course"):
                         lessons = page.locator(rail + " .lessons > li")
                         assert lessons.count() == (6 if "/units/" in name else 5), name
@@ -263,6 +271,15 @@ with sync_playwright() as pw:
         if width not in (390, 1440):
             page.close()
             continue
+        page.goto(base)
+        if width == 390:
+            page.click("#menu")
+            page.click('#drawer a[href="/research/"]')
+        else:
+            page.click('nav.site a[href="/research/"]')
+        assert page.url == base + "research/"
+        page.click('main a[href="/course/"]')
+        assert page.url == base + "course/"
         page.goto(base + "reference/")
         page.click('main a[href="/research/recipes/"]')
         page.click('main a[href="/research/recipes/build-a-skill/"]')

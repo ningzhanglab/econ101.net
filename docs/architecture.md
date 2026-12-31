@@ -46,7 +46,7 @@ Each course has one `econ101.catalog.json` (schema 1). It is the only source for
 | --- | --- |
 | `/ai/`, `/github/`, `/markdown/`, `/python/`, `/latex/` | `courses/<name>/` |
 | `/course/` | `src/content/units.js`, `src/pages/course/` |
-| `/research/` | `research/handbook/` in Reference and `research/recipes/` in Examples, built by `lesson/research.py` |
+| `/research/` | Research navigation and pages, with Methods at `/course/`, built by `lesson/research.py` |
 | Everything else | `src/pages/`, `public/` |
 | `/search-index.json`, `/sitemap.xml`, `/course-versions.json` | Generated |
 | `/design-release/` | Generated. The former course sites download the template from it every day. Keep it until they are retired ([plan](migration/compatibility.md)) |

@@ -115,22 +115,28 @@ for name, data in catalogs.items():
 books = {key: catalogue(key, out / key) for key in courses}
 books["hub"] = catalogue("hub", out)
 # The hub reads in teaching order, not alphabetically.
-taught = ["index.html", "start/index.html", "guides/index.html", "course/index.html"]
+research = {}
+groups = {"overview": "Overview", "handbook": "Workflow", "recipes": "Recipes",
+          "templates": "Templates", "skills": "Skills"}
+for item in catalogs["research"]["items"]:
+    path = "research/" + item["path"]
+    research[path + "index.html" if path.endswith("/") else path] = groups[item["section"]]
+for row in books["hub"]:
+    if row[0] in research:
+        row.append(research[row[0]])
+
+taught = ["index.html", "start/index.html", "guides/index.html"]
+taught += [p for p, group in research.items() if group in ("Overview", "Workflow")]
+taught.append("course/index.html")
 for round_ in ("check", "analyze", "own"):
     taught.append("course/" + round_ + "/index.html")
     taught += [
         "course/units/" + slug + "/index.html"
         for slug in re.findall(r'<h2 id="([^"]+)"', (out / "course" / round_ / "index.html").read_text())
     ]
-taught += [p + "/index.html" for p in ("course/teach", "examples", "examples/income-life", "conversation", "read", "reference", "workflows", "glossary", "search", "about")]
-# The reader accepts an explicit chapter in the third column of a book entry.
-for row in books["hub"]:
-    if row[0].startswith("research/"):
-        row.append("Examples" if row[0].startswith("research/recipes/") else "Reference")
-for section, after in (("recipes", "read"), ("handbook", "workflows")):
-    at = taught.index(after + "/index.html") + 1
-    taught[at:at] = ["research/" + item["path"] + "index.html"
-                     for item in catalogs["research"]["items"] if item["section"] == section]
+taught.append("course/teach/index.html")
+taught += [p for p, group in research.items() if group in ("Recipes", "Templates", "Skills")]
+taught += [p + "/index.html" for p in ("examples", "examples/income-life", "conversation", "read", "reference", "workflows", "glossary", "search", "about")]
 unplaced = [p[0] for p in books["hub"] if p[0] not in taught]
 if unplaced:
     raise SystemExit("Give these hub pages a place in the reading order: " + ", ".join(unplaced))
