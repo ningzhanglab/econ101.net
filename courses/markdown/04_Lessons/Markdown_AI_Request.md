@@ -4,25 +4,6 @@
 
 *The example is made up. You do not need an AI account to follow this page.*
 
-## Keep a blank answer blank
-
-Try this fictional interview in a plain text file. The headings keep the evidence separate from your instructions.
-
-```markdown
-## Input
-- Travel time: 20 minutes
-- Would you move closer?
-
-## Limits
-Keep the wording. Leave unanswered questions blank.
-Do not infer a preference from travel time.
-
-## Output
-Return two bullets in the original order.
-```
-
-Before reading the reply, write the second bullet yourself. After the question mark there should be nothing. [Compare the proposed edit](Markdown_AI_Changes.md) or [open a complete instruction file](../07_Examples/ai-instructions.md).
-
 ## Why a short request goes wrong
 
 ```text
@@ -118,6 +99,25 @@ PASTE IT HERE
 A small question does not need five parts. Use them when a mistake would matter.
 
 The Python tutorial uses the same five parts. It calls the second one *Data*, because there you describe a table.
+
+## Keep a blank answer blank
+
+Try this fictional interview in a plain text file. The headings keep the evidence separate from your instructions.
+
+```markdown
+## Input
+- Travel time: 20 minutes
+- Would you move closer?
+
+## Limits
+Keep the wording. Leave unanswered questions blank.
+Do not infer a preference from travel time.
+
+## Output
+Return two bullets in the original order.
+```
+
+Before reading the reply, write the second bullet yourself. After the question mark there should be nothing. [Compare the proposed edit](Markdown_AI_Changes.md) or [open a complete instruction file](../07_Examples/ai-instructions.md).
 
 ## Before you paste something in
 

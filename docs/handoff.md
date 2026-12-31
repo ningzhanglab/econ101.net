@@ -1,0 +1,71 @@
+# Econ101 教学与维护交接（第三版）
+
+适用范围为 [econ101.net 主仓库](https://github.com/ningzhanglab/econ101.net)。上一版提出的多仓迁移已经完成。现由同一个提交确定主站、Research 和五门课的内容。合并到主分支会触发发布。是否已上线，以对应提交的发布记录和线上 `course-versions.json` 为准。
+
+## 读者从哪里开始
+
+新手可以从 [Start](https://econ101.net/start/) 做一个无需账号的判断。有项目的读者从 [Research](https://econ101.net/research/) 进入。只想解决一个问题时，直接搜自然语言、报错或符号。首页的论文示例可跳过，任何课程都不要求先完成同一个案例。
+
+保留顶部 Start、Tools、Research、Reference、About。五门课前五章统一为 Overview、Quick Start、Beginner、Intermediate、Advanced。后续章节由课程目录决定。相同的位置便于查找，具体的教学动作可以各不相同。
+
+| 读者带来的问题 | 先自己做 | 可以交给 AI | 何时停下 |
+|---|---|---|---|
+| 文献真支持这句话吗 | 圈出句子中最强的动词 | 逐句找出处并区分原文与推断 | 只有时间先后却声称因果 |
+| 我该接受这次修改吗 | 写下不能变的事实 | 列出每处差异及受影响的材料 | 标题改动同时放宽了核查规则 |
+| 这张表里的样本对吗 | 手写边界记录和预期名单 | 写筛选、合并和断言 | 人数相等但对象不同，或右表键重复 |
+| 求解器给的价格能用吗 | 先算一个已知解 | 输出步长、残差、单位、迭代次数和退出原因 | 只满足步长条件或达到次数上限 |
+| 一段文字能交稿吗 | 对照原始表、公式和数据说明 | 标出改动，保留未确定项 | 缺失被写成零、下标消失或估计值与标准误互换 |
+
+给 AI 的任务写清问题、可用材料、不可改动的内容、预期交付和检查方法。遇到口径冲突时，要求列出差异和影响，等研究者选定。将决定、理由和复核结果留在项目里。未经许可的数据只用虚构样例演示。
+
+## 内容位置与本轮改动
+
+| 位置 | 改动和回归检查 |
+|---|---|
+| [任务清单](../src/content/tasks.js) | 原有七个任务按顺序保留。前三个分别练习辨认复现证据、预测边界记录、写一页项目说明。第八个区分患者和就诊人次。第九个从一次失败开始，修改规则再复测。任务书签由数组顺序生成，新增任务应追加。 |
+| [工具入口](../src/content/tools.js) 和 [方法课](../src/content/units.js) | 从 Tools 直达操作。方法课保留原有十五个单元的地址，要求交代预期结果、决定来源、首次不一致和 AI 参与步骤的核查。 |
+| [Research](../research/) | Handbook 串起启动、暂停、验证。Recipes 可独立使用，现有六项涵盖启动、读复现包、先写测试、核对表格、制作与审查 Skill。Templates 和 Skills 提供可带走的材料。新增跨课链接，避免在两处维护同一份代码。 |
+| [AI](../courses/ai/website/pages/build-a-skill.md) | 区分一次请求、项目规则、可复用 Skill 和程序检查。用有单位、算错差值、缺单位、注释冲突四种材料比较行为。保留未见样本，模拟回答与实测分开。 |
+| [GitHub](../courses/github/pages/lessons/review-a-skill.html) | 从 Issue 到分支、差异、评审、复测和恢复。能指出哪行修改会让缺少单位的结论被接受，并写出退回理由。 |
+| [Python 入门](../courses/python/work-with-ai/04-test-before-code.qmd) | 先写名单再看代码。年龄恰好达到门槛应保留，缺失需复核。尝试人数相同的错误名单、非法年龄和重复地区键。配套 [Notebook](../courses/python/notebooks/4.4-test-before-code.ipynb) 可以独立运行。 |
+| [Python 进阶](../courses/python/topics/residual-vs-step.qmd) | 价格调整很慢时，第一步仅移动 $10^{-5}$ 美元，超额需求仍有 $9.99999$ 单位。分别设置两种容差。换计量单位后，检查相同的经济标准是否仍然成立。 |
+| [Markdown](../courses/markdown/04_Lessons/Markdown_AI_Request.md) | 保留输入、限制、输出，检查 AI 有没有把空白改成确定答案。沿用已有课程。 |
+| [LaTeX](../courses/latex/course/lookup-check-ai.md) | 观察 $\alpha_i$ 变成 $\alpha$ 后模型的含义，再找出表中换位的数字。编译检查和内容核对分别做。 |
+
+## 下一位维护者如何修改
+
+1. 在主仓库开分支。先读根目录和目标课程的 AGENTS.md。原分仓不再同步提交。Econ Agent Skills 仍是独立项目，课程只引用其来源。
+2. 先确定读者要做的决定。可以在一页内解决的，优先补原页的例子和查找别名。涉及多个工具的任务放在 Research。命令、语法和可运行代码归工具课。
+3. 新页面保留稳定 ID，在所属目录中只安排一次。工具间链接先查课程 catalog，再查主站映射。旧网址、页内锚点、下载和作者署名全部保留。检查生成页面，不能只看源稿。
+4. 在相应课程目录执行生成命令。AI 用 `python website/build.py`，GitHub 用 `node tools/build-guide.cjs`，Python 用 `python scripts/make_notebooks.py --sync`。连同新增的生成文件一起审查。Markdown 与 LaTeX 改教材源文件，按 [courses.json](../courses.json) 构建。
+5. 从根目录完成以下检查。使用 [CONTRIBUTING.md](../CONTRIBUTING.md) 指定的环境。Python 单独阅读器使用本次 Quarto 输出重新生成。若工作目录产生差异，一并审查并重跑受影响的测试。
+
+```bash
+set -e
+npm run check
+for tool in ai github markdown python latex
+do
+  npm run check -- --course "$tool"
+  npm run test -- --course "$tool"
+done
+npm run build
+python lesson/build.py python .courses/python courses/python/scripts/textbook.js
+python scripts/check_addresses.py dist --record
+npm test
+git status --short
+```
+
+## 合并前验收
+
+- 搜索 `build a skill` 首项是制作课。`stop point` 前三项同时包含研究者决策和数值计算。`test plan` 指向 Python 样本检查。`-99` 和 `−99` 前五项一致。正文和复制的代码保留原字符。
+- 从 Tools、Research 和旧任务页分别点进新课。在桌面和手机宽度检查菜单、页内定位、代码和表格。用干净环境运行下载的 Notebook。核对任何预期失败的触发原因。
+- 确认课程独立检查、主站集成测试和发布所用提交。PR 的检查通过不代表站点已经发布。获明确授权后再合并，发布后核对主站版本与新页面。回退时用新的撤销提交，保留已发布地址。
+
+## 后续选题的优先级
+
+先请新手解释为什么要学一个工具，请助研从报错找一个可用步骤，请研究者指出一个自动测试没抓住的错误。记录第一次点击、卡点和实际判断。以下是待测建议，尚无用户试用结论。
+
+1. 优先补现有 Python 固定效应、迭代与动态规划课。分别展示组内无变化、不同初值、速度与精度取舍。只在有独立交付物时才拆页。
+2. 复现任务按证据区分重跑原脚本、根据论文独立实现、修改假设做扩展。选一张目标表，交付差异记录和从空目录启动的说明。
+3. 团队使用 Skill 时，先用未见样例验证，记录模型、输入、提交版本和失败案例。若有人需要跨项目安装，再增加版本发布、兼容和恢复教程。
+4. 其余候选包括文献版本与页码、两篇材料的证据矩阵、助研交接、审稿回复和数据更新。根据试用中反复出现的问题选择。已有教程能解答时先补搜索和入口。

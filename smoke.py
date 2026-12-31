@@ -215,6 +215,14 @@ with sync_playwright() as pw:
             nav = page.locator("nav.site a")
             assert nav.all_text_contents() == ["Start", "Tools", "Research", "Reference", "About"], name
             assert nav.nth(2).get_attribute("href") == "/research/", name
+            if name == "workflows":
+                for n, heading in enumerate((
+                    "Read a replication package", "Understand unfamiliar code",
+                    "Organize a research project", "Move a chart into a paper",
+                    "Fix a LaTeX error", "Undo an AI edit", "Share work with a coauthor",
+                    "When should the agent stop?", "Turn a repeated task into a skill",
+                ), 1):
+                    assert page.locator(f"#task-{n} h2").inner_text().strip() == heading, (n, heading)
             if not name:
                 assert page.locator(".find input").is_visible()
                 # Five notes beside the paper, each with a way to start and a way to look things up.
