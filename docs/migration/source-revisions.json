@@ -1,0 +1,16 @@
+{
+  "recorded": "2026-12-30",
+  "main_site": {
+    "repository": "https://github.com/ningzhanglab/econ101.net",
+    "main": "b9cdcd9edf616604bd59d881b928bcc30d0b6de9",
+    "deploy": "a2f1df5bd4c3651ea8a86d87cef9a6efe8ea8d9f",
+    "design_release": {"version": "2.16.1", "sha256": "3c72bd517b90a4ad6d2eb3171740c3c77f1e02c6042414ddd69021492dc672bb"}
+  },
+  "courses": {
+    "ai": {"repository": "https://github.com/ningzhanglab/For-Beginner-AI-as-RA-setup", "commit": "6d9e76fbdd998a3a6bbb6bc78745feffe5787207", "commits": 22, "import": "d9a8ddf57143af94adbc7537d195eefd985e4b08"},
+    "github": {"repository": "https://github.com/ningzhanglab/Github-for-Beginners", "commit": "0c4de8aa269022691f919d942742811be7aa7afe", "commits": 64, "import": "9ae4a0c1945f4189a69747bc81546ed12b7a896c"},
+    "markdown": {"repository": "https://github.com/ningzhanglab/Markdown-for-Beginners", "commit": "217a1e6ae3587fa053b20620eba17d4769ddaf37", "commits": 40, "import": "341260b3d63c453e291e8f711733d4f39823d073"},
+    "python": {"repository": "https://github.com/ningzhanglab/Python-for-Beginners", "commit": "61ddb5da70f2f2fd5f62712d3da4d88781fd9683", "commits": 43, "import": "b6ab72bbdc08d9eeb9665c9ec3f017a3ba8df311"},
+    "latex": {"repository": "https://github.com/ningzhanglab/LaTeX-for-Beginners", "commit": "bdabacc3f0658a9a970563158f8ebbf1045a6fc6", "commits": 39, "import": "39fa9a273c63be7641cd67e4a21cf46d36a71873"}
+  }
+}
