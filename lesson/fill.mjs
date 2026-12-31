@@ -1012,10 +1012,6 @@ function fill(key, path, entries, pos) {
       )
       .replace("</body>", '<script defer src="/search.js"></script></body>');
   const scripts = [];
-  if (isResearch(path) && (byAttr(article, "data-draft") || byAttr(article, "data-solver"))) {
-    fs.copyFileSync("lesson/research-tools.js", "dist/research-tools.js");
-    scripts.push("/research-tools.js");
-  }
   if (sim) {
     // Import only the pinned exercises. The kit owns navigation and progress.
     let js = text(
