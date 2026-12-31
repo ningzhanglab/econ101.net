@@ -59,7 +59,7 @@ Keep the old address. Each course has a list for it: `legacy` in the Python cata
 
 ### Add a research recipe
 
-The section is not published yet. [research/AGENTS.md](research/AGENTS.md) has the format and what the owner decides first.
+Add a Markdown file to `research/recipes/`. Follow [the metadata and address instructions](research/AGENTS.md). The full build renders it with Quarto’s Pandoc and the shared reader.
 
 ### Change something shared
 

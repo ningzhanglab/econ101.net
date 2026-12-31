@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
-TOOLS = ["ai", "github", "markdown", "python", "latex"]
+TOOLS = ["ai", "github", "markdown", "python", "latex", "research"]
 KINDS = ["overview", "lesson", "topic", "reference", "error", "example", "glossary"]
 LEVELS = ["beginner", "intermediate", "advanced", "all"]
 PATHS = ["quick", "beginner", "intermediate", "advanced"]
@@ -71,7 +71,8 @@ def load(tool, source, site=None):
     items, routes, pages = {}, set(), {}
     for item in data["items"]:
         ident = item.get("id", "")
-        check(re.fullmatch(tool + r"\.[a-z0-9]+(?:-[a-z0-9]+)*", ident) and ident not in items, f"{tool}: invalid or duplicate ID {ident}")
+        prefix = r"research\.(?:recipe|handbook|template)" if tool == "research" else tool
+        check(re.fullmatch(prefix + r"\.[a-z0-9]+(?:-[a-z0-9]+)*", ident) and ident not in items, f"{tool}: invalid or duplicate ID {ident}")
         items[ident] = item
         for key in ["title", "path", "summary"]:
             check(isinstance(item.get(key), str) and item[key].strip(), f"{ident}: missing {key}")

@@ -82,7 +82,7 @@ A useful audit might end with this sentence. “On the three-row example I trace
 
 The same mistake appears in computational research. A program can meet its stopping rule while missing the economic target. Take a market where excess demand, in units of goods, is $f(p)=10-p$ at price $p$ in dollars. Demand equals supply when $f(p)=0$, so the known clearing price is $10$ dollars.
 
-Suppose the program starts at zero and nudges the price up by one millionth of the excess demand each round. With adjustment coefficient $\lambda=10^{-6}$ in dollars per unit, it uses
+Suppose the program starts at zero and nudges the price up by one millionth of the excess demand each round. With adjustment coefficient $\lambda=0.000001$ in dollars per unit, it uses
 
 $$p_{t+1}=p_t+\lambda f(p_t).$$
 

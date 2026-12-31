@@ -98,9 +98,9 @@ const group = (key, path) => {
   if (key === "hub")
     return path.startsWith("course/")
       ? "Course"
-      : /^(examples|read|conversation)/.test(path)
+      : /^(examples|read|conversation|research\/recipes\/)/.test(path)
         ? "Examples"
-        : /^(workflows|reference|glossary|search)/.test(path)
+        : /^(workflows|reference|glossary|search|research\/handbook\/)/.test(path)
           ? "Reference"
           : path.startsWith("about/")
             ? "About"

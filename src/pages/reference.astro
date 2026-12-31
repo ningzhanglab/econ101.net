@@ -41,7 +41,10 @@ const files = [
   <h2 id="errors">Error pages</h2>
   <ul class="x-list">{errors.map(([name, url, tool]) => <li><a href={url}>{tool} · {name}</a></li>)}</ul>
   <h2 id="tasks">I want to…</h2>
-  <ul class="x-list">{tasks.map((t, i) => <li><a href={"/workflows/#task-" + (i + 1)}>{t.name}</a><span>{t.do}</span></li>)}</ul>
+  <ul class="x-list">
+    <li><a href="/research/handbook/">Research Workflow Handbook</a><span>Plan a project with AI, set limits and verify a result.</span></li>
+    <li><a href="/research/recipes/">Research Recipes</a><span>Check a table, review a Skill or inspect a replication package.</span></li>
+    {tasks.map((t, i) => <li><a href={"/workflows/#task-" + (i + 1)}>{t.name}</a><span>{t.do}</span></li>)}</ul>
   <h2 id="words">Words</h2>
   <p>Some words mean different things in different tools, such as <em>merge</em> and <em>environment</em>. <a href="/glossary/">Open the glossary</a>.</p>
   <h2 id="files">Someone sent me a file</h2>

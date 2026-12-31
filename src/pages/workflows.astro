@@ -4,6 +4,7 @@ import { tasks } from "../content/tasks.js";
 ---
 
 <Base title="Research workflows" lede="Tasks that cross more than one tool. Each gives a first action and a way to tell that it worked.">
+  <p>Starting a project with AI? <a href="/research/handbook/">Open the Research Workflow Handbook</a> to define the question, decide when to pause and check the evidence.</p>
   {tasks.map((t, i) => (
     <section class="x-task" id={"task-" + (i + 1)}>
       <h2>{t.name}</h2>

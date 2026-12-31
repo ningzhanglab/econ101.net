@@ -21,7 +21,7 @@
 | `courses.json` | How each course is built and checked | When a course's commands change |
 | `src/`, `public/`, `case/` | Main site: home page, story, methods course, glossary, downloads, simulated survey | Yes |
 | `course-map.json` | Curated search answers and links between courses | Yes |
-| `research/` | Rules for the coming Research section. Nothing in it is published yet | See [research/AGENTS.md](research/AGENTS.md) |
+| `research/` | Research Workflow Handbook, Recipes and practice files | See [research/AGENTS.md](research/AGENTS.md) |
 | `design-system/` | The approved template | Only with the owner's explicit approval |
 | `lesson/`, `design.py`, `prepare.py`, `assemble.py` | Renderer, search, catalogs and the build | Shared code. Run every check |
 | `scripts/`, `tests/`, `smoke.py` | Commands and checks | Never weaken a check to make it pass |

@@ -1,2 +1,4 @@
 # For the browser checks. Each course lists its own packages. Keep the version equal to package.json.
 playwright==1.66.1
+
+PyYAML==6.0.2

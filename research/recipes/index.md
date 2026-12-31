@@ -43,6 +43,6 @@ Pick the file or decision you need today. Every recipe includes a small input, a
 
 ## Bring your own task
 
-The times are estimates. All examples are invented. Use only materials you have permission to share. Keep an original copy and write down one outcome that would make you reject the assistant's work.
+All examples are invented. Use only materials you have permission to share. Keep an original copy and write down one outcome that would make you reject the assistant's work.
 
 If the difficulty is deciding what to delegate or how strong the evidence is, open the [Research Workflow Handbook](../handbook/index.md).
