@@ -52,6 +52,8 @@ Row 3 uses every store with usable employment in each wave. Row 4 restricts both
 python rebuild.py public.dat
 ~~~
 
+Check the release as well as the filename. The [author’s archive notes](https://davidcard.berkeley.edu/readme/njmin-readme.txt) associate the files with chapter 2 of *Myth and Measurement*. The data page links them to the article. Neither reference establishes that our mirror is the exact file used to produce the journal table.
+
 The script reads 410 records. It uses column 9 for the state. Full-time, part-time and manager fields start at columns 26, 32 and 38 in the first wave and 122, 128 and 134 in the second. Each field spans five characters. A blank or a dot makes that wave’s employment missing. Recorded zeros remain zeros. Compare with the [codebook](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/75d432aea0d1bd8e65f5e0d018a5344dfecd1630/demo-notebooks/card-krueger-1994/data/codebook).
 
 ## Compare the results
