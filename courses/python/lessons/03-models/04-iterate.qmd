@@ -5,7 +5,7 @@ execute:
 ---
 
 ::: {.lesson-tools}
-[Open in Colab](https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/3.4-iterate.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/3.4-iterate.ipynb){.btn .btn-primary}
 [Download notebook](https://ningzhanglab.github.io/Python-for-Beginners/downloads/3.4-iterate.ipynb){.btn .btn-outline-secondary}
 :::
 

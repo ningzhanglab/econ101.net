@@ -61,7 +61,7 @@ import statsmodels.formula.api as smf
 
 base = (
     "https://raw.githubusercontent.com/ningzhanglab/"
-    "Python-for-Beginners/main/data/"
+    "econ101.net/main/courses/python/data/"
 )
 world = pd.read_csv(base + "gapminder.csv")
 lookup = pd.read_csv(base + "country_regions.csv")

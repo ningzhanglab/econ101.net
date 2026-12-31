@@ -25,7 +25,7 @@ import statsmodels.formula.api as smf
 
 base = (
     "https://raw.githubusercontent.com/ningzhanglab/"
-    "Python-for-Beginners/main/data/"
+    "econ101.net/main/courses/python/data/"
 )
 world = pd.read_csv(base + "gapminder.csv")
 world["log_gdp"] = np.log(world["gdp_pc"])

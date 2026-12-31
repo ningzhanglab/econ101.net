@@ -32,7 +32,7 @@ A Stata data-changing command such as collapse or keep can replace the data in m
 
 ## Execute the data steps
 
-Read the documented historical country panel and inspect the first rows. These are real historical measurements, with the source/units in the [data dictionary](https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md).
+Read the documented historical country panel and inspect the first rows. These are real historical measurements, with the source/units in the [data dictionary](https://github.com/ningzhanglab/econ101.net/blob/main/courses/python/data/README.md).
 
 ```{python}
 import pandas as pd
