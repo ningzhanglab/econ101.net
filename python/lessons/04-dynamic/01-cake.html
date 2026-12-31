@@ -698,7 +698,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="by-hand-four-slices-two-days"><h2>By hand: four slices, two days</h2>
 
 <p>On the last day the choice is easy: eat everything that is left. So on the first day you only choose how much to <strong>leave</strong>.</p>
-<span id="01278f10"></span>
+<span id="17901bef"></span>
 
 
 <span id="cb1"></span>
@@ -809,7 +809,7 @@ for leave in [1, 2, 3]:
 <section id="now-a-real-cake"><h2>Now a real cake</h2>
 
 <p>The cake has size 10 and you can cut it as finely as 0.01.</p>
-<span id="21c37608"></span>
+<span id="abe65e59"></span>
 
 
 <span id="cb2"></span>
@@ -821,7 +821,7 @@ print(sizes[:4], len(sizes))</pre></div>
 
 <p><strong>You should see</strong> <code>[0.   0.01 0.02 0.03] 1001</code>. This list of possible sizes is called a <strong>grid</strong>. The position in the list tells you the size: position 250 is size 2.5.</p>
 <p><strong>The last day.</strong> Eat everything. So the value of each size is just its logarithm:</p>
-<span id="25593405"></span>
+<span id="3c0658e1"></span>
 
 
 <span id="cb3"></span>
@@ -834,7 +834,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[-inf  0.    2.3 ]</code>. Having nothing to eat is infinitely bad here, which is why size 0 gets <code>-inf</code>. <code>np.full</code> makes a list filled with one number, and <code>[1:]</code> means “from position 1 to the end”.</p>
 <p><strong>One day earlier.</strong> For every size, try every smaller amount you could leave, and keep the best:</p>
-<span id="0d3a0685"></span>
+<span id="933d695e"></span>
 
 
 <span id="cb4"></span>
@@ -884,7 +884,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 </section>
 <section id="work-backwards"><h2>Work backwards</h2>
 
-<span id="0639177d"></span>
+<span id="3fa0d304"></span>
 
 
 <span id="cb5"></span>
@@ -932,7 +932,7 @@ for days_left in [2, 3, 4, 5]:
 <section id="walk-forwards"><h2>Walk forwards</h2>
 
 <p>We now know what to do in every situation. Follow the plan for five days:</p>
-<span id="e92c3aee"></span>
+<span id="ccb19f25"></span>
 
 
 <span id="cb6"></span>
@@ -972,7 +972,7 @@ print(np.round(eaten, 2), round(sum(eaten), 2))</pre></div>
 <section id="check-with-the-formula"><h2>Check with the formula</h2>
 
 <p>This small problem has a formula. With <code>n</code> days left, eat this share of the cake: (1 − 0.9) ÷ (1 − 0.9ⁿ).</p>
-<span id="d7c92e85"></span>
+<span id="3b150f2b"></span>
 
 
 <span id="cb7"></span>
@@ -1003,7 +1003,7 @@ Hint
 <summary>
 Solution 1
 </summary>
-<span id="c06806ed"></span>
+<span id="aa1647a8"></span>
 
 
 <span id="cb8"></span>
@@ -1020,7 +1020,7 @@ print(round(sizes[position] - sizes[plans[0][position]], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="efa60bcf"></span>
+<span id="078f25ab"></span>
 
 
 <span id="cb9"></span>
@@ -1039,7 +1039,7 @@ print(round(10 - sizes[leave[1000]], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="40f5dc4f"></span>
+<span id="3d8e5666"></span>
 
 
 <span id="cb10"></span>

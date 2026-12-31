@@ -678,7 +678,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="do-this"><h2>Do this</h2>
 
 <p>This first calculation treats every value as a real wage.</p>
-<span id="604f5ec2"></span>
+<span id="cabf03e1"></span>
 
 
 <span id="cb1"></span>
@@ -696,7 +696,7 @@ print(people[&quot;wage&quot;].mean())</pre></div>
 
 <p><strong>You should see</strong> <code>-19.0</code>. The code ran without an error, and the answer is still wrong: (18 − 99 + 24) / 3 = −19.</p>
 <p>Now leave the code <code>-99</code> out of the calculation and count who is left.</p>
-<span id="fc46d695"></span>
+<span id="2b5cbcae"></span>
 
 
 <span id="cb3"></span>
@@ -785,7 +785,7 @@ Reference result and reason
 </tbody>
 </table></div>
 <p>A blank field read with <code>read_csv</code> normally becomes <code>NaN</code>. Here the special code is invisible to <code>isna()</code>.</p>
-<span id="f63eeb05"></span>
+<span id="eeadd1a5"></span>
 
 
 <span id="cb5"></span>
@@ -802,7 +802,7 @@ Reference result and reason
 <div id="mark-as-missing">
 <h3>Keep everyone in the table</h3>
 <p>To keep every person and still calculate correctly, write a cleaned column that marks the code as missing. <code>mask</code> replaces the values where the condition is true.</p>
-<span id="afd8cb99"></span>
+<span id="cee91ee2"></span>
 
 
 <span id="cb7"></span>
@@ -828,7 +828,7 @@ print(len(people), people[&quot;wage_clean&quot;].count(), people[&quot;wage_cle
 <p>My pandas table has columns <code>id</code> and <code>wage</code>. The codebook says <code>-99</code> means “not reported”. Add a column <code>wage_clean</code> that treats <code>-99</code> as missing. Do not delete rows, do not change <code>wage</code> and do not fill in values. Show the code, then the number of rows, the number of reported wages and the mean.</p>
 </blockquote>
 <p>A plausible wrong answer is <code>people[&quot;wage&quot;].fillna(0).mean()</code>. It runs, but <code>fillna</code> only fills values that pandas already treats as missing, so <code>-99</code> stays.</p>
-<span id="3e6721b9"></span>
+<span id="38faa1c2"></span>
 
 
 <span id="cb9"></span>

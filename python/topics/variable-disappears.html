@@ -709,7 +709,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="check-it-in-one-line"><h2>Check it in one line</h2>
 
-<span id="389790c2"></span>
+<span id="7b1b6c53"></span>
 
 
 <span id="cb1"></span>
@@ -737,7 +737,7 @@ print(groups[[&quot;region&quot;, &quot;log_gdp&quot;]].nunique().max())</pre></
 </ul>
 <p><strong>Change:</strong> <code>&quot;country&quot;</code> to your group, and the list to your variables.</p>
 <p><strong>Check the whole model:</strong></p>
-<span id="00c6fe25"></span>
+<span id="b678c8c0"></span>
 
 
 <span id="cb2"></span>
@@ -756,7 +756,7 @@ print(model.exog.shape[1], np.linalg.matrix_rank(model.exog))</pre></div>
 
 <p><strong>1. Leave it out.</strong> If the variable is only a control, you lose nothing. The fixed effects already contain it, together with everything else that stays the same.</p>
 <p><strong>2. Ask whether the slope differs.</strong> You cannot estimate the effect of region itself, but you can ask whether income matters more in some regions:</p>
-<span id="2bddaa46"></span>
+<span id="e1d8ca8b"></span>
 
 
 <span id="cb3"></span>
@@ -778,7 +778,7 @@ print(slopes.params.filter(like=&quot;log_gdp&quot;).round(2))</pre></div>
 <section id="if-it-changes-only-a-little"><h2>If it changes only a little</h2>
 
 <p>A variable that changes in just a few groups stays in the model, but only those groups tell you anything about it. The standard error is then often large. Count them:</p>
-<span id="13c0bca4"></span>
+<span id="91788dc8"></span>
 
 
 <span id="cb4"></span>

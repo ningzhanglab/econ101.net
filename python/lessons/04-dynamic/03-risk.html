@@ -714,7 +714,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </tbody>
 </table></div>
 <p>Read it row by row: someone with a job loses it with a chance of 10 percent. Each <strong>row</strong> must add up to 1.</p>
-<span id="4699467b"></span>
+<span id="4de49cf0"></span>
 
 
 <span id="cb1"></span>
@@ -736,7 +736,7 @@ print(chances.sum(axis=1))</pre></div>
 <section id="income-with-and-without-a-job"><h2>Income with and without a job</h2>
 
 <p>We want to change the <strong>risk</strong> but not the <strong>average</strong> income. Otherwise we would compare rich with poor. So the average stays at 0.9, as in <a href="../../lessons/04-dynamic/02-saving.html">Lesson 3.6</a>:</p>
-<span id="f3095c57"></span>
+<span id="ccc17768"></span>
 
 
 <span id="cb2"></span>
@@ -759,7 +759,7 @@ for low in [0.9, 0.7, 0.4, 0.1]:
 
 <p>Suppose some amount of savings is worth 2 to you if you have a job next period, and only 1 if you do not. You have a job today. What is it worth to you <strong>now</strong>?</p>
 <p>Use the chances 0.1 and 0.9:</p>
-<span id="bfe85ff2"></span>
+<span id="0e12c294"></span>
 
 
 <span id="cb3"></span>
@@ -779,7 +779,7 @@ print(round(future @ chances[0], 2))</pre></div>
 <section id="solve-it"><h2>Solve it</h2>
 
 <p>Now there are two lists of values, one for each job situation. They are the two <strong>columns</strong> of one table.</p>
-<span id="73d8e14b"></span>
+<span id="3df638cc"></span>
 
 
 <span id="cb4"></span>
@@ -850,7 +850,7 @@ print(choice.shape)</pre></div>
 <section id="check-it-first"><h2>Check it first</h2>
 
 <p>With no risk at all, we must get the answer of <a href="../../lessons/04-dynamic/02-saving.html">Lesson 3.6</a>: the household keeps nothing. “No risk” means the same income, 0.9, in both situations.</p>
-<span id="698610d1"></span>
+<span id="c1a70271"></span>
 
 
 <span id="cb5"></span>
@@ -865,7 +865,7 @@ print(no_risk[0], (no_risk[:, 0] == no_risk[:, 1]).all())</pre></div>
 </section>
 <section id="follow-one-household"><h2>Follow one household</h2>
 
-<span id="beaa2ca2"></span>
+<span id="29039703"></span>
 
 
 <span id="cb6"></span>
@@ -920,7 +920,7 @@ plt.show()</pre></div>
 <div><label><input type="radio" name="risk"> They fall, because poor periods use them up</label><p><b>Not quite.</b> Savings are used in bad periods. But people prepare for that and build up more.</p></div>
 <div><label><input type="radio" name="risk"> They rise</label><p class="ok"><b>Yes.</b> The worse a bad period is, the larger the reserve people want.</p></div></fieldset>
 
-<span id="613199d0"></span>
+<span id="490563ba"></span>
 
 
 <span id="cb7"></span>
@@ -982,7 +982,7 @@ plt.show()</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="1b185669"></span>
+<span id="58c4adf8"></span>
 
 
 <span id="cb8"></span>
@@ -998,7 +998,7 @@ Solution 1
 <summary>
 Solution 2
 </summary>
-<span id="72602688"></span>
+<span id="6233e360"></span>
 
 
 <span id="cb9"></span>
@@ -1018,7 +1018,7 @@ print(
 <summary>
 Solution 3
 </summary>
-<span id="c6be8413"></span>
+<span id="0199cd3f"></span>
 
 
 <span id="cb10"></span>
