@@ -2,7 +2,7 @@ node_modules/
 .astro/
 dist/
 .courses/
-.sources/
+.build/
 __pycache__/
 
 # Regenerate the five standalone kit examples locally.

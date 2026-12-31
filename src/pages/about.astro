@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import sources from "../../courses.json";
+import { execFileSync } from "node:child_process";
+import courses from "../../courses.json";
+// One commit of this repository names the version of every guide.
+const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 ---
 
 <Base title="About Econ101" lede="Plain tutorials on the tools behind a research paper, for people who are starting from zero.">
@@ -32,10 +35,10 @@ import sources from "../../courses.json";
   <p><strong>Education and wages</strong> is simulated for the story and the practice units. It describes no real person or population.</p>
   <p><strong>Income and life expectancy</strong> uses the historical Gapminder teaching extract via Jennifer Bryan (CC0). Each country has equal weight. The sample covers 142 countries and does not describe individuals or current conditions. <a href="https://github.com/ningzhanglab/Python-for-Beginners/blob/main/data/README.md">Source and limitations</a></p>
   <h2 id="sources">Sources and terms</h2>
-  <p>Each guide is maintained in its own repository and keeps its own terms. Open a source to review the version used here or report an issue.</p>
+  <p>The guides are kept together in one repository, and each keeps its own terms. Open a source to review the version used here or report an issue.</p>
   <ul class="x-list">
-    {Object.values(sources).map(({ repo, sha }) => (
-      <li><a href={"https://github.com/ningzhanglab/" + repo + "/tree/" + sha}>{repo} <code>{sha.slice(0, 7)}</code></a></li>
+    {Object.keys(courses).map((key) => (
+      <li><a href={"https://github.com/ningzhanglab/econ101.net/tree/" + commit + "/courses/" + key}>courses/{key} <code>{commit.slice(0, 7)}</code></a></li>
     ))}
   </ul>
   <h2 id="updates">Updates</h2>

@@ -1,22 +1,43 @@
 {
   "ai": {
     "repo": "For-Beginner-AI-as-RA-setup",
-    "sha": "180efb23e539641397035d80ab0a413f61254f16"
+    "build": ["python website/build.py"],
+    "requirements": "requirements.txt",
+    "site": "site",
+    "checks": []
   },
   "github": {
     "repo": "Github-for-Beginners",
-    "sha": "ff0a2658f164faad3b50b4cbc7b376dacbd9f931"
+    "build": ["node tools/build-guide.cjs"],
+    "site": ".",
+    "publish": [
+      "assets/**/*", "examples/**/*", "lessons/**/*.html", "index.html", "help.html", "course.html",
+      "learn.html", "topics.html", "examples.html", "workflows.html"
+    ],
+    "checks": ["node tests/pages.spec.cjs", "node tests/course.spec.cjs"]
   },
   "markdown": {
     "repo": "Markdown-for-Beginners",
-    "sha": "2d3477831a9774b1d502aab5e6b2d23d15841600"
+    "build": ["python website/prepare.py", "python -m mkdocs build --strict -f website/mkdocs.yml"],
+    "requirements": "website/requirements.txt",
+    "site": "website/_site",
+    "checks": ["python website/tests/check_course.py", "python website/tests/check_site.py"],
+    "browser_checks": ["python website/tests/browser.py"]
   },
   "python": {
     "repo": "Python-for-Beginners",
-    "sha": "36c39c58386808f41c8f035c85757c78649c7a40"
+    "build": ["python scripts/build.py"],
+    "requirements": "requirements.txt",
+    "site": "_site",
+    "data": "https://raw.githubusercontent.com/ningzhanglab/Python-for-Beginners/main/",
+    "checks": ["python -m unittest discover -s tests -v"]
   },
   "latex": {
     "repo": "LaTeX-for-Beginners",
-    "sha": "d0df18a09f0b52cbca250b9f6fca78e766071b1d"
+    "build": ["python scripts/prepare_site.py", "python -m mkdocs build --strict -f mkdocs.yml"],
+    "requirements": "requirements.txt",
+    "site": "site",
+    "checks": ["python scripts/check_course.py", "python scripts/check_pages.py"],
+    "tex_checks": ["python scripts/check_examples.py"]
   }
 }
