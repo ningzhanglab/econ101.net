@@ -1,0 +1,46 @@
+---
+id: research.handbook.index
+title: Research with AI
+description: Choose where to begin a research project with an AI assistant.
+section: handbook
+order: 10
+level: all
+topics:
+- ai
+- workflow
+aliases:
+- research workflow
+literals: []
+requires: []
+related:
+- research.handbook.start
+- research.handbook.decisions
+- research.handbook.verify
+downloads: []
+---
+
+# Research with AI
+
+An assistant can draft an analysis in seconds. Before you use it, decide what the evidence should count, which choices need your judgment and how you would catch a plausible error.
+
+## Choose one question
+
+| What brought you here? | Start here | What you will have |
+|---|---|---|
+| I have an idea and a file | [Start a project](start.md) | Five lines that keep the work on track |
+| My assistant found conflicting rules | [Decide when to pause](decisions.md) | A decision a colleague can carry forward |
+| My code ran twice with the same answer | [Check the evidence](verify.md) | A record of what the run establishes |
+
+Need to finish a task right away? [Open the six research recipes](../recipes/index.md). Each works on its own. All examples are fictional. The AI replies are written for teaching. No account or software installation is required to read or try the questions.
+
+## Try one decision now
+
+A note says, “There were 80 appointments this month.” A draft says, “We helped 80 patients.” What would you check?
+
+<details><summary>Compare your answer</summary><p>Were these appointments completed? Could one patient attend twice? You can report 80 appointments from the note. Counting patients requires a way to distinguish people, and even a completed visit tells you little about its benefit.</p></details>
+
+## How much structure will help?
+
+For a quick request, write the question and one check. For a shared project, save the agreed definition and the evidence behind any change. For a paper, also keep a route back from each reported number to its source and an independent comparison.
+
+Use invented or approved material when trying the prompts. A colleague should be able to follow your reasoning without access to your chat history.
