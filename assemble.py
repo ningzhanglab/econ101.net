@@ -57,7 +57,15 @@ for name in courses:
         )
         (root / "sitemap.xml.gz").write_bytes(gzip.compress(sitemap.read_bytes()))
 
-from lesson.build import catalogue, bundle
+from lesson.build import catalogue, bundle, local_index
+
+# Regenerate the downloadable Python reader from the actual Quarto output.
+# The source snapshot also supports checkout-only use before the first build.
+native = Path(".courses/python")
+(out / "python/textbook.js").write_text(
+    bundle("python", {"python": catalogue("python", native)}, local_index("python", native)),
+    encoding="utf-8",
+)
 from lesson.catalog import load
 from lesson.research import build as build_research
 from lesson.search_index import records
