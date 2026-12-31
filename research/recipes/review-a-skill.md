@@ -113,3 +113,5 @@ Someone reading a file on GitHub has not necessarily loaded it into an assistant
 [Build a testable Skill](build-a-skill.md) · [Practice reading AI changes](https://econ101.net/github/lessons/07-work-with-ai.html)
 
 Practice files · [change.diff](../practice/change.diff) · [review.md](../practice/review.md) · [version.txt](../practice/version.txt)
+
+[Review the proposed change line by line](https://econ101.net/github/lessons/review-a-skill.html).

@@ -101,3 +101,5 @@ The optional Python file `practice/market.py` reproduces this example. The [Pyth
 [Design a test before coding](../recipes/test-before-code.md) · [Trace a claim back to a table](../recipes/audit-a-table.md)
 
 Practice files · [market.py](../practice/market.py)
+
+[Check the remaining shortage after a solver stops](https://econ101.net/python/topics/residual-vs-step.html).

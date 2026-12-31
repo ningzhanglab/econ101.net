@@ -97,3 +97,5 @@ Ask a colleague to keep one different table out of your development examples. Fo
 [Review a change on GitHub](review-a-skill.md) · [See how Econ Agent Skills organizes its source](https://github.com/ningzhanglab/Econ-Agent-Skills/tree/main/skills) · [When to save instructions](https://econ101.net/ai/01_Setup_Guides/Stop_Repeating_Yourself.html)
 
 Practice files · [skills/table-reviewer/SKILL.md](../practice/skills/table-reviewer/SKILL.md) · [cases.md](../practice/cases.md) · [expected.md](../practice/expected.md) · [evaluation.csv](../practice/evaluation.csv)
+
+[Compare a one-off request with a reusable skill](https://econ101.net/ai/walkthroughs/build-a-skill.html).

@@ -1,5 +1,6 @@
 """Integrate generated sites without changing their learning content."""
 
+from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
@@ -189,12 +190,14 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []
-        self.ids = set()
+        self.ids = Counter()
 
     def handle_starttag(self, tag, items):
         a = dict(items)
         if "id" in a:
-            self.ids.add(a["id"])
+            self.ids[a["id"]] += 1
+        if tag == "a" and a.get("name") and a["name"] != a.get("id"):
+            self.ids[a["name"]] += 1
         for key in ("href", "src"):
             if a.get(key) and tag != "base":
                 self.refs.append(a[key])
@@ -213,7 +216,7 @@ for ref in wanted:
     target = out / unquote(url.path).lstrip("/")
     if target.is_dir():
         target /= "index.html"
-    if target not in pages or (url.fragment and unquote(url.fragment) not in pages[target].ids):
+    if target not in pages or (url.fragment and pages[target].ids[unquote(url.fragment)] != 1):
         errors.add(f"course-map.json: missing {ref}")
 for record in index:
     url = urlsplit(record["u"])
@@ -222,6 +225,8 @@ for record in index:
         target /= "index.html"
     if not target.is_file():
         errors.add(f"search index: missing {record['u']}")
+    elif url.fragment and (target not in pages or pages[target].ids[unquote(url.fragment)] != 1):
+        errors.add(f"search index: missing or ambiguous anchor {record['u']}")
 for f, p in pages.items():
     if f.name in ("404.html",) or ("downloads" in f.relative_to(out).parts and f.name != "index.html"):
         continue

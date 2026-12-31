@@ -51,6 +51,8 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
+    "ai/walkthroughs/build-a-skill.html", "github/lessons/review-a-skill.html",
+    "python/work-with-ai/04-test-before-code.html", "python/topics/residual-vs-step.html",
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
     "research", "research/templates", "research/skills", "research/handbook", "research/handbook/verify", "research/recipes", "research/recipes/build-a-skill",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
@@ -61,6 +63,13 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "build a skill": "/ai/walkthroughs/build-a-skill.html",
+    "agent stop point": "/research/handbook/decisions/",
+    "when should AI ask me": "/research/handbook/decisions/",
+    "stop point": "/python/topics/residual-vs-step.html",
+    "test plan": "/python/work-with-ai/04-test-before-code.html",
+    "AI changed my files": "/github/lessons/07-work-with-ai.html",
+    "−99": "/python/lessons/01-basics/04-missing-values.html",
     "merge added rows": "/python/lessons/02-research/01-combine-tables.html",
     "undo pushed commit": "/github/help.html#wrong",
     "blank cells": "/python/lessons/01-basics/04-missing-values.html",
@@ -365,10 +374,20 @@ with sync_playwright() as pw:
         page.wait_for_url("**/search/?q=undo+a+commit")
         page.wait_for_selector("[data-search-results] a")
         if width == 1440:
+            minus = {}
             for query, want in QUERIES.items():
                 page.goto(base + "search/?" + urlencode({"q": query}))
                 page.wait_for_selector("[data-search-results] a")
-                assert want in results(page), (query, results(page))
+                top = results(page)
+                assert want in top, (query, top)
+                if query == "stop point":
+                    assert QUERIES["agent stop point"] in top, top
+                if query == "build a skill":
+                    assert top[0] == want, top
+                if query in ("-99", "−99"):
+                    minus[query] = page.locator("[data-search-results] a").evaluate_all(
+                        "els => els.slice(0, 5).map(a => a.getAttribute('href'))")
+            assert minus["-99"] == minus["−99"], minus
         page.goto(base + "search/?q=merge")
         page.wait_for_selector("[data-search-results] a")
         page.close()
