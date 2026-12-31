@@ -1,6 +1,6 @@
 """Make handouts/python-cheat-sheet.pdf from reference/cheat-sheet.qmd, so the text and code live in one place.
 
-Run: python scripts/make_cheat_sheet_pdf.py PATH-TO/econ101.net/design-system
+Run: python scripts/make_cheat_sheet_pdf.py ../../design-system
 Needs: pip install playwright, playwright install chromium.
 """
 import ast, base64, html, io, re, sys, tokenize

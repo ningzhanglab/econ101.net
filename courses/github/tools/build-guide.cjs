@@ -1,7 +1,7 @@
 // Builds every web page from pages/. Run from the repository root, nothing to install:
 //   node tools/build-guide.cjs
 // Edit pages/ (words), tools/catalog.cjs (order, search words, old addresses) or tools/simulator.html
-// (the pretend GitHub Desktop). Never edit a generated page. econ101.py then puts the pages in the Econ101 template.
+// (the pretend GitHub Desktop). Never edit a generated page. The site build then puts the pages in the Econ101 template.
 const fs = require('node:fs');
 const path = require('node:path');
 const catalog = require('./catalog.cjs');

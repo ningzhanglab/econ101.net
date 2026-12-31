@@ -8,7 +8,7 @@ Work on a focused topic branch and open a pull request. Include what changed, wh
 
 Use Python 3.12 and Quarto 1.11.9. Get Quarto from its [official release](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) and make sure `quarto --version` reports `1.11.9`. Python dependencies come from `requirements.txt` only. We add libraries when an available lesson or a build check needs them.
 
-On macOS or Linux, from the repository folder:
+On macOS or Linux, from `courses/python`:
 
 ```sh
 python3 -m venv .venv
@@ -64,7 +64,7 @@ Visit [the preview](http://127.0.0.1:8765/) and stop the server with Ctrl+C. Reb
 
 ## Write and update sources
 
-Edit the `.qmd` files for tutorial pages, then run `python scripts/make_notebooks.py --sync` to update their Colab and download copies in `notebooks/`. The build stops when a copy is out of date. The look-up pages that are still `.ipynb` files under `lessons/` are edited directly. After changing `reference/cheat-sheet.qmd`, make the PDF again with `python scripts/make_cheat_sheet_pdf.py <econ101.net>/design-system`. Generated notebook downloads are staged automatically by the pre-render script. Keep solutions in executable code blocks inside `<details>`, so the website can hide them while the build still tests them. Declare each notebook's required data files and outcome checks in its `course` metadata. The simulated-data setup cell is generated from `scripts/simulate_people.py`; change that source first, then run `python scripts/simulate_people.py --sync-notebooks` to update the CSV and tagged cell together.
+Edit the `.qmd` files for tutorial pages, then run `python scripts/make_notebooks.py --sync` to update their Colab and download copies in `notebooks/`. The build stops when a copy is out of date. The look-up pages that are still `.ipynb` files under `lessons/` are edited directly. After changing `reference/cheat-sheet.qmd`, make the PDF again with `python scripts/make_cheat_sheet_pdf.py ../../design-system`. Generated notebook downloads are staged automatically by the pre-render script. Keep solutions in executable code blocks inside `<details>`, so the website can hide them while the build still tests them. Declare each notebook's required data files and outcome checks in its `course` metadata. The simulated-data setup cell is generated from `scripts/simulate_people.py`; change that source first, then run `python scripts/simulate_people.py --sync-notebooks` to update the CSV and tagged cell together.
 
 Keep learning steps small. Define new terms, explain what each cell does and what its output means, and state when numbers are made up. Document every added dataset in [data/README.md](data/README.md) after checking its redistribution rights. Remove personal information from any bug report or example.
 
@@ -87,5 +87,5 @@ The tutorial replaced the first 31 lessons in December 2026. A full beginner rea
 1. Add the source (topic pages go in `topics/`) and list it in `_quarto.yml` navigation and `topics/index.qmd` picks it up from the catalog.
 2. Add its entry to `econ101.catalog.json` with a stable ID, summary, aliases and literal commands or errors. Add a search expectation to `tests/test_catalog_search.py` if learners will look for it.
    Add side notes for it in `scripts/notes.json`.
-3. Run `python scripts/build.py`, then regenerate the reader snapshot with the Econ101 site checkout at its committed `main`: `python <econ101.net>/lesson/build.py python _site scripts/textbook.js`, and build again.
+3. Run `python scripts/build.py`, then regenerate the reader snapshot from the repository root: `python lesson/build.py python .courses/python courses/python/scripts/textbook.js`, and build again.
 4. Keep published paths and section anchors. When a page goes away, add its address to the `legacy` list of the catalog item that replaces it. When you rename a heading, add `[]{#old-anchor}` above it.

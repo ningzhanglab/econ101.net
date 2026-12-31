@@ -12,8 +12,8 @@ What files or behaviors changed? Note any unexpected edits or deletions.
 - [ ] Checked for secrets, private data, and unrelated changes
 - [ ] Ran relevant tests/builds/previews (describe below)
 - [ ] Updated user-facing documentation if needed
-- [ ] Updated `CHANGELOG.md` if user-facing behavior changed
-- [ ] Added a `records/` entry **only if** a substantial decision or evaluation warranted one
+- [ ] Checked the changed pages on desktop and phone width
+- [ ] Python course: updated its `CHANGELOG.md` if user-facing behavior changed
 
 **Tests/checks actually performed:** 
 

@@ -30,4 +30,4 @@ Run `python3 scripts/check_course.py --compile` after preparing the site to comp
 
 `python3 scripts/check_examples.py` compiles every file in `examples/`, including the ones that must fail with a stated message. Pull requests run it with a full TeX Live.
 
-After the strict build, `python3 scripts/check_pages.py` checks the catalog, every link and every earlier address. `python3 econ101.py --latest` then puts the pages into the template, and `python3 check_reader.py` opens them in a browser.
+After the strict build, `python3 scripts/check_pages.py` checks the catalog, every link and every earlier address. `npm run test -- --course latex`, run from the root of the econ101.net repository, then puts the pages into the template and opens them in a browser.

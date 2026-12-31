@@ -1,6 +1,6 @@
 """Check the built site: catalog, links and earlier addresses. Run after `mkdocs build`.
 
-check_reader.py opens the finished pages in a browser.
+tests/check_reader.py in the repository root opens the finished pages in a browser.
 """
 import json
 import re

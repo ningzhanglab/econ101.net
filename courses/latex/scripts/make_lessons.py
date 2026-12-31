@@ -1,7 +1,7 @@
 """Turn course/*.md into the lesson pages of the site.
 
 mkdocs.yml runs this file after each build (on_post_build). It writes plain pages
-without styles into site/; econ101.py and econ101.net put them into the template.
+without styles into site/; the site build puts them into the template.
 
   econ101.catalog.json        address, title and place of every page ("source" is its text)
   course/old-addresses.json   earlier addresses that send readers to a new page
