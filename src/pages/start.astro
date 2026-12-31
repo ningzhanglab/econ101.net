@@ -11,43 +11,58 @@ const m = (n) => "$" + n.toFixed(2);
 const levels = Object.entries(a.by_education);
 ---
 
-<Base title="One Number, Five Questions" lede="Mia has a survey about education and wages. An assistant gave her an average. Should she publish it?">
-  <h2 id="before">Before you start</h2>
-  <p class="x-note">Everything you need is on this page. No installation, no account. The survey is simulated and the AI replies are written in advance.</p>
-  <p class="x-note"><a href="/guides/">Skip the story and choose a tool</a> · Looking for the income and life expectancy walkthrough? <a href="/examples/income-life/">It moved here</a>.</p>
+<Base title="Check your first AI result" lede={`An AI assistant reports an average hourly wage of ${m(a.invalid_mean)}. Can you find the mistake in three rows and write a sentence you would sign?`}>
+  <h2 id="before">Start with a decision</h2>
+  <p>Mia is about to send a wage estimate to a coauthor. The code ran without errors. Before she sends it, she wants to know whose wages went into the average. You can check that even if you have never written code.</p>
+  <p>Try the comparisons on this page. The survey is simulated, the AI replies are prewritten and you need no account or software. If you already have a task, <a href="/research/">choose a research workflow</a> or <a href="/guides/">open a tool guide</a>.</p>
+  <p>Looking for the earlier example? <a href="/examples/income-life/">Income and life expectancy</a> has its own walkthrough.</p>
 
   <section class="step x-step" id="step-1">
-    <h2>Would you publish {m(a.invalid_mean)}?</h2>
-    <p><strong>The task.</strong> Report the average hourly wage, in dollars, of people aged 25 to 55 who work at least 35 hours a week, using a survey of 600 people.</p>
-    <blockquote><p>Assistant (prewritten): “The average hourly wage is {m(a.invalid_mean)}.”</p></blockquote>
+    <h2>Which numbers would you average?</h2>
+    <p>The study covers people aged 25 through 55 who work at least 35 hours a week. Here are three of the 600 survey records. All three people meet those rules.</p>
+    <table>
+      <caption>Three rows from the practice file</caption>
+      <thead><tr><th>Person ID</th><th>Age</th><th>Hours per week</th><th>Hourly wage</th></tr></thead>
+      <tbody>
+        <tr><td>13</td><td>55</td><td>35</td><td>21.49</td></tr>
+        <tr><td>14</td><td>25</td><td>40</td><td>−99</td></tr>
+        <tr><td>16</td><td>35</td><td>38</td><td>22.33</td></tr>
+      </tbody>
+    </table>
     <aside class="x-side">
       <p class="x-tag">Think first</p>
-      <p>What would you want to see before you trust one average?</p>
-      <details><summary>One answer</summary><p>Who was counted, how many, in what unit, and what was left out.</p></details>
+      <p>What would you ask about person 14?</p>
+      <details><summary>Ask for evidence</summary><p>“Show me the line in the survey instructions that explains −99.” A strange value is a reason to investigate. It does not tell you how to handle it.</p></details>
     </aside>
-    <p>The code ran. No error appeared. To trust the number you need to trace what was asked, which rules applied, what changed and which rows were counted.</p>
-    <details><summary>Why can a program give the wrong answer?</summary><p>Software checks that a calculation can be done. It does not check that it answers your question.</p></details>
+    <p>The survey’s <a href="/course-files/data-dictionary.md" download>data dictionary</a> says that <code>-99</code> means the person did not report a wage. Work out the average of the reported wages before opening the answer.</p>
+    <details><summary>Check your arithmetic</summary><p>The two reported wages add up to $43.82. Divide by two to get <strong>$21.91 per hour</strong>. Using three as the divisor would silently give person 14 a wage of zero. This check concerns only these three rows.</p></details>
+    <p>Now you have a test for the assistant. If it cannot give you two wages and $21.91 for these rows, fix the rule before asking it to process the whole file.</p>
   </section>
 
   <section class="step x-step" id="step-2">
-    <h2>What did I ask?</h2>
-    <Switch name="ask" legend="Compare two requests" a="Short request" b="Full request">
-      <Fragment slot="a"><pre>Average the wages in this file.</pre><p>The assistant must guess who is included, which hours count and what -99 means.</p></Fragment>
+    <h2>Ask AI for work you can check</h2>
+    <p>Compare the two requests. Which one would let you spot a different definition of full-time work before the assistant calculates anything?</p>
+    <Switch name="ask" legend="What should the assistant do?" a="Ask for a number" b="Ask for a check first">
+      <Fragment slot="a"><pre>What is the average hourly wage in this survey?</pre><p>The assistant replies, “The average is {m(a.invalid_mean)} per hour.” Which people did it include? How did it handle missing pay? You still have to ask.</p></Fragment>
       <Fragment slot="b"><pre>{`Use education-wages.csv and its data dictionary.
-Average hourly_wage in dollars for ages 25 to 55 (both included)
-who work at least 35 hours a week.
-Treat -99 as not reported. Do not change the file.
-Return the number eligible, not reported and used.`}</pre><p>Each assumption is now written where you can check it.</p></Fragment>
+Keep the source files unchanged.
+Include ages 25 through 55 and hours_per_week of 35 or more.
+Quote the rule for missing hourly_wage values. If it is
+missing or conflicts with my instructions, pause and ask me.
+Show the wage count and mean for IDs 13, 14 and 16 first.
+Wait for my review. Then report the eligible count, missing
+count, reported count and mean hourly wage in dollars.`}</pre><p>Keep your hand calculation to yourself until you see the reply. If the two results differ, ask for the rows the assistant counted.</p></Fragment>
     </Switch>
-    <p>Optional: <a href={link("ai.task-brief")}>write a task brief</a></p>
+    <p>If you want to try the prompt, use the <a href="/course-files/education-wages.csv" download>simulated survey</a> and its <a href="/course-files/data-dictionary.md" download>data dictionary</a>. For your own project, check permission before sharing records. You can usually explain a problem with invented rows.</p>
+    <p><a href={link("ai.task-brief")}>Write a brief for your own AI assistant</a> · <a href="/research/handbook/decisions/">Decide when an agent should pause</a></p>
   </section>
 
   <section class="step x-step" id="step-3">
-    <h2>What are the rules?</h2>
+    <h2>Recover a rule that disappeared</h2>
     <div data-econ-kit>
       <div class="row">
         <aside class="note" data-key="dictionary"><button>Data dictionary</button>The note that says what each column and code means.</aside>
-        <p>Mia asked an assistant to tidy her notes. One line from the <button class="anchor" data-key="dictionary">data dictionary</button> did not survive. Find it before you switch.</p>
+        <p>Mia asked AI to turn rough notes into a checklist. A rule from the <button class="anchor" data-key="dictionary">data dictionary</button> disappeared. Read the checklist, then switch to the original and find the missing line.</p>
       </div>
     </div>
     <Switch name="rules" legend="Compare the notes" a="Tidied notes" b="Original notes">
@@ -64,47 +79,45 @@ Return the number eligible, not reported and used.`}</pre><p>Each assumption is 
 - keep the raw file unchanged
 - report how many people are behind every average`}</pre></Fragment>
     </Switch>
-    <details><summary>Which line is missing?</summary><p>The meaning of <code>-99</code>. The tidy version looks better and says less.</p></details>
-    <p>Optional: <a href={link("markdown.data-dictionary")}>write a data dictionary</a></p>
+    <details><summary>Which line is missing?</summary><p>The checklist dropped the meaning of <code>-99</code>. A colleague following it could treat every number in the wage column as pay. Restore the line and keep the original dictionary alongside the data.</p></details>
+    <p>Use <a href={link("markdown.data-dictionary")}>Markdown to keep variable definitions</a> in a plain text file that both a collaborator and an assistant can read.</p>
   </section>
 
   <section class="step x-step" id="step-4">
-    <h2>What changed?</h2>
-    <p>Two differences, with different status. Keep them apart.</p>
+    <h2>Which change would you approve?</h2>
+    <p>A coauthor also suggests lowering the weekly hours cutoff to 30. You now have two changes to review. One restores a documented rule. The other changes the question.</p>
     <table>
-      <thead><tr><th>Change</th><th>Status</th><th>Effect</th></tr></thead>
+      <thead><tr><th>Proposed edit</th><th>Who enters the calculation?</th><th>Decision</th></tr></thead>
       <tbody>
-        <tr><td><del>-99 means “wage not reported”</del></td><td>Happened: the tidy notes dropped it</td><td>{a.missing} codes can enter the average as wages</td></tr>
-        <tr><td>35 hours → 30 hours</td><td>Proposed, not accepted</td><td>{c.eligible} eligible, {c.reported} reported, {m(c.reported_mean)}</td></tr>
+        <tr><td>Restore the missing wage rule</td><td>{a.reported} reported wages among {a.eligible} eligible people</td><td>Accept. The survey documents this code.</td></tr>
+        <tr><td>Include people working 30 to 34 hours too</td><td>{c.reported} reported wages among {c.eligible} eligible people</td><td>Keep as a separate comparison.</td></tr>
       </tbody>
     </table>
-    <aside class="x-side">
-      <p class="x-tag">Key number</p>
-      <p><b class="x-figure">{m(a.reported_mean - a.invalid_mean)}</b> per hour separates the two averages, from one deleted line.</p>
-    </aside>
-    <p>The second result is close to {m(a.reported_mean)}. A similar number does not settle which definition is right. Mia restores the deleted line and keeps 35 hours.</p>
-    <p>Optional: <a href={link("github.compare")}>compare and review a change</a>. That lesson uses a different small example.</p>
+    <p>With the missing codes excluded, the two definitions give similar averages, {m(a.reported_mean)} at 35 hours and {m(c.reported_mean)} at 30 hours. Yet the second includes {c.eligible - a.eligible} more people. Which group did the study set out to describe?</p>
+    <details><summary>Read Mia’s review comment</summary><p>“Please restore the missing wage rule. Keep 35 hours in the main result because that is the group we agreed to study. Show the 30-hour result separately and label it.”</p></details>
+    <p>Use <a href={link("github.compare")}>GitHub to review edits line by line</a>. A coauthor should be able to accept the correction without accepting a new sample.</p>
   </section>
 
   <section class="step x-step" id="step-5">
-    <h2>Where did the number come from?</h2>
+    <h2>Rebuild the average for the full file</h2>
     <div data-econ-kit>
       <div class="row">
         <aside class="note" data-key="denominator"><button>Denominator</button>The number you divide by. Here, it is the number of wages that entered the sum.</aside>
-        <p>The data dictionary says <strong>−99 means “wage not reported.”</strong> Watch what happens to the <button class="anchor" data-key="denominator">denominator</button> when you count those codes as wages.</p>
+        <p>Return to the 35-hour rule. Compare the two calculations. Which one uses the same rule as your three-row test? Check the <button class="anchor" data-key="denominator">denominator</button> in each one.</p>
       </div>
     </div>
     <Switch computed name="code" legend="How should -99 be read?" a="Treat -99 as not reported" b="Count -99 as a wage">
       <Fragment slot="a"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>{a.missing}</td></tr><tr><th>Wages in the average</th><td>{a.reported}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.reported_mean)}</strong></td></tr></tbody></table><p>{a.reported} + {a.missing} = {a.eligible}. Ask for all three numbers whenever someone gives you an average, starting with the denominator.</p></Fragment>
-      <Fragment slot="b"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>hidden</td></tr><tr><th>Wages in the average</th><td>{a.eligible}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.invalid_mean)}</strong></td></tr></tbody></table><p>{a.missing} codes entered the average as if people earned minus 99 dollars an hour.</p></Fragment>
+      <Fragment slot="b"><table><tbody><tr><th>People eligible</th><td>{a.eligible}</td></tr><tr><th>Not reported</th><td>0 recognized</td></tr><tr><th>Wages in the average</th><td>{a.eligible}</td></tr><tr><th>Average hourly wage</th><td><strong>{m(a.invalid_mean)}</strong></td></tr></tbody></table><p>{a.missing} codes entered the average as if people earned minus 99 dollars an hour.</p></Fragment>
     </Switch>
     <People />
-    <p>Leaving someone out of a calculation does not delete them from the survey.</p>
-    <p>Optional: <a href={link("python.missing-values")}>count missing values in Python</a></p>
+    <p>Move the slider to include all {a.missing} missing codes. You can now reproduce the assistant’s {m(a.invalid_mean)}. This shows one way the mistake could happen. To confirm what the assistant actually did, inspect its code or list of rows.</p>
+    <p>Use <a href={link("python.missing-values")}>Python to count missing values</a>. The counts should add up. For a stronger check, confirm that IDs 13 and 16 enter the mean and ID 14 stays out.</p>
   </section>
 
   <section class="step x-step" id="step-6">
-    <h2>What can I claim?</h2>
+    <h2>Choose a claim the evidence supports</h2>
+    <p>Mia’s coauthor writes, “More education raises wages.” Read the table. What can you say about these groups, and what would you need to know about the same person to defend the word “raises”?</p>
     <table>
       <caption>Average hourly wage of the {a.reported} people who reported one (simulated)</caption>
       <thead><tr><th>Education</th><th>Dollars per hour</th></tr></thead>
@@ -113,46 +126,48 @@ Return the number eligible, not reported and used.`}</pre><p>Each assumption is 
     <aside class="x-side x-branch">
       <details>
         <summary>Side path: why not “raises”?</summary>
-        <p>The table compares different people. They may differ in much more than schooling.</p>
+        <p>People in different groups may differ in work experience or family circumstances. The table cannot tell you what any one person would have earned with another year of schooling.</p>
         <details>
-          <summary>Go deeper: what the simulation was told</summary>
-          <p>Its rule gives each year of schooling 1.00 dollar, before a wage floor and rounding. The pattern in the data is {m(a.slope)}. Unmeasured background moves both, and a finite sample and the floor matter too.</p>
+          <summary>Go deeper into the {m(a.slope)} estimate</summary>
+          <p>For this exercise we assign 12, 14, 16 and 18 years to the four education levels, in table order. A straight line fitted to the {a.reported} individual wage records rises by {m(a.slope)} per year. This number comes from a regression on the individual records. The four averages alone leave out how many people are in each group.</p>
+          <p>We can inspect the simulation’s rule. Each extra year adds $1 before the wage floor and rounding. A background factor also influences both schooling and pay. The fitted slope mixes those differences with the schooling rule.</p>
         </details>
       </details>
     </aside>
-    <Switch name="claim" legend="Choose the sentence" a="is associated with" b="raises">
-      <Fragment slot="a"><p>“One more year of schooling <strong>is associated with</strong> about {m(a.slope)} more per hour in this sample.” This describes a pattern you can see in the table.</p></Fragment>
-      <Fragment slot="b"><p>“One more year of schooling <strong>raises</strong> the wage by about {m(a.slope)} an hour.” This claims what would happen if the same person had more schooling. Comparing different people cannot show that on its own.</p></Fragment>
+    <Switch name="claim" legend="Which sentence would you keep?" a="Describe the groups" b="Claim an effect">
+      <Fragment slot="a"><p>“Among respondents who reported wages, the university group averaged {m(a.by_education.university)} an hour and the secondary group averaged {m(a.by_education.secondary)}.” You can check both numbers in the table.</p></Fragment>
+      <Fragment slot="b"><p>“A university education raises hourly pay by {m(a.by_education.university - a.by_education.secondary)}.” Subtraction gives the gap between groups. To interpret it as an effect, you would need a reason to believe the groups would otherwise have earned the same wages on average.</p></Fragment>
     </Switch>
-    <p>Also check that the text, the table and the sample agree. A well typeset page does not check the argument.</p>
-    <p>Optional: <a href={link("latex.review-claims")}>check what AI writes in a paper</a></p>
+    <p>When you put the table in a paper, keep the population and unit in its caption. <a href={link("latex.review-claims")}>Check the wording in a LaTeX draft</a> or <a href="/research/recipes/audit-a-table/">practice on a different results table</a>.</p>
   </section>
 
   <section class="step x-step" id="step-7">
-    <h2>Whose wages do we know?</h2>
-    <p>Publish {m(a.reported_mean)} only with its sample: <em>{a.reported} of {a.eligible} eligible people reported a wage; {a.missing} did not</em>. It says nothing certain about the {a.missing}.</p>
+    <h2>Send a result someone else can verify</h2>
+    <p>Write a sentence for the coauthor before reading Mia’s version. Include who qualified, how many reported a wage and what the average describes.</p>
+    <details><summary>Compare your sentence with Mia’s</summary><p>“In this simulated survey, {a.eligible} people aged 25 through 55 worked at least 35 hours a week. The {a.reported} who reported a wage earned an average of {m(a.reported_mean)} per hour. The other {a.missing} did not report their pay.”</p></details>
+    <p>Trace the counts below. A person can belong to the study even when their wage is missing.</p>
     <Flow />
     <details>
-      <summary>For the curious: what the simulation knows</summary>
-      <p>Because we built the data, we know the wages we hid. Across all {a.eligible} eligible people the average is {m(a.simulated_full_mean)}. A real survey cannot show this.</p>
-      <p>This file hides wages at random. It cannot demonstrate what happens when higher earners refuse more often, or how survey weights work.</p>
+      <summary>What if people with higher wages answer less often?</summary>
+      <p>Because we built the data, we know the wages we hid. Across all {a.eligible} eligible people the average is {m(a.simulated_full_mean)}. In a real survey the observed wages alone cannot tell us that number.</p>
+      <p>This simulation hides wages at random. If higher earners were less likely to answer, the observed average could understate pay for the full group. Reporting the missing count tells readers how much is unknown, but it cannot recover those wages.</p>
     </details>
     <h3 id="check">Check yourself</h3>
-    <Quiz name="q1" question="A report says “average wage $18”. What do you ask first?" options={[
-      ["Which software was used?", false, "The tool matters less than who was counted."],
-      ["Who is in the average, and how many?", true, "Population and denominator come before the decimals."],
-      ["Can it show more decimal places?", false, "More decimals do not say whose wages these are."],
+    <Quiz name="q1" question="A new file uses −99. What should you do first?" options={[
+      ["Exclude it because it was missing here.", false, "Different surveys can use the same code differently."],
+      ["Read the definition in the new file’s dictionary.", true, "The rule belongs to the file you are analyzing."],
+      ["Replace it with zero.", false, "Zero is a claim about the value. Look up the code first."],
     ]} />
-    <Quiz name="q2" question="Someone who did not report a wage is…" options={[
-      ["removed from the survey", false, "The row stays in the file."],
-      ["a person earning zero", false, "Unknown is not zero."],
-      ["still eligible, but not in this average", true, "Report them next to the number."],
+    <Quiz name="q2" question="A clinic recorded 80 visits. Can you report 80 patients?" options={[
+      ["Yes, each visit is a row.", false, "A patient may appear in several rows."],
+      ["Yes, if AI counted the rows twice.", false, "Repeating a row count still measures visits."],
+      ["Only after checking how many distinct patients visited.", true, "Choose a unit that matches the claim."],
     ]} />
-    <Quiz name="q3" question="Two definitions give nearly the same result. So…" options={[
-      ["either definition is fine", false, "They describe different people."],
-      ["you still have to say which one you used", true, "A close number does not settle the definition."],
+    <Quiz name="q3" question="Two scripts report the same average. Which check could still uncover a mistake?" options={[
+      ["Print the average a second time.", false, "That repeats the calculation."],
+      ["Compare the IDs each script included with a small list you checked by hand.", true, "Different sets of people can produce the same average."],
     ]} />
-    <p><a href="/course-files/education-wages.csv" download>Download the data</a> · <a href="/course-files/data-dictionary.md" download>Data dictionary</a></p>
-    <p><strong>Next:</strong> <a href="/guides/">choose the tool you need today</a>. You can also <a href="/course/check/">practice on a whole report</a>, <a href="/glossary/">look up a word</a> or <a href="/python/projects/">try a project with public data</a>.</p>
+    <p><strong>Choose your next step.</strong> <a href="/guides/">Learn one of the five tools</a>, <a href="/research/">plan a research project</a> or <a href="/research/recipes/test-before-code/">turn a hand check into a Python test</a>.</p>
+    <p>You can also <a href="/course/check/">review a whole report</a>, <a href="/glossary/">look up a term</a> or <a href="/python/projects/">work with public data</a>.</p>
   </section>
 </Base>

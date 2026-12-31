@@ -6,7 +6,8 @@ from threading import Thread
 from pathlib import Path
 from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
-import json, os
+import csv, json, os
+from decimal import Decimal
 
 ROOT = Path(__file__).parent
 FACTS = json.loads((ROOT / "case/expected.json").read_text())["hours35"]
@@ -292,7 +293,20 @@ with sync_playwright() as pw:
         if width == 390:
             page.click("#menu")
             assert page.locator('#drawer a[href="/research/recipes/"]').is_visible()
-        page.goto(base + "start/")
+        page.goto(base)
+        assert page.locator(".jobs a").count() == 12
+        page.click('.made a[href="/start/"]')
+        assert page.url == base + "start/"
+        with Path("course-files/education-wages.csv").open(newline="") as f:
+            sample = [r for r in csv.DictReader(f) if r["person_id"] in {"13", "14", "16"}]
+        cells = page.locator("#step-1 tbody td").all_text_contents()
+        assert [cell.replace("−", "-") for cell in cells] == [
+            r[k] for r in sample for k in ("person_id", "age", "hours_per_week", "hourly_wage")
+        ]
+        pay = [Decimal(r["hourly_wage"]) for r in sample if r["hourly_wage"] != "-99"]
+        assert len(pay) == 2 and f"${sum(pay) / len(pay):.2f}" in page.locator("#step-1").text_content()
+        page.locator('label:has(input[name="ask"][value="b"])').click()
+        assert "IDs 13, 14 and 16" in page.locator("#step-2 pre:visible").inner_text()
         page.click("#search")
         page.fill("#query", "wage")
         page.wait_for_selector("#results a")
