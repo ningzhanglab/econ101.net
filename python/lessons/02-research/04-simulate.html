@@ -637,7 +637,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
 <a class="brand" href="/" aria-label="Econ101 home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.5 128.6 45.8" aria-hidden="true"><rect x="2" y="10.8" width="22" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="23.1" width="14" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="35.4" width="22" height="6.6" rx="1.1" fill="#17558f"/><path fill="#15202b" d="M 27.2 33.5V 23.4A6.6 6.6 0 0 1 33.8 16.8H 46.8V 23.4H 33.8V 33.5zM 27.2 35.4A6.6 6.6 0 0 0 33.8 42H 46.8V 35.4zM 49.4 33.5V 23.4A6.6 6.6 0 0 1 56 16.8H 65.4A6.6 6.6 0 0 1 72 23.4H 56V 33.5zM 49.4 35.4A6.6 6.6 0 0 0 56 42H 65.4A6.6 6.6 0 0 0 72 35.4V 25.3H 65.4V 35.4zM 74.8 42V 16.8H 90.8A6.6 6.6 0 0 1 97.4 23.4H 81.4V 42zM 90.8 25.3H 97.4V 42H 90.8z"/><path fill="#17558f" d="M 103.3 20.1V 8.38L 100 10.47V 6.6L 103.7 3.5H 107.2V 20.1zM 109.1 7.4A3.9 3.9 0 0 1 113 3.5H 117.6A3.9 3.9 0 0 1 121.5 7.4V 16.2A3.9 3.9 0 0 1 117.6 20.1H 113A3.9 3.9 0 0 1 109.1 16.2zM 113 7.4V 16.2H 117.6V 7.4zM 126.7 20.1V 8.38L 123.4 10.47V 6.6L 127.1 3.5H 130.6V 20.1z"/></svg></a>
-<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
+<nav class="site" aria-label="Site"><a href="/start/">Start</a><a href="/guides/" aria-current="true">Tools</a><a href="/research/">Research</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
 <div class="tools">
 <button id="menu" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 <button id="search" aria-label="Search this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search this page</span></button>
@@ -702,7 +702,7 @@ education  →  higher wage   (this is the effect we want)</pre>
 <section id="make-people"><h2>Make people</h2>
 
 <p>A computer can draw random numbers. Try it:</p>
-<span id="b8f182c6"></span>
+<span id="03c16734"></span>
 
 
 <span id="cb1"></span>
@@ -718,7 +718,7 @@ print(rng.normal(size=3).round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[ 0.3  -1.04  0.75]</code>. These numbers are spread around 0. The number 42 is the <strong>seed</strong>, the starting point. With the same seed, everyone gets the same “random” numbers. Any number will do.</p>
 <p>Now build 200 people. <strong>We decide that one more year of education adds exactly 1.50 dollars.</strong></p>
-<span id="b0476ab1"></span>
+<span id="7b2882b8"></span>
 
 
 <span id="cb2"></span>
@@ -776,7 +776,7 @@ print(people.head().round(2))</pre></div>
 <section id="leave-ability-out"><h2>Leave ability out</h2>
 
 <p><strong>Guess first.</strong> The true effect is 1.50. Will the regression give 1.50, more, or less?</p>
-<span id="1be5b3a5"></span>
+<span id="b7927bb8"></span>
 
 
 <span id="cb3"></span>
@@ -800,7 +800,7 @@ print(round(full.params[&quot;years&quot;], 2))</pre></div>
 <li>Do this 1,000 times.</li>
 <li>Look at the average slope of each model.</li>
 </ol>
-<span id="a3bdeb4a"></span>
+<span id="bbac342d"></span>
 
 
 <span id="cb4"></span>
@@ -835,7 +835,7 @@ print(
 <p class="say a">We put 1.50 into the data, and the regression finds <span class="live">2.51</span>. Education gets credit that belongs to ability.</p>
 <p class="say b">We put 1.50 into the data, and the regression finds <span class="live">1.50</span>. Single samples still vary.</p>
 
-<span id="4a4c175b"></span>
+<span id="93d03c1b"></span>
 
 
 <span id="cb5"></span>
@@ -880,7 +880,7 @@ plt.show()</pre></div>
 <div><label><input type="radio" name="more"> The slope stays near 2.5, but varies less</label><p class="ok"><b>Yes.</b> You become more certain of the wrong number.</p></div>
 <div><label><input type="radio" name="more"> Nothing changes at all</label><p><b>Not quite.</b> The average stays, but the slopes of the samples lie closer together.</p></div></fieldset>
 
-<span id="bb1e69f8"></span>
+<span id="56431ab9"></span>
 
 
 <span id="cb6"></span>
@@ -967,7 +967,7 @@ print(
 <summary>
 Solution 1
 </summary>
-<span id="0fcd0086"></span>
+<span id="77697808"></span>
 
 
 <span id="cb7"></span>
@@ -983,7 +983,7 @@ Solution 1
 <summary>
 Solution 2
 </summary>
-<span id="4f1aee98"></span>
+<span id="5c94e0b3"></span>
 
 
 <span id="cb8"></span>
@@ -1016,7 +1016,7 @@ print(round(np.mean(slopes), 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="246deaf3"></span>
+<span id="18f2e6cf"></span>
 
 
 <span id="cb9"></span>

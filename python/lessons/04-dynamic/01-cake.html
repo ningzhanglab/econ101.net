@@ -637,7 +637,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div id="progress" aria-hidden="true"></div>
 <header class="bar"><div class="in">
 <a class="brand" href="/" aria-label="Econ101 home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.5 128.6 45.8" aria-hidden="true"><rect x="2" y="10.8" width="22" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="23.1" width="14" height="6.6" rx="1.1" fill="#15202b"/><rect x="2" y="35.4" width="22" height="6.6" rx="1.1" fill="#17558f"/><path fill="#15202b" d="M 27.2 33.5V 23.4A6.6 6.6 0 0 1 33.8 16.8H 46.8V 23.4H 33.8V 33.5zM 27.2 35.4A6.6 6.6 0 0 0 33.8 42H 46.8V 35.4zM 49.4 33.5V 23.4A6.6 6.6 0 0 1 56 16.8H 65.4A6.6 6.6 0 0 1 72 23.4H 56V 33.5zM 49.4 35.4A6.6 6.6 0 0 0 56 42H 65.4A6.6 6.6 0 0 0 72 35.4V 25.3H 65.4V 35.4zM 74.8 42V 16.8H 90.8A6.6 6.6 0 0 1 97.4 23.4H 81.4V 42zM 90.8 25.3H 97.4V 42H 90.8z"/><path fill="#17558f" d="M 103.3 20.1V 8.38L 100 10.47V 6.6L 103.7 3.5H 107.2V 20.1zM 109.1 7.4A3.9 3.9 0 0 1 113 3.5H 117.6A3.9 3.9 0 0 1 121.5 7.4V 16.2A3.9 3.9 0 0 1 117.6 20.1H 113A3.9 3.9 0 0 1 109.1 16.2zM 113 7.4V 16.2H 117.6V 7.4zM 126.7 20.1V 8.38L 123.4 10.47V 6.6L 127.1 3.5H 130.6V 20.1z"/></svg></a>
-<nav class="site" aria-label="Site"><a href="/start/">Story</a><a href="/guides/" aria-current="true">Tools</a><a href="/course/">Course</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
+<nav class="site" aria-label="Site"><a href="/start/">Start</a><a href="/guides/" aria-current="true">Tools</a><a href="/research/">Research</a><a href="/reference/">Reference</a><a href="/about/">About</a></nav>
 <div class="tools">
 <button id="menu" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 <button id="search" aria-label="Search this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search this page</span></button>
@@ -698,7 +698,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="by-hand-four-slices-two-days"><h2>By hand: four slices, two days</h2>
 
 <p>On the last day the choice is easy: eat everything that is left. So on the first day you only choose how much to <strong>leave</strong>.</p>
-<span id="b728e94f"></span>
+<span id="599d7347"></span>
 
 
 <span id="cb1"></span>
@@ -809,7 +809,7 @@ for leave in [1, 2, 3]:
 <section id="now-a-real-cake"><h2>Now a real cake</h2>
 
 <p>The cake has size 10 and you can cut it as finely as 0.01.</p>
-<span id="0f4a5ff6"></span>
+<span id="d263577c"></span>
 
 
 <span id="cb2"></span>
@@ -821,7 +821,7 @@ print(sizes[:4], len(sizes))</pre></div>
 
 <p><strong>You should see</strong> <code>[0.   0.01 0.02 0.03] 1001</code>. This list of possible sizes is called a <strong>grid</strong>. The position in the list tells you the size: position 250 is size 2.5.</p>
 <p><strong>The last day.</strong> Eat everything. So the value of each size is just its logarithm:</p>
-<span id="3b0c69ac"></span>
+<span id="7725028c"></span>
 
 
 <span id="cb3"></span>
@@ -834,7 +834,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 
 <p><strong>You should see</strong> <code>[-inf  0.    2.3 ]</code>. Having nothing to eat is infinitely bad here, which is why size 0 gets <code>-inf</code>. <code>np.full</code> makes a list filled with one number, and <code>[1:]</code> means “from position 1 to the end”.</p>
 <p><strong>One day earlier.</strong> For every size, try every smaller amount you could leave, and keep the best:</p>
-<span id="4e27bb9b"></span>
+<span id="cc7fc4b1"></span>
 
 
 <span id="cb4"></span>
@@ -884,7 +884,7 @@ print(value_last_day[[0, 100, 1000]].round(2))</pre></div>
 </section>
 <section id="work-backwards"><h2>Work backwards</h2>
 
-<span id="a2f4a40e"></span>
+<span id="ed87db2b"></span>
 
 
 <span id="cb5"></span>
@@ -932,7 +932,7 @@ for days_left in [2, 3, 4, 5]:
 <section id="walk-forwards"><h2>Walk forwards</h2>
 
 <p>We now know what to do in every situation. Follow the plan for five days:</p>
-<span id="2899395e"></span>
+<span id="605f87f7"></span>
 
 
 <span id="cb6"></span>
@@ -972,7 +972,7 @@ print(np.round(eaten, 2), round(sum(eaten), 2))</pre></div>
 <section id="check-with-the-formula"><h2>Check with the formula</h2>
 
 <p>This small problem has a formula. With <code>n</code> days left, eat this share of the cake: (1 − 0.9) ÷ (1 − 0.9ⁿ).</p>
-<span id="2a100213"></span>
+<span id="218aebd0"></span>
 
 
 <span id="cb7"></span>
@@ -1003,7 +1003,7 @@ Hint
 <summary>
 Solution 1
 </summary>
-<span id="143507aa"></span>
+<span id="ae4ffc52"></span>
 
 
 <span id="cb8"></span>
@@ -1020,7 +1020,7 @@ print(round(sizes[position] - sizes[plans[0][position]], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="277eb292"></span>
+<span id="bd0b3544"></span>
 
 
 <span id="cb9"></span>
@@ -1039,7 +1039,7 @@ print(round(10 - sizes[leave[1000]], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="b05fed45"></span>
+<span id="d120c5d7"></span>
 
 
 <span id="cb10"></span>

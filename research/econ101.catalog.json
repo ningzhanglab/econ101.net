@@ -3,8 +3,38 @@
   "tool": "research",
   "items": [
     {
-      "id": "research.handbook.index",
+      "id": "research.overview.index",
       "title": "Research with AI",
+      "description": "Decide what to delegate, what evidence to keep and how to check a result before it reaches a paper.",
+      "section": "overview",
+      "order": 10,
+      "level": "all",
+      "topics": [
+        "research",
+        "workflow",
+        "methods"
+      ],
+      "aliases": [
+        "research overview",
+        "start a research project"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.index",
+        "research.recipe.index",
+        "research.template.index",
+        "research.skill.index"
+      ],
+      "downloads": [],
+      "path": "index.html",
+      "summary": "Decide what to delegate, what evidence to keep and how to check a result before it reaches a paper.",
+      "legacy": [],
+      "kind": "overview"
+    },
+    {
+      "id": "research.handbook.index",
+      "title": "Research workflow with AI",
       "description": "Choose where to begin a research project with an AI assistant.",
       "section": "handbook",
       "order": 10,
@@ -321,12 +351,91 @@
       "summary": "Check the units, population and interpretation of a reported difference.",
       "legacy": [],
       "kind": "example"
+    },
+    {
+      "id": "research.template.index",
+      "title": "Research templates",
+      "description": "Copy a brief, record a decision or track how a research assistant performed on a test.",
+      "section": "templates",
+      "order": 10,
+      "level": "all",
+      "topics": [
+        "templates",
+        "collaboration"
+      ],
+      "aliases": [
+        "project templates",
+        "decision log"
+      ],
+      "literals": [
+        "project.md",
+        "evaluation.csv"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.start-a-project",
+        "research.handbook.decisions",
+        "research.skill.index"
+      ],
+      "downloads": [
+        "practice/project.md",
+        "practice/brief-worked.md",
+        "practice/decision.md",
+        "practice/evaluation.csv",
+        "practice/version.txt"
+      ],
+      "path": "templates/",
+      "summary": "Copy a brief, record a decision or track how a research assistant performed on a test.",
+      "legacy": [],
+      "kind": "overview"
+    },
+    {
+      "id": "research.skill.index",
+      "title": "Research Skills",
+      "description": "Build, test and review reusable instructions for an AI assistant with a small table-checking exercise.",
+      "section": "skills",
+      "order": 10,
+      "level": "all",
+      "topics": [
+        "skills",
+        "github",
+        "evaluation"
+      ],
+      "aliases": [
+        "agent skills",
+        "how to test a skill"
+      ],
+      "literals": [
+        "SKILL.md"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.build-a-skill",
+        "research.recipe.review-a-skill",
+        "research.template.index"
+      ],
+      "downloads": [
+        "practice/skills/table-reviewer/SKILL.md",
+        "practice/cases.md",
+        "practice/expected.md",
+        "practice/evaluation.csv",
+        "practice/change.diff",
+        "practice/review.md",
+        "practice/version.txt"
+      ],
+      "path": "skills/",
+      "summary": "Build, test and review reusable instructions for an AI assistant with a small table-checking exercise.",
+      "legacy": [],
+      "kind": "overview"
     }
   ],
   "paths": {
     "quick": [
+      "research.overview.index",
       "research.handbook.index",
-      "research.recipe.index"
+      "research.recipe.index",
+      "research.template.index",
+      "research.skill.index"
     ],
     "beginner": [
       "research.handbook.start",
