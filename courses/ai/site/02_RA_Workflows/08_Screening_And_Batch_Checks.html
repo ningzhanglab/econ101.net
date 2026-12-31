@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen many items | AI as Your Research Assistant</title>
+<meta name="description" content="Goal: use an assistant to sort many abstracts or short answers, and measure how often it disagrees with you.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="doc guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>AI as Your Research Assistant</span></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="../index.html">Overview</a>
+      <a href="../00_Start_Here/Learn.html">Learn</a>
+      <a href="../00_Start_Here/Topics.html">Topics</a>
+      <a href="../03_Templates/Reference.html">Reference</a>
+      <a href="../03_Templates/Examples.html">Examples</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <details class="menu">
+      <summary>All pages</summary>
+      <nav class="sidebar-nav" aria-label="All pages">
+<ul><li><a href="../index.html">Home</a></li></ul>
+<p class="nav-section">Getting Started</p>
+<ul><li><a href="../00_Start_Here/index.html">Learning path</a></li><li><a href="../00_Start_Here/What_An_AI_RA_Can_Do.html">What is AI?</a></li><li><a href="../00_Start_Here/First_Conversation.html">How do I start?</a></li><li><a href="../01_Setup_Guides/Privacy_And_Data.html">What may I share?</a></li><li><a href="../00_Start_Here/Check_One_Answer.html">Ask and check</a></li><li><a href="../01_Setup_Guides/Choose_Your_Tools.html">Which model?</a></li><li><a href="../01_Setup_Guides/Usage_Limits.html">The five-hour limit</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Chat_Project.html">Projects</a></li><li><a href="../01_Setup_Guides/Drive_And_Dropbox.html">Drive and Dropbox</a></li><li><a href="../01_Setup_Guides/Web_Desktop_Or_Phone.html">Web, desktop or phone?</a></li></ul>
+<p class="nav-section">Go Deeper</p>
+<ul><li><a href="../01_Setup_Guides/AI_With_GitHub.html">AI with GitHub</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html">Let AI change files</a></li><li><a href="../01_Setup_Guides/Stop_Repeating_Yourself.html">Stop repeating myself</a></li><li><a href="01_Literature_Review.html">Read and find papers</a></li><li><a href="05_Writing_And_LaTeX.html">Edit my text</a></li><li><a href="02_Data_Cleaning.html">Data and code</a></li><li><a href="../walkthroughs/disclosure.html">Say that I used AI</a></li><li><a href="08_Screening_And_Batch_Checks.html" aria-current="page">Screen many items</a></li></ul>
+<p class="nav-section">Resources</p>
+<ul><li><a href="../walkthroughs/troubleshooting.html">What went wrong?</a></li><li><a href="../03_Templates/Reference.html">ChatGPT and Claude</a></li><li><a href="../03_Templates/Cheat_Sheet.html">Cheat sheet</a></li><li><a href="../00_Start_Here/Glossary.html">Words explained</a></li><li><a href="../03_Templates/Examples.html">Examples</a></li><li><a href="../03_Templates/index.html">Templates</a></li><li><a href="../03_Templates/Prompt_Library.html">Prompt library</a></li><li><a href="../03_Templates/Task_Brief.html">Task brief</a></li><li><a href="../03_Templates/RA_Project_Instructions.html">Project instructions</a></li><li><a href="../03_Templates/AGENTS_Template.html">AGENTS.md template</a></li><li><a href="../03_Templates/Verification_Checklist.html">Checklist</a></li><li><a href="../03_Templates/AI_Use_Log.html">AI use log</a></li></ul>
+<p class="nav-section">More research uses</p>
+<ul><li><a href="../walkthroughs/index.html">Open the walkthroughs</a></li></ul>
+</nav>
+    </details>
+  </aside>
+  <main id="main">
+    <article>
+      <div class="crumb"><a href="../index.html">Course home</a> / <a href="index.html">Go Deeper</a></div>
+      <header class="page-head">
+        <p class="kicker"></p>
+        <h1>Screen many items</h1>
+        <p class="lede empty"></p>
+      </header>
+      <nav class="course-nav" aria-label="Course">
+        <a href="../index.html">Overview</a>
+        <a href="../00_Start_Here/Learn.html">Learn</a>
+        <a href="../00_Start_Here/Topics.html">Topics</a>
+        <a href="../03_Templates/Reference.html">Reference</a>
+        <a href="../03_Templates/Examples.html">Examples</a>
+      </nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#hand-over-keep">Hand over / keep</a></li><li><a href="#write-the-rule-first">Write the rule first</a></li><li><a href="#label-a-sample-yourself">Label a sample yourself</a></li><li><a href="#run-in-small-batches">Run in small batches</a></li><li><a href="#count-before-you-trust">Count before you trust</a></li><li><a href="#check">Check</a></li><li><a href="#watch-out">Watch out</a></li></ol></nav>
+      <div class="content">
+<p><strong>Before you share</strong> · Check that you are allowed to share the material with this service. <a href="../01_Setup_Guides/Privacy_And_Data.html">May I share this?</a></p>
+<p><strong>Goal:</strong> use an assistant to sort many abstracts or short answers, and measure how often it disagrees with you.</p>
+<p><strong>Practice file</strong> (fictional): <a href="../03_Templates/examples/abstracts.csv" download>twelve abstracts</a>. Real screening starts from a list you exported from a database.</p>
+<h2 id="hand-over-keep">Hand over / keep</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hand over to the AI</th>
+<th>Keep for yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applying your written rule to each item</td>
+<td>Writing the inclusion rule</td>
+</tr>
+<tr>
+<td>Quoting the words behind each decision</td>
+<td>Labelling a sample before you see its labels</td>
+</tr>
+<tr>
+<td>Marking unclear items</td>
+<td>Deciding every unclear item</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="write-the-rule-first">Write the rule first</h2>
+<div class="code text"><div class="code-bar"><span>Text</span><button type="button" class="copy" hidden>Copy</button></div><pre><code>Include a study if it reports an employment outcome for people aged
+16 to 19. Exclude it if it studies only adults. If the abstract does
+not say, mark UNCLEAR.
+</code></pre></div>
+<h2 id="label-a-sample-yourself">Label a sample yourself</h2>
+<p>Label some items before you read any AI label. Keep them aside. This is your comparison set.</p>
+<h2 id="run-in-small-batches">Run in small batches</h2>
+<div class="code text"><div class="code-bar"><span>Text</span><button type="button" class="copy" hidden>Copy</button></div><pre><code>Apply the rule below to each row. Return: id | INCLUDE, EXCLUDE or
+UNCLEAR | the exact words that decided it. Keep every id. Do not add
+rows.
+[paste the rule and one batch]
+</code></pre></div>
+<h2 id="count-before-you-trust">Count before you trust</h2>
+<details class="card side">
+<summary><b>Side path</b> Why check the excluded items?</summary>
+<p>You will read the included studies later, so wrong inclusions tend to surface. A wrongly excluded study may never be seen again.</p>
+</details>
+
+<ol>
+<li>Rows out equals rows in, and every id appears once.</li>
+<li>Compare its labels with your comparison set. List every disagreement.</li>
+<li>For each one, decide: the assistant is wrong, you are wrong, or the rule is unclear.</li>
+<li>If the rule was unclear, rewrite it and test on <strong>new</strong> items.</li>
+<li>Check a random sample of the excluded items. A missed study is easy to overlook.</li>
+</ol>
+<p>There is no universal pass mark. State your sample size and disagreements when you report the method.</p>
+<h2 id="check">Check</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="the-rule-was-written-and-saved-before-the-run"> The rule was written and saved before the run</label></li>
+<li class="task"><label><input type="checkbox" data-key="row-counts-and-ids-match"> Row counts and ids match</label></li>
+<li class="task"><label><input type="checkbox" data-key="disagreements-are-recorded"> Disagreements are recorded</label></li>
+<li class="task"><label><input type="checkbox" data-key="all-unclear-items-decided-by-me"> All UNCLEAR items decided by me</label></li>
+<li class="task"><label><input type="checkbox" data-key="a-sample-of-exclusions-checked"> A sample of exclusions checked</label></li>
+</ul>
+<h2 id="watch-out">Watch out</h2>
+<ul>
+<li><strong>Lost rows.</strong> Long batches may skip or repeat items.</li>
+<li><strong>Rule drift.</strong> A new chat may apply the rule differently. Record when you ran each batch.</li>
+<li><strong>Tuning on the test set.</strong> Improving the rule on the same sample overstates agreement.</li>
+</ul>
+<p>If something goes wrong, see <a href="../walkthroughs/troubleshooting.html">What went wrong?</a></p>
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../walkthroughs/disclosure.html"><span>Previous</span>Say that I used AI</a><a class="next" href="../walkthroughs/troubleshooting.html"><span>Next</span>What went wrong?</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="foot">
+  <p>AI as Your Research Assistant: a hands-on guide for economics and social science PhD students. Selected documentation checked 24 December 2026. <a href="../walkthroughs/sources.html">Sources and dates</a> · <a href="../00_Start_Here/Troubleshooting.html">Get help</a></p>
+  <p>Mia and her project are made up for teaching. Nothing here is legal advice; your data agreement, IRB, course and journal rules come first.</p>
+  <p>Copyright © 2026 Ning Zhang. MIT License.</p>
+</footer>
+</body>
+</html>

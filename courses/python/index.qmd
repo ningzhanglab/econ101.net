@@ -1,0 +1,95 @@
+---
+title: "Reading Python for Research"
+pagetitle: "Reading Python for Research"
+title-block-banner: false
+toc: false
+sidebar: false
+page-navigation: false
+page-layout: full
+---
+
+:::: {.reading-grid}
+::: {.intro}
+Python for economics students who have never written code. Learn the basics well enough to work without AI, then go as deep as your research needs. Come back whenever you want to look something up.
+
+[Start learning](lessons/00-start/01-get-python-running.qmd){.btn .btn-primary}
+
+[All lessons](lessons/index.qmd) · [Browse topics](topics/index.qmd) · [Cheat sheet](reference/cheat-sheet.qmd)
+
+Reading needs no account. To run code in your browser you need a Google account, or you can install Python on your own computer.
+:::
+
+::: {.paper}
+![](lessons/income-life.svg){fig-alt="Across 142 countries in 2007, life expectancy generally rose with GDP per person but varied even among countries with similar incomes." width="100%"}
+
+Each dot is one country in 2007. You will draw this chart yourself in [Lesson 2.2](lessons/02-research/02-table-1.qmd). Data: Gapminder via Jennifer Bryan, a historical extract.
+:::
+::::
+
+## How much do I need? {#how-much}
+
+| You want to | Learn | You can then |
+|:--|:--|:--|
+| Follow and check code, also from AI | [Beginner](lessons/index.qmd#part-1) | Read a table, clean it, compare groups, draw a chart and repair errors |
+| Write a data paper | [Intermediate](lessons/index.qmd#part-2) | Join files, describe a sample, run regressions and make tables others can redo |
+| Solve economic models | [Lessons 3.1 to 3.4](lessons/index.qmd#part-3) | Find an equilibrium, a best choice or a steady state |
+| Work on saving and wealth | [Lessons 3.5 to 3.8](lessons/index.qmd#part-4) | Solve choices over many years, with and without risk |
+
+Most people can stop after Intermediate. At the end of Beginner, the [basic skills check](lessons/01-basics/08-basic-skills-check.qmd) shows whether you can work on your own data.
+
+## Read one line first {#read}
+
+Does this chart really show 2007? One line of Python decides:
+
+```python
+year_2007 = countries[countries["year"] == 2007]
+```
+
+1. `countries` is the table.
+2. `countries["year"]` is its year column.
+3. `== 2007` asks, for each row, whether the year equals 2007.
+4. The outer brackets keep the rows where the answer is yes.
+5. `year_2007 =` gives the new table a name.
+
+Now imagine that an AI tool changes the line to `== 2002` and keeps the name:
+
+| Country | Year | Life expectancy at birth |
+|:--|--:|--:|
+| Afghanistan | 2002 | 42.129 years |
+| Afghanistan | 2007 | 43.828 years |
+
+There is no error, and **both years have 142 rows**. The chart title would still say 2007, and it would be wrong. You can only see this if you can read the line. That is the first thing this course teaches.
+
+## Common questions {#questions}
+
+- [Python will not install or start](topics/installation-errors.qmd)
+- [What does this error message mean?](reference/common-problems.qmd)
+- [How do I read my own data?](topics/read-my-data.qmd)
+- [Why did the average become negative?](topics/missing-values.qmd)
+- [Why did my merge add rows?](topics/duplicate-keys.qmd)
+- [Which standard error should I use?](topics/which-standard-error.qmd)
+- [I know Stata. How do I write this in Python?](reference/stata-python.qmd)
+
+## Finished examples {#examples}
+
+Two projects go from public data to a figure, a regression table and notes. Each has a version for you to complete and a full solution: [Examples](projects/index.qmd).
+
+## Is Python for me? {#is-this-for-me}
+
+**Yes, if** you want to clean data, run regressions, draw charts or solve models, and want someone else to be able to run it again.
+
+**Not yet, if** you only need one mean from one small table. A spreadsheet is enough.
+
+**What about AI?** It can write the code. You still have to say what you want and check the answer. [Work with AI](work-with-ai/01-ask-for-code.qmd) shows how, after you know the basics.
+
+**You do not need** any programming experience, a paid program or every exercise.
+
+## Go Deeper {#go-deeper}
+
+[All lessons in order](lessons/index.qmd) · [How do I write it?](reference/patterns.qmd) · [Which method solves my model?](reference/algorithms.qmd)
+
+## Resources {#resources}
+
+[Reference: find a command, word or fix](reference/index.qmd) · [About the course](about.qmd)
+
+Is something wrong or unclear? Tell us in [GitHub Issues](https://github.com/ningzhanglab/Python-for-Beginners/issues). Add the lesson title and a small made-up example. Leave out private data.

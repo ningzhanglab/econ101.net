@@ -1,0 +1,167 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - index.qmd
+    - about.qmd
+    - lessons/index.qmd
+    - lessons/**/*.qmd
+    - lessons/**/*.ipynb
+    - work-with-ai/*.qmd
+    - projects/index.qmd
+    - projects/**/*.ipynb
+    - reference/*.qmd
+    - topics/*.qmd
+    - "!downloads/"
+  post-render: python scripts/install_reader.py
+  pre-render: python scripts/prepare_site.py
+  resources:
+    - downloads/
+    - data/*.csv
+    - econ101.catalog.json
+
+website:
+  title: "Reading Python for Research"
+  description: "A free, self-paced Python course for economics and social sciences. Start in your browser."
+  site-url: https://ningzhanglab.github.io/Python-for-Beginners/
+  repo-url: https://github.com/ningzhanglab/Python-for-Beginners
+  repo-actions: [issue]
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    background: light
+    left:
+      - text: Learn
+        href: lessons/index.qmd
+      - text: Topics
+        href: topics/index.qmd
+      - text: Reference
+        href: reference/index.qmd
+      - text: Examples
+        href: projects/index.qmd
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - lessons/index.qmd
+      - section: "Quick Start"
+        contents:
+          - lessons/00-start/01-get-python-running.qmd
+      - section: "Beginner"
+        contents:
+          - lessons/01-basics/01-first-code.qmd
+          - lessons/01-basics/02-read-a-line.qmd
+          - lessons/01-basics/03-read-a-table.qmd
+          - lessons/01-basics/04-missing-values.qmd
+          - lessons/01-basics/05-groups-and-charts.qmd
+          - lessons/01-basics/06-loops-and-functions.qmd
+          - lessons/01-basics/07-errors-and-checks.qmd
+          - lessons/01-basics/08-basic-skills-check.qmd
+      - section: "Intermediate"
+        contents:
+          - lessons/02-research/01-combine-tables.qmd
+          - lessons/02-research/02-table-1.qmd
+          - lessons/02-research/03-regression.qmd
+          - lessons/02-research/04-simulate.qmd
+          - lessons/02-research/05-standard-errors.qmd
+          - lessons/02-research/06-fixed-effects.qmd
+          - lessons/02-research/07-tables-and-replication.qmd
+      - section: "Advanced · Solve a model"
+        contents:
+          - lessons/03-models/01-arrays.qmd
+          - lessons/03-models/02-equilibrium.qmd
+          - lessons/03-models/03-two-periods.qmd
+          - lessons/03-models/04-iterate.qmd
+      - section: "Advanced · Choices over time"
+        contents:
+          - lessons/04-dynamic/01-cake.qmd
+          - lessons/04-dynamic/02-saving.qmd
+          - lessons/04-dynamic/03-risk.qmd
+          - lessons/04-dynamic/04-wealth.qmd
+      - section: "Work with AI"
+        contents:
+          - work-with-ai/01-ask-for-code.qmd
+          - work-with-ai/02-let-ai-run-python.qmd
+          - work-with-ai/03-trust-the-result.qmd
+      - section: "Examples"
+        contents:
+          - projects/index.qmd
+          - section: "Fertility and income"
+            contents:
+              - projects/01-fertility-income/01-starter.ipynb
+              - projects/01-fertility-income/02-solution.ipynb
+          - section: "Internet use and urbanization"
+            contents:
+              - projects/02-internet-urban/01-starter.ipynb
+              - projects/02-internet-urban/02-solution.ipynb
+      - section: "Topics"
+        contents:
+          - topics/installation-errors.qmd
+          - topics/index.qmd
+          - topics/read-my-data.qmd
+          - topics/missing-values.qmd
+          - topics/duplicate-keys.qmd
+          - topics/data-checks.qmd
+          - topics/which-standard-error.qmd
+          - topics/variable-disappears.qmd
+          - topics/paper-tables.qmd
+          - topics/stata-differences.qmd
+          - topics/not-converging.qmd
+          - topics/grid-points.qmd
+          - topics/arguments-scope.qmd
+          - topics/comprehensions-strings.qmd
+          - topics/loops-while.qmd
+          - topics/exceptions.qmd
+          - topics/modules.qmd
+      - section: "Reference"
+        contents:
+          - reference/cheat-sheet.qmd
+          - reference/index.qmd
+          - reference/patterns.qmd
+          - reference/common-problems.qmd
+          - reference/regression.qmd
+          - reference/algorithms.qmd
+          - lessons/02-data/08-dates-time-series.ipynb
+          - lessons/03-viz/04-saving-figures.ipynb
+          - lessons/03-viz/03-groups-small-multiples.ipynb
+          - lessons/05-workflow/02-folders-paths-scripts.ipynb
+          - lessons/05-workflow/03-public-data.ipynb
+          - lessons/01-basics/06-importing-libraries.ipynb
+          - reference/python-basics.qmd
+          - reference/pandas.qmd
+          - reference/stata-python.qmd
+          - reference/r-python.qmd
+          - reference/glossary.qmd
+  page-footer:
+    left: "Ning Zhang · Economics & social sciences"
+    right: "Course in development · MIT License; data keep their own terms"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-title: On this page
+    code-copy: true
+    code-overflow: scroll
+    lightbox: true
+    include-after-body: scripts/figure-accessibility.html
+    lang: en
+
+jupyter: python3
+filters:
+  - quarto
+  - scripts/accessible-tables.lua
+  - scripts/code-boxes.lua
+execute:
+  enabled: true
+  error: false
+  cache: false
+  freeze: false
+  daemon: false

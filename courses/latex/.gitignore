@@ -1,0 +1,28 @@
+.DS_Store
+.Rhistory
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+# Site build output
+site/
+.cache/
+docs/files/
+docs/econ101.catalog.json
+docs/about/contributing.md
+
+# Local course checks
+__pycache__/

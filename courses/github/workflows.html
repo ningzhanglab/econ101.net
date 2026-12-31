@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moved: GitHub for Beginners</title>
+<script>
+// The route map is now part of the guide page. Send old links to the matching lesson.
+(function () {
+  var to = { first: "step-1", daily: "step-5", update: "step-7", pr: "step-8", team: "step-6", localai: "step-13", cloudai: "step-13", fix: "step-16" };
+  var id = to[(location.hash || "").slice(1)];
+  location.replace("index.html" + (id ? "#" + id : ""));
+})();
+</script>
+</head>
+<body>
+<p>The route map is now part of the guide page. <a href="index.html">Open the guide</a>.</p>
+</body>
+</html>

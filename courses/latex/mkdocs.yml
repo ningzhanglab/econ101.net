@@ -1,0 +1,102 @@
+hooks:
+  - scripts/course_links.py
+  - scripts/make_lessons.py
+
+site_name: LaTeX for Academic Writing
+site_description: A beginner-friendly LaTeX handbook, cheat sheet, and template collection for students, researchers, and academic writers.
+site_url: https://ningzhanglab.github.io/LaTeX-for-Beginners/
+repo_url: https://github.com/ningzhanglab/LaTeX-for-Beginners
+repo_name: ningzhanglab/LaTeX-for-Beginners
+edit_uri: ""
+copyright: Copyright &copy; 2026 Ning Zhang &middot; Licensed under the <a href="https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/LICENSE">MIT License</a>
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+# The lessons are not listed here: scripts/make_lessons.py writes them from course/.
+nav:
+  - Handbook:
+      - The handbook: learn/index.md
+      - Part 1: learn/part-01.md
+      - Part 2: learn/part-02.md
+      - Part 3: learn/part-03.md
+      - Part 4: learn/part-04.md
+      - Part 5: learn/part-05.md
+      - Part 6: learn/part-06.md
+      - Part 7: learn/part-07.md
+      - Part 8: learn/part-08.md
+      - Part 9: learn/part-09.md
+      - Part 10: learn/part-10.md
+      - Part 11: learn/part-11.md
+      - Part 12: learn/part-12.md
+      - Part 13: learn/part-13.md
+      - Part 14: learn/part-14.md
+      - Part 15: learn/part-15.md
+  - About:
+      - FAQ: about/faq.md
+      - License: about/license.md
+      - Contributing: about/contributing.md
+      - Changelog: about/changelog.md
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+extra:
+  generator: false

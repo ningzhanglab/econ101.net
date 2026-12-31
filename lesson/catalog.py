@@ -55,8 +55,10 @@ def route(raw, old=False):
     return (p + "index.html" if p.endswith("/") else p, u.query, unquote(u.fragment))
 
 
-def load(tool, source, site):
-    """Return the catalog dict, or None when the course ships none."""
+def load(tool, source, site=None):
+    """Return the catalog dict, or None when the course ships none.
+
+    Without a built site, everything except the pages and anchors themselves is checked."""
     file = Path(source) / "econ101.catalog.json"
     if not file.is_file():
         return None
@@ -80,7 +82,7 @@ def load(tool, source, site):
             location = route(raw, i > 0)
             check(location not in routes, f"{ident}: duplicate route {raw}")
             routes.add(location)
-            if i:
+            if i or site is None:
                 continue
             rel, _, fragment = location
             target = (Path(site) / rel).resolve()

@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+
+website/_docs/
+website/_site/
+__pycache__/
+website/previews/

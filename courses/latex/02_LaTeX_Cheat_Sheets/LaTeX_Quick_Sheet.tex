@@ -1,0 +1,249 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=11mm, includefoot, footskip=6mm]{geometry}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{textcomp}
+% Print straight quotation marks in code, so that copying works
+\makeatletter
+\begingroup
+\catcode`\'=\active
+\catcode`\`=\active
+\g@addto@macro\@noligs{\let`\textasciigrave \let'\textquotesingle}
+\endgroup
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{8mm}
+\setlength{\columnseprule}{0.2pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep, leftmargin=*}
+\fvset{fontsize=\small, frame=single, framesep=1.5mm, rulecolor=\color{black}}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\smallskip}
+\newenvironment{sheet}
+  {\par\begin{tabular}{@{}>{\small}p{0.56\linewidth}>{\small\raggedright\arraybackslash}p{0.39\linewidth}@{}}}
+  {\end{tabular}\par}
+\raggedcolumns
+\begin{document}
+{\Large\bfseries LaTeX quick sheet}\hfill Print it and keep it next to you
+\begin{multicols}{2}
+
+\head{Seven rules}
+\begin{enumerate}
+  \item A file has two halves: settings, then text.
+  \item A backslash starts a command.
+  \item What you open, you must close.
+  \item A few symbols have a special job.
+  \item Text and math are two states.
+  \item \verb|&| separates columns, \verb|\\| ends a row.
+  \item Name it first, then use the name.
+\end{enumerate}
+
+\head{A good start}
+\begin{Verbatim}
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Title}
+\author{Your Name}
+
+\begin{document}
+\maketitle
+\section{Introduction}
+Your text.
+\end{document}
+\end{Verbatim}
+
+\head{Text}
+\begin{sheet}
+an empty line & new paragraph \\
+\verb|\section{Data}| & heading with a number \\
+\verb|\section*{Question 1}| & heading without a number \\
+\verb|\textbf{word}|, \verb|\emph{word}| & bold, emphasis \\
+\verb|\% \& \_ \# \$ \{ \}| & print these signs \\
+\verb|``word''| & quotation marks \\
+\verb|1952--2007| & a range \\
+\verb|\footnote{Your note.}| & footnote \\
+\verb|\url{https://example.com}| & web address \\
+\verb|% your note| & not printed \\
+\end{sheet}
+
+\head{Lists}
+\begin{Verbatim}
+\begin{itemize}
+  \item One
+  \item Two
+\end{itemize}
+\end{Verbatim}
+Numbers instead of bullets: \verb|enumerate|.
+
+\columnbreak
+\head{Math}
+\begin{sheet}
+\verb|$x_{it}$|, \verb|$x^{2}$| & lower, raise \\
+\verb|\[ ... \]| & own line, no number \\
+\verb|\frac{a}{b}|, \verb|\sqrt{n}| & fraction, root \\
+\verb|\sum_{i=1}^{n} x_i| & sum \\
+\verb|\hat{\beta}|, \verb|\bar{x}| & estimate, mean \\
+\verb|\alpha \beta \varepsilon \mu| & Greek letters \\
+\verb|\leq \geq \neq \approx \times| & signs \\
+\verb|\text{wage}_{i}| & a word in a formula \\
+\verb|\mathbb{E}[y \mid x]| & expected value \\
+\end{sheet}
+
+\smallskip
+\begin{Verbatim}
+\begin{equation}
+  y_{it} = \beta x_{it} + \mu_i
+         + \lambda_t + \varepsilon_{it}
+  \label{eq:model}
+\end{equation}
+\end{Verbatim}
+\begin{Verbatim}
+\begin{align*}
+  a &= b + c \\
+    &= d
+\end{align*}
+\end{Verbatim}
+
+\head{Refer and cite}
+\begin{sheet}
+\verb|\label{tab:main}| & give a name, after \verb|\caption| \\
+\verb|Table~\ref{tab:main}| & Table 1 \\
+\verb|equation~\eqref{eq:model}| & equation (1) \\
+\verb|\citet{preston1975}| & Preston (1975) \\
+\verb|\citep{preston1975}| & (Preston, 1975) \\
+\verb|\citep[p.~5]{preston1975}| & with a page number \\
+\end{sheet}
+
+\smallskip
+At the end of the paper:
+\begin{Verbatim}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{Verbatim}
+This is one entry in \verb|references.bib|:
+\begin{Verbatim}
+@article{preston1975,
+  author  = {Preston, Samuel H.},
+  title   = {The Changing Relation ...},
+  journal = {Population Studies},
+  year    = {1975}
+}
+\end{Verbatim}
+\end{multicols}
+\newpage
+\begin{multicols}{2}
+
+\head{Table}
+\begin{Verbatim}
+\begin{table}[htbp]
+  \centering
+  \caption{Income and life expectancy}
+  \label{tab:main}
+  \begin{tabular}{lcc}
+    \toprule
+                 & (1)    & (2)    \\
+    \midrule
+    Log GDP      & 8.41   & 9.77   \\
+                 & (0.36) & (0.73) \\
+    Observations & 1,704  & 1,704  \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \small Note: Standard errors in parentheses.
+\end{table}
+\end{Verbatim}
+\begin{sheet}
+\verb|{lcc}| & one letter for each column: left, center, right \\
+\verb|\multicolumn{2}{c}{Wages}| & heading over two columns \\
+\verb|\cmidrule(lr){2-3}| & short line below it \\
+\verb|\input{main-table.tex}| & a table from your software \\
+\end{sheet}
+
+\head{Figure}
+\begin{Verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{plot.pdf}
+  \caption{Your title}
+  \label{fig:plot}
+\end{figure}
+\end{Verbatim}
+
+\head{Appendix}
+\begin{Verbatim}
+\appendix
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\section{More results}
+\end{Verbatim}
+The tables are now A.1, A.2.
+
+\head{Compile}
+\begin{sheet}
+Overleaf & Recompile \\
+On your computer & \verb|latexmk -pdf main.tex| \\
+Delete helper files & \verb|latexmk -c| \\
+\end{sheet}
+
+\columnbreak
+\head{There is an error}
+Read the \textbf{first} message only. Look at its line and the line above.
+
+\smallskip
+\begin{sheet}
+\ttfamily Undefined control sequence. & misspelled command, or a missing package \\
+\ttfamily Missing \$ inserted. & \verb|_|, \verb|^| or a Greek letter outside math \\
+\ttfamily Extra alignment tab & one \verb|&| too many, or \verb|\\| is missing \\
+\ttfamily Misplaced alignment tab & write \verb|\&| in ordinary text \\
+\ttfamily Runaway argument? & a \verb|}| is missing \\
+\ttfamily ... ended by ... & \verb|\begin| and \verb|\end| don't match \\
+\ttfamily File ... not found. & wrong name or folder, or a missing package \\
+\ttfamily Unicode character ... & a pasted sign: write the command \\
+\end{sheet}
+
+\head{No error, but it looks wrong}
+\begin{sheet}
+\verb|??| & compile again, then compare the names \\
+\verb|?| for a source & compare the name with the \texttt{.bib} file \\
+text is missing & write \verb|\%| instead of \verb|%| \\
+words run together in italics & write \verb|\$| for a price \\
+too wide for the page & break it, or show less \\
+the figure is elsewhere & that is normal: refer to its number \\
+the PDF does not change & there is an error: read the log \\
+\end{sheet}
+
+\head{Common packages}
+\begin{sheet}
+\verb|enumitem| & lists with (a), (b), (c) \\
+\verb|setspace| & \verb|\onehalfspacing| \\
+\verb|subcaption| & several pictures in one figure \\
+\verb|threeparttable| & notes as wide as the table \\
+\verb|siunitx| & numbers lined up at the point \\
+\verb|tabularx| & text that wraps in a table \\
+\verb|xcolor| & colored notes \\
+\end{sheet}
+
+\head{Before you hand it in}
+\begin{itemize}
+  \item No \verb|??| and no \verb|?| in the PDF.
+  \item Numbers in the text match the tables.
+  \item Every table and figure is mentioned in the text.
+  \item Notes give the source, the sample and the units.
+  \item You have opened every paper that you cite.
+  \item It compiles in a new folder.
+\end{itemize}
+\end{multicols}
+\end{document}
