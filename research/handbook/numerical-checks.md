@@ -19,7 +19,7 @@ You can buy more computation. Which problem will that solve? Try two calculation
 
 ## Change the starting price
 
-A fictional market has demand $100e^{-0.1p}$ and supply $20+2p$ at price $p$. At zero, demand exceeds supply by 80. At 40 there is excess supply. We seek the crossing inside this interval.
+A fictional market has demand $100\exp(-0.1p)$ and supply $20+2p$ at price $p$. At zero, demand exceeds supply by 80. At 40 there is excess supply. We seek the crossing inside this interval.
 
 Newton’s method uses the slope at the starting price to predict where the gap will reach zero. The large number below shows the **first proposed price**. Find the lowest displayed start that sends the proposal below zero.
 
@@ -41,7 +41,7 @@ Start with the same bracket from 0 to 40. Halving it 12 times gives a width belo
 
 ## Set a simulation budget
 
-Suppose the difference between two estimates has standard deviation one across independent simulated surveys. Each survey contains 200 people. The standard error of the average difference across $R$ surveys is $1/\sqrt{R}$. How much extra work does it take to halve that error?
+Suppose the difference between two estimates has standard deviation one across independent simulated surveys. Each survey contains 200 people. The standard error of the average difference across $R$ surveys equals one divided by the square root of $R$. How much extra work does it take to halve that error?
 
 ~~~{=html}
 <div data-econ-kit>
