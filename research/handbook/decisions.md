@@ -10,6 +10,9 @@ topics:
 - decisions
 aliases:
 - when to stop and ask
+- stop point
+- agent stop point
+- when should AI ask me
 literals: []
 requires: []
 related:

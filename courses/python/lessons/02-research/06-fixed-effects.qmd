@@ -9,19 +9,20 @@ execute:
 [Download notebook](https://ningzhanglab.github.io/Python-for-Beginners/downloads/2.6-fixed-effects.ipynb){.btn .btn-outline-secondary}
 :::
 
-*The first table is made up. The country data are real historical data.*
+*The small examples are made up. The country data are real historical data.*
 
 **Before this page:** you can use clustered standard errors ([Lesson 2.5](05-standard-errors.qmd)).
 
 ## You will learn
 
 - Remove the lasting differences between countries.
-- Remove changes that all countries share in a year.
+- Remove a common shift in a given year.
+- Test whether enough variation remains to estimate a slope.
 - Say which comparison is left, and what can still go wrong.
 
 ## Why it matters
 
-Rich and poor countries differ in many ways that do not change quickly, such as geography. A simple regression mixes those differences with the effect of income. **Fixed effects** compare each country with itself.
+Rich and poor countries differ in many ways that do not change quickly, such as geography. A simple regression mixes comparisons across countries with changes inside them. **Fixed effects** compare each country with itself.
 
 ## Two countries you can do by hand
 
@@ -110,14 +111,14 @@ print(round(effects.params["income"], 2))
 | Blank | What it removes |
 | --- | --- |
 | `C(unit)` | Everything about a country, person or firm that does **not change** over time |
-| `C(time)` | Everything that changes for **all** units in the same year |
+| `C(time)` | An additive shift of the same size for every unit in that year |
 
 ```{=html}
 <div data-econ-kit>
 <fieldset class="quiz"><legend>You add country effects, but no year effects. Which of these is removed?</legend>
-<div><label><input type="radio" name="fe"> A new vaccine that reaches all countries in the same year</label><p><b>Not quite.</b> This changes over time, so country effects do not catch it. Year effects do.</p></div>
+<div><label><input type="radio" name="fe"> A vaccine that adds the same number of years of life everywhere from one year onward</label><p><b>Not quite.</b> This changes over time, so country effects do not catch it. Year effects do.</p></div>
 <div><label><input type="radio" name="fe"> The climate of each country, if it stays the same</label><p class="ok"><b>Yes.</b> It never changes inside a country, so comparing the country with itself removes it.</p></div>
-<div><label><input type="radio" name="fe"> A war in one country in the 1990s</label><p><b>Not quite.</b> It hits one country in some years only. Neither country nor year effects remove it.</p></div></fieldset>
+<div><label><input type="radio" name="fe"> A temporary shock in only one country</label><p><b>Not quite.</b> It hits one country in some years only. Country and year effects alone cannot absorb the entire shock.</p></div></fieldset>
 </div>
 ```
 
@@ -147,11 +148,13 @@ formulas = {
         "life_exp ~ log_gdp + C(country) + C(year)",
 }
 
+fits = {}
 for name, formula in formulas.items():
     result = smf.ols(formula, data=world).fit(
         cov_type="cluster",
         cov_kwds={"groups": world["country"]},
     )
+    fits[name] = result
     print(
         name,
         round(result.params["log_gdp"], 2),
@@ -175,9 +178,9 @@ Each row answers a **different question**:
 
 1. **None:** do richer countries live longer than poorer ones, over all years together?
 2. **Country:** when a country is richer than its own average, do people there live longer than its own average? This includes everything that improved over 55 years, such as vaccines.
-3. **Country and year:** when a country grows faster than the others, does its life expectancy also rise faster than in the others?
+3. **Country and year:** in years when a country’s log income is above what its usual level and the shared year effect predict, is life expectancy also above its corresponding prediction? The model uses levels. A regression of annual growth rates would answer a different question.
 
-On average, life expectancy rose from 49 to 67 years between 1952 and 2007. Much of that happened in both fast and slow growing countries. Year effects remove the shared part, and little is left for income.
+On average, life expectancy rose from 49 to 67 years between 1952 and 2007. Much of that happened in both fast and slow growing countries. Year effects absorb common movements. The estimated association becomes smaller. The size of a slope alone cannot tell us how much income variation remains.
 
 **A sentence you can write:** *With country and year fixed effects, double the GDP per person goes with about one more year of life expectancy (slope 1.45, standard error 0.71, clustered by country; 142 countries, 1952 to 2007).*
 
@@ -262,6 +265,88 @@ You should see `1.67 1.34 52`. The slope is similar, but the standard error is a
 **It is slow with thousands of people.** `C(person)` makes one column for each person. Use a tool made for this, such as `PanelOLS` in the package `linearmodels`.
 
 *Look things up any time: [What does this message mean?](../../reference/common-problems.qmd) · [How do I write it?](../../reference/patterns.qmd) · [How do I write this regression?](../../reference/regression.qmd)*
+
+## Check the remaining variation
+
+**Try it on paper.** Suppose both countries in the first example were observed on the same three dates. A goes from 2 to 3 to 4. B goes from 8 to 9 to 10. Income changes in both countries. Can you estimate an income slope after adding both country and date effects?
+
+<details><summary>Find the comparison that is missing</summary>
+
+At every date B is six units above A. A country indicator accounts for that gap. The common increases fit the date indicators exactly. You can already recover every income value without looking at life expectancy. There is no independent income variation left for a slope.
+
+</details>
+
+A program may still print a number. Check the predictor first. For this balanced table subtract the country mean and the date mean, then add the grand mean back because you removed it twice.
+
+```{python}
+def remove_both(frame, column):
+    if frame[["country", "year", column]].isna().any().any():
+        raise ValueError("Missing values in the estimation sample")
+    if frame.duplicated(["country", "year"]).any():
+        raise ValueError("Repeated country and year")
+    if len(frame) != frame.country.nunique() * frame.year.nunique():
+        raise ValueError("This shortcut needs a complete panel")
+    values = frame[column]
+    return (values - frame.groupby("country")[column].transform("mean")
+            - frame.groupby("year")[column].transform("mean")
+            + values.mean())
+
+parallel = small.assign(year=[1, 2, 3, 1, 2, 3])
+print(remove_both(parallel, "income").tolist())
+```
+
+You should see six zeros. Now change only B’s last income from 10 to 11. Predict whether the remaining variation will be spread equally across the three dates.
+
+```{python}
+changed = parallel.copy()
+changed.loc[(changed.country == "B") & (changed.year == 3), "income"] = 11
+remaining = remove_both(changed, "income")
+print(remaining.round(3).tolist())
+```
+
+The result is `[0.167, 0.167, -0.333, -0.167, -0.167, 0.333]`. A single change moved all six residuals because it changed the means. Remove the final date and the independent variation vanishes again. A slope that rests on one unusual observation deserves a check of that observation’s source and units.
+
+## Recover the slope a second way
+
+Use the same rows as the real regression above. Remove the country and year components from **both** variables. The remaining slope is the sum of their products divided by the sum of squared residual income values. This is the Frisch–Waugh–Lovell result for this regression.
+
+```{python}
+x = remove_both(world, "log_gdp")
+y = remove_both(world, "life_exp")
+country_only = world.log_gdp - world.groupby("country").log_gdp.transform("mean")
+share = (x @ x) / (country_only @ country_only)
+slope = (x @ y) / (x @ x)
+full = fits["country and year"]
+assert full.nobs == len(world) == 1704
+assert np.isclose(slope, full.params["log_gdp"])
+print(round(100 * share, 1), round(slope, 3), round(slope * np.log(2), 2))
+```
+
+You should see `51.6 1.45 1.0`. The first number is the percentage of within-country log income variation left after removing common year shifts. It says nothing about the percentage of life expectancy explained. The last number converts the estimated slope into years for a doubling of GDP per person. A doubling adds the natural log of two to log income.
+
+The symbol `@` multiplies matching entries and adds the products. Here both series come from the same table with the same row labels. Keep the clustered standard error from the full model. The slope calculation alone does not reproduce its uncertainty.
+
+**Break the shortcut.** Drop one country-year. A complete rectangular panel makes the two mean subtractions work in one pass. With a missing cell, fit each variable on the country and year indicators and use those residuals on a common sample instead.
+
+```{python}
+incomplete = parallel.iloc[:-1]
+try:
+    remove_both(incomplete, "income")
+except ValueError as error:
+    assert str(error) == "This shortcut needs a complete panel"
+else:
+    raise AssertionError("The incomplete panel slipped through")
+```
+
+**Review an AI interpretation.** A simulated draft says “The coefficient fell because year effects removed nearly all income variation. The remaining year of life is caused by income.” Which two claims would you reject?
+
+<details><summary>Compare your review</summary>
+
+About half of the within-country variation remains. A smaller slope can also reflect how residual income and life expectancy move together. Changing health systems could still affect both. Report the conditional association and the country-clustered uncertainty.
+
+</details>
+
+Ask the assistant for the estimation rows, the remaining sum of squares and the first difference between the two slope calculations. If the rows differ, reconcile the samples first. [Record the result for a coauthor](https://econ101.net/research/handbook/handoff/).
 
 ## Remember
 

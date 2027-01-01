@@ -520,7 +520,8 @@
    "topics": [],
    "aliases": [
     "ai changes",
-    "ai changed extra files"
+    "ai changed extra files",
+    "ai changed my files"
    ],
    "literals": [],
    "requires": [],
@@ -589,6 +590,33 @@
    ],
    "requires": [],
    "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.review-a-skill",
+   "path": "lessons/review-a-skill.html",
+   "title": "Review a change to a research Skill",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Review a Skill change with a counterexample and keep the tested commit.",
+   "topics": [
+    "skills",
+    "collaboration"
+   ],
+   "aliases": [
+    "review a skill",
+    "skill pull request",
+    "test a skill change"
+   ],
+   "literals": [
+    "SKILL.md"
+   ],
+   "requires": [],
+   "related": [
+    "github.review",
+    "github.open-pull-request",
+    "github.ai-prompts"
+   ],
    "legacy": []
   },
   {
@@ -1459,7 +1487,8 @@
    "github.review",
    "github.ai-on-github",
    "github.ai-desktop",
-   "github.ai-prompts"
+   "github.ai-prompts",
+   "github.review-a-skill"
   ],
   "examples": [
    "github.examples"

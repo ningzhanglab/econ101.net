@@ -157,6 +157,8 @@ print(round(early, 2), rounds)
 
 So make the tolerance ten times smaller and see whether the answer moves. If it does, you stopped too early.
 
+[Try a price adjustment that barely moves](../../topics/residual-vs-step.qmd). Measure the shortage left after the last step.
+
 ## Repeating does not always work
 
 Farmers decide how much to plant by looking at **last year's** price. A high price last year means a large harvest, and so a low price now.

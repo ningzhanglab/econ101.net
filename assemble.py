@@ -1,5 +1,6 @@
 """Integrate generated sites without changing their learning content."""
 
+from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
@@ -56,7 +57,15 @@ for name in courses:
         )
         (root / "sitemap.xml.gz").write_bytes(gzip.compress(sitemap.read_bytes()))
 
-from lesson.build import catalogue, bundle
+from lesson.build import catalogue, bundle, local_index
+
+# Regenerate the downloadable Python reader from the actual Quarto output.
+# The source snapshot also supports checkout-only use before the first build.
+native = Path(".courses/python")
+(out / "python/textbook.js").write_text(
+    bundle("python", {"python": catalogue("python", native)}, local_index("python", native)),
+    encoding="utf-8",
+)
 from lesson.catalog import load
 from lesson.research import build as build_research
 from lesson.search_index import records
@@ -161,6 +170,11 @@ summary = re.sub(r"<[^>]+>", "", re.search(r'<p class="lede">(.*?)</p>', page, r
 home.write_text(page.replace("</title>", f'</title>\n<meta name="description" content="{summary}">\n<link rel="canonical" href="https://econ101.net/">', 1))
 subprocess.run(["node", "lesson/fill.mjs"], input=json.dumps(books), text=True, check=True)
 
+# Research activities belong to the hub. Keep the standalone kit unchanged.
+(out / "exercises.js").write_text(
+    Path("public/exercises.js").read_text() + "\n" + Path("lesson/research-tools.js").read_text()
+)
+
 # Every page a reader can open, at its final address. Forwarding pages are not in books.
 urls = [
     "https://econ101.net" + re.sub(r"\.html$", "", public_url(rel if key == "hub" else key + "/" + rel))
@@ -189,12 +203,14 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []
-        self.ids = set()
+        self.ids = Counter()
 
     def handle_starttag(self, tag, items):
         a = dict(items)
         if "id" in a:
-            self.ids.add(a["id"])
+            self.ids[a["id"]] += 1
+        if tag == "a" and a.get("name") and a["name"] != a.get("id"):
+            self.ids[a["name"]] += 1
         for key in ("href", "src"):
             if a.get(key) and tag != "base":
                 self.refs.append(a[key])
@@ -213,7 +229,7 @@ for ref in wanted:
     target = out / unquote(url.path).lstrip("/")
     if target.is_dir():
         target /= "index.html"
-    if target not in pages or (url.fragment and unquote(url.fragment) not in pages[target].ids):
+    if target not in pages or (url.fragment and pages[target].ids[unquote(url.fragment)] != 1):
         errors.add(f"course-map.json: missing {ref}")
 for record in index:
     url = urlsplit(record["u"])
@@ -222,6 +238,8 @@ for record in index:
         target /= "index.html"
     if not target.is_file():
         errors.add(f"search index: missing {record['u']}")
+    elif url.fragment and (target not in pages or pages[target].ids[unquote(url.fragment)] != 1):
+        errors.add(f"search index: missing or ambiguous anchor {record['u']}")
 for f, p in pages.items():
     if f.name in ("404.html",) or ("downloads" in f.relative_to(out).parts and f.name != "index.html"):
         continue

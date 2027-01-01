@@ -84,3 +84,5 @@ Suppose you add the region name for each person. Your lookup file says that code
 [Why did the table get longer?](https://econ101.net/python/lessons/02-research/01-combine-tables.html) · [What did the test establish?](../handbook/verify.md)
 
 Practice files · [eligibility.py](../practice/eligibility.py)
+
+[Run the sample and merge checks in Python](https://econ101.net/python/work-with-ai/04-test-before-code.html).

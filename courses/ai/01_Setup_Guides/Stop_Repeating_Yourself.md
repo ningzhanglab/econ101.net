@@ -104,6 +104,8 @@ Read the text and remove what was only true for this one time. Save it in your n
 <div><label><input type="radio" name="place"> Nowhere. The memory will do it</label><p><b>Risky.</b> You do not control what it saves. Write important facts down yourself.</p></div></fieldset>
 </div>
 
+[Turn a repeated table check into a Skill](https://econ101.net/ai/walkthroughs/build-a-skill.html). Try a table with the unit removed before you trust the result.
+
 ## Practice
 
 **1. Find the place.**

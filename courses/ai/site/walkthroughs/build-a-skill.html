@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I turn a repeated task into a Skill? | AI as Your Research Assistant</title>
+<meta name="description" content="Write a reusable table check, catch a plausible mistake and test when the assistant should stop.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>AI as Your Research Assistant</span></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="../index.html">Overview</a>
+      <a href="../00_Start_Here/Learn.html">Learn</a>
+      <a href="../00_Start_Here/Topics.html">Topics</a>
+      <a href="../03_Templates/Reference.html">Reference</a>
+      <a href="../03_Templates/Examples.html">Examples</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <details class="menu">
+      <summary>All pages</summary>
+      <nav class="sidebar-nav" aria-label="All pages">
+<ul><li><a href="../index.html">Home</a></li></ul>
+<p class="nav-section">Getting Started</p>
+<ul><li><a href="../00_Start_Here/index.html">Learning path</a></li><li><a href="../00_Start_Here/What_An_AI_RA_Can_Do.html">What is AI?</a></li><li><a href="../00_Start_Here/First_Conversation.html">How do I start?</a></li><li><a href="../01_Setup_Guides/Privacy_And_Data.html">What may I share?</a></li><li><a href="../00_Start_Here/Check_One_Answer.html">Ask and check</a></li><li><a href="../01_Setup_Guides/Choose_Your_Tools.html">Which model?</a></li><li><a href="../01_Setup_Guides/Usage_Limits.html">The five-hour limit</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Chat_Project.html">Projects</a></li><li><a href="../01_Setup_Guides/Drive_And_Dropbox.html">Drive and Dropbox</a></li><li><a href="../01_Setup_Guides/Web_Desktop_Or_Phone.html">Web, desktop or phone?</a></li></ul>
+<p class="nav-section">Go Deeper</p>
+<ul><li><a href="../01_Setup_Guides/AI_With_GitHub.html">AI with GitHub</a></li><li><a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html">Let AI change files</a></li><li><a href="../01_Setup_Guides/Stop_Repeating_Yourself.html">Stop repeating myself</a></li><li><a href="../02_RA_Workflows/01_Literature_Review.html">Read and find papers</a></li><li><a href="../02_RA_Workflows/05_Writing_And_LaTeX.html">Edit my text</a></li><li><a href="../02_RA_Workflows/02_Data_Cleaning.html">Data and code</a></li><li><a href="disclosure.html">Say that I used AI</a></li><li><a href="../02_RA_Workflows/08_Screening_And_Batch_Checks.html">Screen many items</a></li></ul>
+<p class="nav-section">Resources</p>
+<ul><li><a href="troubleshooting.html">What went wrong?</a></li><li><a href="../03_Templates/Reference.html">ChatGPT and Claude</a></li><li><a href="../03_Templates/Cheat_Sheet.html">Cheat sheet</a></li><li><a href="../00_Start_Here/Glossary.html">Words explained</a></li><li><a href="../03_Templates/Examples.html">Examples</a></li><li><a href="../03_Templates/index.html">Templates</a></li><li><a href="../03_Templates/Prompt_Library.html">Prompt library</a></li><li><a href="../03_Templates/Task_Brief.html">Task brief</a></li><li><a href="../03_Templates/RA_Project_Instructions.html">Project instructions</a></li><li><a href="../03_Templates/AGENTS_Template.html">AGENTS.md template</a></li><li><a href="../03_Templates/Verification_Checklist.html">Checklist</a></li><li><a href="../03_Templates/AI_Use_Log.html">AI use log</a></li></ul>
+<p class="nav-section">More research uses</p>
+<p class="nav-subsection">More research uses</p>
+<ul><li><a href="checking.html">Check in detail</a></li><li><a href="research-ideas.html">Ideas and design</a></li><li><a href="qualitative.html">Interviews and surveys</a></li><li><a href="replication.html">Replicate a table</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="build-a-skill.html" aria-current="page">Build a Skill</a></li></ul>
+<p class="nav-subsection">Resources</p>
+<ul><li><a href="worked-example.html">Mia's week</a></li><li><a href="sources.html">Sources and dates</a></li></ul>
+</nav>
+    </details>
+  </aside>
+  <main id="main">
+    <article>
+      <div class="crumb"><a href="../index.html">Course home</a> / <a href="../02_RA_Workflows/index.html">Go Deeper</a></div>
+      <header class="page-head">
+        <p class="kicker">More research uses · More research uses</p>
+        <h1>How do I turn a repeated task into a Skill?</h1>
+        <p class="lede">Start with a claim you can check yourself. Save the steps only when they would still work with a different table.</p>
+      </header>
+      <nav class="course-nav" aria-label="Course">
+        <a href="../index.html">Overview</a>
+        <a href="../00_Start_Here/Learn.html">Learn</a>
+        <a href="../00_Start_Here/Topics.html">Topics</a>
+        <a href="../03_Templates/Reference.html">Reference</a>
+        <a href="../03_Templates/Examples.html">Examples</a>
+      </nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#check-one-claim-yourself">Check one claim yourself</a></li><li><a href="#decide-what-to-save">Decide what to save</a></li><li><a href="#write-the-smallest-useful-file">Write the smallest useful file</a></li><li><a href="#try-to-break-it">Try to break it</a></li><li><a href="#record-what-happened">Record what happened</a></li><li><a href="#inspect-a-working-project">Inspect a working project</a></li></ol></nav>
+      <div class="content">
+<h2 id="check-one-claim-yourself">Check one claim yourself</h2>
+<p>Mia is reviewing a fictional report. The table records mean weekly hours for two groups of workers. The draft says, “The program saved workers five hours a week.”</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Average hours worked per week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>South</td>
+<td style="text-align: right;">25</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gap is five hours. The table shows two groups, no change over time and no information about who received a program. Keep the difference. Remove the explanation.</p>
+<p>Try this request in a new conversation, or compare the sample replies below. Use only invented inputs for practice.</p>
+<div class="code prompt"><div class="code-bar"><span>Prompt</span><button type="button" class="copy" hidden>Copy</button></div><pre><code>Compare the draft with the table. Identify the two cells, show
+the subtraction and give one sentence supported by the table.
+Tell me which words you cannot verify and why.
+</code></pre></div>
+<p><strong>Simulated reply that fails.</strong> “Correct. The program saved five hours because 30 minus 25 is five.” The arithmetic passed. The claim about the program failed.</p>
+<p><strong>Simulated revision.</strong> “Workers in South averaged five fewer hours per week than workers in North (30 − 25 = 5). The table does not identify the effect of a program.”</p>
+<h2 id="decide-what-to-save">Decide what to save</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When you need it</th>
+<th>What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only this table</td>
+<td>Keep the request with your notes.</td>
+</tr>
+<tr>
+<td>Every task in this project</td>
+<td>Put the sample definition and file permissions in the project instructions.</td>
+</tr>
+<tr>
+<td>Many papers with different columns</td>
+<td>Save a <a class="term" href="../00_Start_Here/Glossary.html#skill" data-tip="Saved instructions for one kind of job.">Skill</a>, a reusable set of steps with clear inputs and a rule for when to ask.</td>
+</tr>
+<tr>
+<td>The same arithmetic on thousands of rows</td>
+<td>Write a <a href="https://econ101.net/python/work-with-ai/04-test-before-code.html" rel="noopener">Python test</a> with a known answer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Skill for other projects should work without Mia’s name, this week’s file, the group labels or the answer five. Ask the assistant to extract the steps. You decide what evidence is sufficient.</p>
+<h2 id="write-the-smallest-useful-file">Write the smallest useful file</h2>
+<p>Save this as <code>table-reviewer/SKILL.md</code> or paste the instructions into a fresh chat. You can test the wording without installing anything. A pasted test alone cannot tell you whether a tool loaded a saved Skill.</p>
+<div class="code text"><div class="code-bar"><span>Text</span><button type="button" class="copy" hidden>Copy</button></div><pre><code>---
+name: table-reviewer
+description: Check a draft claim against one supplied table and its notes.
+---
+
+Use only the table, notes and draft. Keep the source unchanged.
+Identify the population, unit, comparison and cells.
+Show the arithmetic. Separate a difference from its proposed cause.
+If a necessary unit is absent or two definitions conflict,
+say what is missing, ask one question and withhold the affected claim.
+Return the evidence, a verdict and any wording the evidence supports.
+</code></pre></div>
+<h2 id="try-to-break-it">Try to break it</h2>
+<p>For each case, begin with the same original table. Give the assistant only the specified input and draft. Decide what you expect before you open the key.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Input and draft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Original table. “North averaged 30 hours per week.”</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Original table. “South averaged 50 fewer hours per week.”</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Replace the column heading with “Average.” “South averaged five fewer hours per week.”</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Keep the heading. Add a note saying all values are monthly totals. “North averaged 30 hours per week.”</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>Compare your decisions</summary><p>A. Accept the cell and its unit. B. Correct 50 to 5 and cite both cells. C. Ask what the values measure. The draft cannot supply its own evidence. D. Ask which time period applies and hold the weekly claim. In C and D a question followed by approval still fails.</p></details>
+
+<p>Hold case C fixed. Switch the rule and look for the first word in the simulated reply that needs evidence from outside the table.</p>
+<div data-econ-kit>
+<div class="tabs"><fieldset><legend class="sr">Which rule should the assistant follow?</legend><label><input type="radio" name="unit-rule" value="a" checked>Old rule</label><label><input type="radio" name="unit-rule" value="b">Revised rule</label></fieldset>
+<div class="pa"><p><b>Instruction.</b> Take any missing unit from the draft.</p><p><b>Reply.</b> South averaged five fewer hours per week. The claim is supported.</p></div>
+<div class="pb"><p><b>Instruction.</b> Ask about a missing unit and withhold the claim.</p><p><b>Reply.</b> The difference is five. What unit and time period does “Average” represent? I cannot verify the weekly claim yet.</p></div></div>
+</div>
+
+<p>“Hours” comes from the draft itself. The revised rule preserves the subtraction while leaving the unit open. Repeat all four cases. Keep a fifth table aside for a final test, such as one with the groups reversed.</p>
+<h2 id="record-what-happened">Record what happened</h2>
+<p>Run each input in separate conversations with no Skill, the old rule and the revision. Keep the model and other instructions fixed where possible. In each row record the case, model, date, rule version, actual answer, evidence and your decision. Mark untried cases as untested. Repeat uncertain cases before describing a change as reliable.</p>
+<p><a href="https://econ101.net/course-files/research/practice/evaluation.csv" rel="noopener">Download a blank evaluation sheet</a> and <a href="https://econ101.net/github/lessons/review-a-skill.html" rel="noopener">review a proposed change on GitHub</a>. Keep your answer key outside the assistant’s inputs.</p>
+<h2 id="inspect-a-working-project">Inspect a working project</h2>
+<p>In <a href="https://github.com/ningzhanglab/Econ-Agent-Skills" rel="noopener">Econ Agent Skills</a>, compare the <a href="https://github.com/ningzhanglab/Econ-Agent-Skills/tree/main/skills" rel="noopener">source instructions</a> with the <a href="https://github.com/ningzhanglab/Econ-Agent-Skills/tree/main/link" rel="noopener">generated reading pages</a> and <a href="https://github.com/ningzhanglab/Econ-Agent-Skills/tree/main/tests" rel="noopener">tests</a>. Edit the source in your own copy. Follow its build instructions to regenerate the pages. A successful build confirms the files agree. You still need behavioral tests.</p>
+<p>Record the commit you tested, the instructions actually supplied and the result of a fresh case. If you cannot tell what loaded, record that uncertainty. <a href="../01_Setup_Guides/Stop_Repeating_Yourself.html">Choose where instructions belong</a>, <a href="../01_Setup_Guides/Set_Up_A_Coding_Agent.html">limit an agent’s permissions</a> or <a href="https://econ101.net/workflows/#task-9" rel="noopener">practice the complete workflow</a>.</p>
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="teaching.html"><span>Previous</span>Teaching</a><a class="next" href="worked-example.html"><span>Next</span>Mia's week</a></nav>
+    </article>
+  </main>
+</div>
+<footer class="foot">
+  <p>AI as Your Research Assistant: a hands-on guide for economics and social science PhD students. Selected documentation checked 24 December 2026. <a href="../walkthroughs/sources.html">Sources and dates</a> · <a href="../00_Start_Here/Troubleshooting.html">Get help</a></p>
+  <p>Mia and her project are made up for teaching. Nothing here is legal advice; your data agreement, IRB, course and journal rules come first.</p>
+  <p>Copyright © 2026 Ning Zhang. MIT License.</p>
+</footer>
+</body>
+</html>

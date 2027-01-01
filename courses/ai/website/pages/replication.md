@@ -47,6 +47,12 @@ Put these in your project instructions (or AGENTS.md, if you use a [coding agent
 An AI asked to "make Table 2 match" may succeed by changing the sample, dropping a control or switching the clustering. You'd have a matching table and a meaningless replication. The rules turn that into a reported difference, which is what you want.
 :::
 
+## Label the evidence
+
+Keep three lines in your notes. A **rerun** uses the authors’ inputs and code. An **independent check** derives a number separately, for example by hand from the raw rows. A **sensitivity check** changes one assumption and labels the result separately. If the original data are missing, label a run on invented rows a practice run. Leave reproduction of the original number unverified.
+
+[Inspect a small package](https://econ101.net/research/recipes/inspect-a-package/) or [make a repeated table check reusable](build-a-skill.html).
+
 ## Steps
 
 ::: step Download the package and keep an untouched copy

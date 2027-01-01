@@ -1,6 +1,6 @@
 """The bundle that standalone course sites download must build without this checkout."""
 from pathlib import Path
-import json, subprocess, sys, tempfile, unittest, zipfile
+import hashlib, json, subprocess, sys, tempfile, unittest, zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -17,8 +17,15 @@ class Package(unittest.TestCase):
                                  "and record the new release in tests/design-release.json. Sites refuse a reused version.")
             else:
                 self.fail(f"Record the new release in tests/design-release.json: {json.dumps(meta)}")
+            history = json.loads((ROOT / "tests/design-history.json").read_text())
+            archive = out / (meta["sha256"] + ".zip")
+            self.assertTrue(archive.is_file(), archive)
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            self.assertEqual(history.get(meta["version"]), digest,
+                             "Append the new version and its archive digest to tests/design-history.json")
+            self.assertEqual(meta["sha256"], digest)
             work = Path(folder, "course")
-            with zipfile.ZipFile(out / (meta["sha256"] + ".zip")) as bundle:
+            with zipfile.ZipFile(archive) as bundle:
                 bundle.extractall(work)
             subprocess.run([sys.executable, "design-system/build.py"], cwd=work, check=True, stdout=subprocess.DEVNULL)
             self.assertTrue((work / "design-system/Econ101-Starter.html").is_file())

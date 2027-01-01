@@ -110,6 +110,7 @@ PAGES = [
         ("qualitative", "Interviews and surveys"),
         ("replication", "Replicate a table"),
         ("teaching", "Teaching"),
+        ("build-a-skill", "Build a Skill"),
     ]),
     ("Resources", [
         ("worked-example", "Mia's week"),

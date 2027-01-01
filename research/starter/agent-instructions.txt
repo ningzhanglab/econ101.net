@@ -1,0 +1,9 @@
+# Working on the visit example
+
+- Read README.md and report the unit, denominator and outcome before editing.
+- Only change the file named in the issue. Ask before adding dependencies or changing definitions.
+- Keep data/raw unchanged. Generate tables through src/analysis.py, never edit outputs by hand.
+- If IDs are missing or repeated visit IDs appear, stop. Ask for a decision about unknown statuses.
+- Run python -m unittest discover -s tests -v and python src/analysis.py.
+- Hand back the diff, commands actually run, results and remaining uncertainties.
+- Do not commit, push, publish, upload data or contact services without explicit permission.

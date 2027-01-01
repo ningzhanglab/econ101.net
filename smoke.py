@@ -51,6 +51,21 @@ base = f"http://127.0.0.1:{server.server_port}/"
 errors = []
 
 PAGES = (
+    "research/handbook/start", "research/handbook/context", "research/handbook/numerical-checks",
+    "research/handbook/agent-project", "research/handbook/research-design",
+    "research/recipes/compare-designs", "research/recipes/package-a-study",
+    "research/recipes/changed-regression", "research/recipes/respond-to-review",
+    "research/recipes/read-a-paper", "research/recipes/verify-a-citation",
+    "research/recipes/read-a-codebase", "research/recipes/notebook-to-project",
+    "research/recipes/test-a-function", "research/recipes/refresh-tables",
+    "python/lessons/02-research/04-simulate.html", "python/lessons/02-research/05-standard-errors.html",
+    "python/lessons/03-models/02-equilibrium.html", "python/lessons/03-models/03-two-periods.html",
+    "research/skills/review-a-release", "research/recipes/rebuild-a-published-result",
+    "python/lessons/04-dynamic/02-saving.html",
+    "research/handbook/handoff", "research/recipes/reconcile-results",
+    "python/lessons/02-research/06-fixed-effects.html",
+    "ai/walkthroughs/build-a-skill.html", "github/lessons/review-a-skill.html",
+    "python/work-with-ai/04-test-before-code.html", "python/topics/residual-vs-step.html",
     "", "start", "guides", "reference", "workflows", "glossary", "search", "about", "conversation", "read",
     "research", "research/templates", "research/skills", "research/handbook", "research/handbook/verify", "research/recipes", "research/recipes/build-a-skill",
     "examples", "examples/income-life", "course", "course/check", "course/analyze", "course/own",
@@ -61,6 +76,26 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "workflow builder": "/research/handbook/start/",
+    "prompt builder": "/research/handbook/context/",
+    "skills builder": "/research/skills/",
+    "numerical lab": "/research/handbook/numerical-checks/",
+    "context builder": "/research/handbook/context/",
+    "coefficient changed": "/research/recipes/changed-regression/",
+    "hidden state": "/research/recipes/notebook-to-project/",
+    "response letter": "/research/recipes/respond-to-review/",
+    "speed vs accuracy": "/research/handbook/numerical-checks/",
+    "skill release": "/research/skills/review-a-release/",
+    "card krueger": "/research/recipes/rebuild-a-published-result/",
+    "research handoff": "/research/handbook/handoff/",
+    "replication mismatch": "/research/recipes/reconcile-results/",
+    "build a skill": "/ai/walkthroughs/build-a-skill.html",
+    "agent stop point": "/research/handbook/decisions/",
+    "when should AI ask me": "/research/handbook/decisions/",
+    "stop point": "/python/topics/residual-vs-step.html",
+    "test plan": "/python/work-with-ai/04-test-before-code.html",
+    "AI changed my files": "/github/lessons/07-work-with-ai.html",
+    "−99": "/python/lessons/01-basics/04-missing-values.html",
     "merge added rows": "/python/lessons/02-research/01-combine-tables.html",
     "undo pushed commit": "/github/help.html#wrong",
     "blank cells": "/python/lessons/01-basics/04-missing-values.html",
@@ -74,6 +109,134 @@ QUERIES = {
     "citation undefined": "/latex/learn/troubleshooting/#bibliography",
     "made up a citation": "/ai/walkthroughs/troubleshooting.html#it-gave-me-a-reference-that-doesnt-exist",
 }
+
+
+def check_drafts(page, base):
+    for route, filename, phrase in (
+        ("handbook/start", "two-day-plan.md", "Deduplicate"),
+        ("handbook/context", "request.md", "counterexample"),
+        ("skills", "SKILL.md", "Draft a correction"),
+    ):
+        page.goto(base + "research/" + route + "/")
+        box = page.locator("main [data-draft]")
+        preview = box.locator("[data-document]")
+        original = preview.inner_text()
+        field = box.locator('input[type="text"]').first
+        # History restoration may change field values without firing input.
+        field.evaluate("(el) => {el.value = 'Restored example'; window.dispatchEvent(new Event('pageshow'))}")
+        page.wait_for_function("document.querySelector('[data-document]').innerText.includes('Restored example')")
+        field.fill("  ")
+        assert box.locator("[data-save]").is_disabled()
+        assert box.locator("[data-clipboard]").is_disabled()
+        field.fill("人数 <b>test</b>")
+        box.locator(".choice label").last.click()
+        draft = preview.inner_text()
+        assert "人数 <b>test</b>" in draft and phrase in draft
+        assert not preview.locator("b").count()
+        box.locator("[data-clipboard]").click()
+        page.wait_for_function("document.querySelector('[data-draft] [role=status]').textContent.length > 0")
+        with page.expect_download() as event:
+            box.locator("[data-save]").click()
+        file = event.value
+        assert file.suggested_filename == filename
+        assert file.path().read_text(encoding="utf-8") == draft + "\n"
+        if filename == "SKILL.md":
+            assert draft.startswith("---\nname: check-table-claim\ndescription:")
+        box.locator("[data-defaults]").click()
+        assert preview.inner_text() == original
+
+
+def check_research_practice(page, base):
+    page.goto(base + "research/handbook/context/")
+    tabs = page.locator("main .tabs").filter(has=page.locator('input[name="context"]'))
+    for i, panel in enumerate(("pa", "pb", "pc")):
+        tabs.locator("label").nth(i).click()
+        assert tabs.locator("." + panel).is_visible()
+        assert tabs.locator(".pa:visible,.pb:visible,.pc:visible").count() == 1
+    page.goto(base + "research/handbook/numerical-checks/")
+    for key, first, last in (("newton-start", "6.6667", "-4.9663"), ("monte-carlo", "0.2000", "0.0125")):
+        control = page.locator("#" + key)
+        result = page.locator("main [data-follow]").filter(has=control).locator('[data-show="answer"]')
+        control.press("Home")
+        assert result.inner_text() == first
+        control.press("End")
+        assert result.inner_text() == last
+
+    trace = page.locator("[data-trace] tbody")
+    assert trace.locator("tr").nth(1).locator("td").first.inner_text() == "Bisect"
+    assert abs(float(trace.locator("tr").last.locator("td").last.inner_text())) < 0.001
+
+    price = page.locator("#newton-start")
+    price.press("Home")
+    for start in range(0, 41, 5):
+        if start:
+            price.press("ArrowRight")
+        rows = trace.locator("tr")
+        assert float(rows.first.locator("td").nth(1).inner_text()) == start
+        first_step = rows.nth(1).locator("td")
+        assert first_step.first.inner_text() == ("Bisect" if start >= 30 else "Newton")
+        if start >= 30:
+            assert float(first_step.nth(1).inner_text()) == start / 2
+        assert abs(float(rows.last.locator("td").last.inner_text())) < 0.001
+
+    for route, group, answer, download in (
+        ("research/handbook/agent-project/", "quiz-agent-project", 1, "research-project.zip"),
+        ("research/recipes/compare-designs/", "quiz-design", 1, "analysis-plan.md"),
+        ("research/recipes/package-a-study/", "quiz-package", 1, "research-project.zip"),
+        ("research/skills/review-a-release/", "quiz-release", 1, "check_review.py"),
+        ("research/recipes/rebuild-a-published-result/", "quiz-paper", 1, "rebuild.py"),
+        ("research/handbook/handoff/", "quiz-handoff", 2, "run-record.md"),
+        ("research/recipes/reconcile-results/", "quiz-weights", 1, "run-record.md"),
+    ):
+        page.goto(base + route)
+        labels = page.locator(f'fieldset.quiz label:has(input[name="{group}"])')
+        assert labels.count() == 3 and not page.locator("fieldset.quiz input:checked").count()
+        labels.first.click()
+        assert not page.locator("fieldset.quiz p.ok").is_visible()
+        labels.nth(answer).click()
+        assert page.locator("fieldset.quiz p.ok").is_visible()
+        assert page.locator(f'main a[href$="/{download}"]').count() == 1
+
+    page.goto(base + "research/")
+    page.click('main a[href$="#check-the-remaining-variation"]')
+    assert page.locator("#check-the-remaining-variation").is_visible()
+
+    page.goto(base + "ai/walkthroughs/build-a-skill.html")
+    tabs = page.locator(".tabs").filter(has=page.locator('input[name="unit-rule"]'))
+    assert tabs.locator(".pa").is_visible() and not tabs.locator(".pb").is_visible()
+    tabs.locator("label").last.click()
+    assert tabs.locator(".pb").is_visible() and not tabs.locator(".pa").is_visible()
+    assert "cannot verify" in tabs.locator(".pb").inner_text()
+
+    for route, key in (
+        ("github/lessons/review-a-skill.html", "review-unit"),
+        ("markdown/learn/ai-request/", "quiz"),
+        ("python/work-with-ai/04-test-before-code.html", "age-boundary"),
+    ):
+        page.goto(base + route)
+        quiz = page.locator("main fieldset.quiz").filter(has=page.locator(f'input[name="{key}"]'))
+        assert quiz.count() == 1 and quiz.locator("input:checked").count() == 0, route
+        for i in (0, 2, 1):
+            quiz.locator("label").nth(i).click()
+            assert quiz.locator("p:visible").count() == 1, route
+            assert quiz.locator("p.ok").is_visible() == (i == 1), route
+
+    page.goto(base + "latex/review-your-paper/")
+    row = page.locator("[data-walk]").filter(has_text="Select a cell in the draft row")
+    for index, value in ((1, "0.42"), (2, "0.08")):
+        row.locator(".token").nth(index).click()
+        assert value in row.locator(".explain").inner_text()
+
+    page.goto(base + "python/topics/residual-vs-step.html")
+    slider = page.locator("#solver-round")
+    for n in range(1, 18):
+        if n > 1:
+            slider.press("ArrowRight")
+        shortage = 10 / 2**n
+        assert page.locator('[data-show="count"]').inner_text() == str(n)
+        assert page.locator('[data-show="gap"]').inner_text() == f"{shortage:.7f} units"
+        note = page.locator('[data-show="note"]').inner_text()
+        assert ("Both checks pass." in note) == (shortage <= 0.0001)
 
 
 def results(page):
@@ -206,6 +369,14 @@ with sync_playwright() as pw:
             nav = page.locator("nav.site a")
             assert nav.all_text_contents() == ["Start", "Tools", "Research", "Reference", "About"], name
             assert nav.nth(2).get_attribute("href") == "/research/", name
+            if name == "workflows":
+                for n, heading in enumerate((
+                    "Read a replication package", "Understand unfamiliar code",
+                    "Organize a research project", "Move a chart into a paper",
+                    "Fix a LaTeX error", "Undo an AI edit", "Share work with a coauthor",
+                    "When should the agent stop?", "Turn a repeated task into a skill",
+                ), 1):
+                    assert page.locator(f"#task-{n} h2").inner_text().strip() == heading, (n, heading)
             if not name:
                 assert page.locator(".find input").is_visible()
                 # Five notes beside the paper, each with a way to start and a way to look things up.
@@ -272,6 +443,8 @@ with sync_playwright() as pw:
         if width not in (390, 1440):
             page.close()
             continue
+        check_drafts(page, base)
+        check_research_practice(page, base)
         page.goto(base)
         if width == 390:
             page.click("#menu")
@@ -365,10 +538,20 @@ with sync_playwright() as pw:
         page.wait_for_url("**/search/?q=undo+a+commit")
         page.wait_for_selector("[data-search-results] a")
         if width == 1440:
+            minus = {}
             for query, want in QUERIES.items():
                 page.goto(base + "search/?" + urlencode({"q": query}))
                 page.wait_for_selector("[data-search-results] a")
-                assert want in results(page), (query, results(page))
+                top = results(page)
+                assert want in top, (query, top)
+                if query == "stop point":
+                    assert QUERIES["agent stop point"] in top, top
+                if query == "build a skill":
+                    assert top[0] == want, top
+                if query in ("-99", "−99"):
+                    minus[query] = page.locator("[data-search-results] a").evaluate_all(
+                        "els => els.slice(0, 5).map(a => a.getAttribute('href'))")
+            assert minus["-99"] == minus["−99"], minus
         page.goto(base + "search/?q=merge")
         page.wait_for_selector("[data-search-results] a")
         page.close()

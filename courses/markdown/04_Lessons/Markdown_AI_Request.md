@@ -100,6 +100,33 @@ A small question does not need five parts. Use them when a mistake would matter.
 
 The Python tutorial uses the same five parts. It calls the second one *Data*, because there you describe a table.
 
+## Keep a blank answer blank
+
+Try this fictional interview in a plain text file. The headings keep the evidence separate from your instructions.
+
+```markdown
+## Input
+- Travel time: 20 minutes
+- Would you move closer?
+
+## Limits
+Keep the wording. Leave unanswered questions blank.
+Do not infer a preference from travel time.
+
+## Output
+Return two bullets in the original order.
+```
+
+<!-- quiz -->
+**Which second bullet respects the interview record and the request?**
+
+- Would you move closer? No.: **Look again.** Silence gives no evidence of a refusal.
+- Would you move closer?: **Yes.** The question stays and the answer stays blank.
+- Would you move closer? Probably, given the commute.: **Look again.** A travel time tells you nothing definite about a preference.
+<!-- /quiz -->
+
+Keep the question and leave its answer empty. If you need to distinguish a skipped question from a missing record, check the interview protocol first. [Compare the proposed edit](Markdown_AI_Changes.md) or [open a complete instruction file](../07_Examples/ai-instructions.md).
+
 ## Before you paste something in
 
 - Remove names, addresses and anything that identifies a person.

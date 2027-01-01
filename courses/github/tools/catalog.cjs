@@ -40,10 +40,11 @@ const chapters = {
   ],
   'work-with-ai': [
     ['lessons/ai-in-your-folder.html', 'ai-folder', 'lesson', 'intermediate', 'Commit first, open one project, and give one small task.', ['claude code', 'codex', 'ai assistant', 'agent'], []],
-    ['lessons/07-work-with-ai.html', 'review', 'lesson', 'intermediate', 'Read every line, and decide what stays.', ['ai changes', 'ai changed extra files'], []],
+    ['lessons/07-work-with-ai.html', 'review', 'lesson', 'intermediate', 'Read every line, and decide what stays.', ['ai changes', 'ai changed extra files', 'ai changed my files'], []],
     ['lessons/ai-on-github.html', 'ai-on-github', 'lesson', 'advanced', 'Give it a task on the website, and check its pull request.', ['copilot', 'coding agent', 'ai pull request'], ['Agents', '@copilot']],
     ['lessons/ai-in-github-desktop.html', 'ai-desktop', 'lesson', 'intermediate', 'What they do, when they help, and how to turn them off.', ['copilot in github desktop', 'ai commit message', 'turn off copilot'], ['Commit with Copilot', 'Resolve with Copilot', 'Generate commit message with Copilot']],
     ['lessons/ai-prompts.html', 'ai-prompts', 'lesson', 'intermediate', 'Five parts, requests to copy, and a file with your rules.', ['prompt', 'prompts', 'instructions for ai'], ['AGENTS.md', 'CLAUDE.md']],
+    ['lessons/review-a-skill.html', 'review-a-skill', 'lesson', 'advanced', 'Review a Skill change with a counterexample and keep the tested commit.', ['review a skill', 'skill pull request', 'test a skill change'], ['SKILL.md']],
   ],
   examples: [
     ['examples.html', 'examples', 'example', 'all', 'Take a tiny paper from the first commit to a public package.', ['practice files', 'exercise'], []],
@@ -121,6 +122,9 @@ function build(titles) {
   for (const [path, id, title, kind, level, summary, aliases, literals, legacy = []] of places) {
     items.push({ ...item([path, id, kind, level, summary, aliases, literals, legacy]), title });
   }
+  const review = items.find(i => i.id === 'github.review-a-skill');
+  review.topics = ['skills', 'collaboration'];
+  review.related = ['github.review', 'github.open-pull-request', 'github.ai-prompts'];
   const paths = {};
   for (const name of ['quick', 'beginner', 'intermediate', 'advanced', 'work-with-ai', 'examples', 'reference']) paths[name] = chapters[name].map(p => 'github.' + p[1]);
   return { schema: 1, tool: 'github', items, paths };

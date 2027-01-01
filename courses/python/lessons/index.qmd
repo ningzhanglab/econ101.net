@@ -76,6 +76,7 @@ The second half of Advanced, and the hardest lessons here.
 - [4.1 How do I ask AI for Python code?](../work-with-ai/01-ask-for-code.qmd) Ask AI for code in five parts: the data, the goal, the rules, the output and your own check.
 - [4.2 How do I let AI run Python for me?](../work-with-ai/02-let-ai-run-python.qmd) Choose between running the code yourself, a chat tool and a coding agent, and keep your files safe.
 - [4.3 Can I trust the result?](../work-with-ai/03-trust-the-result.qmd) Check code and numbers from AI before you use them, even when they look finished.
+- [4.4 What should I test before AI writes the code?](../work-with-ai/04-test-before-code.qmd) Predict the eligible IDs by hand. Test the age cutoff, missing values and a duplicate lookup key before accepting code.
 
 ## Whole projects {#all-lessons}
 

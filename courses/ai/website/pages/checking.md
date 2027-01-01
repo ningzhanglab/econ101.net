@@ -143,3 +143,5 @@ Slow down when you see:
 ## Keep score
 
 Record the error, evidence and correction if useful. Each check describes that answer only.
+
+When you repeat this check, [save the steps and test the stopping rule](build-a-skill.html).

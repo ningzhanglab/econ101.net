@@ -87,6 +87,7 @@ website:
           - work-with-ai/01-ask-for-code.qmd
           - work-with-ai/02-let-ai-run-python.qmd
           - work-with-ai/03-trust-the-result.qmd
+          - work-with-ai/04-test-before-code.qmd
       - section: "Examples"
         contents:
           - projects/index.qmd
@@ -111,6 +112,7 @@ website:
           - topics/paper-tables.qmd
           - topics/stata-differences.qmd
           - topics/not-converging.qmd
+          - topics/residual-vs-step.qmd
           - topics/grid-points.qmd
           - topics/arguments-scope.qmd
           - topics/comprehensions-strings.qmd

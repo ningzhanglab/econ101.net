@@ -114,6 +114,31 @@ The third answer is as wrong as the first? Stop asking.
 | Changing the layout of a table | "Improving" your results section |
 | Finding a missing brace | Rewriting a whole file at once |
 
+## Check the meaning before the layout
+
+A fictional study lets each person have a separate intercept. Compare the two lines in math mode.
+
+$$y_{it}=\alpha_i+\beta x_{it}$$
+
+$$y_{it}=\alpha+\beta x_{it}$$
+
+Both compile. The second drops the person index on the intercept. It no longer allows that baseline to differ by person. Restore `_i` and check that the indexes on the outcome and predictor still match your model.
+
+Suppose the source reports a coefficient of 0.42 dollars per hour and a standard error of 0.08 in the same units. An assistant gave you this row.
+
+```latex
+\begin{tabular}{lrr}
+Term & Estimate & Standard error \\
+Training & 0.08 & 0.42 \\
+\end{tabular}
+```
+
+<div data-econ-kit>
+<div class="work" data-walk><p class="lab">Select a cell in the draft row to check it against the source</p><div class="tokens"><button class="token" data-explain="The term matches. Read the two column headings before checking the values.">Training</button><button class="token" data-explain="This cell sits under Estimate. The source gives 0.42 here. The draft copied the standard error.">&amp; 0.08</button><button class="token" data-explain="This cell sits under Standard error. The source gives 0.08 here. The draft copied the coefficient.">&amp; 0.42</button></div><p class="explain" aria-live="polite"></p></div>
+</div>
+
+Count the column separators. They are correct. Read each number under its heading. The estimate and standard error have traded places. The corrected row is `Training & 0.42 & 0.08 \\`. In the PDF check the caption for units and sample, and follow the table reference and citation key back to their sources.
+
 ## Related pages
 
 - [1.4 How do I find the cause of an error?](lesson-1.4-find-an-error.md)

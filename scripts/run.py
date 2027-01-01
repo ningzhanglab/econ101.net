@@ -78,6 +78,11 @@ def check(key=None):
     home = ROOT / "courses" / key
     old = [f.relative_to(home).as_posix() for f in prepare.sources(key)
            if not (src / f.relative_to(home)).is_file() or (src / f.relative_to(home)).read_bytes() != f.read_bytes()]
+    # Include new outputs too. Comparing only known inputs misses newly generated lessons.
+    tracked_outputs = {"ai": ("site/**/*",), "github": ("lessons/*.html",), "python": ("notebooks/*.ipynb",)}
+    for pattern in tracked_outputs.get(key, ()):
+        old.extend(f.relative_to(src).as_posix() for f in sorted(src.glob(pattern))
+                   if f.is_file() and not (home / f.relative_to(src)).is_file())
     if old:
         sys.exit(f"Generated files are out of date in courses/{key}. Run there: {'; '.join(course['build'])}\n" + "\n".join(old[:20]))
     env = prepare.environment(key)

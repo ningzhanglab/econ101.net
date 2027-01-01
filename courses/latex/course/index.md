@@ -1,11 +1,17 @@
 # How do I write a paper in LaTeX?
 
-**In short:** you type text and commands, and LaTeX makes the page. Look up one thing, or start at the beginning.
+AI can typeset an equation. Would you notice if it dropped a subscript?
+
+In a model for individuals, $\alpha_i$ lets each person have a different intercept. With $\alpha$ everyone shares one. Both compile.
+
+Try removing the two characters `_i` from `\alpha_i`. Which assumption changed? [Check a formula and a table against the source](lookup-check-ai.md).
 
 ## What brings you here?
 
 | You think | Open |
 | --- | --- |
+
+| "AI edited my paper" | [Check claims, formulas and tables](lookup-check-ai.md) |
 | "I want to write or change something" | [I want to ...](lookup-i-want-to.md) |
 | "There is an error, or the page looks wrong" | [Something went wrong](lookup-something-went-wrong.md) |
 | "What is this line in the file?" | [What does this line mean?](lookup-what-does-this-mean.md) |

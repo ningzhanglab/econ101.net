@@ -140,7 +140,7 @@ def check_curriculum(root=ROOT):
         reference = root / 'reference' / (name + '.qmd')
         assert reference.is_file() and len(reference.read_text(encoding="utf-8")) > 1500, f'Missing reference content: {name}'
         assert f'reference/{name}.qmd' in navigation, f'Missing reference navigation: {name}'
-    print("PASS: 24 tutorial pages, two project pairs and ten reference pages are present in ordered navigation.")
+    print(f"PASS: {len(lesson_pages(root))} core tutorial pages, two project pairs and ten reference pages are present in ordered navigation.")
 
 
 def check_exports(root, notebooks=None):

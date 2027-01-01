@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import yaml
 
 from .catalog import PATHS, load
+from .starter import package
 
 SOURCE = Path("research")
 SECTIONS = ("overview", "handbook", "recipes", "templates", "skills")
@@ -88,7 +89,10 @@ def build(out):
         for name in sorted(practice):
             target = downloads / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(SOURCE / name, target)
+            if name == "practice/research-project.zip":
+                package(target)
+            else:
+                shutil.copyfile(SOURCE / name, target)
             archive.write(target, name)
 
     items.sort(key=lambda i: (SECTIONS.index(i["section"]), i["order"]))

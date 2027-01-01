@@ -122,6 +122,8 @@ At the end, list every file you changed.
 <div><label><input type="radio" name="done"> Give it the next ten folders</label><p><b>Too early.</b> Check a small result before you do more.</p></div></fieldset>
 </div>
 
+**Try a stopping rule.** Your plan counts unique visitors. A worksheet counts visits. A visitor can come twice. Let the agent list both definitions and find a visitor identifier. Pause before editing or reporting a total. Record the agreed unit and who approved it. [Practice deciding when to stop](https://econ101.net/research/handbook/decisions/).
+
 ## Practice
 
 **1. Find the mistake.** After the change, line 4 says "Meeting 4: 2026-04-01, topic: draft". What went wrong, and what do you do?

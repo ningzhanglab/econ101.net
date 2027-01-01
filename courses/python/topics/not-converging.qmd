@@ -184,3 +184,5 @@ In models such as [Lesson 3.6](../lessons/04-dynamic/02-saving.qmd), the changes
 - Never accept a result only because the code stopped.
 
 **More:** [Lesson 3.4](../lessons/03-models/04-iterate.qmd) · [How many grid points do I need?](grid-points.qmd) · [How do I solve this model?](../reference/algorithms.qmd)
+
+[Check a solver that stops too soon](residual-vs-step.qmd). Compare the price change with the remaining shortage.
