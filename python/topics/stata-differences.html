@@ -787,7 +787,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <div class="warn"><b>Check your old Stata code</b><p>The 152 extra people have no wage at all. If your code has a condition such as <code>if wage &gt; 25</code> and the column has missing values, the old result is wrong and Python is right.</p></div>
 
 <p><strong>Merging.</strong> <code>merge 1:1</code> in Stata keeps the rows that match <strong>and</strong> those found in only one table. In pandas, <code>how=&quot;left&quot;</code> keeps the rows of the first table only. To get the same as Stata, use <code>how=&quot;outer&quot;, indicator=True</code>:</p>
-<span id="501d1bdd"></span>
+<span id="d04e3da0"></span>
 
 
 <span id="cb1"></span>
@@ -884,7 +884,7 @@ print(both[&quot;_merge&quot;].value_counts())</pre></div>
 </table></div>
 <p><code>areg</code> and <code>smf.ols</code> count all 142 country effects as estimated numbers. <code>xtreg</code> does not, because each country lies completely inside one cluster. Both are used in published work, and for this case the <code>xtreg</code> way is <a href="https://kellogg.northwestern.edu/faculty/matsa/htm/fe.htm">often recommended</a>. <strong>Say which one you used.</strong></p>
 <p>To turn the Python number into the <code>xtreg</code> number:</p>
-<span id="46ac26f0"></span>
+<span id="2c03320d"></span>
 
 
 <span id="cb2"></span>

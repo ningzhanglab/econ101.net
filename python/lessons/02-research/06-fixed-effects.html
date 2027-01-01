@@ -692,7 +692,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="two-countries-you-can-do-by-hand"><h2>Two countries you can do by hand</h2>
 
-<span id="67ab5e16"></span>
+<span id="fef3c9d2"></span>
 
 
 <span id="cb1"></span>
@@ -710,7 +710,7 @@ small = pd.DataFrame({
 
 <p><strong>Guess first.</strong> Inside each country, one more unit of income goes with how many more years of life?</p>
 <p>It is 1 year in both. Now fit one line through all six points:</p>
-<span id="cdf41414"></span>
+<span id="e5624a3a"></span>
 
 
 <span id="cb2"></span>
@@ -725,7 +725,7 @@ print(round(simple.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="take-out-each-countrys-own-average"><h2>Take out each country’s own average</h2>
 
-<span id="c9287f48"></span>
+<span id="3dff62a5"></span>
 
 
 <span id="cb3"></span>
@@ -766,7 +766,7 @@ print(small)</pre></div>
 </tbody>
 </table></div>
 <p><code>.transform(&quot;mean&quot;)</code> calculates the mean of each group and writes it next to <strong>every row</strong> of that group. Now A and B look the same: only the changes inside each country are left.</p>
-<span id="e658da7a"></span>
+<span id="ab987555"></span>
 
 
 <span id="cb4"></span>
@@ -783,7 +783,7 @@ print(round(within.params[&quot;income_within&quot;], 2))</pre></div>
 </section>
 <section id="let-the-formula-do-it"><h2>Let the formula do it</h2>
 
-<span id="79c10fe5"></span>
+<span id="6d08eb91"></span>
 
 
 <span id="cb5"></span>
@@ -842,7 +842,7 @@ print(round(effects.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="the-real-panel"><h2>The real panel</h2>
 
-<span id="0a79b667"></span>
+<span id="b1f2a599"></span>
 
 
 <span id="cb6"></span>
@@ -861,7 +861,7 @@ assert not world.duplicated([&quot;country&quot;, &quot;year&quot;]).any()</pre>
 
 <p><code>.duplicated([ ])</code> finds rows that repeat, and <code>not ... .any()</code> means “there are none”. The check says: no country appears twice in the same year.</p>
 <p><strong>Guess first.</strong> Incomes and life expectancy both rose in most countries. What will happen to the slope when we add country effects? And when we also add year effects?</p>
-<span id="22d52edb"></span>
+<span id="a89c195c"></span>
 
 
 <span id="cb7"></span>
@@ -948,7 +948,7 @@ print(round(only_year.params["log_gdp"], 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="7113a48b"></span>
+<span id="9eb30872"></span>
 
 
 <span id="cb8"></span>
@@ -967,7 +967,7 @@ print(round(only_year.params[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="70f5f6d1"></span>
+<span id="abe47291"></span>
 
 
 <span id="cb9"></span>
@@ -990,7 +990,7 @@ print(round(by_hand.params[&quot;log_gdp_within&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="2f10c055"></span>
+<span id="db74caf9"></span>
 
 
 <span id="cb10"></span>
@@ -1034,7 +1034,7 @@ Find the comparison that is missing
 <p>At every date B is six units above A. A country indicator accounts for that gap. The common increases fit the date indicators exactly. You can already recover every income value without looking at life expectancy. There is no independent income variation left for a slope.</p>
 </details>
 <p>A program may still print a number. Check the predictor first. For this balanced table subtract the country mean and the date mean, then add the grand mean back because you removed it twice.</p>
-<span id="8ab8d33f"></span>
+<span id="d62e6680"></span>
 
 
 <span id="cb11"></span>
@@ -1057,7 +1057,7 @@ print(remove_both(parallel, &quot;income&quot;).tolist())</pre></div>
 
 
 <p>You should see six zeros. Now change only B’s last income from 10 to 11. Predict whether the remaining variation will be spread equally across the three dates.</p>
-<span id="3721913f"></span>
+<span id="dc8e1923"></span>
 
 
 <span id="cb12"></span>
@@ -1075,7 +1075,7 @@ print(remaining.round(3).tolist())</pre></div>
 <section id="recover-the-slope-a-second-way"><h2>Recover the slope a second way</h2>
 
 <p>Use the same rows as the real regression above. Remove the country and year components from <strong>both</strong> variables. The remaining slope is the sum of their products divided by the sum of squared residual income values. This is the Frisch–Waugh–Lovell result for this regression.</p>
-<span id="0927d6da"></span>
+<span id="ab36113d"></span>
 
 
 <span id="cb13"></span>
@@ -1095,7 +1095,7 @@ print(round(100 * share, 1), round(slope, 3), round(slope * np.log(2), 2))</pre>
 <p>You should see <code>51.6 1.45 1.0</code>. The first number is the percentage of within-country log income variation left after removing common year shifts. It says nothing about the percentage of life expectancy explained. The last number converts the estimated slope into years for a doubling of GDP per person. A doubling adds the natural log of two to log income.</p>
 <p>The symbol <code>@</code> multiplies matching entries and adds the products. Here both series come from the same table with the same row labels. Keep the clustered standard error from the full model. The slope calculation alone does not reproduce its uncertainty.</p>
 <p><strong>Break the shortcut.</strong> Drop one country-year. A complete rectangular panel makes the two mean subtractions work in one pass. With a missing cell, fit each variable on the country and year indicators and use those residuals on a common sample instead.</p>
-<span id="dcffdbf2"></span>
+<span id="bfb78639"></span>
 
 
 <span id="cb14"></span>

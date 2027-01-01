@@ -692,7 +692,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="the-data"><h2>The data</h2>
 
-<span id="84945990"></span>
+<span id="b7e67778"></span>
 
 
 <span id="cb1"></span>
@@ -718,7 +718,7 @@ print(len(world), world[&quot;country&quot;].nunique())</pre></div>
 <section id="a-trick-that-should-not-work"><h2>A trick that should not work</h2>
 
 <p>Take one year, 2007, with one row per country.</p>
-<span id="e033dbb8"></span>
+<span id="f33e8c94"></span>
 
 
 <span id="cb2"></span>
@@ -740,7 +740,7 @@ print(
 <div><label><input type="radio" name="paste"> The slope stays, and the standard error gets much smaller</label><p class="ok"><b>Yes.</b> The model counts every copy as new evidence.</p></div>
 <div><label><input type="radio" name="paste"> Both get smaller</label><p><b>Not quite.</b> The points are in the same places, so the best line is the same.</p></div></fieldset>
 
-<span id="66496d31"></span>
+<span id="296c65d3"></span>
 
 
 <span id="cb3"></span>
@@ -758,7 +758,7 @@ print(
 <p><code>pd.concat([in2007] * 12)</code> puts 12 copies of the table under each other.</p>
 <p><strong>You should see</strong> <code>1704</code>, then <code>7.2 0.13</code>. The slope is the same, but the standard error is less than a third of what it was. The model believes that it has 1,704 separate pieces of evidence. It has 142.</p>
 <p>Tell the model which rows belong together:</p>
-<span id="292b013e"></span>
+<span id="813e2b45"></span>
 
 
 <span id="cb4"></span>
@@ -858,7 +858,7 @@ model.fit(
 <div class="row"><aside class="side"><small>Used to Stata?</small><p><code>HC1</code> is <code>, robust</code>. Clustering is <code>, vce(cluster id)</code>, where <code>id</code> is a number for each country.</p></aside>
 <p>Now use all 12 years. The rows for one country are not copies, but they are similar: Japan in 2002 looks a lot like Japan in 2007.</p></div>
 
-<span id="b84209bd"></span>
+<span id="973c6f9a"></span>
 
 
 <span id="cb5"></span>
@@ -937,7 +937,7 @@ print(round(r.bse[___], 3))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="6c9678f1"></span>
+<span id="a834935f"></span>
 
 
 <span id="cb6"></span>
@@ -963,7 +963,7 @@ Solution 2
 <summary>
 Solution 3
 </summary>
-<span id="e941f15e"></span>
+<span id="7dfe6722"></span>
 
 
 <span id="cb7"></span>
@@ -993,7 +993,7 @@ print(
 <section id="bootstrap-the-right-unit"><h2>Bootstrap the right unit</h2>
 
 <p>Imagine four independent schools, each with three pupils. Within a school, everyone gets the same fictional score. Could you treat twelve pupils as twelve independent draws? Predict which resampling scheme gives a wider distribution of the mean.</p>
-<span id="70ac4e57"></span>
+<span id="6760226b"></span>
 
 
 <span id="cb8"></span>
@@ -1014,7 +1014,7 @@ print(round(individual.std(ddof=1), 1), round(cluster.std(ddof=1), 1))</pre></di
 <section id="check-an-event-study-by-hand"><h2>Check an event study by hand</h2>
 
 <p>Suppose one district adopts a policy after period −1 and another never does. Compare their <strong>gap</strong> in each period with their gap in the last untreated period. These invented outcomes give a simple event-time comparison for one adoption date.</p>
-<span id="6a5874f4"></span>
+<span id="5a7ba336"></span>
 
 
 <span id="cb9"></span>
