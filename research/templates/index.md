@@ -19,6 +19,8 @@ Save a copy in your project. Replace examples with information you are allowed t
 
 ## Start a project
 
+For a worked example, [build a two-day counting plan](../handbook/start.md#change-the-evidence) or [draft a request for an assistant](../handbook/context.md#send-the-smallest-useful-request). The builders run in your browser. Save the file before leaving the page.
+
 Download the [project brief](../practice/project.md). Write the deadline, the evidence in hand and the decision the assistant must leave to you. Give a colleague only this file. Can they tell what to do next?
 
 [Compare a completed brief](../practice/brief-worked.md) or [turn notes into a brief](../recipes/start-a-project.md).
@@ -45,4 +47,4 @@ Download a [run record](../practice/run-record.md) for one table cell. Save the 
 
 Use the [evaluation sheet](../practice/evaluation.csv) to record the output and your judgment for each case. Fill in the [version note](../practice/version.txt) with the commit you actually tested. Leave untried cases marked UNTESTED.
 
-[Run the table review exercise](../skills/index.md).
+[Build a table review Skill](../skills/index.md#write-one-rule). Save the generated file in its own folder so it stays separate from the supplied example.

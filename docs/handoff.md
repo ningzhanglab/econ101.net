@@ -95,7 +95,7 @@ git status --short
 
 ## 可带走的练习
 
-在 Research 中搜索 workflow builder、prompt builder 或 skills builder。三个练习分别生成两日去重计划、访问统计请求和表格核查指令。先切换判断条件，再改写虚构材料。对照预览检查范围，下载后人工复核。示例只覆盖各自的研究任务。输入由浏览器本地处理，不调用模型，不自动保存。
+在 Research 中搜索 workflow builder、prompt builder 或 skills builder。三个练习分别生成两日去重计划 `two-day-plan.md`、访问统计请求 `request.md` 和表格核查指令 `check-table-claim/SKILL.md`（下载后自行放入同名目录）。通用空白计划仍为 `project.md`。先切换判断条件，再改写虚构材料。对照预览检查范围，下载后人工复核。示例只覆盖各自的研究任务。输入由浏览器本地处理，不调用模型，不自动保存。
 
 数值检查页沿用起点滑块。逐步表用未舍入的价格计算供需差，提议越出当前区间时改取中点。把起点从 25 移到 30，检查第一步为何不同。每次更新后同时检查最后一行的残差和退出说明。
 

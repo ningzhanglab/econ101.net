@@ -18,6 +18,8 @@
       status.textContent = missing ? "Complete this field: " + missing.labels[0].textContent : "";
     }
     box.addEventListener("input", update);
+    // Browsers can restore form controls after the page scripts have run.
+    window.addEventListener("pageshow", () => requestAnimationFrame(update));
     find("[data-defaults]").onclick = () => {
       for (const field of fields) field.value = field.defaultValue;
       find("input[checked]").checked = true;
@@ -81,6 +83,9 @@
         : "Step limit reached. The gap is still too large.";
     }
     slider.addEventListener("input", solve);
+    window.addEventListener("pageshow", () => requestAnimationFrame(() => {
+      slider.dispatchEvent(new Event("input"));
+    }));
     solve();
     trace.hidden = false;
   }

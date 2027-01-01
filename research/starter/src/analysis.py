@@ -8,12 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def sample(rows):
     """Return all listed people and those with at least one completed visit."""
     people, completed, visits = set(), set(), set()
-    for row in rows:
-        person, visit, status = (row[key].strip() for key in ("person", "visit", "status"))
+    columns = ("person", "visit", "status")
+    for index, row in enumerate(rows, start=2):
+        line = getattr(rows, "line_num", index)
+        if row.keys() != set(columns) or any(row[key] is None for key in columns):
+            raise ValueError(f"Line {line}: expected exactly person, visit, status")
+        person, visit, status = (row[key].strip() for key in columns)
         if not person or not visit or visit in visits:
-            raise ValueError("Check missing IDs and repeated visit IDs")
+            raise ValueError(f"Line {line}: check missing IDs and repeated visit IDs")
         if status not in {"completed", "missed", "cancelled"}:
-            raise ValueError("Ask the study owner about the visit status")
+            raise ValueError(f"Line {line}: ask the study owner about the visit status")
         visits.add(visit)
         people.add(person)
         if status == "completed":
@@ -25,10 +29,13 @@ def sample(rows):
 
 def run(root=ROOT):
     with (root / "data/raw/visits.csv").open(encoding="utf-8-sig", newline="") as source:
-        reader = csv.DictReader(source)
-        if reader.fieldnames != ["person", "visit", "status"]:
-            raise ValueError("Check the input columns")
-        people, completed = sample(reader)
+        reader = csv.DictReader(source, strict=True)
+        try:
+            if reader.fieldnames != ["person", "visit", "status"]:
+                raise ValueError("Line 1: expected person,visit,status")
+            people, completed = sample(reader)
+        except csv.Error as exc:
+            raise ValueError(f"Malformed CSV after line {reader.line_num}: {exc}") from exc
     n, k = len(people), len(completed)
     pct = f"{100 * k / n:.1f}"
     out = root / "outputs"

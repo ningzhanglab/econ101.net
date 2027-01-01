@@ -6,7 +6,7 @@ section: skills
 order: 10
 level: all
 topics: [skills, github, evaluation]
-aliases: ["skills builder", agent skills, how to test a skill]
+aliases: ["skill builder", "skills builder", agent skills, how to test a skill]
 literals: [SKILL.md]
 requires: []
 related: [research.recipe.build-a-skill, research.recipe.review-a-skill, research.template.index]
@@ -43,6 +43,8 @@ A Skill is a set of instructions an assistant can reuse. Start with one check yo
 </div>
 </div>
 ~~~
+
+Save the draft as `check-table-claim/SKILL.md`. Keep the supplied `table-reviewer/SKILL.md` in its own folder. Test one version at a time and record which one you used. The sample answer key assumes the original rules. If you change the task, write new expected answers before asking the assistant.
 
 ## Test what happens when evidence is missing
 

@@ -36,10 +36,11 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 
 | What are you trying to do? | Where to start |
 |---|---|
-| Decide what an assistant needs to see | [Build a request](handbook/context.md) |
+| Count people across two days | [Workflow builder](handbook/start.md#change-the-evidence) · Save a plan |
+| Decide what an assistant needs to see | [Prompt builder](handbook/context.md#send-the-smallest-useful-request) · Change the assignment |
 | Start a project and decide when AI should ask for help | [Workflow](handbook/index.md) |
 | Try an agent on a working project | [Download and test the starter](handbook/agent-project.md) |
-| Decide how precise a calculation needs to be | [Try two numerical experiments](handbook/numerical-checks.md) |
+| Decide how precise a calculation needs to be | [Follow a solver step by step](handbook/numerical-checks.md#change-the-starting-price) |
 | Practice checking an analysis from question to report | [Methods · 15 units](/course/) |
 | My number differs from a paper | [Check the sample and weights](recipes/reconcile-results.md) |
 | A collaborator needs to rerun a result | [Hand off one table](handbook/handoff.md) |
@@ -47,7 +48,7 @@ You can check the proposed rule in [Python](/python/), record why you chose it i
 | Review a Skill before releasing it | [Test an automated check](skills/review-a-release.md) |
 | Finish a particular task today | [Recipes](recipes/index.md) |
 | Give a collaborator a project brief or decision record | [Templates](templates/index.md) |
-| Turn a repeated check into instructions you can test | [Skills](skills/index.md) |
+| Turn a repeated check into instructions you can test | [Skills builder](skills/index.md#write-one-rule) · Download instructions |
 
 ## Try a first check
 

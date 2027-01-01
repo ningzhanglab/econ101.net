@@ -20,6 +20,26 @@ class Analysis(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sample(data)
 
+    def test_reject_malformed_csv_before_writing(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            raw = root / "data/raw/visits.csv"
+            raw.parent.mkdir(parents=True)
+            for record, message in [
+                ("B,2", "Line 3"),
+                ("B,2,completed,missed", "Line 3"),
+                ('B,2,"completed', "Malformed CSV after line 2"),
+                ("B,2,pending", "Line 3"),
+                (",2,completed", "Line 3"),
+            ]:
+                with self.subTest(record=record):
+                    text = f"person,visit,status\nA,1,completed\n{record}\n"
+                    raw.write_text(text, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        run(root)
+                    self.assertFalse((root / "outputs").exists())
+                    self.assertEqual(raw.read_text(encoding="utf-8"), text)
+
     def test_rebuild_all_outputs(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

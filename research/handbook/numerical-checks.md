@@ -6,7 +6,7 @@ section: "handbook"
 order: 90
 level: "intermediate"
 topics: ["handbook", "research"]
-aliases: ["speed vs accuracy", "newton method", "monte carlo standard error", "numerical accuracy"]
+aliases: ["numerical lab", "solver trace", "speed vs accuracy", "newton method", "monte carlo standard error", "numerical accuracy"]
 literals: []
 requires: []
 related: ["research.handbook.verify", "research.recipe.test-a-function"]

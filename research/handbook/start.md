@@ -100,9 +100,11 @@ Suppose the library supplies two new counts, 16 distinct readers on Saturday and
 
 If staff later confirm that 4 people came on both days, subtract the overlap once. You can now report 23 distinct weekend readers. Whether the policy attracted additional readers is still a separate question.
 
+With daily totals alone, choose **No**. To try **Yes**, change the evidence to a fictional register with one stable reader ID across both days. The option changes the proposed checks. You still need to verify the records yourself.
+
 ~~~{=html}
 <div data-econ-kit>
-<div class="play" data-draft="project.md">
+<div class="play" data-draft="two-day-plan.md">
 <div class="hd"><span class="kind">Workflow builder</span><b>Plan a two-day count. Change the evidence and compare the checks.</b></div>
 <div class="bd">
 <div hidden data-editor>
@@ -112,7 +114,7 @@ If staff later confirm that 4 people came on both days, subtract the overlap onc
 <fieldset class="choice"><legend>Can you link records across days?</legend><label><input type="radio" name="draft-mode" value="Report bounds. For two days, use the larger daily count as the minimum and the sum as the maximum. State what overlap information is missing." checked>No</label><label><input type="radio" name="draft-mode" value="Verify coverage and stable keys in the approved workspace. Deduplicate across days and reconcile the union with both daily counts.">Yes</label></fieldset>
 <p>Use fictional or public details. Edits stay in this tab. Save your draft before leaving.</p>
 </div>
-<div class="lab">Preview · project.md</div>
+<div class="lab">Preview · two-day-plan.md</div>
 <div data-document><code># Project brief<br><br>Question: <span data-field="0">How many distinct readers used the extra hour?</span><br>Evidence: <span data-field="1">Daily counts of distinct readers, 16 and 11</span><br>Unit: <span data-field="2">One reader across both days</span><br><br>## Before analysis<br>- [ ] Confirm each daily count uses the chosen unit.<br>- [ ] <span data-mode>Report bounds. For two days, use the larger daily count as the minimum and the sum as the maximum. State what overlap information is missing.</span><br><br>## AI task<br>Propose a check with fictional records.<br>Show how one repeat changes the count.<br>Do not edit source files or assume a causal effect.<br><br>## Human review<br>- [ ] Check the overlap rule against the source.<br>- [ ] Record the data version, decision and reviewer.<br>- [ ] Rebuild the result from a clean copy.</code></div>
 <div hidden data-actions>
 <div class="btns"><button type="button" class="btn main" data-save>Download</button><button type="button" class="btn" data-clipboard>Copy</button><button type="button" class="btn quiet" data-defaults>Reset example</button></div>
@@ -127,4 +129,4 @@ If staff later confirm that 4 people came on both days, subtract the overlap onc
 
 [Write a one-page brief](../recipes/start-a-project.md) · [See where an agent should pause](decisions.md)
 
-Practice files · [project.md](../practice/project.md)
+Blank project brief · [project.md](../practice/project.md)

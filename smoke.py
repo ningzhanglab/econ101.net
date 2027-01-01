@@ -76,6 +76,10 @@ PAGES = (
 )
 # What a reader types, and a page that must be among the first three answers.
 QUERIES = {
+    "workflow builder": "/research/handbook/start/",
+    "prompt builder": "/research/handbook/context/",
+    "skills builder": "/research/skills/",
+    "numerical lab": "/research/handbook/numerical-checks/",
     "context builder": "/research/handbook/context/",
     "coefficient changed": "/research/recipes/changed-regression/",
     "hidden state": "/research/recipes/notebook-to-project/",
@@ -109,7 +113,7 @@ QUERIES = {
 
 def check_drafts(page, base):
     for route, filename, phrase in (
-        ("handbook/start", "project.md", "Deduplicate"),
+        ("handbook/start", "two-day-plan.md", "Deduplicate"),
         ("handbook/context", "request.md", "counterexample"),
         ("skills", "SKILL.md", "Draft a correction"),
     ):
@@ -118,6 +122,9 @@ def check_drafts(page, base):
         preview = box.locator("[data-document]")
         original = preview.inner_text()
         field = box.locator('input[type="text"]').first
+        # History restoration may change field values without firing input.
+        field.evaluate("(el) => {el.value = 'Restored example'; window.dispatchEvent(new Event('pageshow'))}")
+        page.wait_for_function("document.querySelector('[data-document]').innerText.includes('Restored example')")
         field.fill("  ")
         assert box.locator("[data-save]").is_disabled()
         assert box.locator("[data-clipboard]").is_disabled()
@@ -158,6 +165,19 @@ def check_research_practice(page, base):
     trace = page.locator("[data-trace] tbody")
     assert trace.locator("tr").nth(1).locator("td").first.inner_text() == "Bisect"
     assert abs(float(trace.locator("tr").last.locator("td").last.inner_text())) < 0.001
+
+    price = page.locator("#newton-start")
+    price.press("Home")
+    for start in range(0, 41, 5):
+        if start:
+            price.press("ArrowRight")
+        rows = trace.locator("tr")
+        assert float(rows.first.locator("td").nth(1).inner_text()) == start
+        first_step = rows.nth(1).locator("td")
+        assert first_step.first.inner_text() == ("Bisect" if start >= 30 else "Newton")
+        if start >= 30:
+            assert float(first_step.nth(1).inner_text()) == start / 2
+        assert abs(float(rows.last.locator("td").last.inner_text())) < 0.001
 
     for route, group, answer, download in (
         ("research/handbook/agent-project/", "quiz-agent-project", 1, "research-project.zip"),

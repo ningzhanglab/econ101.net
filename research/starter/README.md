@@ -14,6 +14,8 @@ A and C qualify. Two of four people completed at least one visit (50.0%). Three 
 
 The script rebuilds outputs/table.csv, outputs/table.tex and outputs/result.md together. From this same folder, optionally run pdflatex paper/main.tex after installing a TeX distribution. A failed run leaves earlier files in place. Check exit status before using them. To verify a release, start with an empty output folder.
 
+If the script stops, check the reported line against the original export. Each record needs three fields in header order. A broken quote can consume several lines. Inspect the first record after the last valid line. Never fill in a missing status by guessing.
+
 ## Try an independent check
 
 Work in a separate copy. Reverse the data rows without moving the header. The result should stay the same. Then give D a new completed visit with a unique visit ID. The new result should be 3 of 4 (75.0%). Restore the original before comparing with the baseline.
