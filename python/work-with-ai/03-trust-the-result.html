@@ -646,7 +646,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li class="now"><b>Work with AI</b><ol class="lessons"><li><span class="no">4.1</span><a class="go" href="/python/work-with-ai/01-ask-for-code.html">How do I ask AI for Python code?</a></li><li><span class="no">4.2</span><a class="go" href="/python/work-with-ai/02-let-ai-run-python.html">How do I let AI run Python for me?</a></li><li class="now"><span class="no">4.3</span><b>Can I trust the result?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#five-checks">Five checks</a><a href="#which-check-finds-it">Which check finds it?</a><a href="#when-ai-makes-up-a-name">When AI makes up a name</a><a href="#put-the-checks-in-your-notebook">Put the checks in your notebook</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li></ol></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li class="now"><b>Work with AI</b><ol class="lessons"><li><span class="no">4.1</span><a class="go" href="/python/work-with-ai/01-ask-for-code.html">How do I ask AI for Python code?</a></li><li><span class="no">4.2</span><a class="go" href="/python/work-with-ai/02-let-ai-run-python.html">How do I let AI run Python for me?</a></li><li class="now"><span class="no">4.3</span><b>Can I trust the result?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#five-checks">Five checks</a><a href="#which-check-finds-it">Which check finds it?</a><a href="#when-ai-makes-up-a-name">When AI makes up a name</a><a href="#put-the-checks-in-your-notebook">Put the checks in your notebook</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">4.4</span><a class="go" href="/python/work-with-ai/04-test-before-code.html">What should I test before AI writes the code?</a></li></ol></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -686,7 +686,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <blockquote>
 <p>The average hourly wage is <strong>$19.14</strong>. The data were cleaned and the result is reliable.</p>
 </blockquote>
-<span id="909f0246"></span>
+<span id="89f1149c"></span>
 
 
 <span id="cb1"></span>
@@ -744,7 +744,7 @@ print(round(ai_mean(workers[&quot;hourly_wage&quot;]), 2))</pre></div>
 </table></div>
 <div id="check-1.-is-the-original-still-the-same">
 <h3>Check 1. Is the original still the same?</h3>
-<span id="69d3dbbb"></span>
+<span id="1e1cbf47"></span>
 
 
 <span id="cb2"></span>
@@ -757,7 +757,7 @@ print(round(ai_mean(workers[&quot;hourly_wage&quot;]), 2))</pre></div>
 </div>
 <div id="check-2.-how-many-rows-were-used">
 <h3>Check 2. How many rows were used?</h3>
-<span id="f61c2e23"></span>
+<span id="5dee98c4"></span>
 
 
 <span id="cb3"></span>
@@ -768,7 +768,7 @@ print(&quot;Did not answer:&quot;, (workers[&quot;hourly_wage&quot;] == -99).sum
 
 
 <p><strong>You should see</strong> 492 people, and 44 who did not answer. So a mean of known wages must use 492 − 44 = <strong>448</strong> numbers. Now ask what the code from AI used:</p>
-<span id="b5aa0f52"></span>
+<span id="51b01120"></span>
 
 
 <span id="cb4"></span>
@@ -782,7 +782,7 @@ print(&quot;Did not answer:&quot;, (workers[&quot;hourly_wage&quot;] == -99).sum
 <div id="check-3.-try-a-tiny-table">
 <h3>Check 3. Try a tiny table</h3>
 <p>Make three wages: 18, no answer, 24. Work out the mean by hand first: (18 + 24) ÷ 2 = <strong>21</strong>.</p>
-<span id="7709716a"></span>
+<span id="2c106d59"></span>
 
 
 <span id="cb5"></span>
@@ -797,7 +797,7 @@ print(ai_mean(tiny))</pre></div>
 </div>
 <div id="check-4.-get-there-another-way">
 <h3>Check 4. Get there another way</h3>
-<span id="c514259d"></span>
+<span id="e37e981b"></span>
 
 
 <span id="cb6"></span>
@@ -865,7 +865,7 @@ print(round(known.sum() / len(known), 2))</pre></div>
 </section>
 <section id="put-the-checks-in-your-notebook"><h2>Put the checks in your notebook</h2>
 
-<span id="c3f486c5"></span>
+<span id="81da71e2"></span>
 
 
 <span id="cb7"></span>
@@ -916,7 +916,7 @@ print(round(wage.mean(), 2))</pre></div>
 
 <p>Each piece of code runs, or almost. The words above it are what you asked for. Find the mistake.</p>
 <p><strong>1. “Count the people who earn more than 20 dollars.”</strong></p>
-<span id="b6a5858a"></span>
+<span id="02589c69"></span>
 
 
 <span id="cb8"></span>
@@ -938,7 +938,7 @@ Hint
 Solution 1
 </summary>
 <p>It prints <code>296</code>. The code counts everybody who is <strong>not</strong> at 20 or less, and that includes the 44 people who did not answer.</p>
-<span id="f1338982"></span>
+<span id="e7969a89"></span>
 
 
 <span id="cb9"></span>
@@ -950,7 +950,7 @@ Solution 1
 <p>The right answer is <code>252</code>, and 252 + 44 = 296.</p>
 </details>
 <p><strong>2. “Give me the mean wage for each level of education.”</strong></p>
-<span id="2b9b2fb0"></span>
+<span id="94832a09"></span>
 
 
 <span id="cb10"></span>
@@ -970,7 +970,7 @@ Hint
 Solution 2
 </summary>
 <p>There are four levels, but you see eight lines. <code>college</code> and <code>COLLEGE</code> are treated as different. Clean the text first:</p>
-<span id="23c88bb9"></span>
+<span id="18a8c263"></span>
 
 
 <span id="cb11"></span>
@@ -983,7 +983,7 @@ print(workers.groupby(&quot;level&quot;)[&quot;wage_clean&quot;].mean().round(2)
 <p>Now <code>university</code> is <code>22.90</code>.</p>
 </details>
 <p><strong>3. Write it yourself.</strong> AI gives you this function for a growth rate in percent. Test it with an answer you know: from 100 to 150 is 50 percent.</p>
-<span id="96e3fd79"></span>
+<span id="de52b31c"></span>
 
 
 <span id="cb12"></span>
@@ -997,7 +997,7 @@ print(workers.groupby(&quot;level&quot;)[&quot;wage_clean&quot;].mean().round(2)
 <summary>
 Solution 3
 </summary>
-<span id="ee6497fe"></span>
+<span id="5e740633"></span>
 
 
 <span id="cb13"></span>
@@ -1027,12 +1027,13 @@ Solution 3
 <li>The number in your paper is yours, not the AI’s.</li>
 </ul>
 <p><em>Look things up any time: <a href="../reference/common-problems.html">What does this message mean?</a> · <a href="../reference/patterns.html">How do I write it?</a> · <a href="../topics/read-my-data.html">Does this fit my own data?</a></em></p>
+<p><a href="../work-with-ai/04-test-before-code.html">Write a test before asking for code</a>. Can two samples have the same size but different people?</p>
 
 
 
 
 </section>
-<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/work-with-ai/02-let-ai-run-python.html">4.2 How do I let AI run Python for me?</a></span><span></span></nav>
+<nav class="pager" aria-label="Chapters"><span><small>Previous</small><a href="/python/work-with-ai/02-let-ai-run-python.html">4.2 How do I let AI run Python for me?</a></span><span><small>Next</small><a href="/python/work-with-ai/04-test-before-code.html">4.4 What should I test before AI writes the code?</a></span></nav>
 </main></div>
 <dialog id="drawer" aria-label="Contents"><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="finder" aria-label="Page search"><form method="dialog"><button>Close</button></form><label for="query">Search this page</label>

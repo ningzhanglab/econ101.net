@@ -646,7 +646,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/python/lessons/03-models/01-arrays.html">How does a computer calculate many rows at once?</a></li><li class="now"><span class="no">3.2</span><b>Which price makes supply equal demand?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#warm-up-by-hand">Warm up by hand</a><a href="#now-a-market-you-cannot-solve-by-hand">Now a market you cannot solve by hand</a><a href="#way-1.-try-many-prices">Way 1. Try many prices</a><a href="#way-2.-cut-the-range-in-half">Way 2. Cut the range in half</a><a href="#way-3.-use-a-ready-made-tool">Way 3. Use a ready-made tool</a><a href="#who-pays-a-tax">Who pays a tax?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">3.3</span><a class="go" href="/python/lessons/03-models/03-two-periods.html">How much should I spend today?</a></li><li><span class="no">3.4</span><a class="go" href="/python/lessons/03-models/04-iterate.html">When can I stop calculating?</a></li><li><span class="no">3.5</span><a class="go" href="/python/lessons/04-dynamic/01-cake.html">How much of the cake should I eat today?</a></li><li><span class="no">3.6</span><a class="go" href="/python/lessons/04-dynamic/02-saving.html">What if there is no last day?</a></li><li><span class="no">3.7</span><a class="go" href="/python/lessons/04-dynamic/03-risk.html">Why do people save when their job is not safe?</a></li><li><span class="no">3.8</span><a class="go" href="/python/lessons/04-dynamic/04-wealth.html">Why do equal households end up with unequal savings?</a></li></ol></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/python/lessons/03-models/01-arrays.html">How does a computer calculate many rows at once?</a></li><li class="now"><span class="no">3.2</span><b>Which price makes supply equal demand?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#warm-up-by-hand">Warm up by hand</a><a href="#now-a-market-you-cannot-solve-by-hand">Now a market you cannot solve by hand</a><a href="#way-1.-try-many-prices">Way 1. Try many prices</a><a href="#way-2.-cut-the-range-in-half">Way 2. Cut the range in half</a><a href="#way-3.-use-a-ready-made-tool">Way 3. Use a ready-made tool</a><a href="#who-pays-a-tax">Who pays a tax?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#compare-newton-steps-with-bisection">Compare Newton steps with bisection</a><a href="#remember">Remember</a></div></li><li><span class="no">3.3</span><a class="go" href="/python/lessons/03-models/03-two-periods.html">How much should I spend today?</a></li><li><span class="no">3.4</span><a class="go" href="/python/lessons/03-models/04-iterate.html">When can I stop calculating?</a></li><li><span class="no">3.5</span><a class="go" href="/python/lessons/04-dynamic/01-cake.html">How much of the cake should I eat today?</a></li><li><span class="no">3.6</span><a class="go" href="/python/lessons/04-dynamic/02-saving.html">What if there is no last day?</a></li><li><span class="no">3.7</span><a class="go" href="/python/lessons/04-dynamic/03-risk.html">Why do people save when their job is not safe?</a></li><li><span class="no">3.8</span><a class="go" href="/python/lessons/04-dynamic/04-wealth.html">Why do equal households end up with unequal savings?</a></li></ol></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -681,6 +681,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <li>Turn “two things are equal” into “a gap is zero”.</li>
 <li>Write your own method to find the zero.</li>
 <li>Use it to see who pays a tax.</li>
+<li>Check how a starting price changes Newton’s method.</li>
 </ul>
 
 </section>
@@ -693,7 +694,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 
 <p>Demand is 100 − 2p. Supply is 20 + 2p. Set them equal: 80 = 4p, so p = <strong>20</strong>.</p>
 <p>Now write the same thing as a <strong>gap</strong>: demand minus supply.</p>
-<span id="b39338ef"></span>
+<span id="e553ac70"></span>
 
 
 <span id="cb1"></span>
@@ -744,7 +745,7 @@ print(gap_line(10), gap_line(20), gap_line(30))</pre></div>
 <section id="now-a-market-you-cannot-solve-by-hand"><h2>Now a market you cannot solve by hand</h2>
 
 <p>Demand falls quickly at first and then more slowly: 100·e^(−0.1p). Supply is still 20 + 2p.</p>
-<span id="82036c1c"></span>
+<span id="7e038064"></span>
 
 
 <span id="cb2"></span>
@@ -763,7 +764,7 @@ def gap(p):
 
 
 <p>Always draw it first:</p>
-<span id="570ed718"></span>
+<span id="7ef27571"></span>
 
 
 <span id="cb3"></span>
@@ -798,7 +799,7 @@ plt.show()</pre></div>
 </section>
 <section id="way-1.-try-many-prices"><h2>Way 1. Try many prices</h2>
 
-<span id="965d8750"></span>
+<span id="3f5b520f"></span>
 
 
 <span id="cb4"></span>
@@ -823,7 +824,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 <li>If the gap there is positive, the answer is higher. Move the low end up. Otherwise move the high end down.</li>
 <li>Repeat until the range is tiny.</li>
 </ol>
-<span id="936f06a2"></span>
+<span id="c589588f"></span>
 
 
 <span id="cb5"></span>
@@ -845,7 +846,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 <p><code>while</code> repeats as long as the condition is true. The <strong>tolerance</strong> says how small is small enough.</p>
 <p>First test it on the market you know:</p>
-<span id="5270408c"></span>
+<span id="879ff4fd"></span>
 
 
 <span id="cb6"></span>
@@ -855,7 +856,7 @@ print(tries[best], gap(tries[best]).round(2))</pre></div>
 
 
 <p><strong>You should see</strong> <code>(19.999999925494194, 26)</code>: a price of 20, apart from a tiny difference that the tolerance allows, and 26 rounds. Now the new market:</p>
-<span id="1de0da14"></span>
+<span id="0a2dc7f8"></span>
 
 
 <span id="cb7"></span>
@@ -884,7 +885,7 @@ print(
 </section>
 <section id="way-3.-use-a-ready-made-tool"><h2>Way 3. Use a ready-made tool</h2>
 
-<span id="4e1a6750"></span>
+<span id="fedd131f"></span>
 
 
 <span id="cb8"></span>
@@ -907,7 +908,7 @@ print(round(brentq(gap, 0, 30), 4))</pre></div>
 <div><label><input type="radio" name="tax"> It rises by less than 3</label><p class="ok"><b>Yes.</b> Buyers and sellers share the tax. The next lines show how.</p></div>
 <div><label><input type="radio" name="tax"> It does not change, because sellers pay the tax</label><p><b>Not quite.</b> Sellers hand over the money, but they supply less at the old price. So the price rises.</p></div></fieldset>
 
-<span id="0a7402fb"></span>
+<span id="87233fc0"></span>
 
 
 <span id="cb9"></span>
@@ -975,7 +976,7 @@ print(round(brentq(___, 0, 30), 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="20996793"></span>
+<span id="b37c900b"></span>
 
 
 <span id="cb10"></span>
@@ -994,7 +995,7 @@ print(round(brentq(gap_new, 0, 30), 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="b7066c83"></span>
+<span id="3c4a166e"></span>
 
 
 <span id="cb11"></span>
@@ -1019,7 +1020,7 @@ print(
 <summary>
 Solution 3
 </summary>
-<span id="2f0627de"></span>
+<span id="67ff60c5"></span>
 
 
 <span id="cb12"></span>
@@ -1065,6 +1066,55 @@ print(round(paid[0], 2), round(paid[-1], 2))</pre></div>
 <p><strong>The loop never stops.</strong> The range does not get smaller. Check that every round moves one of the two ends. Press the stop button to end the cell.</p>
 <p><strong>You cannot tell if the answer is right.</strong> Put it back into the equation: <code>gap(price)</code> must be very close to zero.</p>
 <p><em>Look things up any time: <a href="../../reference/common-problems.html">What does this message mean?</a> · <a href="../../reference/algorithms.html">How do I solve this model?</a></em></p>
+
+</section>
+<section id="compare-newton-steps-with-bisection"><h2>Compare Newton steps with bisection</h2>
+
+<p>A tangent line can tell you where to try the next price. For our curved market the derivative of excess demand is \(-10e^{-0.1p}-2\). Newton’s update subtracts the current gap divided by this derivative. A nearly flat tangent can send the proposed price far outside the market.</p>
+<span id="8703988f"></span>
+
+
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><span id="cb14-4"></span><span id="cb14-5"></span><span id="cb14-6"></span><span id="cb14-7"></span><span id="cb14-8"></span><span id="cb14-9"></span><span id="cb14-10"></span><span id="cb14-11"></span><span id="cb14-12"></span><span id="cb14-13"></span><span id="cb14-14"></span><span id="cb14-15"></span><span id="cb14-16"></span><span id="cb14-17"></span><span id="cb14-18"></span><span id="cb14-19"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">def newton_market(start, limit=30):
+    price = float(start)
+    for step in range(limit):
+        excess = gap(price)
+        if abs(excess) &lt; 1e-6:
+            return price, step
+        derivative = -10 * np.exp(-0.1 * price) - 2
+        candidate = price - excess / derivative
+        if not 0 &lt;= candidate &lt;= 40:
+            raise ValueError(&quot;Proposed price outside the bracket&quot;)
+        price = candidate
+    raise RuntimeError(&quot;Recheck the bracket and iteration limit&quot;)
+
+mid, cuts = bisect(gap, 0, 40)
+for initial in [0, 10, 20]:
+    price, steps = newton_market(initial)
+    print(initial, steps, round(price, 5))
+    assert abs(price - mid) &lt; 1e-6 and abs(gap(price)) &lt; 1e-6
+print(&quot;Bisection cuts:&quot;, cuts)</pre></div>
+
+
+
+
+<p>The three starts should give a price near 9.44456. Bisection takes 26 cuts. Newton checks the residual in units of goods. Bisection stops on the width of a price interval. Even when the numerical tolerances look identical, they refer to different quantities.</p>
+<p>What happens from 40? The gap is negative and the tangent crosses zero below the allowed price range. Keep the bracket and use bisection if the proposed step leaves it.</p>
+<span id="82b50147"></span>
+
+
+<span id="cb15"></span>
+<span id="cb15-1"></span><span id="cb15-2"></span><span id="cb15-3"></span><span id="cb15-4"></span><span id="cb15-5"></span><span id="cb15-6"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-15">Copy code</button></div><pre id="example-15">try:
+    newton_market(40)
+except ValueError as error:
+    print(error)
+else:
+    raise AssertionError(&quot;Expected an out-of-range step&quot;)</pre></div>
+
+
+
+
+<p>Do not rank algorithms on step counts alone. Count function and derivative evaluations, check the final shortage and compare elapsed time for the same accuracy target. <a href="https://econ101.net/research/handbook/numerical-checks/">Try other starting prices</a>.</p>
 
 </section>
 <section id="remember"><h2>Remember</h2>

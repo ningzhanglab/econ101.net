@@ -646,7 +646,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/python/lessons/03-models/01-arrays.html">How does a computer calculate many rows at once?</a></li><li><span class="no">3.2</span><a class="go" href="/python/lessons/03-models/02-equilibrium.html">Which price makes supply equal demand?</a></li><li class="now"><span class="no">3.3</span><b>How much should I spend today?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-problem">The problem</a><a href="#what-is-good">What is “good”?</a><a href="#which-choices-are-possible">Which choices are possible?</a><a href="#way-1.-try-every-whole-dollar">Way 1. Try every whole dollar</a><a href="#way-2.-zoom-in">Way 2. Zoom in</a><a href="#way-3.-use-a-ready-made-tool">Way 3. Use a ready-made tool</a><a href="#check-with-the-formula">Check with the formula</a><a href="#what-if-you-cannot-borrow">What if you cannot borrow?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">3.4</span><a class="go" href="/python/lessons/03-models/04-iterate.html">When can I stop calculating?</a></li><li><span class="no">3.5</span><a class="go" href="/python/lessons/04-dynamic/01-cake.html">How much of the cake should I eat today?</a></li><li><span class="no">3.6</span><a class="go" href="/python/lessons/04-dynamic/02-saving.html">What if there is no last day?</a></li><li><span class="no">3.7</span><a class="go" href="/python/lessons/04-dynamic/03-risk.html">Why do people save when their job is not safe?</a></li><li><span class="no">3.8</span><a class="go" href="/python/lessons/04-dynamic/04-wealth.html">Why do equal households end up with unequal savings?</a></li></ol></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Intermediate</a></li><li class="now"><b>Advanced</b><ol class="lessons"><li><span class="no">3.1</span><a class="go" href="/python/lessons/03-models/01-arrays.html">How does a computer calculate many rows at once?</a></li><li><span class="no">3.2</span><a class="go" href="/python/lessons/03-models/02-equilibrium.html">Which price makes supply equal demand?</a></li><li class="now"><span class="no">3.3</span><b>How much should I spend today?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-problem">The problem</a><a href="#what-is-good">What is “good”?</a><a href="#which-choices-are-possible">Which choices are possible?</a><a href="#way-1.-try-every-whole-dollar">Way 1. Try every whole dollar</a><a href="#way-2.-zoom-in">Way 2. Zoom in</a><a href="#way-3.-use-a-ready-made-tool">Way 3. Use a ready-made tool</a><a href="#check-with-the-formula">Check with the formula</a><a href="#what-if-you-cannot-borrow">What if you cannot borrow?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#when-a-local-search-misses-a-better-choice">When a local search misses a better choice</a><a href="#remember">Remember</a></div></li><li><span class="no">3.4</span><a class="go" href="/python/lessons/03-models/04-iterate.html">When can I stop calculating?</a></li><li><span class="no">3.5</span><a class="go" href="/python/lessons/04-dynamic/01-cake.html">How much of the cake should I eat today?</a></li><li><span class="no">3.6</span><a class="go" href="/python/lessons/04-dynamic/02-saving.html">What if there is no last day?</a></li><li><span class="no">3.7</span><a class="go" href="/python/lessons/04-dynamic/03-risk.html">Why do people save when their job is not safe?</a></li><li><span class="no">3.8</span><a class="go" href="/python/lessons/04-dynamic/04-wealth.html">Why do equal households end up with unequal savings?</a></li></ol></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -681,6 +681,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <li>Write a choice as a number that you want to make as large as possible.</li>
 <li>Find the best choice in three ways.</li>
 <li>See what happens when a limit stops you.</li>
+<li>Test whether a search missed a better choice near a threshold.</li>
 </ul>
 
 </section>
@@ -704,7 +705,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <section id="what-is-good"><h2>What is “good”?</h2>
 
 <p>Extra spending is always nice, but the first dollars matter most. The logarithm has this shape:</p>
-<span id="d3dbcaf9"></span>
+<span id="945df271"></span>
 
 
 <span id="cb1"></span>
@@ -718,7 +719,7 @@ print(np.log(100) - np.log(90))</pre></div>
 
 <p><strong>You should see</strong> about <code>0.69</code> and <code>0.11</code>. Ten more dollars are worth much more when you have 10 than when you have 90. Economists call this measure of “good” <strong>utility</strong>.</p>
 <p>Now write the whole problem as one function of one choice:</p>
-<span id="860830dc"></span>
+<span id="dbea3c28"></span>
 
 
 <span id="cb2"></span>
@@ -733,7 +734,7 @@ def total_utility(c1, y1=60, y2=40):
 
 <p><code>y1=60</code> is a <strong>default</strong>: the function uses 60 unless you say otherwise.</p>
 <p><strong>Guess first.</strong> You earn 60 today. Is it best to spend all 60?</p>
-<span id="cec5f740"></span>
+<span id="c5d07769"></span>
 
 
 <span id="cb3"></span>
@@ -753,7 +754,7 @@ print(tomorrow(50), total_utility(50).round(4))</pre></div>
 </section>
 <section id="way-1.-try-every-whole-dollar"><h2>Way 1. Try every whole dollar</h2>
 
-<span id="73a14a7e"></span>
+<span id="914c53b5"></span>
 
 
 <span id="cb4"></span>
@@ -766,7 +767,7 @@ print(choices[values.argmax()])</pre></div>
 
 <p><strong>You should see</strong> <code>51</code>. <code>.argmax()</code> gives the position of the largest number.</p>
 <p>Draw it. A picture shows whether the best point is a real peak:</p>
-<span id="62ff698d"></span>
+<span id="3af4ad0d"></span>
 
 
 <span id="cb5"></span>
@@ -805,7 +806,7 @@ plt.show()</pre></div>
 <li>Keep only the part between its two neighbors.</li>
 <li>Repeat.</li>
 </ol>
-<span id="edef3b8b"></span>
+<span id="a4a15d0d"></span>
 
 
 <span id="cb6"></span>
@@ -837,7 +838,7 @@ print(round(zoom_in(total_utility, 1, 98), 2))</pre></div>
 <section id="way-3.-use-a-ready-made-tool"><h2>Way 3. Use a ready-made tool</h2>
 
 <p>The tool looks for the <strong>smallest</strong> value. The largest value of f is where −f is smallest, so put a minus sign in front.</p>
-<span id="ced26c25"></span>
+<span id="149590b1"></span>
 
 
 <span id="cb7"></span>
@@ -892,7 +893,7 @@ print(round(result.x, 2))</pre></div>
 <section id="check-with-the-formula"><h2>Check with the formula</h2>
 
 <p>This problem still has a formula. The best spending today is lifetime income divided by 1.95:</p>
-<span id="8e362e59"></span>
+<span id="8c23725a"></span>
 
 
 <span id="cb8"></span>
@@ -915,7 +916,7 @@ print(round(60 - best, 2), round(tomorrow(best), 2))</pre></div>
 <div><label><input type="radio" name="swap"> Spend exactly 40</label><p><b>Not quite.</b> You could, but a little more today is worth more to you than the same amount tomorrow.</p></div>
 <div><label><input type="radio" name="swap"> Borrow, and spend more than 40</label><p class="ok"><b>Yes.</b> You like your spending to be about equal in both periods.</p></div></fieldset>
 
-<span id="f5dee60a"></span>
+<span id="f427e7ba"></span>
 
 
 <span id="cb9"></span>
@@ -930,7 +931,7 @@ print(round(free, 2), round(40 - free, 2))</pre></div>
 
 <p><strong>You should see</strong> <code>50.39 -10.39</code>. You want to spend more than you earn, so you <strong>borrow</strong> 10.39.</p>
 <p>Suppose nobody lends to you. Then <code>c1</code> cannot be more than 40:</p>
-<span id="5a122e74"></span>
+<span id="77525f5b"></span>
 
 
 <span id="cb10"></span>
@@ -962,7 +963,7 @@ print(round(80 - best, 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="90765950"></span>
+<span id="591f1976"></span>
 
 
 <span id="cb11"></span>
@@ -981,7 +982,7 @@ print(round(80 - best, 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="e978fb2a"></span>
+<span id="1adfb7e1"></span>
 
 
 <span id="cb12"></span>
@@ -1000,7 +1001,7 @@ print(round(zoom_in(impatient, 1, 98), 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="24c8f7b4"></span>
+<span id="c06e3483"></span>
 
 
 <span id="cb13"></span>
@@ -1026,6 +1027,29 @@ Solution 3
 <p><strong>The answer is exactly at the edge.</strong> Either a real limit stops you, or your range was too small. Make the range wider. If the answer moves, the range was the problem.</p>
 <p><strong>Different methods give slightly different answers.</strong> Near the top the hill is flat, so tiny differences do not matter. Large differences do: draw the function.</p>
 <p><em>Look things up any time: <a href="../../reference/common-problems.html">What does this message mean?</a> · <a href="../../reference/algorithms.html">How do I solve this model?</a></em></p>
+
+</section>
+<section id="when-a-local-search-misses-a-better-choice"><h2>When a local search misses a better choice</h2>
+
+<p>Imagine a fictional bonus for spending close to 79. A fixed bonus creates a narrow second peak. An assistant claims the ordinary two-period optimum remains best because the search interval became extremely small. Can the search miss a whole peak?</p>
+<span id="e845b4f7"></span>
+
+
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><span id="cb14-4"></span><span id="cb14-5"></span><span id="cb14-6"></span><span id="cb14-7"></span><span id="cb14-8"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">def with_bonus(c):
+    return total_utility(c) + np.where(np.abs(c - 79) &lt;= 0.25, 1.0, 0.0)
+
+local = zoom_in(with_bonus, 1, 98)
+fine = np.linspace(1, 98, 9701)
+best = fine[with_bonus(fine).argmax()]
+print(round(local, 2), round(best, 2))
+assert with_bonus(best) &gt; with_bonus(local)</pre></div>
+
+
+
+
+<p>The first coarse grid misses the entire bonus band. Zooming in near 50.68 then excludes it forever. The fine grid finds 78.75. Compare utility at the ordinary optimum, the two thresholds and the feasible endpoints. Utility without the bonus falls past the ordinary optimum, so the left edge of the bonus band is the best choice inside it.</p>
+<p>For actual tax or benefit schedules, identify thresholds from the rules before choosing an optimizer. If AI suggests a smooth method, ask which step relies on smoothness and which boundary values it checked. A fine grid alone can still miss a narrower interval.</p>
 
 </section>
 <section id="remember"><h2>Remember</h2>

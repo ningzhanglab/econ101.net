@@ -51,7 +51,12 @@
       "related": [
         "research.handbook.start",
         "research.handbook.decisions",
-        "research.handbook.verify"
+        "research.handbook.verify",
+        "research.handbook.handoff",
+        "research.handbook.context",
+        "research.handbook.agent-project",
+        "research.handbook.research-design",
+        "research.handbook.numerical-checks"
       ],
       "downloads": [],
       "path": "handbook/",
@@ -71,6 +76,7 @@
         "measurement"
       ],
       "aliases": [
+        "workflow builder",
         "count distinct readers"
       ],
       "literals": [],
@@ -99,7 +105,10 @@
         "decisions"
       ],
       "aliases": [
-        "when to stop and ask"
+        "when to stop and ask",
+        "stop point",
+        "agent stop point",
+        "when should AI ask me"
       ],
       "literals": [],
       "requires": [],
@@ -144,6 +153,167 @@
       "kind": "lesson"
     },
     {
+      "id": "research.handbook.handoff",
+      "title": "Can a coauthor rebuild my result?",
+      "description": "Leave a colleague a tested command, a decision record and a precise account of what AI changed. Practice reviewing a clean run.",
+      "section": "handbook",
+      "order": 50,
+      "level": "intermediate",
+      "topics": [
+        "workflow",
+        "replication",
+        "github"
+      ],
+      "aliases": [
+        "research handoff",
+        "clean run",
+        "hand over a project",
+        "reproducibility checklist"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.verify",
+        "research.recipe.reconcile-results",
+        "research.recipe.review-a-skill"
+      ],
+      "downloads": [
+        "practice/run-record.md"
+      ],
+      "path": "handbook/handoff/",
+      "summary": "Leave a colleague a tested command, a decision record and a precise account of what AI changed. Practice reviewing a clean run.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.context",
+      "title": "What does my assistant actually know?",
+      "description": "Build a research request from the evidence available. Change one instruction at a time and see which conclusions become defensible.",
+      "section": "handbook",
+      "order": 60,
+      "level": "beginner",
+      "topics": [
+        "handbook",
+        "research"
+      ],
+      "aliases": [
+        "prompt builder",
+        "context engineering",
+        "context builder",
+        "what can AI see",
+        "AI disagrees"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.decisions",
+        "research.handbook.agent-project"
+      ],
+      "downloads": [
+        "practice/project.md"
+      ],
+      "path": "handbook/context/",
+      "summary": "Build a research request from the evidence available. Change one instruction at a time and see which conclusions become defensible.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.agent-project",
+      "title": "How do I delegate one change to a coding agent?",
+      "description": "Start from a working project, write one issue, review a proposed patch and distinguish permission to edit from permission to publish.",
+      "section": "handbook",
+      "order": 70,
+      "level": "intermediate",
+      "topics": [
+        "handbook",
+        "research"
+      ],
+      "aliases": [
+        "github agent workflow",
+        "agent branch",
+        "AGENTS.md",
+        "coding agent project"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.context",
+        "research.handbook.handoff",
+        "research.skill.review-a-release"
+      ],
+      "downloads": [
+        "practice/research-project.zip",
+        "practice/run-record.md"
+      ],
+      "path": "handbook/agent-project/",
+      "summary": "Start from a working project, write one issue, review a proposed patch and distinguish permission to edit from permission to publish.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.research-design",
+      "title": "Which research decisions should I make before looking at results?",
+      "description": "Plan a comparison, specify a robustness check and record how a decision changes the claim a reader can defend.",
+      "section": "handbook",
+      "order": 80,
+      "level": "intermediate",
+      "topics": [
+        "handbook",
+        "research"
+      ],
+      "aliases": [
+        "research design",
+        "analysis plan",
+        "robustness check",
+        "pre analysis plan"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.start",
+        "research.recipe.compare-designs",
+        "research.recipe.changed-regression"
+      ],
+      "downloads": [
+        "practice/analysis-plan.md"
+      ],
+      "path": "handbook/research-design/",
+      "summary": "Plan a comparison, specify a robustness check and record how a decision changes the claim a reader can defend.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
+      "id": "research.handbook.numerical-checks",
+      "title": "How accurate does this calculation need to be?",
+      "description": "Move the starting price and the simulation budget. Decide whether a fast answer is accurate enough for the research question.",
+      "section": "handbook",
+      "order": 90,
+      "level": "intermediate",
+      "topics": [
+        "handbook",
+        "research"
+      ],
+      "aliases": [
+        "numerical lab",
+        "solver trace",
+        "speed vs accuracy",
+        "newton method",
+        "monte carlo standard error",
+        "numerical accuracy"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.verify",
+        "research.recipe.test-a-function"
+      ],
+      "downloads": [],
+      "path": "handbook/numerical-checks/",
+      "summary": "Move the starting price and the simulation budget. Decide whether a fast answer is accurate enough for the research question.",
+      "legacy": [],
+      "kind": "lesson"
+    },
+    {
       "id": "research.recipe.index",
       "title": "Research recipes",
       "description": "Find a task by its input and the result you need to check.",
@@ -165,7 +335,19 @@
         "research.recipe.build-a-skill",
         "research.recipe.review-a-skill",
         "research.recipe.test-before-code",
-        "research.recipe.audit-a-table"
+        "research.recipe.audit-a-table",
+        "research.recipe.reconcile-results",
+        "research.recipe.rebuild-a-published-result",
+        "research.recipe.changed-regression",
+        "research.recipe.compare-designs",
+        "research.recipe.notebook-to-project",
+        "research.recipe.package-a-study",
+        "research.recipe.read-a-codebase",
+        "research.recipe.read-a-paper",
+        "research.recipe.refresh-tables",
+        "research.recipe.respond-to-review",
+        "research.recipe.test-a-function",
+        "research.recipe.verify-a-citation"
       ],
       "downloads": [],
       "path": "recipes/",
@@ -353,6 +535,384 @@
       "kind": "example"
     },
     {
+      "id": "research.recipe.reconcile-results",
+      "title": "Why does my result differ from the paper?",
+      "description": "Trace a mismatch to the sample or the weights. Reproduce a published cell, check it by hand and report an extension separately.",
+      "section": "recipes",
+      "order": 80,
+      "level": "intermediate",
+      "topics": [
+        "replication",
+        "data",
+        "weights"
+      ],
+      "aliases": [
+        "my numbers do not match",
+        "replication mismatch",
+        "mean of ratios",
+        "ratio of totals"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.inspect-a-package",
+        "research.handbook.handoff"
+      ],
+      "downloads": [
+        "practice/output-study/plants.csv",
+        "practice/output-study/reproduce.py",
+        "practice/run-record.md"
+      ],
+      "path": "recipes/reconcile-results/",
+      "summary": "Trace a mismatch to the sample or the weights. Reproduce a published cell, check it by hand and report an extension separately.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.rebuild-a-published-result",
+      "title": "Can I reproduce a published employment estimate?",
+      "description": "Rebuild two rows of Card and Krueger’s employment table. Find out why a close estimate and a matched estimate deserve different labels.",
+      "section": "recipes",
+      "order": 90,
+      "level": "intermediate",
+      "topics": [
+        "replication",
+        "employment",
+        "python"
+      ],
+      "aliases": [
+        "card krueger",
+        "difference in differences",
+        "reproduce a paper",
+        "published table"
+      ],
+      "literals": [
+        "public.dat"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.reconcile-results",
+        "research.handbook.handoff"
+      ],
+      "downloads": [
+        "practice/table3/rebuild.py",
+        "practice/run-record.md"
+      ],
+      "path": "recipes/rebuild-a-published-result/",
+      "summary": "Rebuild two rows of Card and Krueger’s employment table. Find out why a close estimate and a matched estimate deserve different labels.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.read-a-paper",
+      "title": "How do I read a paper with AI?",
+      "description": "Turn an abstract and a table note into a short evidence matrix. Keep the author’s result separate from the assistant’s interpretation.",
+      "section": "recipes",
+      "order": 100,
+      "level": "beginner",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "read a paper with AI",
+        "literature matrix",
+        "literature review"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.verify-a-citation",
+        "research.handbook.context"
+      ],
+      "downloads": [
+        "practice/literature-matrix.csv"
+      ],
+      "path": "recipes/read-a-paper/",
+      "summary": "Turn an abstract and a table note into a short evidence matrix. Keep the author’s result separate from the assistant’s interpretation.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.verify-a-citation",
+      "title": "Does this citation support my sentence?",
+      "description": "Check the version, location and meaning of a citation. Repair a sentence that borrows a number from the wrong population.",
+      "section": "recipes",
+      "order": 110,
+      "level": "beginner",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "verify citation",
+        "check references",
+        "wrong page number",
+        "citation audit"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.read-a-paper",
+        "research.recipe.audit-a-table"
+      ],
+      "downloads": [
+        "practice/literature-matrix.csv"
+      ],
+      "path": "recipes/verify-a-citation/",
+      "summary": "Check the version, location and meaning of a citation. Repair a sentence that borrows a number from the wrong population.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.compare-designs",
+      "title": "Which research design fits the question?",
+      "description": "Compare self-selection with a lottery and distinguish the effect of an offer from the effect of taking it up.",
+      "section": "recipes",
+      "order": 120,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "compare research designs",
+        "selection bias",
+        "instrumental variables",
+        "intention to treat"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.research-design",
+        "research.recipe.changed-regression"
+      ],
+      "downloads": [
+        "practice/analysis-plan.md"
+      ],
+      "path": "recipes/compare-designs/",
+      "summary": "Compare self-selection with a lottery and distinguish the effect of an offer from the effect of taking it up.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.read-a-codebase",
+      "title": "How do I understand unfamiliar research code?",
+      "description": "Trace a number backward from a table to its input without executing unknown code. Check the resulting file map against a small project.",
+      "section": "recipes",
+      "order": 130,
+      "level": "beginner",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "read a codebase",
+        "unfamiliar code",
+        "trace a table"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.inspect-a-package",
+        "research.handbook.agent-project"
+      ],
+      "downloads": [
+        "practice/research-project.zip"
+      ],
+      "path": "recipes/read-a-codebase/",
+      "summary": "Trace a number backward from a table to its input without executing unknown code. Check the resulting file map against a small project.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.notebook-to-project",
+      "title": "How do I turn a notebook into a reproducible project?",
+      "description": "Find a hidden dependency in a notebook and move one result into a script that runs in a clean process.",
+      "section": "recipes",
+      "order": 140,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "notebook to script",
+        "hidden state",
+        "restart kernel",
+        "reproducible project"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.read-a-codebase",
+        "research.recipe.test-a-function"
+      ],
+      "downloads": [
+        "practice/research-project.zip",
+        "practice/run-record.md"
+      ],
+      "path": "recipes/notebook-to-project/",
+      "summary": "Find a hidden dependency in a notebook and move one result into a script that runs in a clean process.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.changed-regression",
+      "title": "Why did my regression coefficient change?",
+      "description": "Separate a sample change from a model change with three regressions. Reconstruct the comparison in Python and test an AI explanation.",
+      "section": "recipes",
+      "order": 150,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "coefficient changed",
+        "regression result changed",
+        "same sample regression"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.compare-designs",
+        "research.handbook.research-design"
+      ],
+      "downloads": [
+        "practice/regression-check.py"
+      ],
+      "path": "recipes/changed-regression/",
+      "summary": "Separate a sample change from a model change with three regressions. Reconstruct the comparison in Python and test an AI explanation.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.test-a-function",
+      "title": "How do I test a function written by AI?",
+      "description": "Write an independent expected answer, expose an error that survives the usual example and keep a test that fails if the bug returns.",
+      "section": "recipes",
+      "order": 160,
+      "level": "beginner",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "test a function",
+        "AI unit test",
+        "edge case",
+        "test generated code"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.test-before-code",
+        "research.handbook.agent-project"
+      ],
+      "downloads": [
+        "practice/test-fee.py"
+      ],
+      "path": "recipes/test-a-function/",
+      "summary": "Write an independent expected answer, expose an error that survives the usual example and keep a test that fails if the bug returns.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.refresh-tables",
+      "title": "How do I update tables when the data change?",
+      "description": "Follow one input through a CSV, a LaTeX table and a written result. Catch stale outputs before submitting a draft.",
+      "section": "recipes",
+      "order": 170,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "update tables",
+        "refresh figures",
+        "stale output",
+        "automate latex table"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.notebook-to-project",
+        "research.recipe.package-a-study"
+      ],
+      "downloads": [
+        "practice/research-project.zip"
+      ],
+      "path": "recipes/refresh-tables/",
+      "summary": "Follow one input through a CSV, a LaTeX table and a written result. Catch stale outputs before submitting a draft.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.package-a-study",
+      "title": "Could someone rerun my journal submission?",
+      "description": "Prepare a shareable copy, separate restricted inputs from examples and test one result without relying on your own folders.",
+      "section": "recipes",
+      "order": 180,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "journal replication package",
+        "clean directory",
+        "data availability statement",
+        "submission checklist"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.handbook.handoff",
+        "research.recipe.inspect-a-package"
+      ],
+      "downloads": [
+        "practice/research-project.zip",
+        "practice/run-record.md"
+      ],
+      "path": "recipes/package-a-study/",
+      "summary": "Prepare a shareable copy, separate restricted inputs from examples and test one result without relying on your own folders.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
+      "id": "research.recipe.respond-to-review",
+      "title": "How do I answer a referee with AI?",
+      "description": "Split a report into checkable requests and draft a response that distinguishes a completed revision from work still pending.",
+      "section": "recipes",
+      "order": 190,
+      "level": "intermediate",
+      "topics": [
+        "recipes",
+        "research"
+      ],
+      "aliases": [
+        "referee response",
+        "reviewer comments",
+        "revise and resubmit",
+        "response letter"
+      ],
+      "literals": [],
+      "requires": [],
+      "related": [
+        "research.recipe.changed-regression",
+        "research.recipe.verify-a-citation"
+      ],
+      "downloads": [
+        "practice/response.md"
+      ],
+      "path": "recipes/respond-to-review/",
+      "summary": "Split a report into checkable requests and draft a response that distinguishes a completed revision from work still pending.",
+      "legacy": [],
+      "kind": "example"
+    },
+    {
       "id": "research.template.index",
       "title": "Research templates",
       "description": "Copy a brief, record a decision or track how a research assistant performed on a test.",
@@ -382,7 +942,12 @@
         "practice/brief-worked.md",
         "practice/decision.md",
         "practice/evaluation.csv",
-        "practice/version.txt"
+        "practice/version.txt",
+        "practice/run-record.md",
+        "practice/research-project.zip",
+        "practice/literature-matrix.csv",
+        "practice/analysis-plan.md",
+        "practice/response.md"
       ],
       "path": "templates/",
       "summary": "Copy a brief, record a decision or track how a research assistant performed on a test.",
@@ -402,6 +967,8 @@
         "evaluation"
       ],
       "aliases": [
+        "skill builder",
+        "skills builder",
         "agent skills",
         "how to test a skill"
       ],
@@ -427,6 +994,45 @@
       "summary": "Build, test and review reusable instructions for an AI assistant with a small table-checking exercise.",
       "legacy": [],
       "kind": "overview"
+    },
+    {
+      "id": "research.skill.review-a-release",
+      "title": "Should we release this research Skill?",
+      "description": "Ask an agent for one small change, test the evidence log in Python and decide what a green GitHub check still leaves open.",
+      "section": "skills",
+      "order": 20,
+      "level": "intermediate",
+      "topics": [
+        "skills",
+        "github",
+        "testing"
+      ],
+      "aliases": [
+        "skill release",
+        "automate skill tests",
+        "agent pull request",
+        "skill regression tests"
+      ],
+      "literals": [
+        "check_review.py"
+      ],
+      "requires": [],
+      "related": [
+        "research.recipe.review-a-skill",
+        "research.recipe.build-a-skill"
+      ],
+      "downloads": [
+        "practice/check_review.py",
+        "practice/review-demo.csv",
+        "practice/evaluation.csv",
+        "practice/skills/table-reviewer/SKILL.md",
+        "practice/cases.md",
+        "practice/expected.md"
+      ],
+      "path": "skills/review-a-release/",
+      "summary": "Ask an agent for one small change, test the evidence log in Python and decide what a green GitHub check still leaves open.",
+      "legacy": [],
+      "kind": "example"
     }
   ],
   "paths": {
@@ -440,15 +1046,33 @@
     "beginner": [
       "research.handbook.start",
       "research.handbook.decisions",
+      "research.handbook.context",
       "research.recipe.start-a-project",
       "research.recipe.inspect-a-package",
       "research.recipe.test-before-code",
-      "research.recipe.audit-a-table"
+      "research.recipe.audit-a-table",
+      "research.recipe.read-a-paper",
+      "research.recipe.verify-a-citation",
+      "research.recipe.read-a-codebase",
+      "research.recipe.test-a-function"
     ],
     "intermediate": [
       "research.handbook.verify",
+      "research.handbook.handoff",
+      "research.handbook.agent-project",
+      "research.handbook.research-design",
+      "research.handbook.numerical-checks",
       "research.recipe.build-a-skill",
-      "research.recipe.review-a-skill"
+      "research.recipe.review-a-skill",
+      "research.recipe.reconcile-results",
+      "research.recipe.rebuild-a-published-result",
+      "research.recipe.compare-designs",
+      "research.recipe.notebook-to-project",
+      "research.recipe.changed-regression",
+      "research.recipe.refresh-tables",
+      "research.recipe.package-a-study",
+      "research.recipe.respond-to-review",
+      "research.skill.review-a-release"
     ],
     "advanced": []
   }

@@ -1,7 +1,7 @@
 // Ranking shared by the top bar and the search page. Records:
 // {u url, t page title, h section, tool, kind, x text, a aliases[], l literals[], c curated}
 function econSearch(index, raw, filter = {}) {
-  const norm = (s) => String(s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+  const norm = (s) => String(s || "").toLowerCase().replace(/−/g, "-").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
   const q = norm(raw);
   if (!q) return [];
   const stop = new Set(["a", "an", "the", "my", "is", "i", "to", "in", "of"]);

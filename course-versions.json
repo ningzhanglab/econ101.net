@@ -1,11 +1,11 @@
 {
-  "commit": "5721c8152c23986e9c3c77e7519fd040c47bc2bb",
+  "commit": "f9cafef875be01fbb15a1bdb508aeb15c73eac26",
   "modified": false,
   "courses": {
-    "ai": "0122deda9c5da01cafc132a047475f3343db5fb4",
-    "github": "ede251603741fda20502170ebc652ce8fdc25308",
-    "markdown": "6bf682f838b5f7932466a577175bceb1225fcef5",
-    "python": "b669194043078f482550f660aaab1e5e8079309b",
-    "latex": "ac9a44aa036db673d23b0ea859aa402536f5e568"
+    "ai": "e0762615a05149165805a2d6f21496c3f455dbd6",
+    "github": "83515dea7e1996b50e330483b925b48cf10491b2",
+    "markdown": "6005fb77812c9af6d2af262758cc76149744f44f",
+    "python": "1ea4c6630c8dd44593b7d5bf21de15711117844f",
+    "latex": "d80281453a1ed20cec29b7155e300a6ae942ad76"
   }
 }

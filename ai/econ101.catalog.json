@@ -892,6 +892,33 @@
    "requires": [],
    "related": [],
    "legacy": []
+  },
+  {
+   "id": "ai.build-a-skill",
+   "path": "walkthroughs/build-a-skill.html",
+   "title": "How do I turn a repeated task into a Skill?",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Turn a table review into reusable instructions and test when the assistant should stop.",
+   "topics": [
+    "skills",
+    "verification"
+   ],
+   "aliases": [
+    "build a skill",
+    "create an agent skill",
+    "make a skill",
+    "test a skill"
+   ],
+   "literals": [
+    "SKILL.md"
+   ],
+   "requires": [],
+   "related": [
+    "ai.stop-repeating",
+    "ai.agent-permissions"
+   ],
+   "legacy": []
   }
  ],
  "paths": {
@@ -924,7 +951,8 @@
    "ai.qualitative-coding",
    "ai.screening",
    "ai.replication",
-   "ai.teaching"
+   "ai.teaching",
+   "ai.build-a-skill"
   ],
   "examples": [
    "ai.examples",

@@ -646,7 +646,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li class="now"><span class="no">2.5</span><b>Do 12 rows for one country count as 12 pieces of evidence?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-data">The data</a><a href="#a-trick-that-should-not-work">A trick that should not work</a><a href="#three-kinds-of-standard-error">Three kinds of standard error</a><a href="#the-real-panel">The real panel</a><a href="#how-to-choose-the-group">How to choose the group</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li class="now"><span class="no">2.5</span><b>Do 12 rows for one country count as 12 pieces of evidence?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#the-data">The data</a><a href="#a-trick-that-should-not-work">A trick that should not work</a><a href="#three-kinds-of-standard-error">Three kinds of standard error</a><a href="#the-real-panel">The real panel</a><a href="#how-to-choose-the-group">How to choose the group</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#bootstrap-the-right-unit">Bootstrap the right unit</a><a href="#check-an-event-study-by-hand">Check an event study by hand</a><a href="#remember">Remember</a></div></li><li><span class="no">2.6</span><a class="go" href="/python/lessons/02-research/06-fixed-effects.html">How do I compare a country only with itself?</a></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -681,6 +681,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <li>Say what a standard error measures.</li>
 <li>Choose between ordinary, robust and clustered standard errors.</li>
 <li>Report your choice and the number of groups.</li>
+<li>Compare resampling people with resampling entire groups.</li>
 </ul>
 
 </section>
@@ -691,7 +692,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </section>
 <section id="the-data"><h2>The data</h2>
 
-<span id="a443a1b7"></span>
+<span id="84945990"></span>
 
 
 <span id="cb1"></span>
@@ -717,7 +718,7 @@ print(len(world), world[&quot;country&quot;].nunique())</pre></div>
 <section id="a-trick-that-should-not-work"><h2>A trick that should not work</h2>
 
 <p>Take one year, 2007, with one row per country.</p>
-<span id="09ca2825"></span>
+<span id="e033dbb8"></span>
 
 
 <span id="cb2"></span>
@@ -739,7 +740,7 @@ print(
 <div><label><input type="radio" name="paste"> The slope stays, and the standard error gets much smaller</label><p class="ok"><b>Yes.</b> The model counts every copy as new evidence.</p></div>
 <div><label><input type="radio" name="paste"> Both get smaller</label><p><b>Not quite.</b> The points are in the same places, so the best line is the same.</p></div></fieldset>
 
-<span id="04a82c41"></span>
+<span id="66496d31"></span>
 
 
 <span id="cb3"></span>
@@ -757,7 +758,7 @@ print(
 <p><code>pd.concat([in2007] * 12)</code> puts 12 copies of the table under each other.</p>
 <p><strong>You should see</strong> <code>1704</code>, then <code>7.2 0.13</code>. The slope is the same, but the standard error is less than a third of what it was. The model believes that it has 1,704 separate pieces of evidence. It has 142.</p>
 <p>Tell the model which rows belong together:</p>
-<span id="2bea3265"></span>
+<span id="292b013e"></span>
 
 
 <span id="cb4"></span>
@@ -857,7 +858,7 @@ model.fit(
 <div class="row"><aside class="side"><small>Used to Stata?</small><p><code>HC1</code> is <code>, robust</code>. Clustering is <code>, vce(cluster id)</code>, where <code>id</code> is a number for each country.</p></aside>
 <p>Now use all 12 years. The rows for one country are not copies, but they are similar: Japan in 2002 looks a lot like Japan in 2007.</p></div>
 
-<span id="1d66a798"></span>
+<span id="b84209bd"></span>
 
 
 <span id="cb5"></span>
@@ -936,7 +937,7 @@ print(round(r.bse[___], 3))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="77298bbb"></span>
+<span id="6c9678f1"></span>
 
 
 <span id="cb6"></span>
@@ -962,7 +963,7 @@ Solution 2
 <summary>
 Solution 3
 </summary>
-<span id="4f8b76fe"></span>
+<span id="e941f15e"></span>
 
 
 <span id="cb7"></span>
@@ -987,6 +988,50 @@ print(
 <p><strong>The interval or p-value differs slightly from Stata.</strong> The slope and the standard error on this page are the same in Stata. For the interval, add <code>use_t=True</code> inside <code>.fit( )</code>. If the slope or the standard error differs, see <a href="../../topics/stata-differences.html">Why is my result different from Stata?</a></p>
 <p><strong>The clustered number is smaller than the ordinary one.</strong> This can happen, often with few groups. Do not choose the smaller one because it looks better. Choose by how the data were made.</p>
 <p><em>Look things up any time: <a href="../../reference/common-problems.html">What does this message mean?</a> · <a href="../../reference/patterns.html">How do I write it?</a> · <a href="../../reference/regression.html">How do I write this regression?</a></em></p>
+
+</section>
+<section id="bootstrap-the-right-unit"><h2>Bootstrap the right unit</h2>
+
+<p>Imagine four independent schools, each with three pupils. Within a school, everyone gets the same fictional score. Could you treat twelve pupils as twelve independent draws? Predict which resampling scheme gives a wider distribution of the mean.</p>
+<span id="70ac4e57"></span>
+
+
+<span id="cb8"></span>
+<span id="cb8-1"></span><span id="cb8-2"></span><span id="cb8-3"></span><span id="cb8-4"></span><span id="cb8-5"></span><span id="cb8-6"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-8">Copy code</button></div><pre id="example-8">scores = np.repeat([40., 50., 70., 80.], 3)
+school_means = scores.reshape(4, 3).mean(axis=1)
+draw = np.random.default_rng(107)
+individual = draw.choice(scores, size=(5000, 12)).mean(axis=1)
+cluster = draw.choice(school_means, size=(5000, 4)).mean(axis=1)
+print(round(individual.std(ddof=1), 1), round(cluster.std(ddof=1), 1))</pre></div>
+
+
+
+
+<p>In this example the spreads should be near 4.6 and 7.9 points. A pupil-level draw breaks the common school shock. Drawing four schools with replacement preserves it. Every school here has the same size. With unequal sizes, first decide whether you want the average school or the average pupil. For a pupil mean, resample whole schools and recompute the total score divided by the total pupils in each draw.</p>
+<p>Only four schools appear here. This is a demonstration of dependence. Do not use four groups to justify a precise confidence interval. Increasing the number of bootstrap draws cannot create more independent schools.</p>
+
+</section>
+<section id="check-an-event-study-by-hand"><h2>Check an event study by hand</h2>
+
+<p>Suppose one district adopts a policy after period −1 and another never does. Compare their <strong>gap</strong> in each period with their gap in the last untreated period. These invented outcomes give a simple event-time comparison for one adoption date.</p>
+<span id="6a5874f4"></span>
+
+
+<span id="cb9"></span>
+<span id="cb9-1"></span><span id="cb9-2"></span><span id="cb9-3"></span><span id="cb9-4"></span><span id="cb9-5"></span><span id="cb9-6"></span><span id="cb9-7"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-9">Copy code</button></div><pre id="example-9">event_time = np.array([-2, -1, 0, 1])
+adopting = np.array([20, 22, 27, 31])
+comparison = np.array([18, 20, 22, 24])
+gaps = adopting - comparison
+relative = gaps - gaps[event_time == -1].item()
+print(relative.tolist())
+assert relative.tolist() == [0, 0, 3, 5]</pre></div>
+
+
+
+
+<p>At time zero, the adopting district rose by five and the comparison district rose by two. The relative gain is three. The zero at time −1 is imposed by construction. The earlier zero is an observed comparison, but a single pre-period contrast cannot establish parallel trends.</p>
+<p>Ask an assistant to distinguish the reference period, the pre-policy diagnostic and the post-policy comparisons. With only two districts, do not report a conventional district-clustered significance test. With staggered adoption you must also specify which districts remain valid comparisons at each date.</p>
+<p><a href="https://econ101.net/research/recipes/rebuild-a-published-result/">Compare the two samples in a published difference-in-differences calculation</a>.</p>
 
 </section>
 <section id="remember"><h2>Remember</h2>

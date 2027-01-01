@@ -646,7 +646,7 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 </div></div></header>
 <div class="page">
 <aside id="rail"><nav aria-label="Contents">
-<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li class="now"><span class="no">2.6</span><b>How do I compare a country only with itself?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#two-countries-you-can-do-by-hand">Two countries you can do by hand</a><a href="#take-out-each-countrys-own-average">Take out each country’s own average</a><a href="#let-the-formula-do-it">Let the formula do it</a><a href="#the-real-panel">The real panel</a><a href="#why-does-it-change-so-much">Why does it change so much?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#remember">Remember</a></div></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
+<p class="tool">Python</p><p class="toolq">Where does the number come from?</p><ol class="chapters plain"><li><a class="go" href="/python/">Overview</a></li><li><a class="go" href="/python/lessons/">Quick Start</a></li><li><a class="go" href="/python/lessons/01-basics/01-first-code.html">Beginner</a></li><li class="now"><b>Intermediate</b><ol class="lessons"><li><span class="no">2.1</span><a class="go" href="/python/lessons/02-research/01-combine-tables.html">Why did my table get longer?</a></li><li><span class="no">2.2</span><a class="go" href="/python/lessons/02-research/02-table-1.html">What belongs in Table 1?</a></li><li><span class="no">2.3</span><a class="go" href="/python/lessons/02-research/03-regression.html">How much more do people earn with one more year of education?</a></li><li><span class="no">2.4</span><a class="go" href="/python/lessons/02-research/04-simulate.html">Is 1.87 the true effect?</a></li><li><span class="no">2.5</span><a class="go" href="/python/lessons/02-research/05-standard-errors.html">Do 12 rows for one country count as 12 pieces of evidence?</a></li><li class="now"><span class="no">2.6</span><b>How do I compare a country only with itself?</b><div id="links"><a href="#overview">Overview</a><a href="#you-will-learn">You will learn</a><a href="#why-it-matters">Why it matters</a><a href="#two-countries-you-can-do-by-hand">Two countries you can do by hand</a><a href="#take-out-each-countrys-own-average">Take out each country’s own average</a><a href="#let-the-formula-do-it">Let the formula do it</a><a href="#the-real-panel">The real panel</a><a href="#why-does-it-change-so-much">Why does it change so much?</a><a href="#practice">Practice</a><a href="#common-problems">Common problems</a><a href="#check-the-remaining-variation">Check the remaining variation</a><a href="#recover-the-slope-a-second-way">Recover the slope a second way</a><a href="#remember">Remember</a></div></li><li><span class="no">2.7</span><a class="go" href="/python/lessons/02-research/07-tables-and-replication.html">Can someone else make my table again?</a></li></ol></li><li><a class="go" href="/python/lessons/03-models/01-arrays.html">Advanced</a></li><li><a class="go" href="/python/work-with-ai/01-ask-for-code.html">Work with AI</a></li><li><a class="go" href="/python/projects/">Examples</a></li><li><a class="go" href="/python/reference/cheat-sheet.html">Reference</a></li></ol>
 </nav></aside>
 <main id="lesson">
 <header class="intro">
@@ -672,26 +672,27 @@ html:not(.js) .play .needjs{display:none}.js .play .nojs{display:none}
 <p><a href="https://colab.research.google.com/github/ningzhanglab/econ101.net/blob/main/courses/python/notebooks/2.6-fixed-effects.ipynb">Open in Colab</a> · <a href="/python/downloads/2.6-fixed-effects.ipynb">Download notebook</a></p>
 
 
-<p><em>The first table is made up. The country data are real historical data.</em></p>
+<p><em>The small examples are made up. The country data are real historical data.</em></p>
 <p><strong>Before this page:</strong> you can use clustered standard errors (<a href="../../lessons/02-research/05-standard-errors.html">Lesson 2.5</a>).</p>
 </section>
 <section id="you-will-learn"><h2>You will learn</h2>
 
 <ul>
 <li>Remove the lasting differences between countries.</li>
-<li>Remove changes that all countries share in a year.</li>
+<li>Remove a common shift in a given year.</li>
+<li>Test whether enough variation remains to estimate a slope.</li>
 <li>Say which comparison is left, and what can still go wrong.</li>
 </ul>
 
 </section>
 <section id="why-it-matters"><h2>Why it matters</h2>
 
-<p>Rich and poor countries differ in many ways that do not change quickly, such as geography. A simple regression mixes those differences with the effect of income. <strong>Fixed effects</strong> compare each country with itself.</p>
+<p>Rich and poor countries differ in many ways that do not change quickly, such as geography. A simple regression mixes comparisons across countries with changes inside them. <strong>Fixed effects</strong> compare each country with itself.</p>
 
 </section>
 <section id="two-countries-you-can-do-by-hand"><h2>Two countries you can do by hand</h2>
 
-<span id="76aa8eb2"></span>
+<span id="67ab5e16"></span>
 
 
 <span id="cb1"></span>
@@ -709,7 +710,7 @@ small = pd.DataFrame({
 
 <p><strong>Guess first.</strong> Inside each country, one more unit of income goes with how many more years of life?</p>
 <p>It is 1 year in both. Now fit one line through all six points:</p>
-<span id="ae741b9b"></span>
+<span id="cdf41414"></span>
 
 
 <span id="cb2"></span>
@@ -724,7 +725,7 @@ print(round(simple.params[&quot;income&quot;], 2))</pre></div>
 </section>
 <section id="take-out-each-countrys-own-average"><h2>Take out each country’s own average</h2>
 
-<span id="550c93d2"></span>
+<span id="c9287f48"></span>
 
 
 <span id="cb3"></span>
@@ -765,7 +766,7 @@ print(small)</pre></div>
 </tbody>
 </table></div>
 <p><code>.transform(&quot;mean&quot;)</code> calculates the mean of each group and writes it next to <strong>every row</strong> of that group. Now A and B look the same: only the changes inside each country are left.</p>
-<span id="98b71b33"></span>
+<span id="e658da7a"></span>
 
 
 <span id="cb4"></span>
@@ -782,7 +783,7 @@ print(round(within.params[&quot;income_within&quot;], 2))</pre></div>
 </section>
 <section id="let-the-formula-do-it"><h2>Let the formula do it</h2>
 
-<span id="22a8aaf2"></span>
+<span id="79c10fe5"></span>
 
 
 <span id="cb5"></span>
@@ -826,22 +827,22 @@ print(round(effects.params[&quot;income&quot;], 2))</pre></div>
 </tr>
 <tr>
 <td><code>C(time)</code></td>
-<td>Everything that changes for <strong>all</strong> units in the same year</td>
+<td>An additive shift of the same size for every unit in that year</td>
 </tr>
 </tbody>
 </table></div>
 
 <fieldset class="quiz"><legend>You add country effects, but no year effects. Which of these is removed?</legend>
-<div><label><input type="radio" name="fe"> A new vaccine that reaches all countries in the same year</label><p><b>Not quite.</b> This changes over time, so country effects do not catch it. Year effects do.</p></div>
+<div><label><input type="radio" name="fe"> A vaccine that adds the same number of years of life everywhere from one year onward</label><p><b>Not quite.</b> This changes over time, so country effects do not catch it. Year effects do.</p></div>
 <div><label><input type="radio" name="fe"> The climate of each country, if it stays the same</label><p class="ok"><b>Yes.</b> It never changes inside a country, so comparing the country with itself removes it.</p></div>
-<div><label><input type="radio" name="fe"> A war in one country in the 1990s</label><p><b>Not quite.</b> It hits one country in some years only. Neither country nor year effects remove it.</p></div></fieldset>
+<div><label><input type="radio" name="fe"> A temporary shock in only one country</label><p><b>Not quite.</b> It hits one country in some years only. Country and year effects alone cannot absorb the entire shock.</p></div></fieldset>
 
 </div>
 
 </section>
 <section id="the-real-panel"><h2>The real panel</h2>
 
-<span id="d622ad0c"></span>
+<span id="0a79b667"></span>
 
 
 <span id="cb6"></span>
@@ -860,22 +861,24 @@ assert not world.duplicated([&quot;country&quot;, &quot;year&quot;]).any()</pre>
 
 <p><code>.duplicated([ ])</code> finds rows that repeat, and <code>not ... .any()</code> means “there are none”. The check says: no country appears twice in the same year.</p>
 <p><strong>Guess first.</strong> Incomes and life expectancy both rose in most countries. What will happen to the slope when we add country effects? And when we also add year effects?</p>
-<span id="066746ae"></span>
+<span id="22d52edb"></span>
 
 
 <span id="cb7"></span>
-<span id="cb7-1"></span><span id="cb7-2"></span><span id="cb7-3"></span><span id="cb7-4"></span><span id="cb7-5"></span><span id="cb7-6"></span><span id="cb7-7"></span><span id="cb7-8"></span><span id="cb7-9"></span><span id="cb7-10"></span><span id="cb7-11"></span><span id="cb7-12"></span><span id="cb7-13"></span><span id="cb7-14"></span><span id="cb7-15"></span><span id="cb7-16"></span><span id="cb7-17"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">formulas = {
+<span id="cb7-1"></span><span id="cb7-2"></span><span id="cb7-3"></span><span id="cb7-4"></span><span id="cb7-5"></span><span id="cb7-6"></span><span id="cb7-7"></span><span id="cb7-8"></span><span id="cb7-9"></span><span id="cb7-10"></span><span id="cb7-11"></span><span id="cb7-12"></span><span id="cb7-13"></span><span id="cb7-14"></span><span id="cb7-15"></span><span id="cb7-16"></span><span id="cb7-17"></span><span id="cb7-18"></span><span id="cb7-19"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-7">Copy code</button></div><pre id="example-7">formulas = {
     &quot;no fixed effects&quot;: &quot;life_exp ~ log_gdp&quot;,
     &quot;country&quot;: &quot;life_exp ~ log_gdp + C(country)&quot;,
     &quot;country and year&quot;:
         &quot;life_exp ~ log_gdp + C(country) + C(year)&quot;,
 }
 
+fits = {}
 for name, formula in formulas.items():
     result = smf.ols(formula, data=world).fit(
         cov_type=&quot;cluster&quot;,
         cov_kwds={&quot;groups&quot;: world[&quot;country&quot;]},
     )
+    fits[name] = result
     print(
         name,
         round(result.params[&quot;log_gdp&quot;], 2),
@@ -925,9 +928,9 @@ for name, formula in formulas.items():
 <ol>
 <li><strong>None:</strong> do richer countries live longer than poorer ones, over all years together?</li>
 <li><strong>Country:</strong> when a country is richer than its own average, do people there live longer than its own average? This includes everything that improved over 55 years, such as vaccines.</li>
-<li><strong>Country and year:</strong> when a country grows faster than the others, does its life expectancy also rise faster than in the others?</li>
+<li><strong>Country and year:</strong> in years when a country’s log income is above what its usual level and the shared year effect predict, is life expectancy also above its corresponding prediction? The model uses levels. A regression of annual growth rates would answer a different question.</li>
 </ol>
-<p>On average, life expectancy rose from 49 to 67 years between 1952 and 2007. Much of that happened in both fast and slow growing countries. Year effects remove the shared part, and little is left for income.</p>
+<p>On average, life expectancy rose from 49 to 67 years between 1952 and 2007. Much of that happened in both fast and slow growing countries. Year effects absorb common movements. The estimated association becomes smaller. The size of a slope alone cannot tell us how much income variation remains.</p>
 <p><strong>A sentence you can write:</strong> <em>With country and year fixed effects, double the GDP per person goes with about one more year of life expectancy (slope 1.45, standard error 0.71, clustered by country; 142 countries, 1952 to 2007).</em></p>
 <p><strong>Still not a cause.</strong> Fixed effects do not remove things that change differently in each country, such as a war or a new health system. Longer lives may also raise income.</p>
 
@@ -945,7 +948,7 @@ print(round(only_year.params["log_gdp"], 2))</pre></div>
 <summary>
 Solution 1
 </summary>
-<span id="67aaebe2"></span>
+<span id="7113a48b"></span>
 
 
 <span id="cb8"></span>
@@ -964,7 +967,7 @@ print(round(only_year.params[&quot;log_gdp&quot;], 2))</pre></div>
 <summary>
 Solution 2
 </summary>
-<span id="9d90e516"></span>
+<span id="70f5f6d1"></span>
 
 
 <span id="cb9"></span>
@@ -987,7 +990,7 @@ print(round(by_hand.params[&quot;log_gdp_within&quot;], 2))</pre></div>
 <summary>
 Solution 3
 </summary>
-<span id="e1e70edb"></span>
+<span id="2f10c055"></span>
 
 
 <span id="cb10"></span>
@@ -1019,6 +1022,102 @@ print(
 <p><strong>The standard error differs from Stata.</strong> Programs count the fixed effects differently when they correct for sample size. The slope should agree. For the country effects above, <code>areg</code> gives 0.73, as here, and <code>xtreg, fe</code> gives 0.70. See <a href="../../topics/stata-differences.html">Why is my result different from Stata?</a></p>
 <p><strong>It is slow with thousands of people.</strong> <code>C(person)</code> makes one column for each person. Use a tool made for this, such as <code>PanelOLS</code> in the package <code>linearmodels</code>.</p>
 <p><em>Look things up any time: <a href="../../reference/common-problems.html">What does this message mean?</a> · <a href="../../reference/patterns.html">How do I write it?</a> · <a href="../../reference/regression.html">How do I write this regression?</a></em></p>
+
+</section>
+<section id="check-the-remaining-variation"><h2>Check the remaining variation</h2>
+
+<p><strong>Try it on paper.</strong> Suppose both countries in the first example were observed on the same three dates. A goes from 2 to 3 to 4. B goes from 8 to 9 to 10. Income changes in both countries. Can you estimate an income slope after adding both country and date effects?</p>
+<details>
+<summary>
+Find the comparison that is missing
+</summary>
+<p>At every date B is six units above A. A country indicator accounts for that gap. The common increases fit the date indicators exactly. You can already recover every income value without looking at life expectancy. There is no independent income variation left for a slope.</p>
+</details>
+<p>A program may still print a number. Check the predictor first. For this balanced table subtract the country mean and the date mean, then add the grand mean back because you removed it twice.</p>
+<span id="8ab8d33f"></span>
+
+
+<span id="cb11"></span>
+<span id="cb11-1"></span><span id="cb11-2"></span><span id="cb11-3"></span><span id="cb11-4"></span><span id="cb11-5"></span><span id="cb11-6"></span><span id="cb11-7"></span><span id="cb11-8"></span><span id="cb11-9"></span><span id="cb11-10"></span><span id="cb11-11"></span><span id="cb11-12"></span><span id="cb11-13"></span><span id="cb11-14"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-11">Copy code</button></div><pre id="example-11">def remove_both(frame, column):
+    if frame[[&quot;country&quot;, &quot;year&quot;, column]].isna().any().any():
+        raise ValueError(&quot;Missing values in the estimation sample&quot;)
+    if frame.duplicated([&quot;country&quot;, &quot;year&quot;]).any():
+        raise ValueError(&quot;Repeated country and year&quot;)
+    if len(frame) != frame.country.nunique() * frame.year.nunique():
+        raise ValueError(&quot;This shortcut needs a complete panel&quot;)
+    values = frame[column]
+    return (values - frame.groupby(&quot;country&quot;)[column].transform(&quot;mean&quot;)
+            - frame.groupby(&quot;year&quot;)[column].transform(&quot;mean&quot;)
+            + values.mean())
+
+parallel = small.assign(year=[1, 2, 3, 1, 2, 3])
+print(remove_both(parallel, &quot;income&quot;).tolist())</pre></div>
+
+
+
+
+<p>You should see six zeros. Now change only B’s last income from 10 to 11. Predict whether the remaining variation will be spread equally across the three dates.</p>
+<span id="3721913f"></span>
+
+
+<span id="cb12"></span>
+<span id="cb12-1"></span><span id="cb12-2"></span><span id="cb12-3"></span><span id="cb12-4"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-12">Copy code</button></div><pre id="example-12">changed = parallel.copy()
+changed.loc[(changed.country == &quot;B&quot;) &amp; (changed.year == 3), &quot;income&quot;] = 11
+remaining = remove_both(changed, &quot;income&quot;)
+print(remaining.round(3).tolist())</pre></div>
+
+
+
+
+<p>The result is <code>[0.167, 0.167, -0.333, -0.167, -0.167, 0.333]</code>. A single change moved all six residuals because it changed the means. Remove the final date and the independent variation vanishes again. A slope that rests on one unusual observation deserves a check of that observation’s source and units.</p>
+
+</section>
+<section id="recover-the-slope-a-second-way"><h2>Recover the slope a second way</h2>
+
+<p>Use the same rows as the real regression above. Remove the country and year components from <strong>both</strong> variables. The remaining slope is the sum of their products divided by the sum of squared residual income values. This is the Frisch–Waugh–Lovell result for this regression.</p>
+<span id="0927d6da"></span>
+
+
+<span id="cb13"></span>
+<span id="cb13-1"></span><span id="cb13-2"></span><span id="cb13-3"></span><span id="cb13-4"></span><span id="cb13-5"></span><span id="cb13-6"></span><span id="cb13-7"></span><span id="cb13-8"></span><span id="cb13-9"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-13">Copy code</button></div><pre id="example-13">x = remove_both(world, &quot;log_gdp&quot;)
+y = remove_both(world, &quot;life_exp&quot;)
+country_only = world.log_gdp - world.groupby(&quot;country&quot;).log_gdp.transform(&quot;mean&quot;)
+share = (x @ x) / (country_only @ country_only)
+slope = (x @ y) / (x @ x)
+full = fits[&quot;country and year&quot;]
+assert full.nobs == len(world) == 1704
+assert np.isclose(slope, full.params[&quot;log_gdp&quot;])
+print(round(100 * share, 1), round(slope, 3), round(slope * np.log(2), 2))</pre></div>
+
+
+
+
+<p>You should see <code>51.6 1.45 1.0</code>. The first number is the percentage of within-country log income variation left after removing common year shifts. It says nothing about the percentage of life expectancy explained. The last number converts the estimated slope into years for a doubling of GDP per person. A doubling adds the natural log of two to log income.</p>
+<p>The symbol <code>@</code> multiplies matching entries and adds the products. Here both series come from the same table with the same row labels. Keep the clustered standard error from the full model. The slope calculation alone does not reproduce its uncertainty.</p>
+<p><strong>Break the shortcut.</strong> Drop one country-year. A complete rectangular panel makes the two mean subtractions work in one pass. With a missing cell, fit each variable on the country and year indicators and use those residuals on a common sample instead.</p>
+<span id="dcffdbf2"></span>
+
+
+<span id="cb14"></span>
+<span id="cb14-1"></span><span id="cb14-2"></span><span id="cb14-3"></span><span id="cb14-4"></span><span id="cb14-5"></span><span id="cb14-6"></span><span id="cb14-7"></span><div class="code"><div class="codebar"><span>Python</span><button data-copy="example-14">Copy code</button></div><pre id="example-14">incomplete = parallel.iloc[:-1]
+try:
+    remove_both(incomplete, &quot;income&quot;)
+except ValueError as error:
+    assert str(error) == &quot;This shortcut needs a complete panel&quot;
+else:
+    raise AssertionError(&quot;The incomplete panel slipped through&quot;)</pre></div>
+
+
+
+
+<p><strong>Review an AI interpretation.</strong> A simulated draft says “The coefficient fell because year effects removed nearly all income variation. The remaining year of life is caused by income.” Which two claims would you reject?</p>
+<details>
+<summary>
+Compare your review
+</summary>
+<p>About half of the within-country variation remains. A smaller slope can also reflect how residual income and life expectancy move together. Changing health systems could still affect both. Report the conditional association and the country-clustered uncertainty.</p>
+</details>
+<p>Ask the assistant for the estimation rows, the remaining sum of squares and the first difference between the two slope calculations. If the rows differ, reconcile the samples first. <a href="https://econ101.net/research/handbook/handoff/">Record the result for a coauthor</a>.</p>
 
 </section>
 <section id="remember"><h2>Remember</h2>
